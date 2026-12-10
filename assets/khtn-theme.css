@@ -94,7 +94,8 @@ body.khtn-page {
   background-color: var(--bg);
   color: var(--ink);
   font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.6;
+  font-size: 0.96875rem; /* 15.5px — dễ đọc, không mỏi mắt cho HS lớp 6 (11 tuổi) */
+  line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -629,7 +630,157 @@ body.khtn-page textarea:focus-visible {
 }
 
 /* ==========================================================================
- * 7. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
+ * 7. Warm Interactive Lab Components (Thân thiện HS lớp 6 · 11 tuổi · Chạm >= 44px)
+ * ========================================================================== */
+.khtn-progress-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid #D97706;
+}
+
+.khtn-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.khtn-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.khtn-step-btn:hover {
+  background-color: var(--surface-soft);
+  border-color: var(--page-accent);
+}
+
+.khtn-step-btn.is-active {
+  background-color: var(--page-accent-soft);
+  border-color: var(--page-accent);
+  color: var(--ink);
+}
+
+.khtn-step-btn.is-done {
+  border-color: var(--sub-sinh);
+}
+
+.khtn-principle-stage {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--page-accent);
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .khtn-principle-stage {
+    padding: 1.5rem;
+  }
+}
+
+.khtn-svg-canvas {
+  background-color: var(--surface-soft);
+  border-radius: 14px;
+  padding: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khtn-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.625rem 0.9375rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.khtn-choice-btn:hover:not(:disabled) {
+  background-color: var(--surface-soft);
+  border-color: var(--page-accent);
+}
+
+.khtn-choice-btn.is-selected {
+  background-color: var(--page-accent-soft);
+  border-color: var(--page-accent);
+}
+
+.khtn-choice-btn.is-correct {
+  background-color: var(--sub-sinh-soft);
+  border-color: var(--sub-sinh);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.khtn-choice-btn.is-wrong {
+  background-color: rgba(225, 29, 72, 0.12);
+  border-color: #E11D48;
+  color: var(--ink);
+}
+
+.khtn-trap-callout {
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background-color: var(--sub-ly-soft);
+  border-left: 3px solid var(--sub-ly);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.khtn-sol-drawer {
+  padding: 1rem 1.125rem;
+  border-radius: 14px;
+  background-color: var(--sub-sinh-soft);
+  border-left: 3px solid var(--sub-sinh);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.khtn-star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #B45309;
+}
+
+html.dark .khtn-star-pill {
+  color: #FBBF24;
+}
+
+/* ==========================================================================
+ * 8. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
  * ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -418,6 +418,113 @@
   }
 
   /* =========================================================================
+   * 4. LƯU TIẾN ĐỘ HỌC TẬP XUYÊN TOÀN DỰ ÁN (localStorage: khtn6_progress_v1)
+   * ========================================================================= */
+  var PROGRESS_KEY = 'khtn6_progress_v1';
+
+  function loadProgress() {
+    var empty = { lessons: {}, principles: {}, tasks: {}, exams: {} };
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return empty;
+      var parsed = JSON.parse(raw);
+      return {
+        lessons: parsed.lessons && typeof parsed.lessons === 'object' ? parsed.lessons : {},
+        principles: parsed.principles && typeof parsed.principles === 'object' ? parsed.principles : {},
+        tasks: parsed.tasks && typeof parsed.tasks === 'object' ? parsed.tasks : {},
+        exams: parsed.exams && typeof parsed.exams === 'object' ? parsed.exams : {}
+      };
+    } catch (e) {
+      return empty;
+    }
+  }
+
+  function saveProgress(data) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  var KHTNProgress = {
+    load: loadProgress,
+    saveLessonStars: function (lessonId, stars, maxStars) {
+      if (!lessonId) return;
+      var data = loadProgress();
+      var prev = data.lessons[lessonId];
+      var s = Math.max(0, Number(stars) || 0);
+      var m = Math.max(1, Number(maxStars) || 5);
+      var best = prev ? Math.max(prev.stars || 0, s) : s;
+      data.lessons[lessonId] = { stars: best, max: m, ts: Date.now() };
+      saveProgress(data);
+      return data.lessons[lessonId];
+    },
+    getLessonStars: function (lessonId) {
+      var data = loadProgress();
+      return data.lessons[lessonId] || null;
+    },
+    markPrincipleDone: function (pageId, principleId, done) {
+      if (!pageId || !principleId) return;
+      var data = loadProgress();
+      if (!data.principles[pageId]) data.principles[pageId] = {};
+      if (done === false) delete data.principles[pageId][principleId];
+      else data.principles[pageId][principleId] = true;
+      saveProgress(data);
+      return data.principles[pageId];
+    },
+    getPrinciplesDone: function (pageId) {
+      var data = loadProgress();
+      return data.principles[pageId] || {};
+    },
+    markTaskDone: function (pageId, taskId, done) {
+      if (!pageId || !taskId) return;
+      var data = loadProgress();
+      if (!data.tasks[pageId]) data.tasks[pageId] = {};
+      if (done === false) delete data.tasks[pageId][taskId];
+      else data.tasks[pageId][taskId] = true;
+      saveProgress(data);
+      return data.tasks[pageId];
+    },
+    getTasksDone: function (pageId) {
+      var data = loadProgress();
+      return data.tasks[pageId] || {};
+    },
+    saveBestScore: function (examId, score10) {
+      if (!examId) return;
+      var data = loadProgress();
+      var val = Math.round((Number(score10) || 0) * 100) / 100;
+      var prev = data.exams[examId];
+      var best = prev ? Math.max(prev.best || 0, val) : val;
+      data.exams[examId] = { best: best, last: val, ts: Date.now() };
+      saveProgress(data);
+      return data.exams[examId];
+    },
+    getBestScore: function (examId) {
+      var data = loadProgress();
+      return data.exams[examId] || null;
+    },
+    getSummary: function () {
+      var data = loadProgress();
+      var totalStars = 0;
+      var lessonsCompleted = 0;
+      Object.keys(data.lessons).forEach(function (k) {
+        var it = data.lessons[k];
+        if (it && it.stars) totalStars += it.stars;
+        if (it && it.stars >= (it.max || 5)) lessonsCompleted += 1;
+      });
+      var hk1Principles = Object.keys(data.principles.hk1 || {}).length;
+      var hk1Tasks = Object.keys(data.tasks.hk1 || {}).length;
+      return {
+        totalStars: totalStars,
+        maxStars: 50,
+        lessonsCompleted: lessonsCompleted,
+        hk1Principles: hk1Principles,
+        hk1Tasks: hk1Tasks,
+        exams: data.exams
+      };
+    }
+  };
+
+  /* =========================================================================
    * KHỞI TẠO & XUẤT HÀM TOÀN CỤC
    * ========================================================================= */
   window.applyTheme = applyTheme;
@@ -427,6 +534,7 @@
   window.togglePauseTTS = togglePauseTTS;
   window.setTTSRate = setTTSRate;
   window.copyShareLink = copyShareLink;
+  window.KHTNProgress = KHTNProgress;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {

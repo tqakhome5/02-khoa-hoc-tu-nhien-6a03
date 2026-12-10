@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHTN 6 — Lớp 6A03 (Học nhanh 5 phút mỗi bài)</title>
-  <meta name="description" content="Trang học nhanh Khoa học tự nhiên 6 dành cho học sinh Lớp 6A03: chia rõ 4 phân môn Hoá học, Vật lí, Sinh học và Thiên văn." />
+  <title>KHTN 6 — Phòng Thí Nghiệm Học Nhanh Lớp 6A03</title>
+  <meta name="description" content="Trang học nhanh trực quan môn Khoa học tự nhiên 6 dành cho Khải và lớp 6A03: 5 Nguyên lý gốc HK1, 4 phân môn Hoá học, Vật lí, Sinh học và Thiên văn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -31,8 +31,8 @@
         <span class="text-base font-extrabold tracking-tight truncate">KHTN 6 · Lớp 6A03</span>
       </a>
       <div class="khtn-header-actions">
-        <a href="on-tap-hk1.html" class="khtn-icon-btn khtn-icon-btn-accent" title="Chuyên đề Ôn tập Học kì I">
-          <span aria-hidden="true">🎯</span>
+        <a href="on-tap-hk1.html" class="khtn-icon-btn khtn-icon-btn-accent" title="Phòng thí nghiệm Ôn thi Học kì I">
+          <span aria-hidden="true">🔑</span>
           <span>Ôn thi HK1</span>
         </a>
         <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
@@ -49,18 +49,28 @@
 
   <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-20">
 
-    <!-- Masthead gọn mở thẳng vào không gian học tập (không banner gradient xếp chồng) -->
-    <section class="khtn-masthead">
+    <!-- Masthead ấm áp mở thẳng vào không gian học của Khải -->
+    <section class="khtn-masthead space-y-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="space-y-1.5">
-          <h1 class="text-2xl md:text-3xl font-extrabold">Khoa học tự nhiên 6 · Lớp 6A03</h1>
-          <p class="khtn-prose text-sm md:text-[15px] khtn-muted">
-            Chọn phân môn bên dưới để mở bài học 5 phút, thí nghiệm ảo và đề thi thử. Cần ôn kiểm tra Học kì I? Mở nhanh bộ 12 bài trọng tâm, 9 bài đề cương và đề thi thử 45 phút.
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Chào Khải &amp; Lớp 6A03! 👋</h1>
+          <p class="khtn-prose text-[15px] khtn-muted">
+            Mở ngay <strong>Ôn thi Học kì I</strong> để bấm thử <strong>5 Nguyên lý gốc</strong> cùng 9 nhiệm vụ đề cương, hoặc chọn 1 trong 4 phân môn bên dưới để làm thí nghiệm ảo 5 phút.
           </p>
         </div>
         <div class="shrink-0">
-          <a href="on-tap-hk1.html" class="khtn-cta">Vào Ôn tập Học kì I →</a>
+          <a href="on-tap-hk1.html" class="khtn-cta">Vào Ôn thi HK1 (5 Nguyên lý) →</a>
         </div>
+      </div>
+
+      <!-- Thanh tiến độ sống xuyên toàn dự án (đọc từ KHTNProgress) -->
+      <div class="khtn-progress-strip">
+        <div class="flex flex-wrap items-center gap-4 text-[15px] font-bold khtn-nums">
+          <span id="homeHk1Principles">🔑 HK1: 0 / 5 Nguyên lý</span>
+          <span id="homeHk1Tasks">🎮 Đề cương: 0 / 9 bài</span>
+          <span id="homeTotalStars" class="khtn-star-pill">⭐ Tổng sao bài học: 0 / 50</span>
+        </div>
+        <a href="on-tap-hk1.html#nguyen-ly" class="text-sm font-extrabold underline" style="color: var(--accent);">Tiếp tục ôn HK1 →</a>
       </div>
     </section>
 
@@ -70,33 +80,33 @@
         <button id="tab-hoa-hoc" type="button" role="tab" aria-controls="panel-hoa-hoc" data-sub="hoa-hoc" onclick="selectSubject('hoa-hoc')" class="khtn-subject-tab">
           <div class="flex items-center gap-2">
             <span class="text-xl" aria-hidden="true">🧪</span>
-            <span class="font-extrabold text-[15px]">Hoá học</span>
+            <span class="font-extrabold text-base">Hoá học</span>
           </div>
-          <div class="text-[13px] khtn-muted mt-1">Chất &amp; Tách chất · 9 bài</div>
+          <div class="text-sm khtn-muted mt-1">Chất &amp; Tách chất · 9 bài</div>
         </button>
 
         <button id="tab-vat-li" type="button" role="tab" aria-controls="panel-vat-li" data-sub="vat-li" onclick="selectSubject('vat-li')" class="khtn-subject-tab">
           <div class="flex items-center gap-2">
             <span class="text-xl" aria-hidden="true">⚡</span>
-            <span class="font-extrabold text-[15px]">Vật lí</span>
+            <span class="font-extrabold text-base">Vật lí</span>
           </div>
-          <div class="text-[13px] khtn-muted mt-1">Đo lường, Lực &amp; Năng lượng</div>
+          <div class="text-sm khtn-muted mt-1">Đo lường, Lực &amp; Năng lượng</div>
         </button>
 
         <button id="tab-sinh-hoc" type="button" role="tab" aria-controls="panel-sinh-hoc" data-sub="sinh-hoc" onclick="selectSubject('sinh-hoc')" class="khtn-subject-tab">
           <div class="flex items-center gap-2">
             <span class="text-xl" aria-hidden="true">🌿</span>
-            <span class="font-extrabold text-[15px]">Sinh học</span>
+            <span class="font-extrabold text-base">Sinh học</span>
           </div>
-          <div class="text-[13px] khtn-muted mt-1">Tế bào, Cây &amp; Con vật</div>
+          <div class="text-sm khtn-muted mt-1">Tế bào, Cây &amp; Con vật</div>
         </button>
 
         <button id="tab-thien-van" type="button" role="tab" aria-controls="panel-thien-van" data-sub="thien-van" onclick="selectSubject('thien-van')" class="khtn-subject-tab">
           <div class="flex items-center gap-2">
             <span class="text-xl" aria-hidden="true">🌌</span>
-            <span class="font-extrabold text-[15px]">Thiên văn</span>
+            <span class="font-extrabold text-base">Thiên văn</span>
           </div>
-          <div class="text-[13px] khtn-muted mt-1">Trái Đất &amp; Bầu trời</div>
+          <div class="text-sm khtn-muted mt-1">Trái Đất &amp; Bầu trời 3D</div>
         </button>
       </div>
     </section>
@@ -105,305 +115,365 @@
          PHÂN MÔN 1: HOÁ HỌC
          ===================================================================== -->
     <section id="panel-hoa-hoc" class="subject-panel space-y-6">
-      <!-- Trung tâm Tổng quan (không thẻ lồng thẻ — phân tách bằng đường 1px) -->
       <div class="khtn-surface overflow-hidden" style="border-top: 2px solid var(--sub-hoa);">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ Kiến thức &amp; Ôn thi Hoá học 6</h2>
-            <p class="text-[13px] khtn-muted mt-0.5">Trọn bộ 3 Chương (Bài 9–17): Bản đồ tư duy SVG, 3 nguyên lý gốc, 12 Flashcard, 8 tự luận và đề thi 20 câu.</p>
+            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ &amp; Ôn thi Hoá học 6</h2>
+            <p class="text-[15px] khtn-muted mt-0.5">3 Nguyên lý gốc, Bản đồ tư duy SVG, 12 Flashcard, 8 tự luận và Đề thi thử 20 câu.</p>
           </div>
           <a href="hoa-tong-quan-on-thi.html#thi-thu" class="khtn-cta shrink-0">Làm đề thi thử 20 câu →</a>
         </div>
         <div class="khtn-quicklinks">
           <a href="hoa-tong-quan-on-thi.html#ban-do" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-hoa);">🗺️ Bản đồ &amp; 3 Nguyên lý</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Nhìn một lượt thấy trọn cả môn</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-hoa);">🗺️ Bản đồ &amp; 3 Nguyên lý</div>
+            <div class="text-sm khtn-muted mt-0.5">Nhìn một lượt thấy trọn cả môn</div>
           </a>
           <a href="hoa-tong-quan-on-thi.html#tu-luan" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-hoa);">💬 Tự luận &amp; Flashcard</div>
-            <div class="text-[13px] khtn-muted mt-0.5">8 câu "Tại sao?" ăn điểm 9–10</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-hoa);">💬 Tự luận &amp; Flashcard</div>
+            <div class="text-sm khtn-muted mt-0.5">8 câu "Tại sao?" ăn điểm 9–10</div>
           </a>
           <a href="hoa-tong-quan-on-thi.html#on-nhanh" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-hoa);">⚡ 5 Bẫy thi hay gặp</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Bảng phân biệt nhanh trước khi thi</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-hoa);">⚡ 5 Bẫy thi hay gặp</div>
+            <div class="text-sm khtn-muted mt-0.5">Soi nhanh trước khi vào phòng thi</div>
           </a>
         </div>
       </div>
 
-      <!-- Lưới 9 bài Hoá học cân đối 3×3 trên Desktop (không để Bài 17 lẻ hàng) -->
+      <!-- Lưới 9 bài Hoá học cân đối 3×3 kèm huy hiệu sao thực tế của Khải -->
       <div class="space-y-3">
         <div class="flex items-baseline justify-between gap-2">
-          <h2 class="text-lg font-extrabold">Bài giảng 5 phút &amp; Thí nghiệm ảo (Bài 9–17)</h2>
-          <span class="text-[13px] khtn-muted khtn-nums">9 bài · 5 phút/bài</span>
+          <h2 class="text-lg font-extrabold">9 Bài giảng 5 phút &amp; Thí nghiệm ảo Hoá học</h2>
+          <span class="text-sm khtn-muted khtn-nums">Bài 9 → Bài 17 · 45 sao</span>
         </div>
 
         <div class="khtn-lesson-grid-9">
-          <a href="hoa-bai-09-su-da-dang-cua-chat.html" class="khtn-lesson-item">
+          <a href="hoa-bai-09-su-da-dang-cua-chat.html" data-lesson-id="hoa-bai-09" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 9 · SGK tr. 28–29</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Sự đa dạng của chất</h3>
-              <p class="text-[13px] khtn-muted mt-1">Thí nghiệm đun muối ăn và đường trong bát sứ.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 9 · SGK tr. 28–29</div>
+              <h3 class="font-extrabold text-base mt-1">Sự đa dạng của chất</h3>
+              <p class="text-sm khtn-muted mt-1">Thí nghiệm đun muối ăn và đường trong bát sứ.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-10-cac-the-cua-chat.html" class="khtn-lesson-item">
+          <a href="hoa-bai-10-cac-the-cua-chat.html" data-lesson-id="hoa-bai-10" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 10 · SGK tr. 30–35</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Các thể của chất &amp; chuyển thể</h3>
-              <p class="text-[13px] khtn-muted mt-1">Kéo nhiệt độ từ -10°C đến 120°C quan sát chuyển thể.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 10 · SGK tr. 30–35</div>
+              <h3 class="font-extrabold text-base mt-1">Các thể của chất &amp; chuyển thể</h3>
+              <p class="text-sm khtn-muted mt-1">Kéo nhiệt độ từ -10°C đến 120°C quan sát chuyển thể.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-11-oxygen-khong-khi.html" class="khtn-lesson-item">
+          <a href="hoa-bai-11-oxygen-khong-khi.html" data-lesson-id="hoa-bai-11" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 11 · SGK tr. 36–41</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Oxygen &amp; Không khí</h3>
-              <p class="text-[13px] khtn-muted mt-1">Úp cốc lên nến đang cháy và biểu đồ 21% O₂.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 11 · SGK tr. 36–41</div>
+              <h3 class="font-extrabold text-base mt-1">Oxygen &amp; Không khí</h3>
+              <p class="text-sm khtn-muted mt-1">Úp cốc lên nến đang cháy và biểu đồ 21% O₂.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-12-mot-so-vat-lieu.html" class="khtn-lesson-item">
+          <a href="hoa-bai-12-mot-so-vat-lieu.html" data-lesson-id="hoa-bai-12" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 12 · SGK tr. 42–45</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Một số vật liệu</h3>
-              <p class="text-[13px] khtn-muted mt-1">Mạch điện kẹp thử dẫn điện và quy tắc 3R.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 12 · SGK tr. 42–45</div>
+              <h3 class="font-extrabold text-base mt-1">Một số vật liệu</h3>
+              <p class="text-sm khtn-muted mt-1">Mạch điện kẹp thử dẫn điện và quy tắc 3R.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-13-mot-so-nguyen-lieu.html" class="khtn-lesson-item">
+          <a href="hoa-bai-13-mot-so-nguyen-lieu.html" data-lesson-id="hoa-bai-13" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 13 · SGK tr. 46–49</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Một số nguyên liệu</h3>
-              <p class="text-[13px] khtn-muted mt-1">Nhỏ acid lên đá vôi và phân loại các loại quặng.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 13 · SGK tr. 46–49</div>
+              <h3 class="font-extrabold text-base mt-1">Một số nguyên liệu</h3>
+              <p class="text-sm khtn-muted mt-1">Nhỏ acid lên đá vôi và phân loại các loại quặng.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-14-mot-so-nhien-lieu.html" class="khtn-lesson-item">
+          <a href="hoa-bai-14-mot-so-nhien-lieu.html" data-lesson-id="hoa-bai-14" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 14 · SGK tr. 50–51</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Một số nhiên liệu</h3>
-              <p class="text-[13px] khtn-muted mt-1">Khám phá cấu trúc 3 lớp của mỏ dầu trong tự nhiên.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 14 · SGK tr. 50–51</div>
+              <h3 class="font-extrabold text-base mt-1">Một số nhiên liệu</h3>
+              <p class="text-sm khtn-muted mt-1">Khám phá cấu trúc 3 lớp của mỏ dầu trong tự nhiên.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-15-mot-so-luong-thuc-thuc-pham.html" class="khtn-lesson-item">
+          <a href="hoa-bai-15-mot-so-luong-thuc-thuc-pham.html" data-lesson-id="hoa-bai-15" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 15 · SGK tr. 52–55</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Một số lương thực, thực phẩm</h3>
-              <p class="text-[13px] khtn-muted mt-1">Tự xếp khay cơm đủ 4 nhóm chất dinh dưỡng.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 15 · SGK tr. 52–55</div>
+              <h3 class="font-extrabold text-base mt-1">Một số lương thực, thực phẩm</h3>
+              <p class="text-sm khtn-muted mt-1">Tự xếp khay cơm đủ 4 nhóm chất dinh dưỡng.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-16-hon-hop-cac-chat.html" class="khtn-lesson-item">
+          <a href="hoa-bai-16-hon-hop-cac-chat.html" data-lesson-id="hoa-bai-16" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 16 · SGK tr. 56–59</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Hỗn hợp các chất</h3>
-              <p class="text-[13px] khtn-muted mt-1">Quầy pha chế phân biệt Dung dịch, Huyền phù, Nhũ tương.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 16 · SGK tr. 56–59</div>
+              <h3 class="font-extrabold text-base mt-1">Hỗn hợp các chất</h3>
+              <p class="text-sm khtn-muted mt-1">Quầy pha chế phân biệt Dung dịch, Huyền phù, Nhũ tương.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
 
-          <a href="hoa-bai-17-tach-chat-khoi-hon-hop.html" class="khtn-lesson-item">
+          <a href="hoa-bai-17-tach-chat-khoi-hon-hop.html" data-lesson-id="hoa-bai-17" class="khtn-lesson-item">
             <div>
-              <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 17 · SGK tr. 60–63</div>
-              <h3 class="font-extrabold text-[15px] mt-1">Tách chất khỏi hỗn hợp</h3>
-              <p class="text-[13px] khtn-muted mt-1">3 bộ dụng cụ tách chất: Phễu lọc, Cô cạn, Phễu chiết.</p>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-hoa);">Bài 17 · SGK tr. 60–63</div>
+              <h3 class="font-extrabold text-base mt-1">Tách chất khỏi hỗn hợp</h3>
+              <p class="text-sm khtn-muted mt-1">3 bộ dụng cụ tách chất: Phễu lọc, Cô cạn, Phễu chiết.</p>
             </div>
-            <span class="text-[13px] font-bold" style="color: var(--sub-hoa);">Mở bài học →</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-bold" style="color: var(--sub-hoa);">Mở thí nghiệm →</span>
+              <span class="lesson-star-badge khtn-star-pill"></span>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         PHÂN MÔN 2: VẬT LÍ
+         PHÂN MÔN 2: VẬT LÍ (100% THẺ BẤM ĐƯỢC — 0 THẺ CHẾT!)
          ===================================================================== -->
     <section id="panel-vat-li" class="subject-panel hidden space-y-6">
       <div class="khtn-surface overflow-hidden" style="border-top: 2px solid var(--sub-ly);">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ Kiến thức &amp; Ôn thi Vật lí 6</h2>
-            <p class="text-[13px] khtn-muted mt-0.5">Trọn bộ 16 bài (Đo lường, Lực, Năng lượng): 3 nguyên lý gốc, 4 mô phỏng SGK, 6 bẫy thi, 16 Flashcard và đề 25 câu.</p>
+            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ &amp; Ôn thi Vật lí 6</h2>
+            <p class="text-[15px] khtn-muted mt-0.5">Trọn bộ 16 bài (Đo lường, Lực, Năng lượng): 3 nguyên lý gốc, mô phỏng SGK, 16 Flashcard và Đề 25 câu.</p>
           </div>
           <a href="ly-tong-quan-on-thi.html#thi-thu" class="khtn-cta shrink-0">Làm đề thi thử 25 câu →</a>
         </div>
         <div class="khtn-quicklinks cols-4">
           <a href="ly-tong-quan-on-thi.html#ban-do" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-ly);">🗺️ Bản đồ &amp; 3 Nguyên lý</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Đo lường, Lực và Năng lượng</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-ly);">🗺️ Bản đồ &amp; 3 Nguyên lý</div>
+            <div class="text-sm khtn-muted mt-0.5">Đo lường, Lực và Năng lượng</div>
           </a>
           <a href="ly-tong-quan-on-thi.html#hinh-sgk" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-ly);">🎛️ 4 Mô phỏng SGK</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Kéo lò xo, Đèn LED 100 J</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-ly);">🎛️ Mô phỏng SGK</div>
+            <div class="text-sm khtn-muted mt-0.5">Kéo lò xo, Đèn LED 100 J</div>
           </a>
           <a href="ly-tong-quan-on-thi.html#on-nhanh" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-ly);">⚡ 6 Bẫy &amp; 16 Flashcard</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Vượt bẫy dễ nhầm khi thi</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-ly);">⚡ 6 Bẫy &amp; 16 Flashcard</div>
+            <div class="text-sm khtn-muted mt-0.5">Vượt bẫy dễ nhầm khi thi</div>
           </a>
           <a href="ly-tong-quan-on-thi.html#tu-luan" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-ly);">💬 10 Câu tự luận</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Bài tập tính toán ăn điểm 9–10</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-ly);">💬 10 Câu tự luận</div>
+            <div class="text-sm khtn-muted mt-0.5">Bài tập tính toán ăn điểm 9–10</div>
           </a>
         </div>
       </div>
 
       <div class="space-y-3">
         <div class="flex items-baseline justify-between gap-2">
-          <h2 class="text-lg font-extrabold">3 mảng kiến thức trọng tâm Vật lí 6</h2>
-          <span class="text-[13px] khtn-muted">Đã tích hợp đủ trong Trung tâm</span>
+          <h2 class="text-lg font-extrabold">Mở nhanh từng mảng Vật lí 6</h2>
+          <span class="text-sm khtn-muted">Bấm vào từng thẻ để học ngay</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-ly);">
-            <h3 class="font-extrabold text-[15px]">📏 Đo lường (Bài 5–8)</h3>
-            <p class="text-[13px] khtn-muted mt-1">Đo chiều dài, khối lượng, thời gian và nhiệt độ chuẩn xác.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-ly);">
-            <h3 class="font-extrabold text-[15px]">🧲 Lực trong đời sống (Bài 40–45)</h3>
-            <p class="text-[13px] khtn-muted mt-1">Biểu diễn lực, lò xo, trọng lượng, lực ma sát và lực cản.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-ly);">
-            <h3 class="font-extrabold text-[15px]">🔋 Năng lượng (Bài 46–51)</h3>
-            <p class="text-[13px] khtn-muted mt-1">Các dạng năng lượng, chuyển hoá, hao phí và tiết kiệm năng lượng.</p>
-          </div>
+          <a href="on-tap-hk1.html#nguyen-ly" class="khtn-lesson-item" style="border-left-color: var(--sub-ly);">
+            <div>
+              <h3 class="font-extrabold text-base">📏 Đo lường (Bài 5–8)</h3>
+              <p class="text-sm khtn-muted mt-1">Đo chiều dài, khối lượng, thời gian và thử nhúng 3 loại nhiệt kế.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-ly);">Mở ôn HK1 &amp; Mô phỏng →</span>
+          </a>
+          <a href="ly-tong-quan-on-thi.html#hinh-sgk" class="khtn-lesson-item" style="border-left-color: var(--sub-ly);">
+            <div>
+              <h3 class="font-extrabold text-base">🧲 Lực trong đời sống (Bài 40–45)</h3>
+              <p class="text-sm khtn-muted mt-1">Kéo lò xo đo lực, trọng lượng, lực ma sát và lực cản của nước.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-ly);">Mở mô phỏng Lò xo &amp; Lực →</span>
+          </a>
+          <a href="ly-tong-quan-on-thi.html#hinh-sgk" class="khtn-lesson-item" style="border-left-color: var(--sub-ly);">
+            <div>
+              <h3 class="font-extrabold text-base">🔋 Năng lượng (Bài 46–51)</h3>
+              <p class="text-sm khtn-muted mt-1">Soi 100 J đèn LED vs sợi đốt, năng lượng tái tạo và tiết kiệm.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-ly);">Mở mô phỏng Đèn 100 J →</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         PHÂN MÔN 3: SINH HỌC
+         PHÂN MÔN 3: SINH HỌC (100% THẺ BẤM ĐƯỢC — 0 THẺ CHẾT!)
          ===================================================================== -->
     <section id="panel-sinh-hoc" class="subject-panel hidden space-y-6">
       <div class="khtn-surface overflow-hidden" style="border-top: 2px solid var(--sub-sinh);">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ Kiến thức &amp; Ôn thi Sinh học 6</h2>
-            <p class="text-[13px] khtn-muted mt-0.5">Trọn bộ 24 bài: 4 nguyên lý gốc, 4 sơ đồ SGK tương tác, 6 bẫy thi, 16 Flashcard, 10 tự luận và đề 25 câu.</p>
+            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ &amp; Ôn thi Sinh học 6</h2>
+            <p class="text-[15px] khtn-muted mt-0.5">Trọn bộ 24 bài: 4 nguyên lý gốc, sơ đồ SGK tương tác, 16 Flashcard, 10 tự luận và Đề 25 câu.</p>
           </div>
           <a href="sinh-tong-quan-on-thi.html#thi-thu" class="khtn-cta shrink-0">Làm đề thi thử 25 câu →</a>
         </div>
         <div class="khtn-quicklinks cols-4">
           <a href="sinh-tong-quan-on-thi.html#ban-do" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-sinh);">🗺️ Bản đồ &amp; 4 Nguyên lý</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Hiểu gốc cả 24 bài trong một lượt</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-sinh);">🗺️ Bản đồ &amp; 4 Nguyên lý</div>
+            <div class="text-sm khtn-muted mt-0.5">Hiểu gốc cả 24 bài trong một lượt</div>
           </a>
           <a href="sinh-tong-quan-on-thi.html#hinh-sgk" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-sinh);">🖼️ 4 Hình SGK tương tác</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Tế bào, 5 cấp độ, Virus &amp; Vi khuẩn</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-sinh);">🖼️ Hình SGK tương tác</div>
+            <div class="text-sm khtn-muted mt-0.5">Tế bào, 5 cấp độ, Virus &amp; Vi khuẩn</div>
           </a>
           <a href="sinh-tong-quan-on-thi.html#on-nhanh" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-sinh);">⚡ 6 Bẫy &amp; 16 Flashcard</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Nhớ chắc đặc điểm 5 giới sinh vật</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-sinh);">⚡ 6 Bẫy &amp; 16 Flashcard</div>
+            <div class="text-sm khtn-muted mt-0.5">Nhớ chắc đặc điểm 5 giới sinh vật</div>
           </a>
           <a href="sinh-tong-quan-on-thi.html#tu-luan" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-sinh);">💬 10 Câu tự luận</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Trình bày ngắn gọn ăn điểm 9–10</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-sinh);">💬 10 Câu tự luận</div>
+            <div class="text-sm khtn-muted mt-0.5">Trình bày ngắn gọn ăn điểm 9–10</div>
           </a>
         </div>
       </div>
 
       <div class="space-y-3">
         <div class="flex items-baseline justify-between gap-2">
-          <h2 class="text-lg font-extrabold">3 mảng kiến thức trọng tâm Sinh học 6</h2>
-          <span class="text-[13px] khtn-muted">Đã tích hợp đủ trong Trung tâm</span>
+          <h2 class="text-lg font-extrabold">Mở nhanh từng mảng Sinh học 6</h2>
+          <span class="text-sm khtn-muted">Bấm vào từng thẻ để học ngay</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-sinh);">
-            <h3 class="font-extrabold text-[15px]">🔬 Kính lúp &amp; Kính hiển vi (Bài 3–4)</h3>
-            <p class="text-[13px] khtn-muted mt-1">Cách sử dụng kính để quan sát cấu tạo vi mô của sinh vật.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-sinh);">
-            <h3 class="font-extrabold text-[15px]">🧬 Tế bào &amp; Cơ thể (Bài 18–24)</h3>
-            <p class="text-[13px] khtn-muted mt-1">Cấu tạo tế bào, lớn lên, sinh sản, cơ thể đơn bào và đa bào.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-sinh);">
-            <h3 class="font-extrabold text-[15px]">🦋 Thế giới sống muôn màu (Bài 25–39)</h3>
-            <p class="text-[13px] khtn-muted mt-1">5 giới sinh vật, khoá lưỡng phân, vi khuẩn, virus, nấm, thực vật, động vật.</p>
-          </div>
+          <a href="sinh-tong-quan-on-thi.html#ban-do" class="khtn-lesson-item" style="border-left-color: var(--sub-sinh);">
+            <div>
+              <h3 class="font-extrabold text-base">🔬 Kính lúp &amp; Kính hiển vi (Bài 3–4)</h3>
+              <p class="text-sm khtn-muted mt-1">Cách sử dụng kính để quan sát thế giới vi mô của sinh vật.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-sinh);">Mở Bản đồ Sinh 6 →</span>
+          </a>
+          <a href="sinh-tong-quan-on-thi.html#hinh-sgk" class="khtn-lesson-item" style="border-left-color: var(--sub-sinh);">
+            <div>
+              <h3 class="font-extrabold text-base">🧬 Tế bào &amp; Cơ thể (Bài 18–24)</h3>
+              <p class="text-sm khtn-muted mt-1">Chạm vào từng bộ phận Tế bào, thang 5 cấp độ và đơn bào/đa bào.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-sinh);">Mở Sơ đồ Tế bào →</span>
+          </a>
+          <a href="on-tap-hk1.html#de-cuong" class="khtn-lesson-item" style="border-left-color: var(--sub-sinh);">
+            <div>
+              <h3 class="font-extrabold text-base">🦋 5 Giới &amp; Vi khuẩn (Bài 25–39)</h3>
+              <p class="text-sm khtn-muted mt-1">Dò Khoá lưỡng phân, vi khuẩn phân đôi 2ⁿ, nấm, thực vật &amp; động vật.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-sinh);">Mở Trò chơi 5 Giới →</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         PHÂN MÔN 4: THIÊN VĂN
+         PHÂN MÔN 4: THIÊN VĂN (100% THẺ BẤM ĐƯỢC — 0 THẺ CHẾT!)
          ===================================================================== -->
     <section id="panel-thien-van" class="subject-panel hidden space-y-6">
       <div class="khtn-surface overflow-hidden" style="border-top: 2px solid var(--sub-thien-van);">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ Kiến thức &amp; Ôn thi Thiên văn 6</h2>
-            <p class="text-[13px] khtn-muted mt-0.5">Trọn bộ Chương X (Bài 52–55): 3 nguyên lý gốc, 4 mô phỏng SGK, 6 bẫy thi, 12 Flashcard và đề 20 câu.</p>
+            <h2 class="text-lg md:text-xl font-extrabold">Trung tâm Bản đồ &amp; Ôn thi Thiên văn 6</h2>
+            <p class="text-[15px] khtn-muted mt-0.5">Trọn bộ Chương X (Bài 52–55): 3 nguyên lý gốc, 4 mô phỏng SGK, 12 Flashcard và Đề 20 câu.</p>
           </div>
           <a href="thien-van-tong-quan-on-thi.html#thi-thu" class="khtn-cta shrink-0">Làm đề thi thử 20 câu →</a>
         </div>
         <div class="khtn-quicklinks cols-4">
           <a href="thien-van-tong-quan-on-thi.html#ban-do" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-thien-van);">🗺️ Bản đồ &amp; 3 Nguyên lý</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Mặt Trời, Trăng, Hệ MT, Ngân Hà</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-thien-van);">🗺️ Bản đồ &amp; 3 Nguyên lý</div>
+            <div class="text-sm khtn-muted mt-0.5">Mặt Trời, Trăng, Hệ MT, Ngân Hà</div>
           </a>
           <a href="thien-van-tong-quan-on-thi.html#hinh-sgk" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-thien-van);">🔭 4 Mô phỏng SGK</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Ngày đêm, 8 Pha Trăng, 8 Hành tinh</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-thien-van);">🔭 4 Mô phỏng SGK</div>
+            <div class="text-sm khtn-muted mt-0.5">Ngày đêm, 8 Pha Trăng, 8 Hành tinh</div>
           </a>
           <a href="thien-van-tong-quan-on-thi.html#on-nhanh" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-thien-van);">⚡ 6 Bẫy &amp; 12 Flashcard</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Phân biệt sao, hành tinh, vệ tinh</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-thien-van);">⚡ 6 Bẫy &amp; 12 Flashcard</div>
+            <div class="text-sm khtn-muted mt-0.5">Phân biệt sao, hành tinh, vệ tinh</div>
           </a>
           <a href="thien-van-tong-quan-on-thi.html#tu-luan" class="khtn-quicklink">
-            <div class="font-bold text-sm" style="color: var(--sub-thien-van);">💬 8 Câu tự luận</div>
-            <div class="text-[13px] khtn-muted mt-0.5">Giải thích chuẩn ăn điểm 9–10</div>
+            <div class="font-bold text-[15px]" style="color: var(--sub-thien-van);">💬 8 Câu tự luận</div>
+            <div class="text-sm khtn-muted mt-0.5">Giải thích chuẩn ăn điểm 9–10</div>
           </a>
         </div>
       </div>
 
-      <!-- Chuyên đề 3D nổi bật dạng biên tập sạch, viền nhấn 2px Thiên văn -->
+      <!-- Chuyên đề 3D nổi bật -->
       <div class="khtn-surface p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style="border-left: 3px solid var(--sub-thien-van);">
         <div class="space-y-1">
-          <h3 class="text-base md:text-lg font-extrabold">🪐 Mô phỏng 3D: Mặt Trời, Trái Đất và Mặt Trăng trong 1 Tuần Trăng</h3>
-          <p class="khtn-prose text-[13px] md:text-sm khtn-muted">Xoay 360° quan sát độ nghiêng quỹ đạo 5°, tra cứu pha Trăng hôm nay, giải thích Ngày Không Trăng, Nhật thực và Nguyệt thực.</p>
+          <h3 class="text-base md:text-lg font-extrabold">🪐 Mô phỏng 3D: Mặt Trời, Trái Đất và Mặt Trăng (1 Tuần Trăng)</h3>
+          <p class="khtn-prose text-[15px] khtn-muted">Xoay 360° quan sát độ nghiêng quỹ đạo 5°, tra cứu pha Trăng hôm nay, giải thích Nhật thực và Nguyệt thực.</p>
         </div>
         <a href="thien-van-chuyen-de-mat-trang-3d.html" class="khtn-cta shrink-0">Mở mô phỏng 3D →</a>
       </div>
 
       <div class="space-y-3">
-        <h2 class="text-lg font-extrabold">Chương X: Trái Đất và Bầu trời (Bài 52–55)</h2>
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Chương X: Trái Đất và Bầu trời (Bài 52–55)</h2>
+          <span class="text-sm khtn-muted">Bấm vào từng bài để mở mô phỏng</span>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-thien-van);">
-            <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 52 · SGK tr. 179–182</div>
-            <h3 class="font-extrabold text-[15px] mt-0.5">Chuyển động nhìn thấy của Mặt Trời. Thiên thể</h3>
-            <p class="text-[13px] khtn-muted mt-1">Vì sao Mặt Trời mọc ở Đông, lặn ở Tây và phân biệt sao, hành tinh, vệ tinh.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-thien-van);">
-            <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 53 · SGK tr. 183–186</div>
-            <h3 class="font-extrabold text-[15px] mt-0.5">Mặt Trăng</h3>
-            <p class="text-[13px] khtn-muted mt-1">Các hình dạng nhìn thấy (pha) của Mặt Trăng theo chu kì tháng âm lịch.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-thien-van);">
-            <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 54 · SGK tr. 187–189</div>
-            <h3 class="font-extrabold text-[15px] mt-0.5">Hệ Mặt Trời</h3>
-            <p class="text-[13px] khtn-muted mt-1">Mặt Trời ở trung tâm, 8 hành tinh quay quanh cùng tiểu hành tinh và sao chổi.</p>
-          </div>
-          <div class="khtn-surface p-4" style="border-left: 2px solid var(--sub-thien-van);">
-            <div class="text-[13px] font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 55 · SGK tr. 190–192</div>
-            <h3 class="font-extrabold text-[15px] mt-0.5">Ngân Hà</h3>
-            <p class="text-[13px] khtn-muted mt-1">Cấu trúc xoắn ốc của Ngân Hà và vị trí của Hệ Mặt Trời trong vũ trụ.</p>
-          </div>
+          <a href="thien-van-tong-quan-on-thi.html#hinh-sgk" class="khtn-lesson-item" style="border-left-color: var(--sub-thien-van);">
+            <div>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 52 · SGK tr. 179–182</div>
+              <h3 class="font-extrabold text-base mt-0.5">Chuyển động nhìn thấy của Mặt Trời. Thiên thể</h3>
+              <p class="text-sm khtn-muted mt-1">Kéo thanh giờ xem Mặt Trời mọc Đông – lặn Tây và phân biệt thiên thể.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-thien-van);">Mở mô phỏng Ngày đêm →</span>
+          </a>
+          <a href="thien-van-chuyen-de-mat-trang-3d.html" class="khtn-lesson-item" style="border-left-color: var(--sub-thien-van);">
+            <div>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 53 · SGK tr. 183–186</div>
+              <h3 class="font-extrabold text-base mt-0.5">Mặt Trăng &amp; 8 Pha Trăng (3D)</h3>
+              <p class="text-sm khtn-muted mt-1">Xoay 3D xem 8 pha Mặt Trăng, Nhật thực và Nguyệt thực theo lịch Âm.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-thien-van);">Mở mô phỏng 3D Mặt Trăng →</span>
+          </a>
+          <a href="thien-van-tong-quan-on-thi.html#hinh-sgk" class="khtn-lesson-item" style="border-left-color: var(--sub-thien-van);">
+            <div>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 54 · SGK tr. 187–189</div>
+              <h3 class="font-extrabold text-base mt-0.5">Hệ Mặt Trời (8 Hành tinh)</h3>
+              <p class="text-sm khtn-muted mt-1">Chạm vào từng hành tinh từ gần tới xa Mặt Trời (4 vòng trong &amp; 4 vòng ngoài).</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-thien-van);">Mở mô phỏng 8 Hành tinh →</span>
+          </a>
+          <a href="thien-van-tong-quan-on-thi.html#hinh-sgk" class="khtn-lesson-item" style="border-left-color: var(--sub-thien-van);">
+            <div>
+              <div class="text-sm font-bold khtn-nums" style="color: var(--sub-thien-van);">Bài 55 · SGK tr. 190–192</div>
+              <h3 class="font-extrabold text-base mt-0.5">Ngân Hà</h3>
+              <p class="text-sm khtn-muted mt-1">Cấu trúc xoắn ốc 4 cánh tay của Ngân Hà và vị trí Hệ Mặt Trời.</p>
+            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-thien-van);">Mở mô phỏng Ngân Hà →</span>
+          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t khtn-divider py-5 text-center text-[13px] khtn-muted">
-    Khoa học tự nhiên 6 · Lớp 6A03 · Học nhanh 5 phút mỗi ngày
+  <footer class="border-t khtn-divider py-5 text-center text-sm khtn-muted">
+    Khoa học tự nhiên 6 · Lớp 6A03 · Học nhanh 5 phút cùng Khải mỗi ngày
   </footer>
 
+  <script src="assets/common.js"></script>
   <script>
     var VALID_SUBJECTS = ['hoa-hoc', 'vat-li', 'sinh-hoc', 'thien-van'];
 
@@ -426,11 +496,31 @@
       }
     }
 
-    (function initTab() {
+    function renderHomeProgress() {
+      if (!window.KHTNProgress) return;
+      var s = window.KHTNProgress.getSummary();
+      var pEl = document.getElementById('homeHk1Principles');
+      var tEl = document.getElementById('homeHk1Tasks');
+      var stEl = document.getElementById('homeTotalStars');
+      if (pEl) pEl.textContent = '🔑 HK1: ' + s.hk1Principles + ' / 5 Nguyên lý';
+      if (tEl) tEl.textContent = '🎮 Đề cương: ' + s.hk1Tasks + ' / 9 bài';
+      if (stEl) stEl.textContent = '⭐ Tổng sao bài học: ' + s.totalStars + ' / ' + s.maxStars;
+
+      document.querySelectorAll('[data-lesson-id]').forEach(function (card) {
+        var id = card.getAttribute('data-lesson-id');
+        var rec = window.KHTNProgress.getLessonStars(id);
+        var badge = card.querySelector('.lesson-star-badge');
+        if (badge && rec) {
+          badge.textContent = '⭐ ' + rec.stars + '/' + (rec.max || 5);
+        }
+      });
+    }
+
+    (function initPage() {
       var hash = (window.location.hash || '').replace('#', '');
       selectSubject(VALID_SUBJECTS.indexOf(hash) !== -1 ? hash : 'hoa-hoc');
+      renderHomeProgress();
     })();
   </script>
-  <script src="assets/common.js"></script>
 </body>
 </html>
