@@ -19,13 +19,13 @@ Dự án xây dựng học liệu tương tác môn **Khoa học tự nhiên 6 (
 - Với các file `.html` dài hơn 500 dòng, **CẤM** đọc từ đầu đến cuối.
 - Bắt buộc tra **Code Map** trong `INDEX.md` hoặc dùng `Select-String` tìm số dòng chính xác rồi gọi `read_file(StartLine, EndLine)`.
 
-## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Skill, 8 Luật Thép & Thư Viện Dùng Chung
-- Bắt buộc áp dụng Skill [.agents/skills/bai-giang-truc-quan/SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) (gồm **Chân dung đối tượng Khải · 11 tuổi · 2015** và **Hiến chương 8 Luật Thép Nghiệm Thu**: Nguyên lý gốc đi đầu, cỡ chữ học chính ≥ `15px–16px`, ngân sách chữ ≤ 45 chữ/thẻ & Visual-First không "mô phỏng giả", 1 màn hình = 1 nhiệm vụ, vòng lặp 3 nhịp chủ động, lưu tiến độ xuyên trang `KHTNProgress`, 0 lỗi LaTeX/Markdown thô & 0 thẻ chết, giọng đồng hành thân thiện).
-- Bắt buộc nhúng `<link rel="stylesheet" href="assets/khtn-theme.css" />` và `<script src="assets/common.js"></script>` cho mọi trang HTML.
-- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`), `copyShareLink` hay `KHTNProgress` trong từng file HTML.
+## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Skill, 9 Luật Thép & Hệ Bản Đồ Atlas Dùng Chung
+- Bắt buộc áp dụng Skill [.agents/skills/bai-giang-truc-quan/SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) (gồm **Chân dung Khải · 11 tuổi · 2015 · Ngôi Sao Hoàng Mai** và **Hiến chương 9 Luật Thép Nghiệm Thu**: Luật #0 Bản đồ Cái Cây luôn đồng hành, Nguyên lý gốc đi đầu, cỡ chữ học chính ≥ `15px–16px`, ngân sách chữ ≤ 45 chữ/thẻ & Visual-First không "mô phỏng giả", 1 màn hình = 1 nhiệm vụ, vòng lặp 4 nhịp + kiểm chứng hiểu lõi đổi bối cảnh, lưu tiến độ xuyên trang `KHTNProgress`, 0 lỗi LaTeX/Markdown thô & 0 thẻ chết, giọng đồng hành thân thiện).
+- Bắt buộc nhúng `<link rel="stylesheet" href="assets/khtn-theme.css" />`, `<script src="assets/common.js"></script>` và `<script src="assets/atlas-nav.js"></script>` cho mọi trang HTML.
+- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`), `copyShareLink`, `KHTNProgress` hay menu Cây Tri Thức trong từng file HTML.
 - **CẤM** nhúng ảnh Base64 (`data:image/...`), **CẤM** `transition-all`; ưu tiên vẽ **SVG tương tác gọn nhẹ**.
-- Chỉ được coi là "Hoàn thành" sau khi vượt qua kiểm định tự động 8 Luật Thép và kiểm thử trực quan trình duyệt Desktop/Mobile (Light & Dark Mode).
-- Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng sản phẩm trong `INDEX.md` và gắn liên kết trên `index.html`.
+- Chỉ được coi là "Hoàn thành" sau khi vượt qua kiểm định tự động 9 Luật Thép và kiểm thử trực quan trình duyệt Desktop/Mobile (Light & Dark Mode).
+- Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng sản phẩm trong `INDEX.md`, dữ liệu `KHTN_ATLAS` trong `assets/atlas-nav.js` và gắn liên kết trên `index.html`.
 
 ## Quy tắc 6: Quy Trình GitHub Pages & GitHub Issues (Bắt Buộc)
 - **Kho GitHub (Public):** `tqakhome5/02-khoa-hoc-tu-nhien-6a03` (`https://github.com/tqakhome5/02-khoa-hoc-tu-nhien-6a03`)

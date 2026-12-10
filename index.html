@@ -63,14 +63,135 @@
         </div>
       </div>
 
-      <!-- Thanh tiến độ sống xuyên toàn dự án (đọc từ KHTNProgress) -->
+      <!-- Thanh tiến độ sống xuyên toàn dự án + Gợi ý bước tiếp theo cho Khải -->
       <div class="khtn-progress-strip">
         <div class="flex flex-wrap items-center gap-4 text-[15px] font-bold khtn-nums">
           <span id="homeHk1Principles">🔑 HK1: 0 / 5 Nguyên lý</span>
           <span id="homeHk1Tasks">🎮 Đề cương: 0 / 9 bài</span>
           <span id="homeTotalStars" class="khtn-star-pill">⭐ Tổng sao bài học: 0 / 50</span>
         </div>
-        <a href="on-tap-hk1.html#nguyen-ly" class="text-sm font-extrabold underline" style="color: var(--accent);">Tiếp tục ôn HK1 →</a>
+        <a id="homeNextStep" href="on-tap-hk1.html#nguyen-ly" class="text-sm font-extrabold underline" style="color: var(--accent);">⭐ Gợi ý: Mở Nguyên lý 1 HK1 →</a>
+      </div>
+    </section>
+
+    <!-- BẢN ĐỒ TỔNG MINDMAP SVG TOÀN MÔN KHTN 6 (CÁI CÂY + CẦU NỐI LIÊN MÔN) -->
+    <section id="ban-do-tong" aria-label="Bản đồ tổng Mindmap KHTN 6" class="khtn-surface p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg md:text-xl font-extrabold">🗺️ Bản đồ tổng KHTN 6 (Bấm vào từng Đảo để khám phá!)</h2>
+          <p class="text-sm khtn-muted">4 phân môn nối về 1 gốc chung bằng các <strong>cầu nối liên môn</strong> (đường đứt nét) — nắm cái cây là nhớ trọn cả năm!</p>
+        </div>
+        <a href="on-tap-hk1.html#nguyen-ly" class="khtn-cta-subtle">🔑 Mở Bản đồ HK1 →</a>
+      </div>
+
+      <!-- Bản đồ ngang cho Máy tính bảng / Desktop -->
+      <div class="khtn-svg-canvas hidden sm:flex">
+        <svg viewBox="0 0 820 270" class="w-full max-w-[820px] h-auto" role="img" aria-label="Bản đồ cây tri thức 4 phân môn KHTN 6 và cầu nối liên môn">
+          <!-- Nhánh chính từ Gốc KHTN 6 -->
+          <path d="M410,135 C320,135 280,58 215,58" fill="none" stroke="#0E7490" stroke-width="3.5"/>
+          <path d="M410,135 C320,135 280,212 215,212" fill="none" stroke="#B45309" stroke-width="3.5"/>
+          <path d="M410,135 C500,135 540,58 605,58" fill="none" stroke="#15803D" stroke-width="3.5"/>
+          <path d="M410,135 C500,135 540,212 605,212" fill="none" stroke="#4338CA" stroke-width="3.5"/>
+
+          <!-- Cầu nối liên môn (đứt nét) -->
+          <path d="M125,92 L125,178" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="133" y="140" font-size="11.5" font-weight="700" fill="#475569">0–100°C &amp; Năng lượng</text>
+
+          <path d="M215,38 Q410,4 605,38" fill="none" stroke="#0F6E6E" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="410" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F6E6E">🔗 4–9 kcal Hoá → Cấp sức cho Sinh chạy bộ</text>
+
+          <path d="M215,232 Q410,264 605,232" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="410" y="261" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔗 Đo lường &amp; Lực hấp dẫn → Quỹ đạo Trái Đất – Mặt Trăng</text>
+
+          <!-- Gốc giữa: CÂY KHTN 6 + HK1 -->
+          <a href="on-tap-hk1.html#nguyen-ly">
+            <rect x="330" y="92" width="160" height="86" rx="18" fill="#0F6E6E" stroke="#0B5555" stroke-width="2.5"/>
+            <text x="410" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">🌳 KHTN 6</text>
+            <text x="410" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">🔑 Trọng tâm HK1</text>
+            <text x="410" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FDE68A">5 Nguyên lý gốc →</text>
+          </a>
+
+          <!-- Đảo 1: Hoá học -->
+          <g onclick="selectSubject('hoa-hoc'); document.getElementById('panel-hoa-hoc').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="24" y="24" width="192" height="68" rx="14" fill="#ECFEFF" stroke="#0E7490" stroke-width="2.5"/>
+            <text x="120" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#0E7490">🧪 ĐẢO HOÁ HỌC</text>
+            <text x="120" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#155E75">3 Chương · 9 thí nghiệm</text>
+          </g>
+
+          <!-- Đảo 2: Vật lí -->
+          <g onclick="selectSubject('vat-li'); document.getElementById('panel-vat-li').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="24" y="178" width="192" height="68" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+            <text x="120" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">⚡ ĐẢO VẬT LÍ</text>
+            <text x="120" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Đo lường · Lực · Năng lượng</text>
+          </g>
+
+          <!-- Đảo 3: Sinh học -->
+          <g onclick="selectSubject('sinh-hoc'); document.getElementById('panel-sinh-hoc').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="604" y="24" width="192" height="68" rx="14" fill="#F0FDF4" stroke="#15803D" stroke-width="2.5"/>
+            <text x="700" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">🌿 ĐẢO SINH HỌC</text>
+            <text x="700" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Tế bào · 5 Giới · Vi khuẩn</text>
+          </g>
+
+          <!-- Đảo 4: Thiên văn -->
+          <g onclick="selectSubject('thien-van'); document.getElementById('panel-thien-van').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="604" y="178" width="192" height="68" rx="14" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.5"/>
+            <text x="700" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#4338CA">🌌 ĐẢO THIÊN VĂN</text>
+            <text x="700" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#3730A3">Trái Đất · 3D Mặt Trăng</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bản đồ dọc gọn vừa màn hình điện thoại (không tràn ngang) -->
+      <div class="khtn-svg-canvas flex sm:hidden">
+        <svg viewBox="0 0 340 356" class="w-full max-w-[340px] h-auto" role="img" aria-label="Bản đồ cây tri thức KHTN 6 bản di động">
+          <!-- Nhánh nối từ gốc giữa -->
+          <path d="M170,178 C170,126 84,126 84,96" fill="none" stroke="#0E7490" stroke-width="3"/>
+          <path d="M170,178 C170,126 256,126 256,96" fill="none" stroke="#15803D" stroke-width="3"/>
+          <path d="M170,178 C170,230 84,230 84,258" fill="none" stroke="#B45309" stroke-width="3"/>
+          <path d="M170,178 C170,230 256,230 256,258" fill="none" stroke="#4338CA" stroke-width="3"/>
+
+          <!-- Cầu nối liên môn -->
+          <path d="M158,62 L182,62" fill="none" stroke="#0F6E6E" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="170" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0F6E6E">🔗 4–9 kcal Hoá → Sức chạy Sinh</text>
+          <path d="M158,292 L182,292" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="170" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">🔗 Đo lường &amp; Lực → Quỹ đạo Trăng</text>
+
+          <!-- Đảo 1: Hoá học -->
+          <g onclick="selectSubject('hoa-hoc'); document.getElementById('panel-hoa-hoc').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="10" y="28" width="148" height="68" rx="14" fill="#ECFEFF" stroke="#0E7490" stroke-width="2.5"/>
+            <text x="84" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0E7490">🧪 ĐẢO HOÁ</text>
+            <text x="84" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#155E75">9 thí nghiệm</text>
+          </g>
+
+          <!-- Đảo 3: Sinh học -->
+          <g onclick="selectSubject('sinh-hoc'); document.getElementById('panel-sinh-hoc').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="182" y="28" width="148" height="68" rx="14" fill="#F0FDF4" stroke="#15803D" stroke-width="2.5"/>
+            <text x="256" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">🌿 ĐẢO SINH</text>
+            <text x="256" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Tế bào · 5 Giới</text>
+          </g>
+
+          <!-- Gốc giữa: KHTN 6 + HK1 -->
+          <a href="on-tap-hk1.html#nguyen-ly">
+            <rect x="85" y="138" width="170" height="80" rx="16" fill="#0F6E6E" stroke="#0B5555" stroke-width="2.5"/>
+            <text x="170" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">🌳 KHTN 6</text>
+            <text x="170" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#CCFBF1">🔑 Trọng tâm HK1</text>
+            <text x="170" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FDE68A">5 Nguyên lý gốc →</text>
+          </a>
+
+          <!-- Đảo 2: Vật lí -->
+          <g onclick="selectSubject('vat-li'); document.getElementById('panel-vat-li').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="10" y="258" width="148" height="68" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+            <text x="84" y="286" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">⚡ ĐẢO VẬT LÍ</text>
+            <text x="84" y="307" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Đo · Lực · Năng lượng</text>
+          </g>
+
+          <!-- Đảo 4: Thiên văn -->
+          <g onclick="selectSubject('thien-van'); document.getElementById('panel-thien-van').scrollIntoView({behavior:'smooth', block:'nearest'});" class="cursor-pointer">
+            <rect x="182" y="258" width="148" height="68" rx="14" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.5"/>
+            <text x="256" y="286" text-anchor="middle" font-size="13" font-weight="800" fill="#4338CA">🌌 THIÊN VĂN</text>
+            <text x="256" y="307" text-anchor="middle" font-size="11" font-weight="700" fill="#3730A3">3D Mặt Trăng</text>
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -474,6 +595,7 @@
   </footer>
 
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-nav.js"></script>
   <script>
     var VALID_SUBJECTS = ['hoa-hoc', 'vat-li', 'sinh-hoc', 'thien-van'];
 
@@ -505,6 +627,20 @@
       if (pEl) pEl.textContent = '🔑 HK1: ' + s.hk1Principles + ' / 5 Nguyên lý';
       if (tEl) tEl.textContent = '🎮 Đề cương: ' + s.hk1Tasks + ' / 9 bài';
       if (stEl) stEl.textContent = '⭐ Tổng sao bài học: ' + s.totalStars + ' / ' + s.maxStars;
+
+      var nextLink = document.getElementById('homeNextStep');
+      if (nextLink) {
+        if (s.hk1Principles < 5) {
+          nextLink.href = 'on-tap-hk1.html#nguyen-ly';
+          nextLink.textContent = '⭐ Gợi ý: Thông nốt Nguyên lý ' + (s.hk1Principles + 1) + '/5 →';
+        } else if (s.hk1Tasks < 9) {
+          nextLink.href = 'on-tap-hk1.html#de-cuong';
+          nextLink.textContent = '⭐ Gợi ý: Chinh phục Đề cương (' + s.hk1Tasks + '/9) →';
+        } else {
+          nextLink.href = 'on-tap-hk1.html#thi-thu';
+          nextLink.textContent = '⭐ Gợi ý: Thử sức Đề thi thử 45p →';
+        }
+      }
 
       document.querySelectorAll('[data-lesson-id]').forEach(function (card) {
         var id = card.getAttribute('data-lesson-id');

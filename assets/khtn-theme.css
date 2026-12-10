@@ -780,7 +780,377 @@ html.dark .khtn-star-pill {
 }
 
 /* ==========================================================================
- * 8. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
+ * 8. Hệ thống Atlas Cây Tri Thức (Sidebar trái thu gọn được + Breadcrumb + Tìm nhanh)
+ * ========================================================================== */
+.khtn-atlas-shell {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: calc(100vh - 57px);
+}
+
+.khtn-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 57px;
+  height: calc(100vh - 57px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+  z-index: 30;
+  transition: width 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.khtn-atlas-shell.is-collapsed .khtn-sidebar {
+  width: 0;
+  overflow: hidden;
+  border-right-width: 0;
+}
+
+.khtn-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.khtn-sidebar-close-mobile {
+  display: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.khtn-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.625rem 0.625rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.khtn-tree-home {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5625rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.khtn-tree-home:hover,
+.khtn-tree-home.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.khtn-tree-group {
+  margin-top: 0.125rem;
+}
+
+.khtn-tree-branch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5625rem 0.75rem;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.khtn-tree-branch:hover {
+  background-color: var(--surface-soft);
+}
+
+.khtn-branch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--branch-accent, var(--accent));
+  flex-shrink: 0;
+}
+
+.khtn-branch-chevron {
+  font-size: 0.875rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.khtn-tree-children {
+  margin-left: 0.875rem;
+  padding-left: 0.625rem;
+  border-left: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: 0.125rem;
+  margin-bottom: 0.25rem;
+}
+
+.khtn-tree-leaf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.khtn-tree-leaf:hover {
+  background-color: var(--surface-soft);
+  color: var(--ink);
+}
+
+.khtn-tree-leaf.is-active {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.khtn-tree-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.khtn-sidebar-foot {
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0.625rem;
+}
+
+.khtn-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.khtn-collapse-btn:hover {
+  border-color: var(--accent);
+}
+
+.khtn-atlas-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Breadcrumb định vị ở đầu mỗi trang */
+.khtn-breadcrumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.khtn-bc-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.khtn-bc-link {
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.khtn-bc-link:hover {
+  color: var(--accent);
+}
+
+.khtn-bc-sep {
+  color: var(--muted);
+}
+
+.khtn-bc-branch {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.khtn-bc-current {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.khtn-bc-cross {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.khtn-bc-cross:hover {
+  text-decoration: underline;
+}
+
+.khtn-drawer-backdrop {
+  display: none;
+}
+
+/* Mobile & Tablet (< 1024px): Sidebar chuyển thành Ngăn kéo trượt mượt */
+@media (max-width: 1023px) {
+  .khtn-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 288px !important;
+    max-width: 86vw;
+    z-index: 60;
+    transform: translateX(-105%);
+    border-right: 1px solid var(--border) !important;
+    overflow: visible !important;
+  }
+
+  .khtn-atlas-shell.is-drawer-open .khtn-sidebar {
+    transform: translateX(0);
+  }
+
+  .khtn-sidebar-close-mobile {
+    display: inline-flex;
+  }
+
+  .khtn-sidebar-foot {
+    display: none;
+  }
+
+  .khtn-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 19, 24, 0.52);
+    z-index: 55;
+  }
+
+  .khtn-atlas-shell.is-drawer-open .khtn-drawer-backdrop {
+    display: block;
+  }
+}
+
+/* Hộp Tìm nhanh bài học (Ctrl+K) */
+.khtn-search-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4.5rem 1rem 1rem;
+}
+
+.khtn-search-modal.is-open {
+  display: flex;
+}
+
+.khtn-search-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 19, 24, 0.55);
+}
+
+.khtn-search-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.khtn-search-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.khtn-search-head input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.khtn-search-results {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.khtn-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.khtn-search-item:hover {
+  background-color: var(--accent-soft);
+}
+
+/* ==========================================================================
+ * 9. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
  * ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {
