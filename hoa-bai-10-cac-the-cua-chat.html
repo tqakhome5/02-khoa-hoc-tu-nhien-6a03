@@ -14,33 +14,38 @@
       theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } }
     };
   </script>
+  <link rel="stylesheet" href="assets/khtn-theme.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+<body class="khtn-page font-sans antialiased" data-subject="hoa">
 
-  <!-- Thanh điều hướng gọn -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html#hoa-hoc" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-sm font-bold hover:bg-sky-100 transition">← Môn Hoá học</a>
-      <div class="flex items-center gap-2">
-        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔗 Chia sẻ</button>
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+  <!-- Thanh điều hướng 1 dòng gọn gàng -->
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#hoa-hoc" class="khtn-back-link">← Môn Hoá học</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6 pb-28">
+  <main class="max-w-4xl mx-auto px-4 py-5 space-y-5 pb-28">
 
     <!-- Tiêu đề bài học -->
-    <section class="rounded-3xl p-6 bg-gradient-to-r from-sky-500 to-cyan-600 text-white shadow-md">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">🧪 Hoá học · Bài 10 · SGK tr. 30–35 · 5 phút</span>
-          <h1 class="text-2xl md:text-3xl font-extrabold mt-2">Các thể của chất &amp; Sự chuyển thể</h1>
-          <p class="text-sm text-sky-50 mt-1">Tại sao cục nước đá tan thành nước, đun lên lại thành hơi bay đi mất nhỉ?</p>
+    <section class="khtn-masthead">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 10: Các thể của chất &amp; Sự chuyển thể</h1>
+          <p class="text-[13px] font-semibold khtn-nums" style="color: var(--sub-hoa);">Hoá học 6 · SGK tr. 30–35 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-sm khtn-muted">Tại sao cục nước đá tan thành nước, đun lên lại thành hơi bay đi mất nhỉ?</p>
         </div>
-        <button type="button" onclick="startTTS('bai10-summary', 'Tóm tắt Bài 10: Các thể của chất', 'Mọi chất quanh ta thường ở 3 thể: rắn, lỏng và khí. Thể rắn có hình dạng cố định và rất khó nén, như viên đá hay chiếc thìa. Thể lỏng chảy được, mang hình dạng vật chứa, như nước cam trong cốc. Thể khí dễ bị nén và bay lan ra khắp nơi, như mùi nước hoa hay khí trong bóng bay. Khi nóng lên, rắn chuyển thành lỏng gọi là nóng chảy, lỏng chuyển thành khí gọi là hoá hơi. Ngược lại, khi lạnh đi, khí chuyển thành lỏng gọi là ngưng tụ, lỏng chuyển thành rắn gọi là đông đặc. Nhớ nhé: nước nóng chảy và đông đặc ở 0 độ C, sôi ở 100 độ C, còn bay hơi và ngưng tụ xảy ra ở mọi nhiệt độ.')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sky-700 font-bold text-xs md:text-sm shadow hover:bg-sky-50 transition">
+        <button type="button" onclick="startTTS('bai10-summary', 'Tóm tắt Bài 10: Các thể của chất', 'Mọi chất quanh ta thường ở 3 thể: rắn, lỏng và khí. Thể rắn có hình dạng cố định và rất khó nén, như viên đá hay chiếc thìa. Thể lỏng chảy được, mang hình dạng vật chứa, như nước cam trong cốc. Thể khí dễ bị nén và bay lan ra khắp nơi, như mùi nước hoa hay khí trong bóng bay. Khi nóng lên, rắn chuyển thành lỏng gọi là nóng chảy, lỏng chuyển thành khí gọi là hoá hơi. Ngược lại, khi lạnh đi, khí chuyển thành lỏng gọi là ngưng tụ, lỏng chuyển thành rắn gọi là đông đặc. Nhớ nhé: nước nóng chảy và đông đặc ở 0 độ C, sôi ở 100 độ C, còn bay hơi và ngưng tụ xảy ra ở mọi nhiệt độ.')" class="khtn-cta shrink-0">
           🔊 Nghe tóm tắt bài
         </button>
       </div>

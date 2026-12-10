@@ -10,64 +10,63 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/khtn-theme.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+<body class="khtn-page font-sans antialiased" data-subject="thien-van">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html#thien-van" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-sm font-bold hover:bg-indigo-100 transition">← Trang chủ Thiên văn 6</a>
-      <div class="flex items-center gap-2">
-        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔗 Chia sẻ</button>
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+  <!-- HEADER 1 DÒNG GỌN GÀNG -->
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#thien-van" class="khtn-back-link">← Trang chủ Thiên văn 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6 pb-28">
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- HERO -->
-    <section class="rounded-3xl p-6 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-700 text-white shadow-lg">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">🌌 Trung tâm Tổng quan &amp; Luyện thi 10 điểm · Chương X (Bài 52–55)</span>
-          <h1 class="text-2xl md:text-3xl font-extrabold mt-2">Khám Phá Trái Đất &amp; Bầu Trời — Tự Tin 10 Điểm Thiên Văn 6</h1>
-          <p class="text-sm text-indigo-100 mt-1">Gom trọn 4 bài (Mặt Trời · Mặt Trăng · Hệ Mặt Trời · Ngân Hà) vào 3 nguyên lý gốc, 4 mô phỏng chuẩn SGK, 6 bẫy thi dễ nhầm, 8 câu tự luận ăn điểm 9–10 và Đề thi thử 20 câu chấm điểm 10.</p>
+    <!-- MASTHEAD GỌN -->
+    <section class="khtn-masthead">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Tổng quan &amp; Ôn thi 10 điểm Thiên văn 6</h1>
+          <p class="khtn-prose text-sm khtn-muted">Gom trọn Chương X (Bài 52–55: Mặt Trời, Mặt Trăng, Hệ Mặt Trời, Ngân Hà) vào 3 nguyên lý gốc, 4 mô phỏng SGK, 6 bẫy thi và Đề thi thử 20 câu.</p>
         </div>
-        <button type="button" onclick="startTTS('tv-3-nguyen-ly', '3 Nguyên lý gốc của Thiên văn học lớp 6', 'Cả 4 bài Thiên văn học lớp 6 chỉ xoay quanh đúng 3 nguyên lý rất dễ hình dung. Nguyên lý 1 là Chuyển động thực và Chuyển động nhìn thấy: thực chất Trái Đất tự quay quanh trục từ Tây sang Đông hết 24 giờ, nên ta nhìn thấy Mặt Trời mọc hướng Đông, lặn hướng Tây và có ngày đêm luân phiên. Nguyên lý 2 là Ánh sáng và Vị trí tương đối: chỉ có Sao như Mặt Trời mới tự phát sáng; còn hành tinh, vệ tinh và sao chổi đều phản chiếu ánh sáng Mặt Trời; khi Mặt Trăng quay quanh Trái Đất, góc nhìn thay đổi tạo ra 8 pha Mặt Trăng với chu kì Tuần Trăng 29,5 ngày. Nguyên lý 3 là Bậc thang Vũ trụ: từ Trái Đất và Mặt Trăng, rộng ra Hệ Mặt Trời gồm 8 hành tinh đo bằng đơn vị thiên văn AU, rồi tới dải Ngân Hà xoắn ốc 4 cánh tay rộng 100 nghìn năm ánh sáng!')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-xs md:text-sm shadow hover:bg-indigo-50 transition">
+        <button type="button" onclick="startTTS('tv-3-nguyen-ly', '3 Nguyên lý gốc của Thiên văn học lớp 6', 'Cả 4 bài Thiên văn học lớp 6 chỉ xoay quanh đúng 3 nguyên lý rất dễ hình dung. Nguyên lý 1 là Chuyển động thực và Chuyển động nhìn thấy: thực chất Trái Đất tự quay quanh trục từ Tây sang Đông hết 24 giờ, nên ta nhìn thấy Mặt Trời mọc hướng Đông, lặn hướng Tây và có ngày đêm luân phiên. Nguyên lý 2 là Ánh sáng và Vị trí tương đối: chỉ có Sao như Mặt Trời mới tự phát sáng; còn hành tinh, vệ tinh và sao chổi đều phản chiếu ánh sáng Mặt Trời; khi Mặt Trăng quay quanh Trái Đất, góc nhìn thay đổi tạo ra 8 pha Mặt Trăng với chu kì Tuần Trăng 29,5 ngày. Nguyên lý 3 là Bậc thang Vũ trụ: từ Trái Đất và Mặt Trăng, rộng ra Hệ Mặt Trời gồm 8 hành tinh đo bằng đơn vị thiên văn AU, rồi tới dải Ngân Hà xoắn ốc 4 cánh tay rộng 100 nghìn năm ánh sáng!')" class="khtn-cta shrink-0">
           🔊 Nghe 3 Nguyên lý gốc
         </button>
       </div>
     </section>
 
     <!-- 5 TAB CHÍNH -->
-    <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" aria-label="5 phần ôn tập Thiên văn 6">
-      <button id="hub-tab-ban-do" type="button" onclick="switchHubTab('ban-do')" class="hub-tab rounded-2xl p-3 text-left border-2 transition">
-        <div class="text-xl">🗺️</div>
-        <div class="font-extrabold text-xs md:text-sm mt-1">1. Bản đồ &amp; Bản chất</div>
-        <div class="text-[11px] opacity-80">Mind Map + 3 Nguyên lý</div>
+    <nav class="khtn-tablist grid-cols-2 sm:grid-cols-5" aria-label="5 phần ôn tập Thiên văn 6">
+      <button id="hub-tab-ban-do" type="button" onclick="switchHubTab('ban-do')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-[13px] md:text-sm">🗺️ 1. Bản đồ</div>
+        <div class="text-[13px] khtn-muted mt-0.5">Mind Map + 3 Nguyên lý</div>
       </button>
-      <button id="hub-tab-hinh-sgk" type="button" onclick="switchHubTab('hinh-sgk')" class="hub-tab rounded-2xl p-3 text-left border-2 transition">
-        <div class="text-xl">🔭</div>
-        <div class="font-extrabold text-xs md:text-sm mt-1">2. Mô phỏng SGK</div>
-        <div class="text-[11px] opacity-80">4 Hình chạm tương tác</div>
+      <button id="hub-tab-hinh-sgk" type="button" onclick="switchHubTab('hinh-sgk')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-[13px] md:text-sm">🔭 2. Mô phỏng</div>
+        <div class="text-[13px] khtn-muted mt-0.5">4 Hình chạm tương tác</div>
       </button>
-      <button id="hub-tab-on-nhanh" type="button" onclick="switchHubTab('on-nhanh')" class="hub-tab rounded-2xl p-3 text-left border-2 transition">
-        <div class="text-xl">⚡</div>
-        <div class="font-extrabold text-xs md:text-sm mt-1">3. Bẫy thi &amp; Flashcard</div>
-        <div class="text-[11px] opacity-80">6 Bẫy khó + 12 Thẻ lật</div>
+      <button id="hub-tab-on-nhanh" type="button" onclick="switchHubTab('on-nhanh')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-[13px] md:text-sm">⚡ 3. Bẫy &amp; Thẻ</div>
+        <div class="text-[13px] khtn-muted mt-0.5">6 Bẫy + 12 Flashcard</div>
       </button>
-      <button id="hub-tab-tu-luan" type="button" onclick="switchHubTab('tu-luan')" class="hub-tab rounded-2xl p-3 text-left border-2 transition">
-        <div class="text-xl">💬</div>
-        <div class="font-extrabold text-xs md:text-sm mt-1">4. Tự luận 9–10 điểm</div>
-        <div class="text-[11px] opacity-80">8 câu "Tại sao?" kinh điển</div>
+      <button id="hub-tab-tu-luan" type="button" onclick="switchHubTab('tu-luan')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-[13px] md:text-sm">💬 4. Tự luận</div>
+        <div class="text-[13px] khtn-muted mt-0.5">8 câu ăn điểm 9–10</div>
       </button>
-      <button id="hub-tab-thi-thu" type="button" onclick="switchHubTab('thi-thu')" class="hub-tab rounded-2xl p-3 text-left border-2 transition col-span-2 sm:col-span-1">
-        <div class="text-xl">📝</div>
-        <div class="font-extrabold text-xs md:text-sm mt-1">5. Đề Thi Thử 20 Câu</div>
-        <div class="text-[11px] opacity-80">Thang 10 + Ôn câu sai</div>
+      <button id="hub-tab-thi-thu" type="button" onclick="switchHubTab('thi-thu')" class="hub-tab khtn-tab-btn col-span-2 sm:col-span-1">
+        <div class="font-extrabold text-[13px] md:text-sm">📝 5. Đề 20 câu</div>
+        <div class="text-[13px] khtn-muted mt-0.5">Thang 10 + Ôn sai</div>
       </button>
     </nav>
 
@@ -389,7 +388,7 @@
           <button type="button" onclick="startFullExam()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại cả 20 câu</button>
         </div>
 
-        <div id="examResult" class="hidden rounded-2xl p-5 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-800 border-2 border-indigo-300 dark:border-indigo-700 space-y-3"></div>
+        <div id="examResult" class="hidden khtn-surface p-5 space-y-3" style="border-left: 3px solid var(--sub-thien-van);"></div>
         <div id="examContainer" class="space-y-4"></div>
 
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -415,10 +414,10 @@
         var btn = document.getElementById('hub-tab-' + k);
         var pnl = document.getElementById('hub-panel-' + k);
         var active = (k === key);
-        var spanCls = (k === 'thi-thu') ? ' col-span-2 sm:col-span-1' : '';
-        if (btn) btn.className = 'hub-tab rounded-2xl p-3 text-left border-2 transition' + spanCls + ' ' + (active
-          ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-100 shadow-sm'
-          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-indigo-300');
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
         if (pnl) pnl.classList.toggle('hidden', !active);
       });
       if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + key);

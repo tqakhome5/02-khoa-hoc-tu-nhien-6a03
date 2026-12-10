@@ -183,7 +183,7 @@
       'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden',
       'w-[94%] max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700',
       'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-2xl',
-      'px-4 py-3 text-slate-800 dark:text-slate-100 transition-all'
+      'px-4 py-3 text-slate-800 dark:text-slate-100 transition-colors'
     ].join(' ');
 
     bar.innerHTML =

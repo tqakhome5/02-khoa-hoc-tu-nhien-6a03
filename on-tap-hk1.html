@@ -19,114 +19,97 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="assets/khtn-theme.css" />
   <style>
     .fc-card { perspective: 900px; }
-    .fc-inner { transition: transform 0.45s; transform-style: preserve-3d; position: relative; min-height: 150px; }
+    .fc-inner { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; min-height: 150px; }
     .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
     .fc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; position: absolute; inset: 0; }
     .fc-back { transform: rotateY(180deg); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+<body class="khtn-page font-sans antialiased" data-subject="hk1">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-sm font-bold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">← Về Cổng KHTN 6</a>
-      <div class="flex items-center gap-2">
-        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔗 Chia sẻ</button>
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+  <!-- HEADER 1 DÒNG GỌN GÀNG -->
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">← Về Cổng KHTN 6</a>
+      <div class="khtn-header-actions">
+        <button type="button" onclick="speakAllSummary()" class="khtn-icon-btn khtn-icon-btn-accent" aria-label="Nghe tóm tắt cả 3 môn">
+          <span aria-hidden="true">🔊</span>
+          <span class="khtn-btn-text">Nghe tóm tắt</span>
+        </button>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6 pb-28">
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- HERO BANNER -->
-    <section class="rounded-3xl bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 text-white p-6 md:p-7 shadow-lg space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold tracking-wide uppercase">
-          🔥 Chuyên đề Ôn thi Học kì I · 2026 – 2027
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/25 text-xs font-bold">
-          🎯 12 Bài trọng tâm · 9 Bài đề cương
-        </span>
+    <!-- MASTHEAD GỌN (BỎ BANNER GRADIENT RỰC MÀU & THẺ LỒNG THẺ) -->
+    <section class="khtn-masthead space-y-2.5">
+      <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
+        <h1 class="text-2xl md:text-3xl font-extrabold">Ôn tập kiểm tra Học kì I — KHTN 6</h1>
+        <span class="text-[13px] font-semibold khtn-muted khtn-nums">12 bài trọng tâm · 9 bài đề cương · 53,33% TN &amp; 46,67% TL</span>
       </div>
-      <div>
-        <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">Chinh Phục Điểm 10 Kiểm Tra Học Kì I — KHTN 6</h1>
-        <p class="text-sm md:text-base text-rose-50 mt-1.5">
-          Gói gọn toàn bộ kiến thức phải nắm chắc (Hoá · Sinh · Lí), luyện làm tương tác trọn bộ <strong>9 bài đề cương thầy cô giao</strong> và thi thử đúng cấu trúc đề kiểm tra!
-        </p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
-        <div class="rounded-2xl bg-white/15 backdrop-blur px-3.5 py-2.5">
-          <div class="font-extrabold text-sm">📊 Cấu trúc đề thi</div>
-          <div class="text-rose-50 mt-0.5">Trắc nghiệm <strong>53,33%</strong> (chọn đáp án, điền khuyết, đúng/sai) · Tự luận <strong>46,67%</strong></div>
-        </div>
-        <div class="rounded-2xl bg-white/15 backdrop-blur px-3.5 py-2.5">
-          <div class="font-extrabold text-sm">📚 Phạm vi 12 bài</div>
-          <div class="text-rose-50 mt-0.5">Hoá: <strong>12–15</strong> · Sinh: <strong>22, 23, 25, 26, 27</strong> · Lí: <strong>7, 8, 40</strong></div>
-        </div>
-        <div class="rounded-2xl bg-white/15 backdrop-blur px-3.5 py-2.5">
-          <div class="font-extrabold text-sm">🎧 Học nhanh &amp; dễ nhớ</div>
-          <div class="text-rose-50 mt-0.5">Có nút <strong>🔊 Nghe đọc</strong>, Flashcard lật thẻ &amp; chấm điểm tức thì</div>
-        </div>
-      </div>
+      <p class="khtn-prose text-sm md:text-[15px] khtn-muted">
+        Tổng hợp trọn bộ Hoá (Bài 12–15), Sinh (Bài 22, 23, 25–27), Lí (Bài 7, 8, 40) kèm luyện tương tác 9 bài đề cương và đề thi thử 45 phút.
+      </p>
     </section>
 
-    <!-- 4 TABS ĐIỀU HƯỚNG -->
-    <nav aria-label="Các phần ôn tập HK1" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-      <button type="button" onclick="switchTab('kien-thuc')" id="btn-tab-kien-thuc" class="hk-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">🧠</div>
-        <div class="font-extrabold text-sm mt-1">1. Kiến thức cốt lõi</div>
-        <div class="text-[11px] opacity-80">12 bài + 12 Flashcard</div>
+    <!-- 4 TABS ĐIỀU HƯỚNG ĐỀU CHIỀU CAO -->
+    <nav aria-label="Các phần ôn tập HK1" class="khtn-tablist grid-cols-2 sm:grid-cols-4">
+      <button type="button" onclick="switchTab('kien-thuc')" id="btn-tab-kien-thuc" class="hk-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">🧠 1. Kiến thức cốt lõi</div>
+        <div class="text-[13px] khtn-muted mt-0.5">12 bài + 12 Flashcard</div>
       </button>
-      <button type="button" onclick="switchTab('de-cuong')" id="btn-tab-de-cuong" class="hk-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">📝</div>
-        <div class="font-extrabold text-sm mt-1">2. Luyện 9 bài đề cương</div>
-        <div class="text-[11px] opacity-80">Tương tác + Lời giải chuẩn</div>
+      <button type="button" onclick="switchTab('de-cuong')" id="btn-tab-de-cuong" class="hk-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">📝 2. Luyện 9 bài đề cương</div>
+        <div class="text-[13px] khtn-muted mt-0.5">Tương tác + Lời giải</div>
       </button>
-      <button type="button" onclick="switchTab('thi-thu')" id="btn-tab-thi-thu" class="hk-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">🏆</div>
-        <div class="font-extrabold text-sm mt-1">3. Đề thi thử HK1</div>
-        <div class="text-[11px] opacity-80">16 câu TN + 4 câu Tự luận</div>
+      <button type="button" onclick="switchTab('thi-thu')" id="btn-tab-thi-thu" class="hk-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">🏆 3. Đề thi thử HK1</div>
+        <div class="text-[13px] khtn-muted mt-0.5">16 câu TN + 4 Tự luận</div>
       </button>
-      <button type="button" onclick="switchTab('checklist')" id="btn-tab-checklist" class="hk-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">🚀</div>
-        <div class="font-extrabold text-sm mt-1">4. Chuẩn bị thi ngày mai</div>
-        <div class="text-[11px] opacity-80">Lộ trình 60p + Checklist</div>
+      <button type="button" onclick="switchTab('checklist')" id="btn-tab-checklist" class="hk-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">🚀 4. Chuẩn bị thi</div>
+        <div class="text-[13px] khtn-muted mt-0.5">Lộ trình 60p + Checklist</div>
       </button>
     </nav>
 
     <!-- =====================================================================
          TAB 1: KIẾN THỨC PHẢI NẮM CHẮC (12 BÀI + FLASHCARD)
          ===================================================================== -->
-    <section id="panel-kien-thuc" class="hk-panel space-y-6">
+    <section id="panel-kien-thuc" class="hk-panel space-y-5">
 
-      <!-- Bộ lọc phân môn -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="filterSubject('all')" data-sub="all" class="sub-filter px-3 py-1.5 rounded-xl text-xs font-bold transition">Tất cả (12 bài)</button>
-          <button type="button" onclick="filterSubject('hoa')" data-sub="hoa" class="sub-filter px-3 py-1.5 rounded-xl text-xs font-bold transition">🧪 Hoá (Bài 12–15)</button>
-          <button type="button" onclick="filterSubject('sinh')" data-sub="sinh" class="sub-filter px-3 py-1.5 rounded-xl text-xs font-bold transition">🌿 Sinh (Bài 22–27)</button>
-          <button type="button" onclick="filterSubject('ly')" data-sub="ly" class="sub-filter px-3 py-1.5 rounded-xl text-xs font-bold transition">⚡ Lí (Bài 7, 8, 40)</button>
-        </div>
-        <button type="button" onclick="speakAllSummary()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">🔊 Nghe tóm tắt cả 3 môn</button>
-      </div>
-
-      <!-- BỘ 3 MINDMAP KIẾN THỨC TỪNG MÔN (SVG TƯƠNG TÁC) -->
-      <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- BỘ 3 MINDMAP + THANH LỌC PHÂN MÔN GOM GỌN 1 HÀNG -->
+      <div class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b khtn-divider">
           <div>
-            <h2 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white">🗺️ Mindmap Kiến Thức Từng Môn (Bấm vào từng ô để xem chốt ý!)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Nhìn 1 phát thấy trọn nhánh kiến thức từng môn trong Đề cương HK1, bấm từng bài để hiện bẫy thi &amp; nhảy thẳng sang bài tập đề cương.</p>
+            <h2 class="text-base md:text-lg font-extrabold">🗺️ Lọc phân môn &amp; Mindmap tương tác</h2>
+            <p class="text-[13px] khtn-muted mt-0.5">Chọn phân môn để đồng bộ danh sách bài học và sơ đồ tư duy bên dưới; bấm vào từng ô để xem chốt ý.</p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="switchHkMindmap('hoa')" id="mm-tab-hoa" class="mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition">🧪 Mindmap Hoá</button>
-            <button type="button" onclick="switchHkMindmap('sinh')" id="mm-tab-sinh" class="mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition">🌿 Mindmap Sinh</button>
-            <button type="button" onclick="switchHkMindmap('ly')" id="mm-tab-ly" class="mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition">⚡ Mindmap Vật lí</button>
+          <div class="khtn-segmented" role="group" aria-label="Lọc theo phân môn">
+            <button type="button" onclick="filterSubject('all')" data-sub="all" class="sub-filter khtn-seg-btn">Tất cả (12)</button>
+            <button type="button" onclick="filterSubject('hoa')" data-sub="hoa" class="sub-filter khtn-seg-btn">🧪 Hoá</button>
+            <button type="button" onclick="filterSubject('sinh')" data-sub="sinh" class="sub-filter khtn-seg-btn">🌿 Sinh</button>
+            <button type="button" onclick="filterSubject('ly')" data-sub="ly" class="sub-filter khtn-seg-btn">⚡ Lí</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[13px] font-semibold khtn-muted">Sơ đồ đang hiển thị:</span>
+          <div class="khtn-segmented" role="tablist" aria-label="Chọn sơ đồ Mindmap">
+            <button type="button" onclick="switchHkMindmap('hoa')" id="mm-tab-hoa" class="mm-tab khtn-seg-btn">Hoá (12–15)</button>
+            <button type="button" onclick="switchHkMindmap('sinh')" id="mm-tab-sinh" class="mm-tab khtn-seg-btn">Sinh (22–27)</button>
+            <button type="button" onclick="switchHkMindmap('ly')" id="mm-tab-ly" class="mm-tab khtn-seg-btn">Lí (7, 8, 40)</button>
           </div>
         </div>
 
@@ -983,19 +966,19 @@
          TAB 3: ĐỀ THI THỬ HK1 (ĐÚNG TỈ LỆ 53,33% TN – 46,67% TL)
          ===================================================================== -->
     <section id="panel-thi-thu" class="hk-panel hidden space-y-5">
-      <div class="rounded-2xl p-5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div class="khtn-masthead flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg md:text-xl font-extrabold">🏆 Đề Thi Thử Kiểm Tra Học Kì I — KHTN 6</h2>
-          <p class="text-xs md:text-sm text-indigo-100 mt-0.5">Phần I: 16 câu Trắc nghiệm (Nhiều lựa chọn · Đúng/Sai · Điền số) chấm điểm tự động · Phần II: 4 câu Tự luận kèm thang chấm ý.</p>
+          <h2 class="text-lg md:text-xl font-extrabold">🏆 Đề thi thử Kiểm tra Học kì I — KHTN 6</h2>
+          <p class="text-[13px] khtn-muted mt-0.5">Phần I: 16 câu Trắc nghiệm chấm tự động · Phần II: 4 câu Tự luận kèm thang chấm ý.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-950/30 text-xs font-extrabold">
-            <span>⏱️</span>
-            <span id="examTimerDisplay" class="font-mono text-sm">45:00</span>
-            <button type="button" id="timerToggleBtn" onclick="toggleExamTimer()" class="px-2.5 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 transition">Bắt đầu</button>
-            <button type="button" onclick="resetExamTimer()" class="px-2 py-1 rounded-lg bg-white/20 hover:bg-white/30 transition" title="Đặt lại 45 phút">↺</button>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl khtn-surface-soft text-[13px] font-bold">
+            <span aria-hidden="true">⏱️</span>
+            <span id="examTimerDisplay" class="khtn-nums text-sm font-extrabold">45:00</span>
+            <button type="button" id="timerToggleBtn" onclick="toggleExamTimer()" class="khtn-cta !py-1 !px-2.5 !text-xs">Bắt đầu</button>
+            <button type="button" onclick="resetExamTimer()" class="khtn-cta-subtle !py-1 !px-2 !text-xs" title="Đặt lại 45 phút">↺</button>
           </div>
-          <div id="examScoreBadge" class="hidden px-4 py-2 rounded-2xl bg-white text-indigo-700 font-extrabold text-sm shadow"></div>
+          <div id="examScoreBadge" class="hidden px-3.5 py-1.5 rounded-xl khtn-surface-soft font-extrabold text-sm khtn-nums" style="color: var(--accent);"></div>
         </div>
       </div>
 
@@ -1023,55 +1006,53 @@
          ===================================================================== -->
     <section id="panel-checklist" class="hk-panel hidden space-y-5">
       <!-- Lộ trình cấp tốc tối nay trước ngày thi -->
-      <div class="rounded-2xl p-5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase">🚀 Kế hoạch 60 phút tối nay — Sẵn sàng thi ngày mai!</span>
-            <h2 class="text-lg md:text-xl font-extrabold mt-1">Lộ Trình Chạy Nước Rút 4 Chặng Cho Khải</h2>
-          </div>
+      <div class="khtn-masthead space-y-3">
+        <div>
+          <h2 class="text-lg md:text-xl font-extrabold">🚀 Lộ trình 60 phút chạy nước rút trước ngày thi</h2>
+          <p class="text-[13px] khtn-muted mt-0.5">Bấm từng chặng để nhảy thẳng đến khu vực ôn luyện tương ứng.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-          <button type="button" onclick="switchTab('kien-thuc')" class="text-left rounded-2xl bg-white/15 hover:bg-white/25 p-3 transition">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[13px]">
+          <button type="button" onclick="switchTab('kien-thuc')" class="text-left khtn-surface-soft p-3 hover:opacity-90 transition-opacity">
             <div class="font-extrabold">⏱️ Chặng 1 (15 phút)</div>
-            <div class="text-emerald-50 mt-0.5">Nghe đọc tóm tắt 3 môn + Lật 12 Flashcard cho thuộc phản xạ.</div>
+            <div class="khtn-muted mt-0.5">Nghe đọc tóm tắt 3 môn + Lật 12 Flashcard cho thuộc phản xạ.</div>
           </button>
-          <button type="button" onclick="switchTab('de-cuong')" class="text-left rounded-2xl bg-white/15 hover:bg-white/25 p-3 transition">
+          <button type="button" onclick="switchTab('de-cuong')" class="text-left khtn-surface-soft p-3 hover:opacity-90 transition-opacity">
             <div class="font-extrabold">⏱️ Chặng 2 (20 phút)</div>
-            <div class="text-emerald-50 mt-0.5">Làm tương tác Bài 1, 3c, 6b, 7c, 8c &amp; xem kỹ Sơ đồ Khoá lưỡng phân.</div>
+            <div class="khtn-muted mt-0.5">Làm tương tác Bài 1, 3c, 6b, 7c, 8c &amp; xem kỹ Sơ đồ Khoá lưỡng phân.</div>
           </button>
-          <button type="button" onclick="switchTab('thi-thu')" class="text-left rounded-2xl bg-white/15 hover:bg-white/25 p-3 transition">
+          <button type="button" onclick="switchTab('thi-thu')" class="text-left khtn-surface-soft p-3 hover:opacity-90 transition-opacity">
             <div class="font-extrabold">⏱️ Chặng 3 (20 phút)</div>
-            <div class="text-emerald-50 mt-0.5">Bấm đồng hồ làm Đề thi thử 16 câu TN + đọc dàn ý 4 câu Tự luận.</div>
+            <div class="khtn-muted mt-0.5">Bấm đồng hồ làm Đề thi thử 16 câu TN + đọc dàn ý 4 câu Tự luận.</div>
           </button>
-          <div class="rounded-2xl bg-slate-950/25 p-3">
+          <div class="khtn-surface-soft p-3">
             <div class="font-extrabold">🌙 Chặng 4 (5 phút)</div>
-            <div class="text-emerald-50 mt-0.5">Soạn bút, thước, máy tính vào cặp &amp; ngủ sớm trước 22h cho tỉnh táo!</div>
+            <div class="khtn-muted mt-0.5">Soạn bút, thước, máy tính vào cặp &amp; ngủ sớm trước 22h cho tỉnh táo!</div>
           </div>
         </div>
       </div>
 
       <!-- 5 Bí kíp phòng thi tránh mất điểm oan -->
-      <div class="rounded-2xl p-5 bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 space-y-2.5">
-        <h3 class="font-extrabold text-sm text-amber-800 dark:text-amber-300">🛡️ 5 Bí Kíp Phòng Thi Ngày Mai (Đọc 1 lần trước khi ngủ)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
-          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>1. Ghi đủ đơn vị:</strong> Tính gam ghi <code>g</code>, nhiệt độ ghi <code>°C</code>, thời gian ghi <code>giây (s)</code> hoặc <code>giờ/phút</code>.</div>
-          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>2. Soi kỹ bẫy đếm:</strong> 5 tiết học chỉ có <strong>4 lần nghỉ</strong>; 1 giờ = 60 phút → 3 lần phân đôi → 2³ = <strong>8 vi khuẩn</strong>.</div>
-          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>3. Không nhầm 4 kcal và 9 kcal:</strong> Protein &amp; Carbohydrate chia <strong>4</strong>; riêng Lipid (chất béo) chia <strong>9</strong>!</div>
-          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>4. Tên khoa học:</strong> Viết 2 từ — từ 1 (Chi) viết hoa chữ đầu, từ 2 (Loài) viết thường (VD: <em>Panthera leo</em>).</div>
-          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700 md:col-span-2"><strong>5. Tự luận gạch đầu dòng rõ ý:</strong> Mỗi ý hỏi trong đề (ví dụ "chỉ ra lực" + "nêu tác dụng") viết thành từng gạch đầu dòng riêng để thầy cô chấm trọn điểm!</div>
+      <div class="khtn-surface p-5 space-y-3" style="border-left: 2px solid var(--sub-ly);">
+        <h3 class="font-extrabold text-[15px]">🛡️ 5 Bí kíp phòng thi ngày mai (Đọc 1 lần trước khi ngủ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[13px]">
+          <div class="khtn-surface-soft p-3"><strong>1. Ghi đủ đơn vị:</strong> Tính gam ghi <code>g</code>, nhiệt độ ghi <code>°C</code>, thời gian ghi <code>giây (s)</code> hoặc <code>giờ/phút</code>.</div>
+          <div class="khtn-surface-soft p-3"><strong>2. Soi kỹ bẫy đếm:</strong> 5 tiết học chỉ có <strong>4 lần nghỉ</strong>; 1 giờ = 60 phút → 3 lần phân đôi → 2³ = <strong>8 vi khuẩn</strong>.</div>
+          <div class="khtn-surface-soft p-3"><strong>3. Không nhầm 4 kcal và 9 kcal:</strong> Protein &amp; Carbohydrate chia <strong>4</strong>; riêng Lipid (chất béo) chia <strong>9</strong>!</div>
+          <div class="khtn-surface-soft p-3"><strong>4. Tên khoa học:</strong> Viết 2 từ — từ 1 (Chi) viết hoa chữ đầu, từ 2 (Loài) viết thường (VD: <em>Panthera leo</em>).</div>
+          <div class="khtn-surface-soft p-3 md:col-span-2"><strong>5. Tự luận gạch đầu dòng rõ ý:</strong> Mỗi ý hỏi trong đề (ví dụ "chỉ ra lực" + "nêu tác dụng") viết thành từng gạch đầu dòng riêng để thầy cô chấm trọn điểm!</div>
         </div>
       </div>
 
-      <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="khtn-surface p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-extrabold">✅ Checklist Tự Đánh Giá Ôn Tập &amp; Chuẩn Bị Ngày Thi</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tích vào từng mục khi Khải đã thuộc bài, làm xong vào vở hoặc soạn xong đồ dùng — trình duyệt sẽ tự lưu tiến độ!</p>
+            <h2 class="text-lg font-extrabold">✅ Checklist Tự đánh giá Ôn tập &amp; Chuẩn bị ngày thi</h2>
+            <p class="text-[13px] khtn-muted mt-0.5">Tích vào từng mục khi Khải đã thuộc bài, làm xong vào vở hoặc soạn xong đồ dùng — trình duyệt sẽ tự lưu tiến độ!</p>
           </div>
           <div class="text-right">
-            <div id="progressText" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0 / 26 mục</div>
+            <div id="progressText" class="text-sm font-extrabold khtn-nums" style="color: var(--accent);">0 / 26 mục</div>
             <div class="w-40 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-1">
-              <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              <div id="progressBar" class="h-full bg-teal-600 transition-[width] duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -1112,9 +1093,8 @@
         var panel = document.getElementById('panel-' + k);
         var active = (k === key);
         if (btn) {
-          btn.className = 'hk-tab rounded-2xl p-3.5 text-left border-2 transition ' + (active
-            ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 shadow-sm'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-rose-300');
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         }
         if (panel) panel.classList.toggle('hidden', !active);
       });
@@ -1126,9 +1106,7 @@
     function filterSubject(sub) {
       document.querySelectorAll('.sub-filter').forEach(function (btn) {
         var active = btn.getAttribute('data-sub') === sub;
-        btn.className = 'sub-filter px-3 py-1.5 rounded-xl text-xs font-bold transition ' + (active
-          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+        btn.classList.toggle('is-active', active);
       });
       document.querySelectorAll('.subject-block').forEach(function (blk) {
         var show = (sub === 'all' || blk.getAttribute('data-subject') === sub);
@@ -1162,9 +1140,7 @@
         var active = (k === sub);
         if (panel) panel.classList.toggle('hidden', !active);
         if (btn) {
-          btn.className = 'mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition ' + (active
-            ? 'bg-rose-600 text-white shadow-sm'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+          btn.classList.toggle('is-active', active);
         }
       });
       var firstKey = sub === 'hoa' ? 'hoa-15' : (sub === 'sinh' ? 'sinh-25' : 'ly-7');
@@ -1176,10 +1152,10 @@
       var box = document.getElementById('hkMapDetail');
       if (!d || !box) return;
       box.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2">' +
-        '<div class="font-extrabold text-sm text-slate-900 dark:text-white">' + d.title + '</div>' +
-        '<button type="button" onclick="jumpToDeCuong(\'' + d.dc + '\')" class="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition">→ ' + d.dcLabel + '</button>' +
+        '<div class="font-extrabold text-sm">' + d.title + '</div>' +
+        '<button type="button" onclick="jumpToDeCuong(\'' + d.dc + '\')" class="khtn-cta !py-1 !px-3 !text-xs">→ ' + d.dcLabel + '</button>' +
       '</div>' +
-      '<ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">' +
+      '<ul class="list-disc pl-5 space-y-1 khtn-muted">' +
         d.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
       '</ul>';
     }

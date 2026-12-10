@@ -10,59 +10,59 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/khtn-theme.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+<body class="khtn-page font-sans antialiased" data-subject="hoa">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html#hoa-hoc" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-sm font-bold hover:bg-sky-100 transition">← Trang chủ Hoá học 6</a>
-      <div class="flex items-center gap-2">
-        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔗 Chia sẻ</button>
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+  <!-- HEADER 1 DÒNG GỌN GÀNG -->
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#hoa-hoc" class="khtn-back-link">← Trang chủ Hoá học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6 pb-28">
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- HERO -->
-    <section class="rounded-3xl p-6 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-lg">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">🎯 Trung tâm Tổng quan &amp; Luyện thi 10 điểm · Hoá học 6</span>
-          <h1 class="text-2xl md:text-3xl font-extrabold mt-2">Hiểu Tận Gốc Bản Chất — Tự Tin 10 Điểm Hoá Học 6</h1>
-          <p class="text-sm text-sky-50 mt-1">Gom trọn 3 Chương (Bài 9–17) vào 1 bản đồ trực quan, 3 nguyên lý gốc, 8 câu tự luận ăn điểm 9–10 và Đề thi thử 20 câu chấm điểm 10.</p>
+    <!-- MASTHEAD GỌN -->
+    <section class="khtn-masthead">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Tổng quan &amp; Ôn thi 10 điểm Hoá học 6</h1>
+          <p class="khtn-prose text-sm khtn-muted">Gom trọn 3 Chương (Bài 9–17) vào 1 bản đồ trực quan, 3 nguyên lý gốc, 8 câu tự luận ăn điểm 9–10 và Đề thi thử 20 câu chấm điểm 10.</p>
         </div>
-        <button type="button" onclick="startTTS('hoa-3-nguyen-ly', '3 Nguyên lý gốc của Hoá học lớp 6', 'Cả 9 bài Hoá học lớp 6 chỉ xoay quanh đúng 3 nguyên lý gốc rất dễ nhớ. Nguyên lý 1 là Hạt và Nhiệt độ: mọi chất đều làm từ hạt siêu nhỏ; nóng lên hạt chạy nhanh hơn nên đá tan, nước sôi và đường tan nhanh hơn trong nước nóng. Nguyên lý 2 là Có tạo chất mới hay không: không tạo chất mới là tính chất vật lí như chuyển thể hay hoà tan; tạo ra chất mới là tính chất hoá học như đường cháy thành nước hàng hay đinh sắt bị gỉ. Nguyên lý 3 là Khác tính chất nên chọn đúng việc và tách được chất: nhờ tính dẫn điện, tính tan, nặng nhẹ khác nhau mà ta chọn đúng vật liệu an toàn và tách mọi hỗn hợp bằng lọc, cô cạn hoặc chiết!')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sky-700 font-bold text-xs md:text-sm shadow hover:bg-sky-50 transition">
+        <button type="button" onclick="startTTS('hoa-3-nguyen-ly', '3 Nguyên lý gốc của Hoá học lớp 6', 'Cả 9 bài Hoá học lớp 6 chỉ xoay quanh đúng 3 nguyên lý gốc rất dễ nhớ. Nguyên lý 1 là Hạt và Nhiệt độ: mọi chất đều làm từ hạt siêu nhỏ; nóng lên hạt chạy nhanh hơn nên đá tan, nước sôi và đường tan nhanh hơn trong nước nóng. Nguyên lý 2 là Có tạo chất mới hay không: không tạo chất mới là tính chất vật lí như chuyển thể hay hoà tan; tạo ra chất mới là tính chất hoá học như đường cháy thành nước hàng hay đinh sắt bị gỉ. Nguyên lý 3 là Khác tính chất nên chọn đúng việc và tách được chất: nhờ tính dẫn điện, tính tan, nặng nhẹ khác nhau mà ta chọn đúng vật liệu an toàn và tách mọi hỗn hợp bằng lọc, cô cạn hoặc chiết!')" class="khtn-cta shrink-0">
           🔊 Nghe 3 Nguyên lý gốc
         </button>
       </div>
     </section>
 
     <!-- 4 TAB CHÍNH -->
-    <nav class="grid grid-cols-2 md:grid-cols-4 gap-2.5" aria-label="4 phần ôn tập Hoá học 6">
-      <button id="hub-tab-ban-do" type="button" onclick="switchHubTab('ban-do')" class="hub-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">🗺️</div>
-        <div class="font-extrabold text-sm mt-1">1. Bản đồ &amp; Bản chất</div>
-        <div class="text-[11px] opacity-80">Mind Map + 3 Nguyên lý</div>
+    <nav class="khtn-tablist grid-cols-2 md:grid-cols-4" aria-label="4 phần ôn tập Hoá học 6">
+      <button id="hub-tab-ban-do" type="button" onclick="switchHubTab('ban-do')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">🗺️ 1. Bản đồ &amp; Bản chất</div>
+        <div class="text-[13px] khtn-muted mt-0.5">Mind Map + 3 Nguyên lý</div>
       </button>
-      <button id="hub-tab-on-nhanh" type="button" onclick="switchHubTab('on-nhanh')" class="hub-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">⚡</div>
-        <div class="font-extrabold text-sm mt-1">2. Bẫy thi &amp; Flashcard</div>
-        <div class="text-[11px] opacity-80">5 Bảng + 12 Thẻ lật</div>
+      <button id="hub-tab-on-nhanh" type="button" onclick="switchHubTab('on-nhanh')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">⚡ 2. Bẫy thi &amp; Flashcard</div>
+        <div class="text-[13px] khtn-muted mt-0.5">5 Bảng + 12 Thẻ lật</div>
       </button>
-      <button id="hub-tab-tu-luan" type="button" onclick="switchHubTab('tu-luan')" class="hub-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">💬</div>
-        <div class="font-extrabold text-sm mt-1">3. Tự luận "Tại sao?"</div>
-        <div class="text-[11px] opacity-80">8 câu ăn điểm 9–10</div>
+      <button id="hub-tab-tu-luan" type="button" onclick="switchHubTab('tu-luan')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">💬 3. Tự luận "Tại sao?"</div>
+        <div class="text-[13px] khtn-muted mt-0.5">8 câu ăn điểm 9–10</div>
       </button>
-      <button id="hub-tab-thi-thu" type="button" onclick="switchHubTab('thi-thu')" class="hub-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">📝</div>
-        <div class="font-extrabold text-sm mt-1">4. Đề Thi Thử 20 Câu</div>
-        <div class="text-[11px] opacity-80">Thang 10 + Ôn câu sai</div>
+      <button id="hub-tab-thi-thu" type="button" onclick="switchHubTab('thi-thu')" class="hub-tab khtn-tab-btn">
+        <div class="font-extrabold text-sm">📝 4. Đề thi thử 20 câu</div>
+        <div class="text-[13px] khtn-muted mt-0.5">Thang 10 + Ôn câu sai</div>
       </button>
     </nav>
 
@@ -80,7 +80,7 @@
 
         <!-- SVG MIND MAP TƯƠNG TÁC -->
         <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 p-2 overflow-x-auto">
-          <svg viewBox="0 0 820 350" class="w-full min-w-[660px] h-auto" role="img" aria-label="Bản đồ tư duy Hoá học 6 gồm 3 chương và 9 bài">
+          <svg viewBox="0 0 890 350" class="w-full min-w-[700px] h-auto" role="img" aria-label="Bản đồ tư duy Hoá học 6 gồm 3 chương và 9 bài">
             <!-- Đường nối từ tâm tới 3 Chương -->
             <path d="M125 175 C180 175, 180 65, 240 65" fill="none" stroke="#0284c7" stroke-width="4" />
             <path d="M125 175 L240 175" fill="none" stroke="#d97706" stroke-width="4" />
@@ -120,17 +120,17 @@
             <text x="330" y="299" text-anchor="middle" font-size="10.5" fill="#ccfbf1">Hỗn hợp · Lọc · Cô cạn · Chiết</text>
 
             <!-- 9 Ô BÀI CLICK ĐƯỢC -->
-            <g onclick="selectMapNode(9)" class="cursor-pointer"><rect x="505" y="12" width="300" height="30" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" /><text x="518" y="31" font-size="11.5" font-weight="800" fill="#0c4a6e">Bài 9: Sự đa dạng của chất (Vật lí vs Hoá học)</text></g>
-            <g onclick="selectMapNode(10)" class="cursor-pointer"><rect x="505" y="49" width="300" height="30" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" /><text x="518" y="68" font-size="11.5" font-weight="800" fill="#0c4a6e">Bài 10: Rắn – Lỏng – Khí &amp; 4 Chuyển thể (0°C/100°C)</text></g>
-            <g onclick="selectMapNode(11)" class="cursor-pointer"><rect x="505" y="86" width="300" height="30" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" /><text x="518" y="105" font-size="11.5" font-weight="800" fill="#0c4a6e">Bài 11: Oxygen &amp; Không khí (78% N₂ · 21% O₂)</text></g>
+            <g onclick="selectMapNode(9)" class="cursor-pointer"><rect x="505" y="12" width="372" height="30" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" /><text x="518" y="31" font-size="11.5" font-weight="800" fill="#0c4a6e">Bài 9: Sự đa dạng của chất (Vật lí vs Hoá học)</text></g>
+            <g onclick="selectMapNode(10)" class="cursor-pointer"><rect x="505" y="49" width="372" height="30" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" /><text x="518" y="68" font-size="11.5" font-weight="800" fill="#0c4a6e">Bài 10: Rắn – Lỏng – Khí &amp; 4 Chuyển thể (0°C/100°C)</text></g>
+            <g onclick="selectMapNode(11)" class="cursor-pointer"><rect x="505" y="86" width="372" height="30" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" /><text x="518" y="105" font-size="11.5" font-weight="800" fill="#0c4a6e">Bài 11: Oxygen &amp; Không khí (78% N₂ · 21% O₂)</text></g>
 
-            <g onclick="selectMapNode(12)" class="cursor-pointer"><rect x="505" y="124" width="300" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="140" font-size="11" font-weight="800" fill="#78350f">Bài 12: Vật liệu (Dẫn điện/nhiệt, 3R, PETE số 1)</text></g>
-            <g onclick="selectMapNode(13)" class="cursor-pointer"><rect x="505" y="152" width="300" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="168" font-size="11" font-weight="800" fill="#78350f">Bài 13: Nguyên liệu (Đá vôi + Acid, Quặng sắt/nhôm)</text></g>
-            <g onclick="selectMapNode(14)" class="cursor-pointer"><rect x="505" y="180" width="300" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="196" font-size="11" font-weight="800" fill="#78350f">Bài 14: Nhiên liệu (Mỏ dầu 3 lớp, Tái tạo)</text></g>
-            <g onclick="selectMapNode(15)" class="cursor-pointer"><rect x="505" y="208" width="300" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="224" font-size="11" font-weight="800" fill="#78350f">Bài 15: Lương thực, thực phẩm (4 nhóm dinh dưỡng)</text></g>
+            <g onclick="selectMapNode(12)" class="cursor-pointer"><rect x="505" y="124" width="372" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="140" font-size="11" font-weight="800" fill="#78350f">Bài 12: Vật liệu (Dẫn điện/nhiệt, 3R, PETE số 1)</text></g>
+            <g onclick="selectMapNode(13)" class="cursor-pointer"><rect x="505" y="152" width="372" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="168" font-size="11" font-weight="800" fill="#78350f">Bài 13: Nguyên liệu (Đá vôi + Acid, Quặng sắt/nhôm)</text></g>
+            <g onclick="selectMapNode(14)" class="cursor-pointer"><rect x="505" y="180" width="372" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="196" font-size="11" font-weight="800" fill="#78350f">Bài 14: Nhiên liệu (Mỏ dầu 3 lớp, Tái tạo)</text></g>
+            <g onclick="selectMapNode(15)" class="cursor-pointer"><rect x="505" y="208" width="372" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" /><text x="518" y="224" font-size="11" font-weight="800" fill="#78350f">Bài 15: Lương thực, thực phẩm (4 nhóm dinh dưỡng)</text></g>
 
-            <g onclick="selectMapNode(16)" class="cursor-pointer"><rect x="505" y="246" width="300" height="34" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" /><text x="518" y="267" font-size="11.5" font-weight="800" fill="#134e4a">Bài 16: Hỗn hợp (Dung dịch · Huyền phù · Nhũ tương)</text></g>
-            <g onclick="selectMapNode(17)" class="cursor-pointer"><rect x="505" y="288" width="300" height="34" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" /><text x="518" y="309" font-size="11.5" font-weight="800" fill="#134e4a">Bài 17: Tách chất (Lọc · Cô cạn · Chiết)</text></g>
+            <g onclick="selectMapNode(16)" class="cursor-pointer"><rect x="505" y="246" width="372" height="34" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" /><text x="518" y="267" font-size="11.5" font-weight="800" fill="#134e4a">Bài 16: Hỗn hợp (Dung dịch · Huyền phù · Nhũ tương)</text></g>
+            <g onclick="selectMapNode(17)" class="cursor-pointer"><rect x="505" y="288" width="372" height="34" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" /><text x="518" y="309" font-size="11.5" font-weight="800" fill="#134e4a">Bài 17: Tách chất (Lọc · Cô cạn · Chiết)</text></g>
           </svg>
         </div>
 
@@ -249,7 +249,7 @@
         </div>
 
         <!-- KẾT QUẢ CHẤM ĐIỂM 10 & PHÂN TÍCH LỖI SAI -->
-        <div id="examResult" class="hidden rounded-2xl p-5 bg-gradient-to-br from-sky-50 to-emerald-50 dark:from-slate-800 dark:to-slate-800 border-2 border-sky-300 dark:border-sky-700 space-y-3"></div>
+        <div id="examResult" class="hidden khtn-surface p-5 space-y-3" style="border-left: 3px solid var(--sub-hoa);"></div>
 
         <!-- DANH SÁCH CÂU HỎI -->
         <div id="examContainer" class="space-y-4"></div>
@@ -273,9 +273,10 @@
         var btn = document.getElementById('hub-tab-' + k);
         var pnl = document.getElementById('hub-panel-' + k);
         var active = (k === key);
-        if (btn) btn.className = 'hub-tab rounded-2xl p-3.5 text-left border-2 transition ' + (active
-          ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-100 shadow-sm'
-          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-sky-300');
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
         if (pnl) pnl.classList.toggle('hidden', !active);
       });
       if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + key);

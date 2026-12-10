@@ -19,6 +19,7 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="assets/khtn-theme.css" />
   <style>
     #sceneWrap canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
     #sceneWrap canvas:active { cursor: grabbing; }
@@ -37,48 +38,52 @@
       height: 22px;
       border-radius: 999px;
       background: #ffffff;
-      border: 3px solid #4f46e5;
+      border: 3px solid #4338CA;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       cursor: pointer;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+<body class="khtn-page font-sans antialiased" data-subject="thien-van">
 
-  <!-- Thanh điều hướng trên cùng -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <a href="index.html#thien-van" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-sm font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/70 transition">← Quay lại Thiên văn</a>
-        <a href="thien-van-tong-quan-on-thi.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">🌌 Trung tâm Thiên văn 6</a>
+  <!-- Thanh điều hướng 1 dòng gọn gàng -->
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="index.html#thien-van" class="khtn-back-link">← Thiên văn 6</a>
+        <a href="thien-van-tong-quan-on-thi.html" class="hidden md:inline-flex khtn-icon-btn">🌌 Trung tâm Thiên văn 6</a>
       </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="readQuickGuide()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">🔊 Nghe giải thích</button>
-        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔗 Chia sẻ</button>
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+      <div class="khtn-header-actions">
+        <button type="button" onclick="readQuickGuide()" class="khtn-icon-btn khtn-icon-btn-accent" aria-label="Nghe giải thích">
+          <span aria-hidden="true">🔊</span>
+          <span class="khtn-btn-text">Nghe giải thích</span>
+        </button>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-5 space-y-6 pb-28">
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- Banner tiêu đề chuyên đề -->
-    <section class="rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-violet-950 text-white p-5 md:p-6 shadow-lg border border-indigo-500/30">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-bold">
-            🪐 Chuyên đề 3D trực quan · SGK KHTN 6 (Bài 53)
-          </span>
-          <h1 class="text-xl md:text-3xl font-extrabold mt-2 leading-tight">
-            Mặt Trời – Trái Đất – Mặt Trăng trong 1 Tuần Trăng (29,5 ngày)
+    <!-- Masthead gọn cho Chuyên đề 3D -->
+    <section class="khtn-masthead">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <h1 class="text-xl md:text-3xl font-extrabold">
+            Mặt Trời, Trái Đất và Mặt Trăng trong 1 Tuần Trăng (29,5 ngày)
           </h1>
-          <p class="text-xs md:text-sm text-indigo-100/90 mt-1.5 max-w-3xl">
-            Tự xoay không gian 3D 360° để thấy rõ <strong>độ nghiêng 5° của quỹ đạo Mặt Trăng</strong>, giải đáp vì sao có <strong>Ngày Không Trăng</strong>, <strong>8 pha của Trăng</strong>, và cơ chế xảy ra <strong>Nhật thực &amp; Nguyệt thực</strong>.
+          <p class="khtn-prose text-sm khtn-muted">
+            Xoay không gian 3D 360° quan sát <strong>độ nghiêng quỹ đạo 5°</strong>, <strong>Ngày Không Trăng</strong>, <strong>8 pha Trăng</strong> và cơ chế xảy ra <strong>Nhật thực &amp; Nguyệt thực</strong> (SGK Bài 53).
           </p>
         </div>
-        <div class="text-xs bg-white/10 rounded-2xl px-3.5 py-2.5 border border-white/15 space-y-1">
+        <div class="khtn-surface-soft px-3.5 py-2 text-[13px] shrink-0 space-y-0.5">
           <div>🖱️ <strong>Kéo chuột / Vuốt tay:</strong> Xoay góc nhìn 3D</div>
           <div>🔍 <strong>Cuộn chuột / 2 ngón:</strong> Phóng to – Thu nhỏ</div>
         </div>
@@ -154,7 +159,7 @@
         <button id="mode-lunar" type="button" onclick="setScenario('lunar')" class="scenario-btn rounded-2xl p-3.5 text-left border-2 transition">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-sm">🩸 3. Nguyệt thực (Thẳng hàng Rằm 15)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">Ban đêm</span>
+            <span class="whitespace-nowrap shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">Ban đêm</span>
           </div>
           <div class="text-xs opacity-80 mt-1">Mặt Trăng cắt ngang mặt phẳng đúng <strong>Ngày Trăng Tròn</strong> → Chui lọt vào bóng Trái Đất (Trăng máu)!</div>
         </button>
@@ -1536,8 +1541,8 @@
         var daysToFull = (EXACT_SYNODIC_MONTH / 2 - age + EXACT_SYNODIC_MONTH) % EXACT_SYNODIC_MONTH;
         var daysToNew = (EXACT_SYNODIC_MONTH - age) % EXACT_SYNODIC_MONTH;
         document.getElementById('lkNext').textContent = isWaxing
-          ? ('Còn ~' + daysToFull.toFixed(1) + ' ngày tới Trăng tròn 🌕')
-          : ('Còn ~' + daysToNew.toFixed(1) + ' ngày tới Không trăng 🌑');
+          ? ('Còn khoảng ' + daysToFull.toFixed(1) + ' ngày tới Trăng tròn 🌕')
+          : ('Còn khoảng ' + daysToNew.toFixed(1) + ' ngày tới Không trăng 🌑');
 
         var ecNote = document.getElementById('lkEclipseNote');
         if (age < 1.2 || age > EXACT_SYNODIC_MONTH - 1.2) {

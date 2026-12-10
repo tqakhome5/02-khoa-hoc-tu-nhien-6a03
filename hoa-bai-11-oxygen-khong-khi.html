@@ -9,29 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/khtn-theme.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="index.html#hoa-hoc" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-sm font-bold hover:bg-sky-100 transition">← Môn Hoá học</a>
-      <div class="flex items-center gap-2">
-        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔗 Chia sẻ</button>
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+<body class="khtn-page font-sans antialiased" data-subject="hoa">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#hoa-hoc" class="khtn-back-link">← Môn Hoá học</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6 pb-28">
-    <section class="rounded-3xl p-6 bg-gradient-to-r from-cyan-500 to-emerald-600 text-white shadow-md">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">🧪 Hoá học · Bài 11 · SGK tr. 36–41 · 5 phút</span>
-          <h1 class="text-2xl md:text-3xl font-extrabold mt-2">Oxygen &amp; Không khí</h1>
-          <p class="text-sm text-cyan-50 mt-1">Tại sao thợ lặn phải đeo bình dưỡng khí và trong không khí có bao nhiêu phần trăm oxygen?</p>
+  <main class="max-w-4xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 11: Oxygen &amp; Không khí</h1>
+          <p class="text-[13px] font-semibold khtn-nums" style="color: var(--sub-hoa);">Hoá học 6 · SGK tr. 36–41 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-sm khtn-muted">Tại sao thợ lặn phải đeo bình dưỡng khí và trong không khí có bao nhiêu phần trăm oxygen?</p>
         </div>
-        <button type="button" onclick="startTTS('bai11', 'Tóm tắt Bài 11: Oxygen và Không khí', 'Khí oxygen không màu, không mùi, không vị, ít tan trong nước và nặng hơn không khí. Oxygen cần cho hai việc cực kỳ quan trọng: sự hô hấp của sinh vật và sự cháy. Không khí quanh ta gồm 78 phần trăm khí nitrogen, 21 phần trăm khí oxygen và 1 phần trăm khí carbon dioxide, hơi nước cùng các khí khác. Khói bụi, rác thải, cháy rừng làm ô nhiễm không khí, gây bệnh hô hấp và mưa acid. Chúng ta cần trồng cây xanh, đi phương tiện công cộng và không xả rác bừa bãi để giữ không khí trong lành.')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-emerald-700 font-bold text-xs md:text-sm shadow hover:bg-emerald-50 transition">🔊 Nghe tóm tắt</button>
+        <button type="button" onclick="startTTS('bai11', 'Tóm tắt Bài 11: Oxygen và Không khí', 'Khí oxygen không màu, không mùi, không vị, ít tan trong nước và nặng hơn không khí. Oxygen cần cho hai việc cực kỳ quan trọng: sự hô hấp của sinh vật và sự cháy. Không khí quanh ta gồm 78 phần trăm khí nitrogen, 21 phần trăm khí oxygen và 1 phần trăm khí carbon dioxide, hơi nước cùng các khí khác. Khói bụi, rác thải, cháy rừng làm ô nhiễm không khí, gây bệnh hô hấp và mưa acid. Chúng ta cần trồng cây xanh, đi phương tiện công cộng và không xả rác bừa bãi để giữ không khí trong lành.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
       </div>
     </section>
 

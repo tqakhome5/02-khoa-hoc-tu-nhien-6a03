@@ -26,8 +26,9 @@ chuong-10/
 chuong-*/
 phu-luc/
 
-# 4. File rác hệ thống & tạm thời
+# 4. File rác hệ thống, checkpoint & skill thử nghiệm cách ly
 .agent-state/
+.agents/skills/gemini-frontend-design/
 .DS_Store
 Thumbs.db
 desktop.ini
