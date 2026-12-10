@@ -83,10 +83,13 @@
             Xoay không gian 3D 360° quan sát <strong>độ nghiêng quỹ đạo 5°</strong>, <strong>Ngày Không Trăng</strong>, <strong>8 pha Trăng</strong> và cơ chế xảy ra <strong>Nhật thực &amp; Nguyệt thực</strong> (SGK Bài 53).
           </p>
         </div>
-        <div class="khtn-surface-soft px-3.5 py-2 text-[13px] shrink-0 space-y-0.5">
+        <div class="khtn-surface-soft px-3.5 py-2 text-sm shrink-0 space-y-0.5">
           <div>🖱️ <strong>Kéo chuột / Vuốt tay:</strong> Xoay góc nhìn 3D</div>
           <div>🔍 <strong>Cuộn chuột / 2 ngón:</strong> Phóng to – Thu nhỏ</div>
         </div>
+      </div>
+      <div class="mt-3 p-3 rounded-xl border-l-4 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 text-sm md:text-base">
+        <strong>🔑 Nguyên lý gốc 1 Tuần Trăng:</strong> Mặt Trăng <strong>không tự phát sáng</strong> — 8 pha Trăng Khải thấy mỗi tháng chỉ là <strong>góc nhìn từ Trái Đất</strong> vào nửa Mặt Trăng đang được Mặt Trời chiếu sáng!
       </div>
     </section>
 
@@ -97,38 +100,38 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white">📅 Tra cứu Pha Trăng Hôm Nay hoặc Bất Kỳ Ngày Nào</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chọn ngày Dương lịch bất kỳ → tính ngay <strong>Tuổi Trăng, Pha Trăng, Chu kỳ</strong> và <strong>tự động xoay mô hình 3D</strong> đúng vị trí ngày đó!</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn ngày Dương lịch bất kỳ → tính ngay <strong>Tuổi Trăng, Pha Trăng, Chu kỳ</strong> và <strong>tự động xoay mô hình 3D</strong> đúng vị trí ngày đó!</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="stepLookupDate(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Lùi 1 ngày">◀ -1 ngày</button>
-          <input id="datePicker" type="date" onchange="lookupDate(this.value, true)" class="px-3 py-1.5 rounded-xl text-xs font-bold border-2 border-indigo-400 dark:border-indigo-600 bg-indigo-50/60 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none" aria-label="Chọn ngày Dương lịch để xem pha Mặt Trăng" />
-          <button type="button" onclick="stepLookupDate(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Tiến 1 ngày">+1 ngày ▶</button>
-          <button type="button" onclick="lookupToday(true)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">📍 Hôm nay</button>
+          <button type="button" onclick="stepLookupDate(-1)" class="px-2.5 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Lùi 1 ngày">◀ -1 ngày</button>
+          <input id="datePicker" type="date" onchange="lookupDate(this.value, true)" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 border-indigo-400 dark:border-indigo-600 bg-indigo-50/60 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none" aria-label="Chọn ngày Dương lịch để xem pha Mặt Trăng" />
+          <button type="button" onclick="stepLookupDate(1)" class="px-2.5 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Tiến 1 ngày">+1 ngày ▶</button>
+          <button type="button" onclick="lookupToday(true)" class="px-3 py-1.5 rounded-xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">📍 Hôm nay</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-sm">
         <div class="rounded-2xl p-3 bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60">
-          <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">🌕 Pha Trăng của ngày chọn</div>
+          <div class="text-sm font-bold text-indigo-600 dark:text-indigo-400">🌕 Pha Trăng của ngày chọn</div>
           <div id="lkPhase" class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">—</div>
-          <div id="lkIllum" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">—</div>
+          <div id="lkIllum" class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">—</div>
         </div>
 
         <div class="rounded-2xl p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-          <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">📆 Tuổi Trăng &amp; Lịch Âm</div>
+          <div class="text-sm font-bold text-slate-500 dark:text-slate-400">📆 Tuổi Trăng &amp; Lịch Âm</div>
           <div id="lkAge" class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">—</div>
-          <div id="lkLunar" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">—</div>
+          <div id="lkLunar" class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">—</div>
         </div>
 
         <div class="rounded-2xl p-3 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60">
-          <div class="text-[11px] font-bold text-amber-700 dark:text-amber-400">🔄 Thuộc giai đoạn nào?</div>
+          <div class="text-sm font-bold text-amber-700 dark:text-amber-400">🔄 Thuộc giai đoạn nào?</div>
           <div id="lkCycle" class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">—</div>
-          <div id="lkNext" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">—</div>
+          <div id="lkNext" class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">—</div>
         </div>
 
         <div class="rounded-2xl p-3 bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/60">
-          <div class="text-[11px] font-bold text-rose-700 dark:text-rose-400">🌘 Khả năng Nhật / Nguyệt thực</div>
-          <div id="lkEclipseNote" class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1 leading-snug">—</div>
+          <div class="text-sm font-bold text-rose-700 dark:text-rose-400">🌘 Khả năng Nhật / Nguyệt thực</div>
+          <div id="lkEclipseNote" class="text-sm font-bold text-slate-800 dark:text-slate-200 mt-1 leading-snug">—</div>
         </div>
       </div>
     </section>
@@ -143,25 +146,25 @@
         <button id="mode-normal" type="button" onclick="setScenario('normal')" class="scenario-btn rounded-2xl p-3.5 text-left border-2 transition">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-sm">🌍 1. Tháng bình thường (Nghiêng 5°)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">Mặc định</span>
+            <span class="text-sm font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">Mặc định</span>
           </div>
-          <div class="text-xs opacity-80 mt-1">Quỹ đạo Mặt Trăng nghiêng nên bóng tối <strong>bay sượt qua</strong> → Không có Nhật/Nguyệt thực.</div>
+          <div class="text-sm opacity-80 mt-1">Quỹ đạo Mặt Trăng nghiêng nên bóng tối <strong>bay sượt qua</strong> → Không có Nhật/Nguyệt thực.</div>
         </button>
 
         <button id="mode-solar" type="button" onclick="setScenario('solar')" class="scenario-btn rounded-2xl p-3.5 text-left border-2 transition">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-sm">🌑 2. Nhật thực (Thẳng hàng Mùng 1)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300">Ban ngày</span>
+            <span class="text-sm font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300">Ban ngày</span>
           </div>
-          <div class="text-xs opacity-80 mt-1">Mặt Trăng cắt ngang mặt phẳng đúng <strong>Ngày Không Trăng</strong> → Bóng Trăng chiếu lên Trái Đất!</div>
+          <div class="text-sm opacity-80 mt-1">Mặt Trăng cắt ngang mặt phẳng đúng <strong>Ngày Không Trăng</strong> → Bóng Trăng chiếu lên Trái Đất!</div>
         </button>
 
         <button id="mode-lunar" type="button" onclick="setScenario('lunar')" class="scenario-btn rounded-2xl p-3.5 text-left border-2 transition">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-sm">🩸 3. Nguyệt thực (Thẳng hàng Rằm 15)</span>
-            <span class="whitespace-nowrap shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">Ban đêm</span>
+            <span class="whitespace-nowrap shrink-0 text-sm font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">Ban đêm</span>
           </div>
-          <div class="text-xs opacity-80 mt-1">Mặt Trăng cắt ngang mặt phẳng đúng <strong>Ngày Trăng Tròn</strong> → Chui lọt vào bóng Trái Đất (Trăng máu)!</div>
+          <div class="text-sm opacity-80 mt-1">Mặt Trăng cắt ngang mặt phẳng đúng <strong>Ngày Trăng Tròn</strong> → Chui lọt vào bóng Trái Đất (Trăng máu)!</div>
         </button>
       </div>
 
@@ -172,7 +175,7 @@
         <div class="lg:col-span-8 rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl flex flex-col">
 
           <!-- Thanh chọn góc Camera & Lớp hiển thị -->
-          <div class="px-3.5 py-2.5 bg-slate-900/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="px-3.5 py-2.5 bg-slate-900/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-sm">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-slate-400 font-semibold mr-1">📷 Góc nhìn:</span>
               <button type="button" id="cam-earth" onclick="setCameraPreset('earth')" class="cam-btn px-2.5 py-1 rounded-lg font-bold transition">🛰️ Quanh Trái Đất (3D)</button>
@@ -195,16 +198,16 @@
           <!-- Vùng Canvas WebGL 3D -->
           <div id="sceneWrap" class="relative w-full h-[380px] sm:h-[440px] lg:h-[470px] bg-slate-950">
             <!-- Nhãn nổi góc trên trái -->
-            <div class="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <div class="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap gap-1.5 text-sm font-semibold">
               <span class="px-2.5 py-1 rounded-full bg-slate-900/80 border border-sky-500/40 text-sky-300 backdrop-blur">🟦 Mặt phẳng hoàng đạo (Trái Đất quanh Mặt Trời)</span>
               <span class="px-2.5 py-1 rounded-full bg-slate-900/80 border border-fuchsia-500/40 text-fuchsia-300 backdrop-blur">🟣 Quỹ đạo Mặt Trăng (nghiêng 5,14°)</span>
             </div>
 
             <!-- Nhãn trạng thái nổi khi xảy ra Nhật thực / Nguyệt thực -->
-            <div id="eclipseBadge" class="pointer-events-none hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full text-xs font-extrabold shadow-lg backdrop-blur border"></div>
+            <div id="eclipseBadge" class="pointer-events-none hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full text-sm font-extrabold shadow-lg backdrop-blur border"></div>
 
             <!-- Ghi chú tỉ lệ -->
-            <div class="pointer-events-none absolute bottom-2 right-3 z-10 text-[10px] text-slate-400/80">
+            <div class="pointer-events-none absolute bottom-2 right-3 z-10 text-sm text-slate-400/80">
               * Kích thước &amp; góc nghiêng 5,14° được phóng đại nhẹ để dễ quan sát 3D
             </div>
 
@@ -218,16 +221,16 @@
           <div class="p-3.5 bg-slate-900 border-t border-slate-800 space-y-3 text-white">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <button id="playBtn" type="button" onclick="togglePlay()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold transition shadow">
+                <button id="playBtn" type="button" onclick="togglePlay()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-extrabold transition shadow">
                   ▶ Chạy 1 tháng
                 </button>
-                <div class="flex items-center gap-1 bg-slate-800 rounded-xl p-1 text-[11px]">
+                <div class="flex items-center gap-1 bg-slate-800 rounded-xl p-1 text-sm">
                   <button type="button" onclick="setSpeed(0.5)" data-spd="0.5" class="spd-btn px-2 py-0.5 rounded-lg font-bold">0.5x</button>
                   <button type="button" onclick="setSpeed(1)" data-spd="1" class="spd-btn px-2 py-0.5 rounded-lg font-bold">1x</button>
                   <button type="button" onclick="setSpeed(2.5)" data-spd="2.5" class="spd-btn px-2 py-0.5 rounded-lg font-bold">2.5x</button>
                 </div>
               </div>
-              <div class="text-xs sm:text-sm font-extrabold text-amber-300">
+              <div class="text-sm sm:text-base font-extrabold text-amber-300">
                 📅 Ngày <span id="dayLabel">0.0</span> / 29,5 (Âm lịch: <span id="lunarDateLabel">Mùng 1</span>)
               </div>
             </div>
@@ -236,35 +239,35 @@
 
             <!-- 8 nút chọn nhanh 8 pha của Mặt Trăng -->
             <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
-              <button type="button" onclick="jumpToPhase(0)" data-phase="0" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(0)" data-phase="0" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌑</div>
                 <div class="mt-1 truncate">Không trăng</div>
               </button>
-              <button type="button" onclick="jumpToPhase(1)" data-phase="1" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(1)" data-phase="1" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌒</div>
                 <div class="mt-1 truncate">Lưỡi liềm</div>
               </button>
-              <button type="button" onclick="jumpToPhase(2)" data-phase="2" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(2)" data-phase="2" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌓</div>
                 <div class="mt-1 truncate">Bán nguyệt</div>
               </button>
-              <button type="button" onclick="jumpToPhase(3)" data-phase="3" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(3)" data-phase="3" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌔</div>
                 <div class="mt-1 truncate">Khuyết đầu</div>
               </button>
-              <button type="button" onclick="jumpToPhase(4)" data-phase="4" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(4)" data-phase="4" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌕</div>
                 <div class="mt-1 truncate">Trăng tròn</div>
               </button>
-              <button type="button" onclick="jumpToPhase(5)" data-phase="5" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(5)" data-phase="5" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌖</div>
                 <div class="mt-1 truncate">Khuyết cuối</div>
               </button>
-              <button type="button" onclick="jumpToPhase(6)" data-phase="6" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(6)" data-phase="6" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌗</div>
                 <div class="mt-1 truncate">Bán nguyệt</div>
               </button>
-              <button type="button" onclick="jumpToPhase(7)" data-phase="7" class="phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition">
+              <button type="button" onclick="jumpToPhase(7)" data-phase="7" class="phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition">
                 <div class="text-base leading-none">🌘</div>
                 <div class="mt-1 truncate">Lưỡi liềm</div>
               </button>
@@ -277,18 +280,18 @@
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white">👁️ Nhìn từ Trái Đất (Việt Nam)</h2>
-              <span id="illumBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">Sáng 0%</span>
+              <span id="illumBadge" class="text-sm font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">Sáng 0%</span>
             </div>
 
             <!-- Canvas 2D vẽ chính xác hình dạng Mặt Trăng nhìn từ Trái Đất -->
             <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex flex-col items-center justify-center relative overflow-hidden">
               <canvas id="earthViewCanvas" width="220" height="220" class="w-[180px] h-[180px] sm:w-[200px] sm:h-[200px]"></canvas>
-              <div id="earthViewCaption" class="mt-2 text-xs font-bold text-amber-300 text-center">🌑 Ngày Không Trăng (Trăng non)</div>
-              <div id="earthViewSub" class="text-[11px] text-slate-400 text-center mt-0.5">Mặt tối quay về Trái Đất</div>
+              <div id="earthViewCaption" class="mt-2 text-sm font-bold text-amber-300 text-center">🌑 Ngày Không Trăng (Trăng non)</div>
+              <div id="earthViewSub" class="text-sm text-slate-400 text-center mt-0.5">Mặt tối quay về Trái Đất</div>
             </div>
 
             <!-- Bảng thông tin vị trí trực quan -->
-            <div class="space-y-2.5 text-xs">
+            <div class="space-y-2.5 text-sm">
               <div class="rounded-2xl p-3 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60">
                 <div class="font-extrabold text-indigo-800 dark:text-indigo-300">📍 Mặt Trăng đang ở đâu?</div>
                 <p id="infoLocation" class="mt-1 text-slate-700 dark:text-slate-300 leading-relaxed"></p>
@@ -307,7 +310,7 @@
           </div>
 
           <!-- Gợi ý nhỏ -->
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3">
+          <div class="text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3">
             💡 <strong>Mẹo quan sát:</strong> Bấm góc <strong>📐 Nhìn ngang</strong> rồi đổi qua lại giữa <em>Tháng bình thường</em> và <em>Nhật thực / Nguyệt thực</em> để thấy rõ độ nghiêng 5°!
           </div>
         </div>
@@ -320,7 +323,7 @@
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg md:text-xl font-extrabold text-slate-900 dark:text-white">💡 Giải ngố 3 điều khó hình dung nhất (Đọc trong 2 phút)</h2>
-        <button type="button" onclick="readQuickGuide()" class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-200 transition">🔊 Nghe đọc phần này</button>
+        <button type="button" onclick="readQuickGuide()" class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-sm font-bold hover:bg-emerald-200 transition">🔊 Nghe đọc phần này</button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -362,7 +365,7 @@
       <!-- BẢNG HỎI – ĐÁP RÕ RÀNG: NHẬT THỰC & NGUYỆT THỰC THUỘC PHA NÀO? -->
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border-2 border-amber-300/80 dark:border-amber-700/60 shadow-sm space-y-4">
         <div>
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">❓ Giải đáp dứt điểm câu hỏi hay nhầm nhất</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-sm font-extrabold">❓ Giải đáp dứt điểm câu hỏi hay nhầm nhất</span>
           <h3 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Ngày Nhật thực &amp; Ngày Nguyệt thực có phải Ngày Không Trăng không? Thuộc pha nào?</h3>
         </div>
 
@@ -370,36 +373,36 @@
           <div class="rounded-2xl p-4 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="font-extrabold text-amber-800 dark:text-amber-300">🌑 1. Ngày NHẬT THỰC</div>
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">✅ ĐÚNG là Ngày Không Trăng!</span>
+              <span class="text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">✅ ĐÚNG là Ngày Không Trăng!</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               Nhật thực <strong>LUÔN LUÔN</strong> thuộc pha <strong>🌑 Không Trăng (Mùng 1 Âm lịch)</strong>. Vì chỉ vào ngày Không Trăng, Mặt Trăng mới nằm <strong>giữa Mặt Trời và Trái Đất</strong> để che nắng ban ngày.
             </p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              *(Chú ý: Mọi ngày Nhật thực đều là Không Trăng, nhưng không phải ngày Không Trăng nào cũng có Nhật thực vì quỹ đạo nghiêng 5°!)*
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <em>(Chú ý: Mọi ngày Nhật thực đều là Không Trăng, nhưng không phải ngày Không Trăng nào cũng có Nhật thực vì quỹ đạo nghiêng 5°!)</em>
             </p>
-            <button type="button" onclick="jumpToEclipseDemo('solar')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">👁️ Xem mô phỏng 3D Nhật thực ▲</button>
+            <button type="button" onclick="jumpToEclipseDemo('solar')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold transition">👁️ Xem mô phỏng 3D Nhật thực ▲</button>
           </div>
 
           <div class="rounded-2xl p-4 bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="font-extrabold text-rose-800 dark:text-rose-300">🩸 2. Ngày NGUYỆT THỰC</div>
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">❌ KHÔNG PHẢI Không Trăng!</span>
+              <span class="text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">❌ KHÔNG PHẢI Không Trăng!</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               Nguyệt thực <strong>LUÔN LUÔN</strong> thuộc pha <strong>🌕 Trăng Tròn (Rằm 15–16 Âm lịch)</strong>. Vì chỉ đêm Trăng tròn, Trái Đất mới nằm <strong>giữa Mặt Trời và Mặt Trăng</strong> để đổ bóng che khuất Mặt Trăng!
             </p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              *(Mặt Trăng chỉ bị tối/đỏ thành "Trăng máu" trong vài chục phút đến vài tiếng khi đi qua bóng Trái Đất, trước và sau đó vẫn là Trăng tròn sáng rực!)*
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <em>(Mặt Trăng chỉ bị tối/đỏ thành "Trăng máu" trong vài chục phút đến vài tiếng khi đi qua bóng Trái Đất, trước và sau đó vẫn là Trăng tròn sáng rực!)</em>
             </p>
-            <button type="button" onclick="jumpToEclipseDemo('lunar')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">👁️ Xem mô phỏng 3D Nguyệt thực ▲</button>
+            <button type="button" onclick="jumpToEclipseDemo('lunar')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">👁️ Xem mô phỏng 3D Nguyệt thực ▲</button>
           </div>
         </div>
 
         <!-- Cách tự biết pha Trăng cho 1 ngày bất kỳ -->
         <div class="rounded-2xl p-4 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2">
           <div class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">🧮 Làm sao biết một ngày bất kỳ thuộc pha nào của Mặt Trăng?</div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             <div>
               <strong>Cách 1 — Nhìn ngày Âm lịch (siêu nhanh):</strong> Lịch Âm Việt Nam được lập theo đúng 1 Tuần Trăng (~29,5 ngày), nên cứ nhìn ngày Âm là đoán trúng phóc:
               <div class="mt-1.5 flex flex-wrap gap-1.5 font-bold">
@@ -410,7 +413,7 @@
               </div>
             </div>
             <div>
-              <strong>Cách 2 — Tính từ ngày Dương lịch (công thức máy đang dùng):</strong> Lấy số ngày từ một mốc Không Trăng chuẩn (ví dụ <em>11/01/2024</em>) đến ngày cần xem, rồi <strong>chia lấy số dư cho 29,53 ngày</strong> → ra ngay <strong>Tuổi Trăng (0 → 29,5)</strong>. Anh chỉ cần chọn ngày ở ô lịch đầu trang là máy tự tính và xoay 3D luôn!
+              <strong>Cách 2 — Tính từ ngày Dương lịch (công thức máy đang dùng):</strong> Lấy số ngày từ một mốc Không Trăng chuẩn (ví dụ <em>11/01/2024</em>) đến ngày cần xem, rồi <strong>chia lấy số dư cho 29,53 ngày</strong> → ra ngay <strong>Tuổi Trăng (0 → 29,5)</strong>. Khải chỉ cần chọn ngày ở ô lịch đầu trang là máy tự tính và xoay 3D luôn!
             </div>
           </div>
         </div>
@@ -419,7 +422,7 @@
       <!-- Bảng tóm tắt 1 nhìn cho 1 Tuần Trăng -->
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-100 to-indigo-50/70 dark:from-slate-900 dark:to-indigo-950/30 border border-slate-200 dark:border-slate-800">
         <h3 class="font-extrabold text-sm md:text-base text-slate-900 dark:text-white mb-2">🧭 Mẹo nhớ nhanh nửa đầu tháng &amp; nửa cuối tháng (Đứng ở Việt Nam)</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
           <div class="rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <span class="font-extrabold text-indigo-600 dark:text-indigo-400">🌒🌓🌔 Nửa đầu tháng (Mùng 1 → Rằm 15):</span>
             Mặt Trăng <strong>sáng bên PHẢI</strong> và lớn dần từng ngày cho đến khi Trăng tròn.
@@ -439,7 +442,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">⭐ Thử thách 5 câu — Kiểm tra xem đã hình dung chuẩn chưa!</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chọn đáp án đúng để gom đủ 5 ngôi sao ⭐</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn đáp án đúng để gom đủ 5 ngôi sao ⭐</p>
         </div>
         <div id="quizScore" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-sm font-extrabold">
           0 / 5 ⭐
@@ -451,7 +454,7 @@
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-sm text-slate-500 dark:text-slate-400">
     Chuyên đề Thiên văn 3D · Khoa học tự nhiên 6 · Lớp 6A03
   </footer>
 
@@ -1181,12 +1184,12 @@
           cap.textContent = '🌑 NHẬT THỰC TOÀN PHẦN!';
           sub.textContent = 'Mặt Trăng đen che kín Mặt Trời giữa ban ngày';
           badge.textContent = '🌑 NHẬT THỰC: Bóng tối Mặt Trăng đang chiếu thẳng lên Trái Đất!';
-          badge.className = 'pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full text-xs font-extrabold shadow-lg backdrop-blur border bg-amber-500/90 text-slate-950 border-amber-300';
+          badge.className = 'pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full text-sm font-extrabold shadow-lg backdrop-blur border bg-amber-500/90 text-slate-950 border-amber-300';
         } else if (isLunarEclipse) {
           cap.textContent = '🩸 NGUYỆT THỰC (TRĂNG MÁU)!';
           sub.textContent = 'Mặt Trăng chui vào bóng tối Trái Đất vào đêm Rằm';
           badge.textContent = '🩸 NGUYỆT THỰC: Mặt Trăng đang chui lọt vào nón bóng tối của Trái Đất!';
-          badge.className = 'pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full text-xs font-extrabold shadow-lg backdrop-blur border bg-rose-600/90 text-white border-rose-300';
+          badge.className = 'pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full text-sm font-extrabold shadow-lg backdrop-blur border bg-rose-600/90 text-white border-rose-300';
         } else {
           cap.textContent = info.emoji + ' ' + info.name;
           sub.textContent = 'Quanh ngày ' + info.lunar + ' Âm lịch';
@@ -1213,8 +1216,8 @@
         document.querySelectorAll('.phase-btn').forEach(function (btn) {
           var isAct = parseInt(btn.getAttribute('data-phase'), 10) === pIdx;
           btn.className = isAct
-            ? 'phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition bg-indigo-600 border-indigo-400 text-white shadow'
-            : 'phase-btn px-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-center transition bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700';
+            ? 'phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition bg-indigo-600 border-indigo-400 text-white shadow'
+            : 'phase-btn px-1.5 py-1.5 rounded-xl border text-sm font-bold text-center transition bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700';
         });
       }
 
@@ -1316,8 +1319,8 @@
         if (!btn) return;
         btn.textContent = state.playing ? '⏸ Tạm dừng' : '▶ Chạy 1 tháng';
         btn.className = state.playing
-          ? 'px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shadow'
-          : 'px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition shadow';
+          ? 'px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold transition shadow'
+          : 'px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold transition shadow';
       }
 
       window.togglePlay = function () {
@@ -1432,13 +1435,13 @@
         if (!box) return;
         box.innerHTML = QUIZ_DATA.map(function (item, idx) {
           var btns = item.opts.map(function (opt, oIdx) {
-            return '<button type="button" onclick="checkQuiz(' + idx + ',' + oIdx + ')" id="q-' + idx + '-o-' + oIdx + '" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-indigo-400 text-xs sm:text-sm transition">' + opt + '</button>';
+            return '<button type="button" onclick="checkQuiz(' + idx + ',' + oIdx + ')" id="q-' + idx + '-o-' + oIdx + '" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-indigo-400 text-sm sm:text-base transition">' + opt + '</button>';
           }).join('');
           return (
             '<div class="rounded-2xl p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 space-y-2.5">' +
               '<div class="font-bold text-sm text-slate-900 dark:text-white">' + item.q + '</div>' +
               '<div class="grid grid-cols-1 gap-2">' + btns + '</div>' +
-              '<div id="q-fb-' + idx + '" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></div>' +
+              '<div id="q-fb-' + idx + '" class="hidden text-sm font-semibold rounded-xl px-3 py-2"></div>' +
             '</div>'
           );
         }).join('');
@@ -1452,7 +1455,7 @@
         item.opts.forEach(function (_, i) {
           var b = document.getElementById('q-' + qIdx + '-o-' + i);
           if (!b) return;
-          b.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ' +
+          b.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-sm sm:text-base transition ' +
             (i === oIdx
               ? (isRight
                 ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 font-bold'
@@ -1463,14 +1466,18 @@
         if (isRight) {
           answeredCorrect[qIdx] = true;
           fb.textContent = '✅ ' + item.exp;
-          fb.className = 'text-xs font-semibold rounded-xl px-3 py-2 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200';
+          fb.className = 'text-sm font-semibold rounded-xl px-3 py-2 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200';
         } else {
           fb.textContent = '❌ Chưa đúng rồi! Hãy xoay thử hình 3D ở trên rồi chọn lại nhé.';
-          fb.className = 'text-xs font-semibold rounded-xl px-3 py-2 bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200';
+          fb.className = 'text-sm font-semibold rounded-xl px-3 py-2 bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200';
         }
 
         var count = Object.keys(answeredCorrect).length;
         document.getElementById('quizScore').textContent = count + ' / 5 ⭐' + (count === 5 ? ' 🏆 Xuất sắc!' : '');
+        if (window.KHTNProgress) {
+          window.KHTNProgress.saveLessonStars('thien-van-3d', count, 5);
+          if (window.KHTNAtlas) window.KHTNAtlas.refresh();
+        }
       };
 
       /* =====================================================================

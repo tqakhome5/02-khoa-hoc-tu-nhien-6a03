@@ -49,6 +49,7 @@
           🔊 Nghe tóm tắt bài
         </button>
       </div>
+      <div class="mt-3 p-3 rounded-xl border-l-4 border-cyan-600 bg-cyan-50/70 dark:bg-cyan-950/40 text-sm md:text-base"><strong>🔑 Nguyên lý gốc Bài 10:</strong> Hạt chất càng nóng càng chạy nhanh — đứng sát là <strong>Rắn</strong>, trượt qua nhau là <strong>Lỏng</strong>, bay tự do là <strong>Khí</strong>!</div>
     </section>
 
     <!-- BƯỚC 1: HIỂU NHANH TRONG 2 PHÚT -->
@@ -61,21 +62,21 @@
           <div class="text-2xl">🧊</div>
           <h3 class="font-extrabold text-base mt-1 text-sky-700 dark:text-sky-400">1. Thể Rắn</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Có <strong>hình dạng cố định</strong>, không tự chảy, <strong>rất khó nén</strong>.</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Ví dụ: viên đá, cái thìa, miếng gỗ.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Ví dụ: viên đá, cái thìa, miếng gỗ.</p>
         </div>
 
         <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <div class="text-2xl">🥤</div>
           <h3 class="font-extrabold text-base mt-1 text-cyan-700 dark:text-cyan-400">2. Thể Lỏng</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-1"><strong>Chảy được</strong>, có hình dạng giống cốc/chai đựng nó, <strong>khó nén</strong>.</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Ví dụ: nước uống, dầu ăn, nước cam.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Ví dụ: nước uống, dầu ăn, nước cam.</p>
         </div>
 
         <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <div class="text-2xl">🎈</div>
           <h3 class="font-extrabold text-base mt-1 text-indigo-700 dark:text-indigo-400">3. Thể Khí</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-1"><strong>Bay lan ra khắp phòng</strong>, chiếm đầy vật chứa, <strong>dễ bị nén</strong>.</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Ví dụ: khí trong bóng bay, mùi nước hoa.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Ví dụ: khí trong bóng bay, mùi nước hoa.</p>
         </div>
       </div>
 
@@ -103,7 +104,7 @@
     <section class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-extrabold">🎮 Bước 2: Thử kéo nhiệt độ xem nước "biến hình"!</h2>
-        <span id="stateBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300">💧 Thể Lỏng · 25°C</span>
+        <span id="stateBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300">💧 Thể Lỏng · 25°C</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
@@ -157,7 +158,7 @@
               <span id="tempVal" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">25°C</span>
             </label>
             <input id="tempSlider" type="range" min="-10" max="120" value="25" class="w-full mt-2 accent-sky-600 cursor-pointer" />
-            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+            <div class="flex justify-between text-sm text-slate-400 mt-1">
               <span>-10°C (Đông đá)</span>
               <span>0°C</span>
               <span>100°C (Sôi)</span>
@@ -166,9 +167,9 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="setTemp(-5)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 hover:bg-sky-200 transition">❄️ -5°C (Nước đá)</button>
-            <button type="button" onclick="setTemp(25)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-200 transition">💧 25°C (Nước mát)</button>
-            <button type="button" onclick="setTemp(100)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 hover:bg-amber-200 transition">♨️ 100°C (Đang sôi)</button>
+            <button type="button" onclick="setTemp(-5)" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 hover:bg-sky-200 transition">❄️ -5°C (Nước đá)</button>
+            <button type="button" onclick="setTemp(25)" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-200 transition">💧 25°C (Nước mát)</button>
+            <button type="button" onclick="setTemp(100)" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 hover:bg-amber-200 transition">♨️ 100°C (Đang sôi)</button>
           </div>
 
           <div id="tempExplain" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-sm leading-relaxed">
@@ -184,7 +185,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
         </div>
       </div>
 
@@ -355,7 +356,7 @@
         item.opts.forEach(function (opt, oIdx) {
           html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
         });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-xs font-semibold pt-1"></div>';
+        html += '</div><div id="fb-' + idx + '" class="hidden text-sm font-semibold pt-1"></div>';
         card.innerHTML = html;
         box.appendChild(card);
       });
@@ -381,14 +382,15 @@
 
       if (isRight) {
         stars += 1;
-        fb.className = 'text-xs font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
+        fb.className = 'text-sm font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
         fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why;
       } else {
-        fb.className = 'text-xs font-semibold pt-1 text-rose-600 dark:text-rose-400';
+        fb.className = 'text-sm font-semibold pt-1 text-rose-600 dark:text-rose-400';
         fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why;
       }
 
       document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
+      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-10', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
 
       if (Object.keys(answered).length === QUESTIONS.length) {
         var fin = document.getElementById('quizFinish');
