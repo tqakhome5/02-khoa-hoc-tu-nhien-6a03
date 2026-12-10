@@ -94,9 +94,9 @@
         <div class="text-[11px] opacity-80">16 câu TN + 4 câu Tự luận</div>
       </button>
       <button type="button" onclick="switchTab('checklist')" id="btn-tab-checklist" class="hk-tab rounded-2xl p-3.5 text-left border-2 transition">
-        <div class="text-xl">✅</div>
-        <div class="font-extrabold text-sm mt-1">4. Checklist tiến độ</div>
-        <div class="text-[11px] opacity-80">Tự đánh dấu đã thuộc</div>
+        <div class="text-xl">🚀</div>
+        <div class="font-extrabold text-sm mt-1">4. Chuẩn bị thi ngày mai</div>
+        <div class="text-[11px] opacity-80">Lộ trình 60p + Checklist</div>
       </button>
     </nav>
 
@@ -440,6 +440,34 @@
           <p><strong>b.</strong> Nêu một số cách để bảo quản thực phẩm. Nếu ăn phải thực phẩm đã quá hạn sử dụng sẽ dẫn đến hậu quả như thế nào?</p>
           <p><strong>c.</strong> Học sinh độ tuổi 12–14 cần 2110 kcal/ngày với cơ cấu năng lượng: protein 19%, lipid 13%, carbohydrate 68%. Tính lượng gam mỗi chất cần thiết trong ngày.</p>
         </div>
+
+        <!-- Tương tác Bài 3c: Tự tính 2110 kcal -->
+        <div class="rounded-xl bg-sky-50/70 dark:bg-slate-800/60 p-3.5 border border-sky-200 dark:border-slate-700 space-y-3 text-xs">
+          <div class="font-extrabold text-sky-800 dark:text-sky-300">🧮 Thử tự tính Bài 3c (Nhớ công thức: 1 g Đạm = 4 kcal · 1 g Béo = 9 kcal · 1 g Bột đường = 4 kcal)</div>
+          <div class="w-full h-3.5 rounded-full overflow-hidden flex text-[10px] font-bold text-white shadow-inner">
+            <div class="bg-rose-500 flex items-center justify-center" style="width:19%">19%</div>
+            <div class="bg-amber-500 flex items-center justify-center" style="width:13%">13%</div>
+            <div class="bg-sky-500 flex items-center justify-center" style="width:68%">Carbohydrate 68%</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-rose-600 dark:text-rose-400">Protein (19%):</span>
+              <input id="b3-pro" type="number" step="0.01" placeholder="Nhập số gam..." class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1 font-semibold"/>
+            </label>
+            <label class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-amber-600 dark:text-amber-400">Lipid (13%):</span>
+              <input id="b3-lip" type="number" step="0.01" placeholder="Nhập số gam..." class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1 font-semibold"/>
+            </label>
+            <label class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-sky-600 dark:text-sky-400">Carbohydrate (68%):</span>
+              <input id="b3-carb" type="number" step="0.01" placeholder="Nhập số gam..." class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1 font-semibold"/>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="calcBai3c()" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition">✅ Kiểm tra kết quả 3c</button>
+            <span id="b3cResult" class="font-extrabold"></span>
+          </div>
+        </div>
         <button type="button" onclick="toggleSol('sol-b3', this)" class="sol-toggle px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">👁️ Xem lời giải chuẩn Bài 3</button>
         <div id="sol-b3" class="sol-box hidden rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 text-xs space-y-2.5 leading-relaxed">
           <p><strong>a. 4 nhóm chất dinh dưỡng quan trọng (+ 5 ví dụ mỗi nhóm):</strong></p>
@@ -611,6 +639,20 @@
           <p><strong>a.</strong> Vi khuẩn có những hình dạng nào? Nêu cấu tạo và chức năng các thành phần cấu tạo của vi khuẩn.</p>
           <p><strong>b.</strong> Một vi khuẩn cứ 20 phút phân đôi một lần, hỏi sau 1 giờ từ 1 vi khuẩn sẽ tạo ra bao nhiêu vi khuẩn?</p>
         </div>
+
+        <!-- SVG Tương tác Bài 6b: Vi khuẩn phân đôi -->
+        <div class="rounded-xl bg-emerald-50/70 dark:bg-slate-800/60 p-3.5 border border-emerald-200 dark:border-slate-700 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-emerald-800 dark:text-emerald-300">🦠 Mô phỏng Bài 6b: Bấm từng mốc thời gian xem vi khuẩn nhân đôi!</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="stepViKhuan(0)" id="vk-btn-0" class="vk-btn px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">0 phút (1)</button>
+              <button type="button" onclick="stepViKhuan(1)" id="vk-btn-1" class="vk-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600 font-bold">20 phút (2)</button>
+              <button type="button" onclick="stepViKhuan(2)" id="vk-btn-2" class="vk-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600 font-bold">40 phút (4)</button>
+              <button type="button" onclick="stepViKhuan(3)" id="vk-btn-3" class="vk-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600 font-bold">60 phút (8)</button>
+            </div>
+          </div>
+          <div id="vkVisual" class="rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 p-3 text-center"></div>
+        </div>
         <button type="button" onclick="toggleSol('sol-b6', this)" class="sol-toggle px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">👁️ Xem lời giải chuẩn Bài 6</button>
         <div id="sol-b6" class="sol-box hidden rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 text-xs space-y-2.5 leading-relaxed">
           <p><strong>a. Hình dạng &amp; Cấu tạo vi khuẩn:</strong></p>
@@ -637,6 +679,24 @@
           <p><strong>a.</strong> Nêu đơn vị đo thời gian cơ bản của nước ta và kể tên 3 dụng cụ thường dùng để đo thời gian. Trình bày các bước đo thời gian bằng đồng hồ.</p>
           <p><strong>b.</strong> Hãy chọn dụng cụ đo thời gian phù hợp nhất cho mỗi trường hợp sau và giải thích: đo thời gian chạy 100 m của một học sinh; đo thời gian của một tiết học; đo thời gian luộc chín một quả trứng.</p>
           <p><strong>c.</strong> Một buổi học bắt đầu lúc 7 giờ 15 phút, gồm 5 tiết học, mỗi tiết 45 phút. Giữa hai tiết liên tiếp được nghỉ 5 phút, riêng giữa tiết 2 và tiết 3 được nghỉ 20 phút. Hỏi buổi học kết thúc lúc mấy giờ?</p>
+        </div>
+
+        <!-- Timeline trực quan Bài 7c -->
+        <div class="rounded-xl bg-amber-50/70 dark:bg-slate-800/60 p-3.5 border border-amber-200 dark:border-slate-700 space-y-2 text-xs">
+          <div class="font-extrabold text-amber-800 dark:text-amber-300">⏰ Mẹo tránh bẫy Bài 7c: 5 tiết học chỉ có <span class="underline">4 lần nghỉ</span> ở giữa!</div>
+          <div class="flex flex-wrap items-center gap-1.5 font-bold text-[11px]">
+            <span class="px-2 py-1 rounded-lg bg-slate-800 text-white">7:15</span>
+            <span class="px-2 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">T1 (45p)</span>
+            <span class="px-1.5 py-1 rounded-lg bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">+5p</span>
+            <span class="px-2 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">T2 (45p)</span>
+            <span class="px-2 py-1 rounded-lg bg-rose-200 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200">+20p ra chơi</span>
+            <span class="px-2 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">T3 (45p)</span>
+            <span class="px-1.5 py-1 rounded-lg bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">+5p</span>
+            <span class="px-2 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">T4 (45p)</span>
+            <span class="px-1.5 py-1 rounded-lg bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">+5p</span>
+            <span class="px-2 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">T5 (45p)</span>
+            <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white">→ 11:35</span>
+          </div>
         </div>
         <button type="button" onclick="toggleSol('sol-b7', this)" class="sol-toggle px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">👁️ Xem lời giải chuẩn Bài 7</button>
         <div id="sol-b7" class="sol-box hidden rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 text-xs space-y-2.5 leading-relaxed">
@@ -740,6 +800,35 @@
           <p><strong>c.</strong> Thế nào là lực tiếp xúc và lực không tiếp xúc? Lấy 2 ví dụ về lực tiếp xúc và 2 ví dụ về lực không tiếp xúc.</p>
           <p><strong>d.</strong> Một bạn học sinh đá vào quả bóng đang nằm yên trên sân, quả bóng bay lên cao rồi rơi xuống đất. Hãy chỉ ra lực tiếp xúc và lực không tiếp xúc tác dụng lên quả bóng trong tình huống trên và nêu tác dụng của mỗi lực đó.</p>
         </div>
+
+        <!-- SVG trực quan Bài 9d: Quỹ đạo quả bóng & 2 loại lực -->
+        <div class="rounded-xl bg-amber-50/70 dark:bg-slate-800/60 p-3 border border-amber-200 dark:border-slate-700 overflow-x-auto">
+          <svg id="ballForceSvg" viewBox="0 0 600 175" class="w-full min-w-[460px] h-auto" role="img" aria-label="Phân tích lực tiếp xúc và lực không tiếp xúc khi đá quả bóng">
+            <rect x="0" y="142" width="600" height="33" rx="6" fill="#bbf7d0"/>
+            <line x1="0" y1="142" x2="600" y2="142" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 88 128 Q 300 -10 512 128" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <!-- Vị trí 1: Chân đá bóng -->
+            <circle cx="88" cy="128" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="88" y="132" text-anchor="middle" font-size="13">⚽</text>
+            <line x1="35" y1="138" x2="72" y2="130" stroke="#e11d48" stroke-width="3.5"/>
+            <polygon points="75,129 66,125 68,135" fill="#e11d48"/>
+            <rect x="8" y="88" width="152" height="30" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="84" y="101" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="800">LỰC TIẾP XÚC (Chân đá)</text>
+            <text x="84" y="113" text-anchor="middle" fill="#be123c" font-size="8.5">Làm bóng bắt đầu bay lên</text>
+            <!-- Vị trí 2: Trên không (Trọng lực) -->
+            <circle cx="300" cy="58" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="300" y="62" text-anchor="middle" font-size="13">⚽</text>
+            <line x1="300" y1="73" x2="300" y2="112" stroke="#2563eb" stroke-width="3.5"/>
+            <polygon points="300,118 294,107 306,107" fill="#2563eb"/>
+            <rect x="195" y="12" width="210" height="30" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="300" y="25" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="800">LỰC KHÔNG TIẾP XÚC (Trọng lực)</text>
+            <text x="300" y="37" text-anchor="middle" fill="#1d4ed8" font-size="8.5">Kéo xuống → bay chậm, đổi hướng rơi xuống</text>
+            <!-- Vị trí 3: Rơi xuống đất -->
+            <circle cx="512" cy="128" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="512" y="132" text-anchor="middle" font-size="13">⚽</text>
+            <text x="512" y="160" text-anchor="middle" fill="#166534" font-size="10" font-weight="700">Rơi nhanh dần xuống sân</text>
+          </svg>
+        </div>
         <button type="button" onclick="toggleSol('sol-b9', this)" class="sol-toggle px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">👁️ Xem lời giải chuẩn Bài 9</button>
         <div id="sol-b9" class="sol-box hidden rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 text-xs space-y-2.5 leading-relaxed">
           <p><strong>a. Lực:</strong> Tác dụng <strong>đẩy</strong> hoặc <strong>kéo</strong> của vật này lên vật khác gọi là lực.</p>
@@ -776,7 +865,15 @@
           <h2 class="text-lg md:text-xl font-extrabold">🏆 Đề Thi Thử Kiểm Tra Học Kì I — KHTN 6</h2>
           <p class="text-xs md:text-sm text-indigo-100 mt-0.5">Phần I: 16 câu Trắc nghiệm (Nhiều lựa chọn · Đúng/Sai · Điền số) chấm điểm tự động · Phần II: 4 câu Tự luận kèm thang chấm ý.</p>
         </div>
-        <div id="examScoreBadge" class="hidden px-4 py-2 rounded-2xl bg-white text-indigo-700 font-extrabold text-sm shadow"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-950/30 text-xs font-extrabold">
+            <span>⏱️</span>
+            <span id="examTimerDisplay" class="font-mono text-sm">45:00</span>
+            <button type="button" id="timerToggleBtn" onclick="toggleExamTimer()" class="px-2.5 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 transition">Bắt đầu</button>
+            <button type="button" onclick="resetExamTimer()" class="px-2 py-1 rounded-lg bg-white/20 hover:bg-white/30 transition" title="Đặt lại 45 phút">↺</button>
+          </div>
+          <div id="examScoreBadge" class="hidden px-4 py-2 rounded-2xl bg-white text-indigo-700 font-extrabold text-sm shadow"></div>
+        </div>
       </div>
 
       <!-- PHẦN I: 16 CÂU TRẮC NGHIỆM -->
@@ -799,31 +896,75 @@
     </section>
 
     <!-- =====================================================================
-         TAB 4: CHECKLIST ÔN TẬP TRƯỚC GIỜ G (LƯU LOCALSTORAGE)
+         TAB 4: CHECKLIST & CHUẨN BỊ CHO KỲ THI NGÀY MAI (LƯU LOCALSTORAGE)
          ===================================================================== -->
     <section id="panel-checklist" class="hk-panel hidden space-y-5">
+      <!-- Lộ trình cấp tốc tối nay trước ngày thi -->
+      <div class="rounded-2xl p-5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase">🚀 Kế hoạch 60 phút tối nay — Sẵn sàng thi ngày mai!</span>
+            <h2 class="text-lg md:text-xl font-extrabold mt-1">Lộ Trình Chạy Nước Rút 4 Chặng Cho Khải</h2>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <button type="button" onclick="switchTab('kien-thuc')" class="text-left rounded-2xl bg-white/15 hover:bg-white/25 p-3 transition">
+            <div class="font-extrabold">⏱️ Chặng 1 (15 phút)</div>
+            <div class="text-emerald-50 mt-0.5">Nghe đọc tóm tắt 3 môn + Lật 12 Flashcard cho thuộc phản xạ.</div>
+          </button>
+          <button type="button" onclick="switchTab('de-cuong')" class="text-left rounded-2xl bg-white/15 hover:bg-white/25 p-3 transition">
+            <div class="font-extrabold">⏱️ Chặng 2 (20 phút)</div>
+            <div class="text-emerald-50 mt-0.5">Làm tương tác Bài 1, 3c, 6b, 7c, 8c &amp; xem kỹ Sơ đồ Khoá lưỡng phân.</div>
+          </button>
+          <button type="button" onclick="switchTab('thi-thu')" class="text-left rounded-2xl bg-white/15 hover:bg-white/25 p-3 transition">
+            <div class="font-extrabold">⏱️ Chặng 3 (20 phút)</div>
+            <div class="text-emerald-50 mt-0.5">Bấm đồng hồ làm Đề thi thử 16 câu TN + đọc dàn ý 4 câu Tự luận.</div>
+          </button>
+          <div class="rounded-2xl bg-slate-950/25 p-3">
+            <div class="font-extrabold">🌙 Chặng 4 (5 phút)</div>
+            <div class="text-emerald-50 mt-0.5">Soạn bút, thước, máy tính vào cặp &amp; ngủ sớm trước 22h cho tỉnh táo!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Bí kíp phòng thi tránh mất điểm oan -->
+      <div class="rounded-2xl p-5 bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 space-y-2.5">
+        <h3 class="font-extrabold text-sm text-amber-800 dark:text-amber-300">🛡️ 5 Bí Kíp Phòng Thi Ngày Mai (Đọc 1 lần trước khi ngủ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>1. Ghi đủ đơn vị:</strong> Tính gam ghi <code>g</code>, nhiệt độ ghi <code>°C</code>, thời gian ghi <code>giây (s)</code> hoặc <code>giờ/phút</code>.</div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>2. Soi kỹ bẫy đếm:</strong> 5 tiết học chỉ có <strong>4 lần nghỉ</strong>; 1 giờ = 60 phút → 3 lần phân đôi → 2³ = <strong>8 vi khuẩn</strong>.</div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>3. Không nhầm 4 kcal và 9 kcal:</strong> Protein &amp; Carbohydrate chia <strong>4</strong>; riêng Lipid (chất béo) chia <strong>9</strong>!</div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700"><strong>4. Tên khoa học:</strong> Viết 2 từ — từ 1 (Chi) viết hoa chữ đầu, từ 2 (Loài) viết thường (VD: <em>Panthera leo</em>).</div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2.5 border border-amber-200/70 dark:border-slate-700 md:col-span-2"><strong>5. Tự luận gạch đầu dòng rõ ý:</strong> Mỗi ý hỏi trong đề (ví dụ "chỉ ra lực" + "nêu tác dụng") viết thành từng gạch đầu dòng riêng để thầy cô chấm trọn điểm!</div>
+        </div>
+      </div>
+
       <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-extrabold">✅ Checklist Tự Đánh Giá Ôn Tập HK1</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tích vào từng mục khi Khải đã thuộc bài hoặc làm xong vào vở — trình duyệt sẽ tự lưu tiến độ!</p>
+            <h2 class="text-lg font-extrabold">✅ Checklist Tự Đánh Giá Ôn Tập &amp; Chuẩn Bị Ngày Thi</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tích vào từng mục khi Khải đã thuộc bài, làm xong vào vở hoặc soạn xong đồ dùng — trình duyệt sẽ tự lưu tiến độ!</p>
           </div>
           <div class="text-right">
-            <div id="progressText" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0 / 21 mục</div>
+            <div id="progressText" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0 / 26 mục</div>
             <div class="w-40 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-1">
               <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="space-y-2">
             <h3 class="font-extrabold text-sm text-sky-700 dark:text-sky-400">📚 12 Bài kiến thức trọng tâm</h3>
             <div id="checklistLessons" class="space-y-1.5"></div>
           </div>
           <div class="space-y-2">
-            <h3 class="font-extrabold text-sm text-rose-700 dark:text-rose-400">📝 9 Bài tập đề cương (làm vào vở)</h3>
+            <h3 class="font-extrabold text-sm text-rose-700 dark:text-rose-400">📝 9 Bài tập đề cương</h3>
             <div id="checklistExercises" class="space-y-1.5"></div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-sm text-emerald-700 dark:text-emerald-400">🎒 5 Việc chuẩn bị tối nay</h3>
+            <div id="checklistPrep" class="space-y-1.5"></div>
           </div>
         </div>
       </div>
@@ -1167,6 +1308,106 @@
       'Đề cương · Bài 9 (Lực đẩy/kéo, tiếp xúc/không tiếp xúc, đá bóng)'
     ];
 
+    var PREP_LIST = [
+      'Chuẩn bị sẵn 2 bút bi xanh, bút chì, tẩy & thước kẻ',
+      'Kiểm tra máy tính bỏ túi (tính Bài 3c 2110 kcal)',
+      'Đọc lại 1 lần Bảng 5 Giới & Sơ đồ Khoá lưỡng phân',
+      'Làm thử xong Đề thi thử 16 câu TN đạt >= 80%',
+      'Đi ngủ sớm trước 22h00, sáng mai ăn sáng đầy đủ!'
+    ];
+
+    /* TƯƠNG TÁC BÀI 3c (2110 kcal) */
+    function calcBai3c() {
+      var p = parseFloat(document.getElementById('b3-pro').value);
+      var l = parseFloat(document.getElementById('b3-lip').value);
+      var c = parseFloat(document.getElementById('b3-carb').value);
+      var res = document.getElementById('b3cResult');
+      if (isNaN(p) || isNaN(l) || isNaN(c)) {
+        res.className = 'font-extrabold text-rose-600 dark:text-rose-400';
+        res.textContent = '⚠️ Khải nhập đủ cả 3 ô trước khi kiểm tra nhé!';
+        return;
+      }
+      var okP = Math.abs(p - 100.225) <= 0.25;
+      var okL = Math.abs(l - 30.48) <= 0.25;
+      var okC = Math.abs(c - 358.7) <= 0.25;
+      var score = (okP ? 1 : 0) + (okL ? 1 : 0) + (okC ? 1 : 0);
+      if (score === 3) {
+        res.className = 'font-extrabold text-emerald-600 dark:text-emerald-400';
+        res.textContent = '🎉 Xuất sắc 3/3! Protein ≈ 100,23 g · Lipid ≈ 30,48 g · Carbohydrate = 358,7 g!';
+      } else {
+        res.className = 'font-extrabold text-amber-600 dark:text-amber-400';
+        res.textContent = '✨ Đúng ' + score + '/3 chất (' +
+          (okP ? 'Protein ✓' : 'Protein ✗') + ' · ' +
+          (okL ? 'Lipid ✓' : 'Lipid ✗') + ' · ' +
+          (okC ? 'Carb ✓' : 'Carb ✗') + ') — bấm "Xem lời giải chuẩn Bài 3" để soát phép tính!';
+      }
+    }
+
+    /* MÔ PHỎNG BÀI 6b (VI KHUẨN PHÂN ĐÔI) */
+    function stepViKhuan(step) {
+      var counts = [1, 2, 4, 8];
+      var mins = [0, 20, 40, 60];
+      var count = counts[step] || 1;
+      for (var i = 0; i < 4; i++) {
+        var b = document.getElementById('vk-btn-' + i);
+        if (!b) continue;
+        b.className = 'vk-btn px-2.5 py-1 rounded-lg font-bold ' + (i === step
+          ? 'bg-emerald-600 text-white'
+          : 'bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600');
+      }
+      var icons = '';
+      for (var k = 0; k < count; k++) {
+        icons += '<span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-100 dark:bg-emerald-900/50 border-2 border-emerald-500 text-base">🦠</span>';
+      }
+      var box = document.getElementById('vkVisual');
+      if (box) {
+        box.innerHTML = '<div class="flex flex-wrap justify-center gap-2 py-1">' + icons + '</div>' +
+          '<div class="mt-2 font-extrabold text-emerald-700 dark:text-emerald-300">Tại ' + mins[step] + ' phút (lần phân đôi thứ ' + step + '): 1 × 2<sup>' + step + '</sup> = <span class="text-base">' + count + ' vi khuẩn</span></div>';
+      }
+    }
+
+    /* ĐỒNG HỒ BẤM GIỜ THI THỬ 45 PHÚT */
+    var examSecondsLeft = 45 * 60;
+    var examTimerId = null;
+
+    function updateExamTimerUI() {
+      var el = document.getElementById('examTimerDisplay');
+      if (!el) return;
+      var m = Math.floor(examSecondsLeft / 60);
+      var s = examSecondsLeft % 60;
+      el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function toggleExamTimer() {
+      var btn = document.getElementById('timerToggleBtn');
+      if (examTimerId) {
+        clearInterval(examTimerId);
+        examTimerId = null;
+        if (btn) btn.textContent = 'Tiếp tục';
+        return;
+      }
+      if (btn) btn.textContent = 'Tạm dừng';
+      examTimerId = setInterval(function () {
+        if (examSecondsLeft > 0) {
+          examSecondsLeft--;
+          updateExamTimerUI();
+        } else {
+          clearInterval(examTimerId);
+          examTimerId = null;
+          if (btn) btn.textContent = 'Hết giờ!';
+          gradeExam();
+        }
+      }, 1000);
+    }
+
+    function resetExamTimer() {
+      if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+      examSecondsLeft = 45 * 60;
+      updateExamTimerUI();
+      var btn = document.getElementById('timerToggleBtn');
+      if (btn) btn.textContent = 'Bắt đầu';
+    }
+
     function loadChecklistState() {
       try { return JSON.parse(localStorage.getItem(CHECK_KEY) || '{}'); } catch (e) { return {}; }
     }
@@ -1186,6 +1427,7 @@
       }
       document.getElementById('checklistLessons').innerHTML = LESSONS_LIST.map(function (t, i) { return makeItem('l_' + i, t); }).join('');
       document.getElementById('checklistExercises').innerHTML = EXERCISES_LIST.map(function (t, i) { return makeItem('e_' + i, t); }).join('');
+      document.getElementById('checklistPrep').innerHTML = PREP_LIST.map(function (t, i) { return makeItem('p_' + i, t); }).join('');
       updateProgressUI(state);
     }
 
@@ -1197,7 +1439,7 @@
     }
 
     function updateProgressUI(state) {
-      var total = LESSONS_LIST.length + EXERCISES_LIST.length;
+      var total = LESSONS_LIST.length + EXERCISES_LIST.length + PREP_LIST.length;
       var done = Object.keys(state).filter(function (k) { return !!state[k]; }).length;
       document.getElementById('progressText').textContent = done + ' / ' + total + ' mục (' + Math.round((done / total) * 100) + '%)';
       document.getElementById('progressBar').style.width = ((done / total) * 100) + '%';
@@ -1210,6 +1452,8 @@
       filterSubject('all');
       renderFlashcards();
       initBai1Selects();
+      stepViKhuan(3);
+      updateExamTimerUI();
       renderExam();
       renderEssays();
       renderChecklist();

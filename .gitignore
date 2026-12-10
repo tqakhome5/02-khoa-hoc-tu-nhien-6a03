@@ -27,6 +27,7 @@ chuong-*/
 phu-luc/
 
 # 4. File rác hệ thống & tạm thời
+.agent-state/
 .DS_Store
 Thumbs.db
 desktop.ini
