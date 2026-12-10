@@ -27,7 +27,7 @@
 | 16 | **Vật lí** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Vật lí 6** | [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 3 Nguyên lý + 4 Mô phỏng SGK (Lò xo, Đèn LED 100J) + 6 Bẫy + 16 Flashcard + 10 Tự luận + Đề 25 câu |
 | 17 | **Thiên văn** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Thiên văn 6** | [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 3 Nguyên lý + 4 Mô phỏng SGK (Ngày đêm, 8 Pha Trăng, 8 Hành tinh, Ngân Hà) + 6 Bẫy + 12 Flashcard + 8 Tự luận + Đề 20 câu |
 | 18 | **Thiên văn** | **🪐 Chuyên đề 3D: Mặt Trời – Trái Đất – Mặt Trăng (1 Tuần Trăng)** | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | ✅ Sẵn sàng | Mô phỏng Three.js 3D xoay 360° + Tra cứu pha Trăng hôm nay/ngày bất kỳ + Hỏi–Đáp Nhật/Nguyệt thực thuộc pha nào + Quiz 5 sao |
-| 19 | **Tổng hợp HK1** | **🎯 Chuyên đề Ôn tập Học kì I (2026–2027)** | [on-tap-hk1.html](on-tap-hk1.html) | ✅ Sẵn sàng | 12 bài trọng tâm + 12 Flashcard + Luyện tương tác 9 bài đề cương (3c, 6b, 7c, 8c, 9d SVG) + Đề thi thử 45p + Lộ trình thi ngày mai |
+| 19 | **Tổng hợp HK1** | **🎯 Chuyên đề Ôn tập Học kì I (2026–2027)** | [on-tap-hk1.html](on-tap-hk1.html) | ✅ Sẵn sàng | Bộ 3 Mindmap SVG tương tác (Hoá·Sinh·Lí) + 12 bài & Flashcard + Luyện tương tác 9 bài đề cương + Đề thi thử 45p + Lộ trình thi ngày mai |
 | 20 | **Kho Đề cương** | **📂 Kho lưu trữ Đề cương ôn thi (Khải · 6A03)** | [de-cuong/README.md](de-cuong/README.md) | ✅ Sẵn sàng | Thư mục chuẩn `de-cuong/` lưu trữ nhiều đề cương `.md` + `de-cuong/pdf/` (cục bộ), đã lưu Đề cương HK1 2026–2027 |
 
 ### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
@@ -54,9 +54,9 @@
 | [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | Script: Tabs, Mô phỏng, Flashcard, Tự luận & Đề 20 câu | `410–730` | `updateSunSim()`, `selectMoonPhase()`, `selectPlanet()`, `EXAM_BANK` |
 | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | Giao diện 3D, Góc nhìn từ Trái Đất, 3 Thẻ giải đáp & Quiz 5 sao | `45–290` | 3 kịch bản (Thường · Nhật thực · Nguyệt thực), 4 góc camera, 8 nút pha |
 | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | Script Three.js 3D, Canvas 2D Pha Trăng, TTS & Quiz | `297–760` | `init3D()`, `updateSimulation()`, `updateEarthView2D()`, `setScenario()`, `QUIZ_DATA` |
-| [on-tap-hk1.html](on-tap-hk1.html) | Tab 1: Kiến thức 12 bài trọng tâm (Hoá–Sinh–Lí) & SVG vi khuẩn | `105–360` | Bộ lọc 3 môn, TTS từng môn/cả 3 môn, lưới 12 Flashcard |
-| [on-tap-hk1.html](on-tap-hk1.html) | Tab 2: Luyện & Giải trọn bộ 9 bài đề cương HK1 | `362–875` | Bài 1 điền khuyết, Bài 3c tính kcal, Bài 5 bảng 5 giới + SVG khoá lưỡng phân, Bài 6b vi khuẩn phân đôi, Bài 7c timeline, Bài 8c ghép nhiệt kế, Bài 9d SVG lực |
-| [on-tap-hk1.html](on-tap-hk1.html) | Tab 3–4 & Script: Đề thi thử 45p, Lộ trình thi ngày mai & Checklist | `876–1465` | `examTimerDisplay`, `calcBai3c()`, `stepViKhuan()`, `EXAM_BANK`, `CHECK_KEY` |
+| [on-tap-hk1.html](on-tap-hk1.html) | Tab 1: Bộ 3 Mindmap SVG tương tác + Kiến thức 12 bài trọng tâm | `105–495` | 3 Mindmap SVG (`#mm-hoa`, `#mm-sinh`, `#mm-ly`) bấm xem chốt ý, TTS, 12 Flashcard |
+| [on-tap-hk1.html](on-tap-hk1.html) | Tab 2: Luyện & Giải trọn bộ 9 bài đề cương HK1 | `496–1010` | Neo `dc-b1`..`dc-b9`, Bài 1, 3c, 5 (5 giới + khoá lưỡng phân), 6b, 7c, 8c, 9d SVG |
+| [on-tap-hk1.html](on-tap-hk1.html) | Tab 3–4 & Script: Đề thi thử 45p, Mindmap JS & Checklist | `1011–1645` | `HK_MAP_DATA`, `switchHkMindmap()`, `selectHkMapNode()`, `examTimerDisplay`, `CHECK_KEY` |
 
 ---
 

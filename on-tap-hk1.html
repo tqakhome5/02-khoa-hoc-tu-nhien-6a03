@@ -116,6 +116,129 @@
         <button type="button" onclick="speakAllSummary()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">🔊 Nghe tóm tắt cả 3 môn</button>
       </div>
 
+      <!-- BỘ 3 MINDMAP KIẾN THỨC TỪNG MÔN (SVG TƯƠNG TÁC) -->
+      <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white">🗺️ Mindmap Kiến Thức Từng Môn (Bấm vào từng ô để xem chốt ý!)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Nhìn 1 phát thấy trọn nhánh kiến thức từng môn trong Đề cương HK1, bấm từng bài để hiện bẫy thi &amp; nhảy thẳng sang bài tập đề cương.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="switchHkMindmap('hoa')" id="mm-tab-hoa" class="mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition">🧪 Mindmap Hoá</button>
+            <button type="button" onclick="switchHkMindmap('sinh')" id="mm-tab-sinh" class="mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition">🌿 Mindmap Sinh</button>
+            <button type="button" onclick="switchHkMindmap('ly')" id="mm-tab-ly" class="mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition">⚡ Mindmap Vật lí</button>
+          </div>
+        </div>
+
+        <!-- SVG 1: MINDMAP HOÁ HỌC (4 BÀI) -->
+        <div id="mm-hoa" class="mm-panel rounded-2xl bg-slate-50 dark:bg-slate-950 p-2.5 overflow-x-auto">
+          <svg viewBox="0 0 820 270" class="w-full min-w-[640px] h-auto" role="img" aria-label="Mindmap Hoá học HK1 gồm 4 bài 12, 13, 14, 15">
+            <path d="M168 135 C220 135, 220 38, 275 38" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+            <path d="M168 135 C220 135, 220 102, 275 102" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+            <path d="M168 135 C220 135, 220 168, 275 168" fill="none" stroke="#ea580c" stroke-width="3.5"/>
+            <path d="M168 135 C220 135, 220 232, 275 232" fill="none" stroke="#059669" stroke-width="3.5"/>
+            <rect x="14" y="92" width="154" height="86" rx="20" fill="#0284c7"/>
+            <text x="91" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🧪 HOÁ HỌC HK1</text>
+            <text x="91" y="148" text-anchor="middle" font-size="11" fill="#e0f2fe">Chương III · 4 bài</text>
+            <text x="91" y="164" text-anchor="middle" font-size="10" fill="#bae6fd">ĐC: Bài 1, 2, 3</text>
+
+            <g onclick="selectHkMapNode('hoa-12')" class="cursor-pointer">
+              <rect x="275" y="12" width="530" height="50" rx="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="292" y="33" font-size="12.5" font-weight="800" fill="#0c4a6e">Bài 12: Vật liệu (ĐC: Bài 1a, 1c)</text>
+              <text x="292" y="51" font-size="11" fill="#0369a1">Làm đồ vật, công trình — Gỗ làm nhà · Xi măng làm bê tông</text>
+            </g>
+            <g onclick="selectHkMapNode('hoa-13')" class="cursor-pointer">
+              <rect x="275" y="76" width="530" height="50" rx="13" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="292" y="97" font-size="12.5" font-weight="800" fill="#312e81">Bài 13: Nguyên liệu (ĐC: Bài 1a, 1b, 1c)</text>
+              <text x="292" y="115" font-size="11" fill="#4338ca">Chế biến ra chất mới — Đá vôi → xi măng · Gỗ → giấy · Nước biển → muối</text>
+            </g>
+            <g onclick="selectHkMapNode('hoa-14')" class="cursor-pointer">
+              <rect x="275" y="142" width="530" height="50" rx="13" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+              <text x="292" y="163" font-size="12.5" font-weight="800" fill="#7c2d12">Bài 14: Nhiên liệu hoá thạch &amp; An toàn (ĐC: Bài 1a, Bài 2)</text>
+              <text x="292" y="181" font-size="11" fill="#c2410c">Than (rắn) · Dầu mỏ (lỏng) · Gas (khí) · Pha mùi CH₃SH để phát hiện rò rỉ</text>
+            </g>
+            <g onclick="selectHkMapNode('hoa-15')" class="cursor-pointer">
+              <rect x="275" y="206" width="530" height="50" rx="13" fill="#dcfce7" stroke="#059669" stroke-width="2"/>
+              <text x="292" y="227" font-size="12.5" font-weight="800" fill="#064e3b">Bài 15: 4 Nhóm dinh dưỡng &amp; Bài toán 2110 kcal (ĐC: Bài 1d, Bài 3)</text>
+              <text x="292" y="245" font-size="11" fill="#047857">Đạm/Bột đường ÷ 4 · Chất béo ÷ 9 · Bảo quản thực phẩm &amp; tránh đồ quá hạn</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SVG 2: MINDMAP SINH HỌC (5 BÀI) -->
+        <div id="mm-sinh" class="mm-panel hidden rounded-2xl bg-slate-50 dark:bg-slate-950 p-2.5 overflow-x-auto">
+          <svg viewBox="0 0 820 315" class="w-full min-w-[640px] h-auto" role="img" aria-label="Mindmap Sinh học HK1 gồm 5 bài 22, 23, 25, 26, 27">
+            <path d="M168 158 C220 158, 220 34, 275 34" fill="none" stroke="#059669" stroke-width="3"/>
+            <path d="M168 158 C220 158, 220 96, 275 96" fill="none" stroke="#16a34a" stroke-width="3"/>
+            <path d="M168 158 L275 158" fill="none" stroke="#0d9488" stroke-width="3"/>
+            <path d="M168 158 C220 158, 220 220, 275 220" fill="none" stroke="#0284c7" stroke-width="3"/>
+            <path d="M168 158 C220 158, 220 282, 275 282" fill="none" stroke="#7c3aed" stroke-width="3"/>
+            <rect x="14" y="114" width="154" height="88" rx="20" fill="#059669"/>
+            <text x="91" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🌿 SINH HỌC HK1</text>
+            <text x="91" y="170" text-anchor="middle" font-size="11" fill="#d1fae5">Chương VI–VII · 5 bài</text>
+            <text x="91" y="186" text-anchor="middle" font-size="10" fill="#a7f3d0">ĐC: Bài 4, 5, 6</text>
+
+            <g onclick="selectHkMapNode('sinh-22')" class="cursor-pointer">
+              <rect x="275" y="10" width="530" height="48" rx="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/>
+              <text x="292" y="30" font-size="12.5" font-weight="800" fill="#064e3b">Bài 22: Vật sống · Đơn bào &amp; Đa bào (ĐC: Bài 4a, 4b)</text>
+              <text x="292" y="47" font-size="11" fill="#047857">Đơn bào (E. coli, nấm men, trùng giày) vs Đa bào (mèo, phượng, ếch)</text>
+            </g>
+            <g onclick="selectHkMapNode('sinh-23')" class="cursor-pointer">
+              <rect x="275" y="72" width="530" height="48" rx="12" fill="#d1fae5" stroke="#16a34a" stroke-width="2"/>
+              <text x="292" y="92" font-size="12.5" font-weight="800" fill="#14532d">Bài 23: 5 Cấp độ tổ chức &amp; Phối hợp 3 hệ khi chạy bộ (ĐC: Bài 4c, 4d)</text>
+              <text x="292" y="109" font-size="11" fill="#15803d">Tế bào → Mô → Cơ quan → Hệ CQ → Cơ thể · Hô hấp + Tuần hoàn + Bài tiết</text>
+            </g>
+            <g onclick="selectHkMapNode('sinh-25')" class="cursor-pointer">
+              <rect x="275" y="134" width="530" height="48" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+              <text x="292" y="154" font-size="12.5" font-weight="800" fill="#134e4a">Bài 25: 7 Bậc phân loại · Tên khoa học · Bảng 5 Giới (ĐC: Bài 5a–c)</text>
+              <text x="292" y="171" font-size="11" fill="#0f766e">Loài→Chi→Họ→Bộ→Lớp→Ngành→Giới · Khởi sinh là giới DUY NHẤT nhân sơ</text>
+            </g>
+            <g onclick="selectHkMapNode('sinh-26')" class="cursor-pointer">
+              <rect x="275" y="196" width="530" height="48" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="292" y="216" font-size="12.5" font-weight="800" fill="#0c4a6e">Bài 26: Khoá lưỡng phân 6 sinh vật (ĐC: Bài 5d)</text>
+              <text x="292" y="233" font-size="11" fill="#0369a1">Chia đôi theo 1 cặp đặc điểm đối lập: VK lactic, cua, mèo, bàng, nấm hương, rêu</text>
+            </g>
+            <g onclick="selectHkMapNode('sinh-27')" class="cursor-pointer">
+              <rect x="275" y="258" width="530" height="48" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+              <text x="292" y="278" font-size="12.5" font-weight="800" fill="#4c1d95">Bài 27: Vi khuẩn &amp; Bài toán phân đôi 20 phút/lần (ĐC: Bài 6)</text>
+              <text x="292" y="295" font-size="11" fill="#6d28d9">Que/Cầu/Xoắn/Phẩy · Cấu tạo 6 phần · Sau 1 giờ (60p) = 3 lần → 2³ = 8 VK</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SVG 3: MINDMAP VẬT LÍ (3 BÀI) -->
+        <div id="mm-ly" class="mm-panel hidden rounded-2xl bg-slate-50 dark:bg-slate-950 p-2.5 overflow-x-auto">
+          <svg viewBox="0 0 820 225" class="w-full min-w-[640px] h-auto" role="img" aria-label="Mindmap Vật lí HK1 gồm 3 bài 7, 8, 40">
+            <path d="M168 112 C220 112, 220 42, 275 42" fill="none" stroke="#d97706" stroke-width="3.5"/>
+            <path d="M168 112 L275 112" fill="none" stroke="#e11d48" stroke-width="3.5"/>
+            <path d="M168 112 C220 112, 220 182, 275 182" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+            <rect x="14" y="68" width="154" height="88" rx="20" fill="#d97706"/>
+            <text x="91" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">⚡ VẬT LÍ HK1</text>
+            <text x="91" y="124" text-anchor="middle" font-size="11" fill="#fef3c7">Chương I &amp; VIII · 3 bài</text>
+            <text x="91" y="140" text-anchor="middle" font-size="10" fill="#fde68a">ĐC: Bài 7, 8, 9</text>
+
+            <g onclick="selectHkMapNode('ly-7')" class="cursor-pointer">
+              <rect x="275" y="14" width="530" height="54" rx="13" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="292" y="36" font-size="12.5" font-weight="800" fill="#78350f">Bài 7: Đo thời gian &amp; Bài toán buổi học 7h15 → 11h35 (ĐC: Bài 7)</text>
+              <text x="292" y="55" font-size="11" fill="#92400e">Đơn vị giây (s) · 5 bước đo · Bẫy: 5 tiết chỉ có 4 lần nghỉ (5+20+5+5 = 35p)</text>
+            </g>
+            <g onclick="selectHkMapNode('ly-8')" class="cursor-pointer">
+              <rect x="275" y="85" width="530" height="54" rx="13" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+              <text x="292" y="107" font-size="12.5" font-weight="800" fill="#881337">Bài 8: Đo nhiệt độ · Ghép 3 nhiệt kế · Nhiệt kế y tế (ĐC: Bài 8)</text>
+              <text x="292" y="126" font-size="11" fill="#9f1239">0 °C (đá tan) · 100 °C (sôi) · Giãn nở chất lỏng · Y tế GHĐ 42 °C không đo nước sôi</text>
+            </g>
+            <g onclick="selectHkMapNode('ly-40')" class="cursor-pointer">
+              <rect x="275" y="156" width="530" height="54" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="292" y="178" font-size="12.5" font-weight="800" fill="#1e3a8a">Bài 40: Lực đẩy/kéo · Tiếp xúc vs Không tiếp xúc · Đá bóng (ĐC: Bài 9)</text>
+              <text x="292" y="197" font-size="11" fill="#1d4ed8">3 tác dụng: đổi tốc độ, đổi hướng, biến dạng · Chân đá (tiếp xúc) + Trọng lực (không TX)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Hộp chốt ý chi tiết khi bấm vào 1 nhánh Mindmap -->
+        <div id="hkMapDetail" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-2"></div>
+      </div>
+
       <!-- PHẦN A: HOÁ HỌC (CHƯƠNG III: BÀI 12, 13, 14, 15) -->
       <div class="subject-block space-y-4" data-subject="hoa">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -371,7 +494,7 @@
       </div>
 
       <!-- BÀI 1: TƯƠNG TÁC ĐIỀN TỪ -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 space-y-4">
+      <article id="dc-b1" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-sky-700 dark:text-sky-300">Bài 1 (Tương tác). Chọn từ thích hợp điền vào chỗ trống</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">Hoá · Bài 12–15</span>
@@ -401,7 +524,7 @@
       </article>
 
       <!-- BÀI 2 -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <article id="dc-b2" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Bài 2. Nhiên liệu hoá thạch &amp; An toàn sử dụng gas</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">Hoá · Bài 14</span>
@@ -430,7 +553,7 @@
       </article>
 
       <!-- BÀI 3 -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <article id="dc-b3" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Bài 3. Các nhóm chất dinh dưỡng, bảo quản thực phẩm &amp; Tính kcal</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Hoá · Bài 15</span>
@@ -492,7 +615,7 @@
       </article>
 
       <!-- BÀI 4 -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <article id="dc-b4" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Bài 4. Vật sống, Đơn bào – Đa bào &amp; Phối hợp các hệ cơ quan</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Sinh · Bài 22–23</span>
@@ -523,7 +646,7 @@
       </article>
 
       <!-- BÀI 5: CÓ BẢNG 5 GIỚI + SVG KHOÁ LƯỠNG PHÂN -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border-2 border-emerald-200 dark:border-emerald-800 space-y-4">
+      <article id="dc-b5" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border-2 border-emerald-200 dark:border-emerald-800 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-emerald-700 dark:text-emerald-300">Bài 5. Hệ thống phân loại, Bảng 5 Giới &amp; Khoá lưỡng phân</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Sinh · Bài 25–26</span>
@@ -630,7 +753,7 @@
       </article>
 
       <!-- BÀI 6 -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <article id="dc-b6" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Bài 6. Hình dạng, cấu tạo &amp; Bài toán phân đôi vi khuẩn</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Sinh · Bài 27</span>
@@ -670,7 +793,7 @@
       </article>
 
       <!-- BÀI 7 -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <article id="dc-b7" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Bài 7. Đo thời gian &amp; Bài toán tính giờ kết thúc buổi học</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Vật lí · Bài 7</span>
@@ -723,7 +846,7 @@
       </article>
 
       <!-- BÀI 8: CÓ GHÉP ĐÔI TƯƠNG TÁC -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-amber-800 space-y-3">
+      <article id="dc-b8" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-amber-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-amber-700 dark:text-amber-300">Bài 8 (Tương tác). Đo nhiệt độ, Ghép nhiệt kế &amp; Nhiệt kế y tế</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Vật lí · Bài 8</span>
@@ -789,7 +912,7 @@
       </article>
 
       <!-- BÀI 9 -->
-      <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <article id="dc-b9" class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Bài 9. Lực, Tác dụng của lực &amp; Lực tiếp xúc – Không tiếp xúc</h3>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Vật lí · Bài 40</span>
@@ -1011,6 +1134,62 @@
         var show = (sub === 'all' || blk.getAttribute('data-subject') === sub);
         blk.classList.toggle('hidden', !show);
       });
+      if (sub === 'hoa' || sub === 'sinh' || sub === 'ly') {
+        switchHkMindmap(sub);
+      }
+    }
+
+    /* MINDMAP 3 MÔN TƯƠNG TÁC */
+    var HK_MAP_DATA = {
+      'hoa-12': { title: '🧪 Bài 12: Một số vật liệu', dc: 'dc-b1', dcLabel: 'Làm Bài 1 đề cương', points: ['Dùng để chế tạo đồ vật, xây dựng công trình (giữ nguyên chất đó thành hình dáng mới).', 'Ví dụ chuẩn đề cương: gỗ làm nhà, xi măng làm bê tông.', '⚠️ Bẫy: Đừng nhầm gỗ làm nhà (Vật liệu) với gỗ sản xuất giấy (Nguyên liệu)!'] },
+      'hoa-13': { title: '🪨 Bài 13: Một số nguyên liệu', dc: 'dc-b1', dcLabel: 'Làm Bài 1 đề cương', points: ['Vật liệu ban đầu dùng để chế biến, sản xuất ra chất/sản phẩm khác.', 'Ví dụ chuẩn đề cương: đá vôi → xi măng; nước biển → muối ăn → nước muối sinh lí.', '⚠️ Bẫy: Thấy cụm từ "dùng để sản xuất ra..." → chọn ngay NGUYÊN LIỆU!'] },
+      'hoa-14': { title: '🔥 Bài 14: Nhiên liệu hoá thạch & An toàn', dc: 'dc-b2', dcLabel: 'Làm Bài 2 đề cương', points: ['Than đá (rắn), dầu mỏ (lỏng), khí thiên nhiên/gas (khí) — hình thành từ xác sinh vật qua hàng trăm triệu năm (không tái tạo).', 'Pha mùi tỏi/hành tây (CH₃SH) vào bình gas vì gas tự nhiên không mùi → giúp phát hiện rò rỉ ngay để tránh cháy nổ.', '⚠️ Bẫy: Khi ngửi thấy mùi gas tuyệt đối KHÔNG bật công tắc điện hay quẹt lửa!'] },
+      'hoa-15': { title: '🍱 Bài 15: 4 Nhóm dinh dưỡng & Bài toán 2110 kcal', dc: 'dc-b3', dcLabel: 'Làm Bài 3 đề cương', points: ['4 nhóm: Carbohydrate (bột đường), Protein (đạm), Lipid (béo), Vitamin & chất khoáng — nhớ sẵn 5 ví dụ/nhóm.', 'Công thức vàng Bài 3c: 1 g Đạm = 4 kcal · 1 g Bột đường = 4 kcal · riêng 1 g Chất béo = 9 kcal!', '⚠️ Kết quả chuẩn 2110 kcal: Protein ≈ 100,23 g · Lipid ≈ 30,48 g · Carbohydrate = 358,7 g.'] },
+      'sinh-22': { title: '🧬 Bài 22: Vật sống, Đơn bào & Đa bào', dc: 'dc-b4', dcLabel: 'Làm Bài 4 đề cương', points: ['Vật sống có trao đổi chất, lớn lên, sinh sản, cảm ứng (con gà, cây bàng, trùng roi). Rô-bốt là vật không sống!', 'Đơn bào (1 tế bào): vi khuẩn E. coli, nấm men, trùng giày. Đa bào (nhiều tế bào): con mèo, cây phượng, con ếch.', '⚠️ Bẫy: Nấm men là đơn bào, còn nấm hương là đa bào!'] },
+      'sinh-23': { title: '🏃 Bài 23: 5 Cấp độ tổ chức & Chạy bộ', dc: 'dc-b4', dcLabel: 'Làm Bài 4 đề cương', points: ['5 cấp độ từ thấp đến cao: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể.', 'Khi chạy bộ: Hệ hô hấp (thở nhanh lấy O₂) + Hệ tuần hoàn (tim đập mạnh bơm máu) + Hệ bài tiết (toát mồ hôi làm mát cơ thể).', '⚠️ Mẹo ăn trọn điểm tự luận: viết rõ vai trò của từng hệ trong 3 gạch đầu dòng riêng!'] },
+      'sinh-25': { title: '🗂️ Bài 25: 7 Bậc phân loại, Tên KH & 5 Giới', dc: 'dc-b5', dcLabel: 'Làm Bài 5 đề cương', points: ['7 bậc từ NHỎ → LỚN: Loài → Chi (Giống) → Họ → Bộ → Lớp → Ngành → Giới.', 'Tên khoa học in nghiêng gồm 2 phần: Tên Chi (viết hoa) + tên loài (viết thường), VD: Panthera leo.', '⚠️ Bẫy kinh điển: Giới Khởi sinh là giới DUY NHẤT có tế bào NHÂN SƠ!'] },
+      'sinh-26': { title: '🌿 Bài 26: Khoá lưỡng phân (6 sinh vật)', dc: 'dc-b5', dcLabel: 'Xem Sơ đồ Khoá lưỡng phân', points: ['Mỗi bước chia đôi nhóm sinh vật dựa trên 1 cặp đặc điểm đối lập (Có / Không).', 'Lộ trình dễ nhớ cho 6 sinh vật đề cương: Đơn bào (VK lactic) → Quang hợp (Cây bàng có hoa / Cây rêu không hoa) → Di chuyển (Nấm hương không / Mèo có xương sống / Cua không xương sống).', '⚠️ Mẹo: Vẽ dạng sơ đồ cây phân nhánh thật thoáng để thầy cô dễ chấm!'] },
+      'sinh-27': { title: '🦠 Bài 27: Vi khuẩn & Bài toán phân đôi', dc: 'dc-b6', dcLabel: 'Làm Bài 6 đề cương', points: ['Hình dạng: hình que, hình cầu, hình xoắn, dấu phẩy. Cấu tạo: thành TB, màng TB, TB chất, vùng nhân (chưa có màng nhân), roi, lông.', 'Bài toán 6b: 1 giờ = 60 phút → 60 ÷ 20 = 3 lần phân đôi → 1 × 2³ = 8 vi khuẩn.', '⚠️ Bẫy: Không lấy 1 × 3 = 3! Phải tính luỹ thừa 2³ = 8!'] },
+      'ly-7': { title: '⏱️ Bài 7: Đo thời gian & Bài toán 7h15 → 11h35', dc: 'dc-b7', dcLabel: 'Làm Bài 7 đề cương', points: ['Đơn vị cơ bản: giây (s). Chạy 100 m dùng đồng hồ bấm giây; 1 tiết học dùng đồng hồ treo tường/đeo tay.', '5 bước đo: Ước lượng → Chọn đồng hồ → Hiệu chỉnh vạch 0 → Đo → Đọc & ghi kết quả.', '⚠️ Bẫy Bài 7c: 5 tiết học chỉ có 4 lần nghỉ (5 + 20 + 5 + 5 = 35 phút) → 225 + 35 = 260p = 4h20 → kết thúc 11h35!'] },
+      'ly-8': { title: '🌡️ Bài 8: Đo nhiệt độ & Nhiệt kế y tế', dc: 'dc-b8', dcLabel: 'Làm Bài 8 đề cương', points: ['Đơn vị °C; hoạt động dựa trên sự giãn nở vì nhiệt của chất lỏng. Đá tan = 0 °C, nước sôi = 100 °C.', 'Ghép đúng 8c: Cơ thể (A: 35–42 °C) · Phòng học (B: -20–50 °C) · Nước sôi (C: -10–110 °C).', '⚠️ Bẫy: Không dùng nhiệt kế y tế đo nước sôi vì GHĐ chỉ 42 °C < 100 °C → vỡ nhiệt kế!'] },
+      'ly-40': { title: '⚽ Bài 40: Lực, Tiếp xúc & Không tiếp xúc', dc: 'dc-b9', dcLabel: 'Làm Bài 9 đề cương', points: ['Lực là tác dụng đẩy hoặc kéo; có 3 tác dụng: đổi tốc độ, đổi hướng chuyển động, làm biến dạng.', 'Đá quả bóng (Bài 9d): Lực tiếp xúc là chân đá làm bóng bay lên; Lực không tiếp xúc là trọng lực (Trái Đất hút) làm bóng chậm dần, đổi hướng rơi xuống.', '⚠️ Nhớ viết đủ cả 2 ý: TÊN LỰC + TÁC DỤNG CỦA LỰC!'] }
+    };
+
+    function switchHkMindmap(sub) {
+      ['hoa', 'sinh', 'ly'].forEach(function (k) {
+        var panel = document.getElementById('mm-' + k);
+        var btn = document.getElementById('mm-tab-' + k);
+        var active = (k === sub);
+        if (panel) panel.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.className = 'mm-tab px-3 py-1.5 rounded-xl text-xs font-extrabold transition ' + (active
+            ? 'bg-rose-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+        }
+      });
+      var firstKey = sub === 'hoa' ? 'hoa-15' : (sub === 'sinh' ? 'sinh-25' : 'ly-7');
+      selectHkMapNode(firstKey);
+    }
+
+    function selectHkMapNode(key) {
+      var d = HK_MAP_DATA[key];
+      var box = document.getElementById('hkMapDetail');
+      if (!d || !box) return;
+      box.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<div class="font-extrabold text-sm text-slate-900 dark:text-white">' + d.title + '</div>' +
+        '<button type="button" onclick="jumpToDeCuong(\'' + d.dc + '\')" class="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition">→ ' + d.dcLabel + '</button>' +
+      '</div>' +
+      '<ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">' +
+        d.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
+      '</ul>';
+    }
+
+    function jumpToDeCuong(articleId) {
+      switchTab('de-cuong');
+      setTimeout(function () {
+        var el = document.getElementById(articleId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
     }
 
     function speakAllSummary() {
@@ -1450,6 +1629,7 @@
       var hash = (window.location.hash || '').replace('#', '');
       switchTab(TAB_KEYS.indexOf(hash) !== -1 ? hash : 'kien-thuc');
       filterSubject('all');
+      switchHkMindmap('hoa');
       renderFlashcards();
       initBai1Selects();
       stepViKhuan(3);
