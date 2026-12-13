@@ -61,6 +61,7 @@
       accent: 'var(--sub-sinh)',
       items: [
         { title: 'Tổng quan & 4 Nguyên lý Sinh', href: 'sinh-tong-quan-on-thi.html#ban-do', keywords: 'tong quan sinh hoc 6 te bao co the 5 gioi', progType: 'exam-sinh' },
+        { title: '🔬 Khởi sinh vs Nguyên sinh (X-Ray)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html', keywords: 'khoi sinh nguyen sinh nhan so nhan thuc vi khuan trung roi trung giay trung bien hinh rong bien khang sinh x-ray', lessonId: 'sinh-khoi-sinh-nguyen-sinh' },
         { title: 'Sơ đồ Tế bào, Vi khuẩn & 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', keywords: 'te bao dong vat thuc vat vi khuan virus 5 gioi thuc vat dong vat' },
         { title: '6 Bẫy thi & 16 Flashcard Sinh', href: 'sinh-tong-quan-on-thi.html#on-nhanh', keywords: 'bay thi flashcard sinh hoc 6' },
         { title: 'Đề thi thử 25 câu Sinh học', href: 'sinh-tong-quan-on-thi.html#thi-thu', keywords: 'de thi thu 25 cau sinh hoc 6' }
@@ -88,7 +89,8 @@
     'on-tap-hk1.html': { label: '🗺️ Xem Bản đồ tổng 4 phân môn', href: 'index.html#ban-do-tong' },
     'thien-van-chuyen-de-mat-trang-3d.html': { label: '🔗 Tổng quan Chương X & Đề 20 câu', href: 'thien-van-tong-quan-on-thi.html' },
     'ly-tong-quan-on-thi.html': { label: '🔗 Liên kết HK1: Nhiệt kế & Lực đá bóng', href: 'on-tap-hk1.html#nguyen-ly' },
-    'sinh-tong-quan-on-thi.html': { label: '🔗 Liên kết HK1: 5 Giới & Vi khuẩn 2ⁿ', href: 'on-tap-hk1.html#nguyen-ly' }
+    'sinh-tong-quan-on-thi.html': { label: '🔬 Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html' },
+    'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html': { label: '🔗 Tổng quan Sinh 6 & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk' }
   };
 
   function normalizeVi(str) {

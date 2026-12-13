@@ -515,7 +515,7 @@
       var hk1Tasks = Object.keys(data.tasks.hk1 || {}).length;
       return {
         totalStars: totalStars,
-        maxStars: 50,
+        maxStars: 55,
         lessonsCompleted: lessonsCompleted,
         hk1Principles: hk1Principles,
         hk1Tasks: hk1Tasks,
