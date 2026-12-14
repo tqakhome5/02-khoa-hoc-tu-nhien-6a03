@@ -792,26 +792,30 @@ html.dark .khtn-star-pill {
 }
 
 /* ==========================================================================
- * 8. Hệ thống Atlas Cây Tri Thức v2.1 (Quiet Chrome kiểu Antigravity + 5 Môn 6A03)
+ * 8. Hệ thống Atlas v2.2 — Full-Height Split-View App Shell (100vh · Quiet Chrome)
+ *    Chuẩn Apple HIG / Linear / Antigravity:
+ *    - Sidebar chạy trọn 100vh (0 khoảng trống chết góc trên-trái)
+ *    - Đồng trục 52px giữa Đỉnh Sidebar (trái) và Top Bar Breadcrumb (phải)
+ *    - Single Control Affordance: luôn đúng 1 nút đóng/mở Sidebar & 1 ô Tìm kiếm
  * ========================================================================== */
 .khtn-atlas-shell {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   width: 100%;
-  min-height: calc(100vh - 57px);
+  min-height: 100vh;
 }
 
 .khtn-sidebar {
-  width: 272px;
+  width: 264px;
   flex-shrink: 0;
   position: sticky;
-  top: 57px;
-  height: calc(100vh - 57px);
+  top: 0;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: var(--sidebar-bg);
   border-right: 1px solid var(--border);
-  z-index: 30;
+  z-index: 45;
   transition: width 200ms var(--ease-out), transform 200ms var(--ease-out);
 }
 
@@ -821,53 +825,161 @@ html.dark .khtn-star-pill {
   border-right-width: 0;
 }
 
-/* Trên Desktop khi Sidebar đang mở, ẩn nút Tìm bài trên Header để tránh trùng lặp */
+/* Top Bar trong cột phải (Full-Height Shell): đồng trục đúng 52px, trải rộng tự nhiên */
+.khtn-atlas-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.khtn-atlas-content > .khtn-header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  height: 52px;
+  background-color: rgba(246, 248, 249, 0.90);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.dark .khtn-atlas-content > .khtn-header {
+  background-color: rgba(14, 19, 24, 0.90);
+}
+
+.khtn-atlas-content > .khtn-header .khtn-header-inner {
+  max-width: none !important;
+  width: 100%;
+  min-height: 51px;
+  height: 51px;
+  padding: 0 1.25rem;
+  gap: 0.75rem;
+}
+
+/* Ẩn nút quay lui / brand cũ thừa trong Header khi Atlas v2.2 đã tiếp quản Top Bar */
+.khtn-legacy-header-left {
+  display: none !important;
+}
+
+/* Single Control Affordance: trên Desktop khi Sidebar ĐANG MỞ, ẩn nút toggle & tìm kiếm trùng lặp ở Top Bar phải */
 @media (min-width: 1024px) {
+  body:not(.atlas-is-collapsed) #atlasMenuBtn,
   body:not(.atlas-is-collapsed) #atlasSearchBtn {
     display: none;
   }
 }
 
-/* Vùng 1: Đỉnh cột cố định + Ô tìm nhanh tích hợp */
-.khtn-sidebar-top {
-  padding: 0.75rem 0.75rem 0.625rem;
+.khtn-topbar-left {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.khtn-top-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+.khtn-bc-link {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color 140ms var(--ease-out);
+}
+
+.khtn-bc-link:hover {
+  color: var(--ink);
+}
+
+.khtn-bc-sep {
+  color: var(--muted);
+  opacity: 0.45;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.khtn-bc-branch {
+  color: var(--muted);
+  font-weight: 600;
   flex-shrink: 0;
 }
 
+.khtn-bc-current {
+  color: var(--ink);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cầu nối liên môn gọn nhẹ đầu <main> (chỉ hiện ở trang có liên kết chéo) */
+.khtn-cross-strip {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -0.35rem;
+}
+
+.khtn-bc-cross {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: 7px;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.khtn-bc-cross:hover {
+  background-color: var(--accent-soft);
+}
+
+/* Vùng 1: Đỉnh cột Sidebar đồng trục đúng 52px với Top Bar phải */
 .khtn-sidebar-head {
+  height: 52px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0 0.25rem;
+  padding: 0 0.625rem 0 0.875rem;
+  border-bottom: 1px solid var(--border);
   color: var(--ink);
 }
 
 .khtn-sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .khtn-sidebar-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
@@ -882,19 +994,24 @@ html.dark .khtn-star-pill {
   display: none;
 }
 
+.khtn-sidebar-search-wrap {
+  padding: 0.625rem 0.625rem 0.25rem;
+  flex-shrink: 0;
+}
+
 .khtn-sidebar-search {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
-  height: 36px;
+  height: 34px;
   padding: 0 0.625rem;
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background-color: var(--surface);
   color: var(--muted);
-  font-size: 0.84375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
   transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out);
@@ -906,9 +1023,9 @@ html.dark .khtn-star-pill {
 }
 
 .khtn-sidebar-kbd {
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  padding: 0.1rem 0.35rem;
+  padding: 0.08rem 0.32rem;
   border-radius: 5px;
   background-color: var(--sidebar-bg);
   border: 1px solid var(--border);
@@ -916,7 +1033,7 @@ html.dark .khtn-star-pill {
   flex-shrink: 0;
 }
 
-/* Vùng 2: Cây Tri Thức phân tầng cuộn độc lập */
+/* Vùng 2: Cây Tri Thức phân tầng cuộn độc lập với thanh cuộn mảnh tĩnh lặng */
 .khtn-sidebar-nav {
   flex: 1;
   min-height: 0;
@@ -925,20 +1042,22 @@ html.dark .khtn-star-pill {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
 .khtn-tree-section-label {
-  padding: 0.625rem 0.5rem 0.25rem;
-  font-size: 0.72rem;
+  padding: 0.75rem 0.5rem 0.25rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .khtn-tree-section-label:first-child {
-  padding-top: 0.25rem;
+  padding-top: 0.375rem;
 }
 
 .khtn-tree-home {
@@ -947,10 +1066,10 @@ html.dark .khtn-star-pill {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 36px;
-  padding: 0.4375rem 0.625rem;
+  min-height: 35px;
+  padding: 0.375rem 0.5rem;
   border-radius: 8px;
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
@@ -973,29 +1092,30 @@ html.dark .khtn-star-pill {
   left: 0;
   top: 7px;
   bottom: 7px;
-  width: 3px;
+  width: 2.5px;
   border-radius: 999px;
   background-color: var(--accent);
 }
 
 .khtn-tree-group {
-  margin-top: 0.0625rem;
+  margin-top: 1px;
 }
 
 .khtn-tree-branch {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.375rem;
   width: 100%;
-  min-height: 36px;
-  padding: 0.4375rem 0.5rem;
+  min-height: 35px;
+  padding: 0.375rem 0.5rem;
   border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 0.84375rem;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
   transition: background-color 140ms var(--ease-out);
@@ -1005,30 +1125,58 @@ html.dark .khtn-star-pill {
   background-color: var(--sidebar-hover);
 }
 
+/* Đèn hiệu Nhánh cha (Persistent Ancestor Beacon): dù gập nhánh vẫn thấy rõ mình đang thuộc phân môn nào */
+.khtn-tree-group.has-active > .khtn-tree-branch {
+  font-weight: 700;
+}
+
+.khtn-tree-group.has-active:not(.is-open) > .khtn-tree-branch {
+  background-color: var(--sidebar-active);
+}
+
+.khtn-tree-group.has-active:not(.is-open) > .khtn-tree-branch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
+  border-radius: 999px;
+  background-color: var(--branch-accent, var(--accent));
+}
+
 .khtn-branch-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  font-size: 0.78rem;
+  width: 16px;
+  height: 16px;
   color: var(--muted);
   flex-shrink: 0;
+  transition: transform 160ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.khtn-tree-group.is-open > .khtn-tree-branch .khtn-branch-chevron,
+.khtn-projects-head[aria-expanded="true"] .khtn-branch-chevron {
+  transform: rotate(90deg);
+  color: var(--ink);
 }
 
 .khtn-branch-meta {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   flex-shrink: 0;
 }
 
-.khtn-tree-group.is-open > .khtn-tree-branch .khtn-branch-meta {
+.khtn-tree-group.is-open > .khtn-tree-branch .khtn-branch-meta,
+.khtn-tree-group.has-active > .khtn-tree-branch .khtn-branch-meta {
   color: var(--accent);
 }
 
 .khtn-tree-children {
-  margin-left: 0.75rem;
+  margin-left: 0.875rem;
   padding-left: 0.625rem;
   border-left: 1px solid var(--sidebar-guide);
   display: flex;
@@ -1044,10 +1192,10 @@ html.dark .khtn-star-pill {
   align-items: center;
   justify-content: space-between;
   gap: 0.375rem;
-  min-height: 34px;
-  padding: 0.375rem 0.625rem;
+  min-height: 33px;
+  padding: 0.3125rem 0.5625rem;
   border-radius: 7px;
-  font-size: 0.84375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
@@ -1077,7 +1225,7 @@ html.dark .khtn-star-pill {
 }
 
 .khtn-tree-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -1099,9 +1247,9 @@ html.dark .khtn-star-pill {
   padding: 0.25rem 0.375rem 0.375rem;
   border: none;
   background: transparent;
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
@@ -1122,8 +1270,8 @@ html.dark .khtn-star-pill {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 31px;
-  padding: 0.3125rem 0.5rem;
+  min-height: 30px;
+  padding: 0.25rem 0.5rem;
   border-radius: 7px;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -1144,82 +1292,45 @@ html.dark .khtn-star-pill {
 }
 
 .khtn-project-tag {
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   color: var(--accent);
   flex-shrink: 0;
 }
 
-.khtn-atlas-content {
-  flex: 1;
-  min-width: 0;
-}
-
-/* Breadcrumb định vị ở đầu mỗi trang */
-.khtn-breadcrumb-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-bottom: 0.25rem;
-  font-size: 0.875rem;
-}
-
-.khtn-bc-trail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem;
-}
-
-.khtn-bc-link {
-  color: var(--muted);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.khtn-bc-link:hover {
-  color: var(--accent);
-}
-
-.khtn-bc-sep {
-  color: var(--muted);
-}
-
-.khtn-bc-branch {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.khtn-bc-current {
-  color: var(--ink);
-  font-weight: 800;
-}
-
-.khtn-bc-cross {
-  font-size: 0.84375rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.khtn-bc-cross:hover {
-  text-decoration: underline;
+.khtn-project-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--accent);
 }
 
 .khtn-drawer-backdrop {
   display: none;
 }
 
-/* Mobile & Tablet (< 1024px): Sidebar chuyển thành Ngăn kéo trượt mượt */
+/* Mobile & Tablet (< 1024px): Sidebar chuyển thành Ngăn kéo trượt mượt full-height */
 @media (max-width: 1023px) {
+  .khtn-atlas-content > .khtn-header .khtn-header-inner {
+    padding: 0 0.75rem;
+    gap: 0.375rem;
+  }
+
+  .khtn-top-breadcrumb .khtn-bc-branch,
+  .khtn-top-breadcrumb .khtn-bc-sep-mid {
+    display: none;
+  }
+
   .khtn-sidebar {
     position: fixed;
     top: 0;
     left: 0;
     height: 100vh;
-    width: 292px !important;
+    width: 288px !important;
     max-width: 86vw;
     z-index: 60;
     transform: translateX(-105%);
