@@ -1,19 +1,32 @@
 /**
- * assets/atlas-nav.js — Hệ thống Bản Đồ Cây Tri Thức (Atlas Shell) KHTN 6
- * Tự động tạo đồng bộ trên toàn bộ 16 trang HTML:
- *  1. Cột Cây Tri Thức bên trái thu gọn được («) trên Desktop & Ngăn kéo (☰) trên Mobile
- *  2. Thanh Breadcrumb định vị (🌳 KHTN 6 › Nhánh › Trang hiện tại) + Cầu nối liên môn
- *  3. Hộp Tìm nhanh bài học (Ctrl+K, gõ không dấu tiếng Việt vẫn tìm ra)
- *  4. Đồng bộ huy hiệu tiến độ ✅ / ⭐ trực tiếp từ window.KHTNProgress
+ * assets/atlas-nav.js — Hệ thống Bản Đồ Cây Tri Thức v2.1 (Quiet Chrome · KHTN 6 · 6A03)
+ * Chuẩn Multi-Workspace Hierarchical Wayfinding:
+ *  - Vùng 1: Đỉnh cột tĩnh lặng + nút thu gọn (◧) + ô tìm nhanh tích hợp (Ctrl+K không dấu)
+ *  - Vùng 2: Cây Tri Thức phân tầng 3 bậc (Tổng quan → Phân môn → Bài học + đường dẫn nhánh 1px + tiến độ tổng từng nhánh)
+ *  - Vùng 3: Ngăn chuyển nhanh 5 Môn lớp 6A03 (ECOSYSTEM_6A03 — kiểu cột Projects của Antigravity, mở cùng tab mượt mà)
+ *  - Breadcrumb định vị + Cầu nối liên môn + Đồng bộ huy hiệu tiến độ sống từ window.KHTNProgress
  */
 (function () {
   'use strict';
 
+  var CURRENT_SUBJECT_SLUG = 'khtn-6';
   var COLLAPSE_KEY = 'khtn6_atlas_collapsed';
+  var PROJECTS_KEY = 'khtn6_projects_collapsed';
 
+  /* Bậc 0: Hệ sinh thái 5 Môn lớp 6A03 (5/5 kho GitHub Pages đang LIVE) */
+  var ECOSYSTEM_6A03 = [
+    { slug: 'lich-su-dia-ly-6', icon: '🌍', title: 'Lịch sử & Địa lí 6', href: 'https://tqakhome5.github.io/01-lich-su-dia-ly-6a03/' },
+    { slug: 'khtn-6', icon: '🔬', title: 'Khoa học tự nhiên 6', href: 'https://tqakhome5.github.io/02-khoa-hoc-tu-nhien-6a03/' },
+    { slug: 'tin-hoc-6', icon: '💻', title: 'Tin học 6', href: 'https://tqakhome5.github.io/03-tin-hoc/' },
+    { slug: 'toan-hoc-6', icon: '📐', title: 'Toán học 6', href: 'https://tqakhome5.github.io/04-toan-hoc-6a03/' },
+    { slug: 'ngu-van-6', icon: '📖', title: 'Ngữ văn 6', href: 'https://tqakhome5.github.io/05-van-hoc-6a03/' }
+  ];
+
+  /* Bậc 1–3: Cây Tri Thức Khoa học tự nhiên 6 */
   var KHTN_ATLAS = [
     {
       key: 'hk1',
+      section: 'core',
       title: 'Ôn thi Học kì I',
       icon: '🔑',
       accent: 'var(--accent)',
@@ -26,6 +39,7 @@
     },
     {
       key: 'hoa',
+      section: 'subjects',
       title: 'Hoá học (9 bài)',
       icon: '🧪',
       accent: 'var(--sub-hoa)',
@@ -44,31 +58,34 @@
     },
     {
       key: 'ly',
+      section: 'subjects',
       title: 'Vật lí (16 bài)',
       icon: '⚡',
       accent: 'var(--sub-ly)',
       items: [
         { title: 'Tổng quan & 3 Nguyên lý Lí', href: 'ly-tong-quan-on-thi.html#ban-do', keywords: 'tong quan vat li 6 do luong luc nang luong', progType: 'exam-ly' },
-        { title: 'Mô phỏng Lò xo & Đèn LED 100 J', href: 'ly-tong-quan-on-thi.html#hinh-sgk', keywords: 'lo xo trong luong den led 100j nhiet ke ma sat' },
+        { title: 'Mô phỏng Lò xo, Nhiệt kế & Ma sát', href: 'ly-tong-quan-on-thi.html#hinh-sgk', keywords: 'lo xo trong luong den led 100j nhiet ke ma sat' },
         { title: '6 Bẫy thi & 16 Flashcard Lí', href: 'ly-tong-quan-on-thi.html#on-nhanh', keywords: 'bay thi flashcard vat li ghd dcnn' },
         { title: 'Đề thi thử 25 câu Vật lí', href: 'ly-tong-quan-on-thi.html#thi-thu', keywords: 'de thi thu 25 cau vat li 6' }
       ]
     },
     {
       key: 'sinh',
+      section: 'subjects',
       title: 'Sinh học (24 bài)',
       icon: '🌿',
       accent: 'var(--sub-sinh)',
       items: [
         { title: 'Tổng quan & 4 Nguyên lý Sinh', href: 'sinh-tong-quan-on-thi.html#ban-do', keywords: 'tong quan sinh hoc 6 te bao co the 5 gioi', progType: 'exam-sinh' },
         { title: '🔬 Khởi sinh vs Nguyên sinh (X-Ray)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html', keywords: 'khoi sinh nguyen sinh nhan so nhan thuc vi khuan trung roi trung giay trung bien hinh rong bien khang sinh x-ray', lessonId: 'sinh-khoi-sinh-nguyen-sinh' },
-        { title: 'Sơ đồ Tế bào, Vi khuẩn & 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', keywords: 'te bao dong vat thuc vat vi khuan virus 5 gioi thuc vat dong vat' },
+        { title: 'Tế bào, Kháng sinh & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', keywords: 'te bao dong vat thuc vat vi khuan virus khang sinh vaccine 5 gioi' },
         { title: '6 Bẫy thi & 16 Flashcard Sinh', href: 'sinh-tong-quan-on-thi.html#on-nhanh', keywords: 'bay thi flashcard sinh hoc 6' },
         { title: 'Đề thi thử 25 câu Sinh học', href: 'sinh-tong-quan-on-thi.html#thi-thu', keywords: 'de thi thu 25 cau sinh hoc 6' }
       ]
     },
     {
       key: 'thien-van',
+      section: 'subjects',
       title: 'Thiên văn (4 bài + 3D)',
       icon: '🌌',
       accent: 'var(--sub-thien-van)',
@@ -94,11 +111,13 @@
   };
 
   function normalizeVi(str) {
-    return String(str || '')
+    return (str || '')
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
@@ -128,6 +147,31 @@
     return '';
   }
 
+  function getBranchSummaryMeta(branch) {
+    if (!window.KHTNProgress) return '';
+    var s = window.KHTNProgress.getSummary();
+    if (branch.key === 'hk1') {
+      if (s.hk1Principles > 0) return '<span class="khtn-branch-meta">' + s.hk1Principles + '/5</span>';
+      if (s.hk1Tasks > 0) return '<span class="khtn-branch-meta">' + s.hk1Tasks + '/9</span>';
+      return '';
+    }
+    var starSum = 0;
+    var bestExam = null;
+    branch.items.forEach(function (item) {
+      if (item.lessonId) {
+        var rec = window.KHTNProgress.getLessonStars(item.lessonId);
+        if (rec && rec.stars > 0) starSum += rec.stars;
+      }
+      if (item.progType && item.progType.indexOf('exam-') === 0) {
+        var ex = window.KHTNProgress.getBestScore(item.progType.replace('exam-', ''));
+        if (ex) bestExam = ex.best;
+      }
+    });
+    if (starSum > 0) return '<span class="khtn-branch-meta">⭐' + starSum + '</span>';
+    if (bestExam !== null) return '<span class="khtn-branch-meta">' + bestExam + 'đ</span>';
+    return '';
+  }
+
   function findCurrentLocation() {
     var file = getCurrentFile();
     var hash = window.location.hash || '';
@@ -150,61 +194,102 @@
     return exactMatch || fileMatch || { branch: null, item: { title: document.title, href: file } };
   }
 
-  function renderSidebarHTML(openKeys) {
+  function renderBranchHTML(branch, openKeys, file, hash) {
+    var isOpen = !!openKeys[branch.key];
+    var html =
+      '<div class="khtn-tree-group ' + (isOpen ? 'is-open' : '') + '" data-branch="' + branch.key + '" style="--branch-accent:' + branch.accent + ';">' +
+        '<button type="button" class="khtn-tree-branch" data-toggle-branch="' + branch.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+          '<span class="flex items-center gap-1.5 min-w-0">' +
+            '<span class="khtn-branch-chevron" aria-hidden="true">' + (isOpen ? '▾' : '▸') + '</span>' +
+            '<span class="truncate">' + branch.icon + ' ' + branch.title + '</span>' +
+          '</span>' +
+          getBranchSummaryMeta(branch) +
+        '</button>' +
+        '<div class="khtn-tree-children ' + (isOpen ? '' : 'hidden') + '">';
+
+    branch.items.forEach(function (item) {
+      var parts = item.href.split('#');
+      var iFile = parts[0];
+      var iHash = parts[1] ? ('#' + parts[1]) : '';
+      var isActive = (iFile === file) && (!iHash || iHash === hash || (!hash && item === branch.items[0]));
+      html +=
+        '<a href="' + item.href + '" data-atlas-link="' + item.href + '" class="khtn-tree-leaf ' + (isActive ? 'is-active' : '') + '">' +
+          '<span class="truncate">' + item.title + '</span>' +
+          getProgressBadge(item) +
+        '</a>';
+    });
+
+    html += '</div></div>';
+    return html;
+  }
+
+  function renderSidebarHTML(openKeys, projectsOpen) {
     var file = getCurrentFile();
     var hash = window.location.hash || '';
     var isHome = (file === 'index.html');
     var summary = window.KHTNProgress ? window.KHTNProgress.getSummary() : null;
 
+    var coreBranches = KHTN_ATLAS.filter(function (b) { return b.section === 'core'; });
+    var subjectBranches = KHTN_ATLAS.filter(function (b) { return b.section !== 'core'; });
+
     var html =
-      '<div class="khtn-sidebar-head">' +
-        '<div class="font-extrabold text-[15px] flex items-center gap-2">' +
-          '<span aria-hidden="true">🌳</span><span>Cây Tri Thức KHTN 6</span>' +
+      /* VÙNG 1: ĐỈNH CỘT + TÌM NHANH TÍCH HỢP + THU GỌN */
+      '<div class="khtn-sidebar-top">' +
+        '<div class="khtn-sidebar-head">' +
+          '<div class="khtn-sidebar-brand">' +
+            '<span aria-hidden="true">🔬</span><span class="truncate">KHTN 6 · Lớp 6A03</span>' +
+          '</div>' +
+          '<button type="button" id="atlasCollapseBtn" class="khtn-sidebar-icon-btn khtn-sidebar-collapse-desktop" aria-label="Thu gọn bản đồ" title="Thu gọn Cây Tri Thức">◧</button>' +
+          '<button type="button" id="atlasMobileClose" class="khtn-sidebar-icon-btn khtn-sidebar-close-mobile" aria-label="Đóng bản đồ">✕</button>' +
         '</div>' +
-        '<button type="button" id="atlasMobileClose" class="khtn-sidebar-close-mobile" aria-label="Đóng bản đồ">✕</button>' +
+        '<button type="button" id="atlasSidebarSearchBtn" class="khtn-sidebar-search" aria-label="Tìm nhanh bài học (Ctrl+K)">' +
+          '<span class="flex items-center gap-2 truncate"><span aria-hidden="true">🔍</span><span>Tìm nhanh bài...</span></span>' +
+          '<span class="khtn-sidebar-kbd">Ctrl K</span>' +
+        '</button>' +
       '</div>' +
+
+      /* VÙNG 2: CÂY TRI THỨC PHÂN TẦNG */
       '<nav class="khtn-sidebar-nav" aria-label="Cây tri thức Khoa học tự nhiên 6">' +
+        '<div class="khtn-tree-section-label">Tổng quan &amp; Trọng tâm</div>' +
         '<a href="index.html" class="khtn-tree-home ' + (isHome ? 'is-active' : '') + '">' +
-          '<span>🏠 Cổng &amp; Bản đồ tổng</span>' +
+          '<span class="truncate">🏠 Bản đồ tổng KHTN 6</span>' +
           (summary && summary.totalStars > 0 ? '<span class="khtn-tree-badge">⭐' + summary.totalStars + '</span>' : '') +
         '</a>';
 
-    KHTN_ATLAS.forEach(function (branch) {
-      var isOpen = !!openKeys[branch.key];
-      html +=
-        '<div class="khtn-tree-group ' + (isOpen ? 'is-open' : '') + '" data-branch="' + branch.key + '">' +
-          '<button type="button" class="khtn-tree-branch" data-toggle-branch="' + branch.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" style="--branch-accent:' + branch.accent + ';">' +
-            '<span class="flex items-center gap-2 min-w-0">' +
-              '<span class="khtn-branch-dot" aria-hidden="true"></span>' +
-              '<span class="truncate">' + branch.icon + ' ' + branch.title + '</span>' +
-            '</span>' +
-            '<span class="khtn-branch-chevron" aria-hidden="true">' + (isOpen ? '▾' : '›') + '</span>' +
-          '</button>' +
-          '<div class="khtn-tree-children ' + (isOpen ? '' : 'hidden') + '">';
-
-      branch.items.forEach(function (item) {
-        var parts = item.href.split('#');
-        var iFile = parts[0];
-        var iHash = parts[1] ? ('#' + parts[1]) : '';
-        var isActive = (iFile === file) && (!iHash || iHash === hash || (!hash && item === branch.items[0]));
-        html +=
-          '<a href="' + item.href + '" data-atlas-link="' + item.href + '" class="khtn-tree-leaf ' + (isActive ? 'is-active' : '') + '">' +
-            '<span class="truncate">' + item.title + '</span>' +
-            getProgressBadge(item) +
-          '</a>';
-      });
-
-      html += '</div></div>';
+    coreBranches.forEach(function (branch) {
+      html += renderBranchHTML(branch, openKeys, file, hash);
     });
 
-    html +=
-      '</nav>' +
-      '<div class="khtn-sidebar-foot">' +
-        '<button type="button" id="atlasCollapseBtn" class="khtn-collapse-btn" title="Thu gọn hoặc mở rộng Cây Tri Thức">' +
-          '<span id="atlasCollapseIcon">«</span> <span id="atlasCollapseLabel">Thu gọn bản đồ</span>' +
-        '</button>' +
-      '</div>';
+    html += '<div class="khtn-tree-section-label">4 Phân môn</div>';
+    subjectBranches.forEach(function (branch) {
+      html += renderBranchHTML(branch, openKeys, file, hash);
+    });
 
+    html += '</nav>';
+
+    /* VÙNG 3: NGĂN CHUYỂN NHANH 5 MÔN LỚP 6A03 (KIỂU PROJECTS) */
+    html +=
+      '<div class="khtn-projects-box" aria-label="Chuyển nhanh giữa 5 môn học lớp 6A03">' +
+        '<button type="button" id="atlasProjectsToggle" class="khtn-projects-head" aria-expanded="' + (projectsOpen ? 'true' : 'false') + '">' +
+          '<span>Môn học lớp 6A03</span>' +
+          '<span aria-hidden="true">' + (projectsOpen ? '▾' : '▸') + '</span>' +
+        '</button>' +
+        '<div id="atlasProjectsList" class="khtn-projects-list ' + (projectsOpen ? '' : 'hidden') + '">';
+
+    ECOSYSTEM_6A03.forEach(function (sub) {
+      var isCurrent = (sub.slug === CURRENT_SUBJECT_SLUG);
+      var href = isCurrent ? 'index.html' : sub.href;
+      html +=
+        '<a href="' + href + '" class="khtn-project-item ' + (isCurrent ? 'is-current' : '') + '"' + (isCurrent ? ' aria-current="true"' : '') + '>' +
+          '<span class="flex items-center gap-2 min-w-0">' +
+            '<span aria-hidden="true">' + sub.icon + '</span>' +
+            '<span class="truncate">' + sub.title + '</span>' +
+          '</span>' +
+          (isCurrent ? '<span class="khtn-project-tag">đang học</span>' : '') +
+        '</a>';
+    });
+
+    html += '</div></div>';
     return html;
   }
 
@@ -239,6 +324,16 @@
         });
       });
     });
+    ECOSYSTEM_6A03.forEach(function (sub) {
+      if (sub.slug !== CURRENT_SUBJECT_SLUG) {
+        all.push({
+          title: sub.icon + ' Chuyển sang môn ' + sub.title,
+          branch: 'Môn học lớp 6A03',
+          href: sub.href,
+          search: normalizeVi('mon hoc 6a03 ' + sub.title + ' ' + sub.slug)
+        });
+      }
+    });
     return all;
   }
 
@@ -256,7 +351,7 @@
         '<div class="khtn-search-dialog">' +
           '<div class="khtn-search-head">' +
             '<span aria-hidden="true">🔍</span>' +
-            '<input id="khtnSearchInput" type="search" placeholder="Gõ tên bài, hiện tượng (VD: nhiệt kế, vi khuẩn, 2110, mặt trăng)..." autocomplete="off" />' +
+            '<input id="khtnSearchInput" type="search" placeholder="Gõ tên bài, hiện tượng hoặc môn khác (VD: nhiệt kế, toán, văn)..." autocomplete="off" />' +
             '<button type="button" data-close-search="1" class="khtn-icon-btn" aria-label="Đóng tìm kiếm">✕</button>' +
           '</div>' +
           '<div id="khtnSearchResults" class="khtn-search-results"></div>' +
@@ -273,7 +368,7 @@
         var list = !norm ? allItems.slice(0, 8) : allItems.filter(function (it) { return it.search.indexOf(norm) !== -1; });
         var box = document.getElementById('khtnSearchResults');
         if (!list.length) {
-          box.innerHTML = '<div class="p-4 text-center khtn-muted text-[15px]">Không tìm thấy bài phù hợp — thử gõ ngắn hơn như <strong>nhiệt kế</strong>, <strong>vi khuẩn</strong>, <strong>bài 10</strong>!</div>';
+          box.innerHTML = '<div class="p-4 text-center khtn-muted text-[15px]">Không tìm thấy bài phù hợp — thử gõ ngắn hơn như <strong>nhiệt kế</strong>, <strong>vi khuẩn</strong>, <strong>toán</strong>!</div>';
           return;
         }
         box.innerHTML = list.slice(0, 12).map(function (it) {
@@ -314,6 +409,11 @@
     if (loc.branch) openKeys[loc.branch.key] = true;
     else openKeys['hk1'] = true;
 
+    var projectsOpen = true;
+    try {
+      if (localStorage.getItem(PROJECTS_KEY) === '1') projectsOpen = false;
+    } catch (e) {}
+
     // 1. Tạo khung Atlas 2 cột bọc quanh <main> & <footer>
     var shell = document.createElement('div');
     shell.id = 'khtnAtlasShell';
@@ -327,7 +427,7 @@
     sidebar.id = 'khtnAtlasSidebar';
     sidebar.className = 'khtn-sidebar';
     sidebar.setAttribute('aria-label', 'Bản đồ Cây Tri Thức KHTN 6');
-    sidebar.innerHTML = renderSidebarHTML(openKeys);
+    sidebar.innerHTML = renderSidebarHTML(openKeys, projectsOpen);
 
     var contentWrap = document.createElement('div');
     contentWrap.className = 'khtn-atlas-content';
@@ -347,7 +447,7 @@
     bcWrap.innerHTML = renderBreadcrumbHTML();
     mainEl.insertBefore(bcWrap, mainEl.firstChild);
 
-    // 3. Chèn nút ☰ (Bản đồ) & 🔍 (Tìm bài) vào Header gọn 1 dòng
+    // 3. Chèn nút ☰ (Bản đồ) & 🔍 (Tìm bài khi Sidebar đóng hoặc trên Mobile) vào Header
     var headerInner = document.querySelector('.khtn-header-inner');
     if (headerInner) {
       var menuBtn = document.createElement('button');
@@ -388,7 +488,7 @@
       });
     }
 
-    // 4. Trạng thái thu gọn thông minh (mặc định thu gọn trên trang 3D để nhường sân khấu WebGL)
+    // 4. Trạng thái thu gọn thông minh (mặc định thu gọn trên trang 3D nhường sân khấu WebGL)
     var is3DPage = (file === 'thien-van-chuyen-de-mat-trang-3d.html');
     var savedCollapsed = null;
     try { savedCollapsed = localStorage.getItem(COLLAPSE_KEY); } catch (e) {}
@@ -396,10 +496,7 @@
 
     function setCollapsed(collapsed, savePref) {
       shell.classList.toggle('is-collapsed', collapsed);
-      var icon = document.getElementById('atlasCollapseIcon');
-      var lbl = document.getElementById('atlasCollapseLabel');
-      if (icon) icon.textContent = collapsed ? '»' : '«';
-      if (lbl) lbl.textContent = collapsed ? 'Mở bản đồ' : 'Thu gọn bản đồ';
+      document.body.classList.toggle('atlas-is-collapsed', collapsed);
       if (savePref && !is3DPage) {
         try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch (e) {}
       }
@@ -418,10 +515,29 @@
     // 5. Gắn sự kiện tương tác Sidebar
     function bindSidebarEvents() {
       var colBtn = document.getElementById('atlasCollapseBtn');
-      if (colBtn) colBtn.addEventListener('click', function () { setCollapsed(!shell.classList.contains('is-collapsed'), true); });
+      if (colBtn) colBtn.addEventListener('click', function () { setCollapsed(true, true); });
 
       var mobClose = document.getElementById('atlasMobileClose');
       if (mobClose) mobClose.addEventListener('click', function () { toggleMobileDrawer(false); });
+
+      var sbSearch = document.getElementById('atlasSidebarSearchBtn');
+      if (sbSearch) sbSearch.addEventListener('click', function () {
+        toggleMobileDrawer(false);
+        openSearchModal();
+      });
+
+      var projBtn = document.getElementById('atlasProjectsToggle');
+      var projList = document.getElementById('atlasProjectsList');
+      if (projBtn && projList) {
+        projBtn.addEventListener('click', function () {
+          projectsOpen = !projectsOpen;
+          projList.classList.toggle('hidden', !projectsOpen);
+          projBtn.setAttribute('aria-expanded', projectsOpen ? 'true' : 'false');
+          var chev = projBtn.lastElementChild;
+          if (chev) chev.textContent = projectsOpen ? '▾' : '▸';
+          try { localStorage.setItem(PROJECTS_KEY, projectsOpen ? '0' : '1'); } catch (e) {}
+        });
+      }
 
       sidebar.querySelectorAll('[data-toggle-branch]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -433,7 +549,7 @@
           grp.classList.toggle('is-open', openKeys[key]);
           kids.classList.toggle('hidden', !openKeys[key]);
           btn.setAttribute('aria-expanded', openKeys[key] ? 'true' : 'false');
-          if (chev) chev.textContent = openKeys[key] ? '▾' : '›';
+          if (chev) chev.textContent = openKeys[key] ? '▾' : '▸';
         });
       });
 
@@ -457,7 +573,7 @@
     }
 
     function refreshAtlasActive() {
-      sidebar.innerHTML = renderSidebarHTML(openKeys);
+      sidebar.innerHTML = renderSidebarHTML(openKeys, projectsOpen);
       bindSidebarEvents();
       setCollapsed(shell.classList.contains('is-collapsed'), false);
       bcWrap.innerHTML = renderBreadcrumbHTML();

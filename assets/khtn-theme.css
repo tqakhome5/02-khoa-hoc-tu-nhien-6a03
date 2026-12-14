@@ -14,6 +14,12 @@
   --accent-hover: #0B5555;
   --accent-soft: #E6F4F3;
 
+  /* Quiet Chrome Sidebar v2.1 (nền xám ấm dịu tách lớp với bề mặt bài học) */
+  --sidebar-bg: #F3F5F7;
+  --sidebar-hover: rgba(17, 24, 39, 0.055);
+  --sidebar-active: rgba(15, 110, 110, 0.10);
+  --sidebar-guide: rgba(15, 23, 42, 0.12);
+
   /* 4 màu phân môn — chỉ dùng cho viền nhấn mảnh 2px hoặc biểu tượng/chữ nhấn */
   --sub-hoa: #0E7490;
   --sub-ly: #B45309;
@@ -43,6 +49,12 @@ html.dark {
   --accent: #34B3A8;
   --accent-hover: #4CC7BC;
   --accent-soft: rgba(52, 179, 168, 0.14);
+
+  /* Quiet Chrome Sidebar v2.1 — Dark Mode dịu mắt */
+  --sidebar-bg: #11171F;
+  --sidebar-hover: rgba(241, 245, 249, 0.06);
+  --sidebar-active: rgba(52, 179, 168, 0.16);
+  --sidebar-guide: rgba(148, 163, 184, 0.20);
 
   /* Giữ tông dịu mắt, đạt tương phản WCAG AA trên nền tối #161E26 */
   --sub-hoa: #38BDF8;
@@ -780,7 +792,7 @@ html.dark .khtn-star-pill {
 }
 
 /* ==========================================================================
- * 8. Hệ thống Atlas Cây Tri Thức (Sidebar trái thu gọn được + Breadcrumb + Tìm nhanh)
+ * 8. Hệ thống Atlas Cây Tri Thức v2.1 (Quiet Chrome kiểu Antigravity + 5 Môn 6A03)
  * ========================================================================== */
 .khtn-atlas-shell {
   display: flex;
@@ -790,14 +802,14 @@ html.dark .khtn-star-pill {
 }
 
 .khtn-sidebar {
-  width: 268px;
+  width: 272px;
   flex-shrink: 0;
   position: sticky;
   top: 57px;
   height: calc(100vh - 57px);
   display: flex;
   flex-direction: column;
-  background-color: var(--surface);
+  background-color: var(--sidebar-bg);
   border-right: 1px solid var(--border);
   z-index: 30;
   transition: width 200ms var(--ease-out), transform 200ms var(--ease-out);
@@ -809,70 +821,176 @@ html.dark .khtn-star-pill {
   border-right-width: 0;
 }
 
+/* Trên Desktop khi Sidebar đang mở, ẩn nút Tìm bài trên Header để tránh trùng lặp */
+@media (min-width: 1024px) {
+  body:not(.atlas-is-collapsed) #atlasSearchBtn {
+    display: none;
+  }
+}
+
+/* Vùng 1: Đỉnh cột cố định + Ô tìm nhanh tích hợp */
+.khtn-sidebar-top {
+  padding: 0.75rem 0.75rem 0.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
 .khtn-sidebar-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.875rem 1rem 0.625rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+  color: var(--ink);
+}
+
+.khtn-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.khtn-sidebar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.khtn-sidebar-icon-btn:hover {
+  background-color: var(--sidebar-hover);
   color: var(--ink);
 }
 
 .khtn-sidebar-close-mobile {
   display: none;
-  width: 34px;
-  height: 34px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
 }
 
-.khtn-sidebar-nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0.625rem 0.625rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.khtn-tree-home {
+.khtn-sidebar-search {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.5625rem 0.75rem;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  width: 100%;
+  height: 36px;
+  padding: 0 0.625rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--muted);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
-.khtn-tree-home:hover,
+.khtn-sidebar-search:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.khtn-sidebar-kbd {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background-color: var(--sidebar-bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Vùng 2: Cây Tri Thức phân tầng cuộn độc lập */
+.khtn-sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25rem 0.625rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.khtn-tree-section-label {
+  padding: 0.625rem 0.5rem 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.khtn-tree-section-label:first-child {
+  padding-top: 0.25rem;
+}
+
+.khtn-tree-home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.khtn-tree-home:hover {
+  background-color: var(--sidebar-hover);
+}
+
 .khtn-tree-home.is-active {
-  background-color: var(--accent-soft);
-  color: var(--accent);
+  background-color: var(--sidebar-active);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.khtn-tree-home.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 999px;
+  background-color: var(--accent);
 }
 
 .khtn-tree-group {
-  margin-top: 0.125rem;
+  margin-top: 0.0625rem;
 }
 
 .khtn-tree-branch {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.375rem;
   width: 100%;
-  padding: 0.5625rem 0.75rem;
-  border-radius: 10px;
+  min-height: 36px;
+  padding: 0.4375rem 0.5rem;
+  border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--ink);
@@ -880,95 +998,156 @@ html.dark .khtn-star-pill {
   font-weight: 700;
   text-align: left;
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out);
+  transition: background-color 140ms var(--ease-out);
 }
 
 .khtn-tree-branch:hover {
-  background-color: var(--surface-soft);
-}
-
-.khtn-branch-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background-color: var(--branch-accent, var(--accent));
-  flex-shrink: 0;
+  background-color: var(--sidebar-hover);
 }
 
 .khtn-branch-chevron {
-  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  font-size: 0.78rem;
   color: var(--muted);
   flex-shrink: 0;
 }
 
+.khtn-branch-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.khtn-tree-group.is-open > .khtn-tree-branch .khtn-branch-meta {
+  color: var(--accent);
+}
+
 .khtn-tree-children {
-  margin-left: 0.875rem;
+  margin-left: 0.75rem;
   padding-left: 0.625rem;
-  border-left: 1.5px solid var(--border);
+  border-left: 1px solid var(--sidebar-guide);
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
-  margin-top: 0.125rem;
-  margin-bottom: 0.25rem;
+  gap: 2px;
+  margin-top: 2px;
+  margin-bottom: 0.375rem;
 }
 
 .khtn-tree-leaf {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.375rem;
-  padding: 0.4375rem 0.625rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
+  min-height: 34px;
+  padding: 0.375rem 0.625rem;
+  border-radius: 7px;
+  font-size: 0.84375rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
 .khtn-tree-leaf:hover {
-  background-color: var(--surface-soft);
+  background-color: var(--sidebar-hover);
   color: var(--ink);
 }
 
 .khtn-tree-leaf.is-active {
-  background-color: var(--accent-soft);
+  background-color: var(--sidebar-active);
   color: var(--ink);
   font-weight: 700;
 }
 
+.khtn-tree-leaf.is-active::before {
+  content: "";
+  position: absolute;
+  left: -0.6875rem;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  border-radius: 999px;
+  background-color: var(--branch-accent, var(--accent));
+}
+
 .khtn-tree-badge {
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
   flex-shrink: 0;
 }
 
-.khtn-sidebar-foot {
+/* Vùng 3: Ngăn chuyển nhanh 5 Môn học lớp 6A03 (Projects Switcher kiểu Antigravity) */
+.khtn-projects-box {
   border-top: 1px solid var(--border);
-  padding: 0.5rem 0.625rem;
+  padding: 0.5rem 0.625rem 0.625rem;
+  flex-shrink: 0;
 }
 
-.khtn-collapse-btn {
+.khtn-projects-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
+  justify-content: space-between;
   width: 100%;
-  height: 36px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background-color: var(--surface-soft);
-  color: var(--ink);
-  font-size: 0.8125rem;
+  padding: 0.25rem 0.375rem 0.375rem;
+  border: none;
+  background: transparent;
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
-.khtn-collapse-btn:hover {
-  border-color: var(--accent);
+.khtn-projects-head:hover {
+  color: var(--ink);
+}
+
+.khtn-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.khtn-project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 31px;
+  padding: 0.3125rem 0.5rem;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.khtn-project-item:hover {
+  background-color: var(--sidebar-hover);
+  color: var(--ink);
+}
+
+.khtn-project-item.is-current {
+  background-color: var(--sidebar-active);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.khtn-project-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .khtn-atlas-content {
@@ -1019,7 +1198,7 @@ html.dark .khtn-star-pill {
 }
 
 .khtn-bc-cross {
-  font-size: 0.8125rem;
+  font-size: 0.84375rem;
   font-weight: 700;
   color: var(--accent);
   text-decoration: none;
@@ -1040,12 +1219,12 @@ html.dark .khtn-star-pill {
     top: 0;
     left: 0;
     height: 100vh;
-    width: 288px !important;
+    width: 292px !important;
     max-width: 86vw;
     z-index: 60;
     transform: translateX(-105%);
     border-right: 1px solid var(--border) !important;
-    overflow: visible !important;
+    overflow: hidden !important;
   }
 
   .khtn-atlas-shell.is-drawer-open .khtn-sidebar {
@@ -1056,8 +1235,15 @@ html.dark .khtn-star-pill {
     display: inline-flex;
   }
 
-  .khtn-sidebar-foot {
+  .khtn-sidebar-collapse-desktop {
     display: none;
+  }
+
+  .khtn-tree-leaf,
+  .khtn-tree-branch,
+  .khtn-tree-home,
+  .khtn-project-item {
+    min-height: 40px;
   }
 
   .khtn-drawer-backdrop {

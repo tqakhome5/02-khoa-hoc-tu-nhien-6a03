@@ -12,7 +12,7 @@
 | 1 | Hạ tầng | Cổng Học Tập & Bản đồ tổng Mindmap KHTN 6 | [index.html](index.html) | ✅ Sẵn sàng | Bản đồ tổng 4 Đảo + Cầu nối liên môn + Gợi ý bước tiếp + 0 thẻ chết |
 | 2 | Hạ tầng | Hệ thống Design Tokens & Warm Interactive Lab + Atlas CSS | [assets/khtn-theme.css](assets/khtn-theme.css) | ✅ Sẵn sàng | Chữ thân 15,5–16px, nút chạm ≥ 44px, Atlas Sidebar, Light/Dark Mode dịu mắt |
 | 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share + Tiến độ sao) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `khtn6_theme`, TTS `< 170` ký tự, `#ttsBar`, `window.KHTNProgress` (`khtn6_progress_v1`) |
-| 4 | Hạ tầng | Động cơ Atlas Cây Tri Thức đồng bộ 16 trang | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Sidebar Cây Tri Thức thu gọn được (`«`), Breadcrumb `🌳 › ...`, Tìm nhanh `Ctrl+K`, Mobile Drawer |
+| 4 | Hạ tầng | Động cơ Atlas Cây Tri Thức v2.1 đồng bộ 16 trang | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Quiet Chrome kiểu Antigravity (3 vùng + cây 4 bậc + tìm nhanh `Ctrl K` + thu gọn `◧` + ngăn chuyển nhanh 5 môn lớp 6A03 LIVE + Mobile Drawer) |
 | 5 | Hạ tầng | Quy tắc Fast-Path, 9 Luật Thép & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, 9 Luật Thép Nghiệm Thu & xuất bản |
 | 6 | Hạ tầng | Skill thiết kế trực quan lớp 6 (9 Luật Thép) | [SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) | ✅ Sẵn sàng | Chân dung Khải (11 tuổi · 2015 · Ngôi Sao Hoàng Mai) + Hiến chương 9 Luật Thép |
 | 7 | **Hoá học** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Hoá 6** | [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 3 Nguyên lý + 12 Flashcard + 8 Tự luận + Đề thi 20 câu |

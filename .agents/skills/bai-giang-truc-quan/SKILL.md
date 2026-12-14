@@ -18,7 +18,7 @@ description: Khung thiết kế học liệu trực quan theo kiến trúc Menta
 
 | Luật | Tên quy tắc | Chuẩn định lượng bắt buộc |
 | :---: | :--- | :--- |
-| **#0** | **Bản đồ Cái Cây luôn đồng hành (Tree-First)** | Mọi trang nhúng **`assets/atlas-nav.js`** để có Cột Cây Tri Thức bên trái thu gọn được (`«`), Breadcrumb định vị (`🌳 › ...`), Tìm nhanh (`Ctrl+K`) và Mobile Drawer (`☰`); `index.html` có **Bản đồ tổng Mindmap SVG có cầu nối liên môn**. |
+| **#0** | **Bản đồ Cái Cây luôn đồng hành (Atlas v2.1 · Quiet Chrome)** | Mọi trang nhúng **`assets/atlas-nav.js`** với bố cục 3 vùng trầm tĩnh kiểu Antigravity: Đỉnh cột + tìm nhanh `Ctrl K` + nút thu gọn `◧` | Cây Tri Thức 4 bậc (Tổng quan → Phân môn → Bài học có đường dẫn `1px` & tiến độ tổng nhánh) | Ngăn **`Môn học lớp 6A03`** chuyển nhanh 5 môn LIVE trên cùng tab; kèm Breadcrumb, Cầu nối liên môn & Mobile Drawer (`☰`); `index.html` có **Mindmap SVG Desktop + Mobile**. |
 | **#1** | **Nguyên lý gốc đi trước chi tiết (Rễ trước Lá)** | Mọi trang Ôn tập/Tổng quan **bắt buộc** mở đầu bằng **3–5 Nguyên lý gốc có hình SVG tương tác thật**; mọi bài lẻ 5 phút có **1 Câu chốt Nguyên lý (≤ 20 chữ)** ngay đầu bài. |
 | **2** | **Cỡ chữ thân thiện tuổi 11** | Nội dung học chính, câu hỏi, đáp án, giải thích, bảng so sánh **tối thiểu `15px–16px`** (`text-[15px]` / `text-base`). **CẤM** dùng `10px`, `11px`, `text-xs` (`12px`) cho phần kiến thức đọc hiểu hay lời giải. |
 | **3** | **Ngân sách chữ & Dual Coding** | Mỗi thẻ kiến thức mở sẵn **≤ 45 chữ**, mỗi ý **≤ 15 chữ**, in đậm 1–2 từ khoá. Không để 1 màn hình cuộn (`~600px`) chỉ toàn chữ. **Cấm "mô phỏng giả"**: đã gọi là Mô phỏng/Hình tương tác phải có SVG/Canvas bấm/kéo đổi trạng thái thực sự (không phải hộp chữ nhật nhét văn bản). |
@@ -37,6 +37,6 @@ description: Khung thiết kế học liệu trực quan theo kiến trúc Menta
 - Header luôn gọn đúng **1 dòng** (`.khtn-header`) trên cả Desktop (`1280×800`) và Mobile (`390×844`), nút quay về trỏ đúng phân môn (`index.html#hoa-hoc`, `index.html#vat-li`, `index.html#sinh-hoc`, `index.html#thien-van`).
 
 ## 4. Checklist Nghiệm Thu Trước Khi Xuất Bản
-1. Đạt **100% 8 Luật Thép Nghiệm Thu** ở Mục 2 (đặc biệt: có Nguyên lý gốc, chữ học ≥ `15px`, không tường chữ, không lỗi LaTeX/Markdown thô, có lưu tiến độ `KHTNProgress`).
+1. Đạt **100% 9 Luật Thép Nghiệm Thu** ở Mục 2 (đặc biệt: có Bản đồ Atlas v2.1, Nguyên lý gốc, chữ học ≥ `15px`, không tường chữ, không lỗi LaTeX/Markdown thô, có lưu tiến độ `KHTNProgress`).
 2. Kiểm thử trực quan trên trình duyệt ở **Desktop `1280×800` & Mobile `390×844`**, cả **Light Mode & Dark Mode** (0 lỗi console, 0 tràn ngang, bấm thử mọi tương tác SVG/mini-game/quiz/lưu tiến độ).
 3. Cập nhật bảng Deliverables + Code Map trong `INDEX.md` và đồng bộ liên kết trên `index.html`.
