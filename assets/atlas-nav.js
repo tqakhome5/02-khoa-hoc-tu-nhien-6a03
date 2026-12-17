@@ -1,27 +1,37 @@
 /**
- * assets/atlas-nav.js — Hệ thống Bản Đồ Cây Tri Thức v2.2 (Full-Height App Shell · KHTN 6 · 6A03)
- * Chuẩn Apple HIG / Linear / Antigravity:
- *  - Full-Height Split-View (`100vh`): Sidebar chạy từ đỉnh top:0 xuống đáy (0 khoảng trống góc trên-trái)
- *  - Đồng trục 52px giữa Đỉnh Sidebar (trái) và Top Bar Breadcrumb (phải)
- *  - Single Control Affordance: luôn đúng 1 nút SVG đóng/mở Sidebar và 1 nút Tìm kiếm trên màn hình
- *  - Unified Top Bar: gộp Breadcrumb thẳng lên thanh đỉnh phải, bỏ nút quay lui trùng lặp
- *  - Bộ icon SVG nét mảnh 1.75px đồng nhất + Đèn hiệu nhánh cha (has-active) + Ngăn chuyển nhanh 5 Môn 6A03
+ * assets/atlas-nav.js — Động Cơ Bản Đồ Cây Tri Thức Atlas v3.1 (Dùng Chung 100% Hệ 5 Môn 6A03)
+ * Chuẩn Global Skill sgk-to-web v3.1 (Docusaurus Data-Driven + Khan Academy Mastery):
+ * - Đọc toàn bộ cấu hình môn học từ assets/atlas-data.js (window.SUBJECT_ATLAS_CONFIG).
+ * - Single-Tree Vertical Navigation (100vh), Accordion autoCollapseCategories, Breadcrumb 4 tầng sống,
+ *   Bottom Pager chống Pogo-Sticking, Mobile Node Bar, Trí nhớ lá ✓ & Học tiếp bền vững qua F5,
+ *   và Smart Search Ctrl+K đa từ không dấu lập chỉ mục sâu tới từng bài học SGK.
  */
 (function () {
   'use strict';
 
-  var CURRENT_SUBJECT_SLUG = 'khtn-6';
-  var COLLAPSE_KEY = 'khtn6_atlas_collapsed';
-  var PROJECTS_KEY = 'khtn6_projects_collapsed';
+  var CFG = window.SUBJECT_ATLAS_CONFIG || {};
+  var SUBJECT_TITLE = CFG.subjectTitle || 'Môn học 6A03';
+  var SUBJECT_SHORT = CFG.subjectShort || SUBJECT_TITLE;
+  var SUBJECT_CLASS = CFG.subjectClass || 'Lớp 6A03';
+  var CURRENT_SUBJECT_SLUG = CFG.currentSlug || '';
+  var STORAGE_PREFIX = CFG.storagePrefix || 'sub6';
+  var COLLAPSE_KEY = STORAGE_PREFIX + '_atlas_collapsed';
+  var PROJECTS_KEY = STORAGE_PREFIX + '_projects_collapsed';
+  var HOME_LABEL = CFG.homeLabel || ('🏠 Bản đồ tổng ' + SUBJECT_TITLE);
+  var SECTION_LABEL = CFG.sectionLabel || 'Cây Tri Thức Môn Học';
+  var SEARCH_PLACEHOLDER = CFG.searchPlaceholder || 'Tìm nhanh chương, bài...';
+  var SEARCH_MODAL_PH = CFG.searchModalPlaceholder || 'Gõ tên chương, số bài học hoặc từ khóa không dấu...';
+  var SEARCH_FOOT_HINT = CFG.searchFootHint || 'Cây Tri Thức & Bài học SGK';
+  var BRANCH_SHORT_TITLES = CFG.branchShortTitles || {};
+  var FLATTEN_PAGER_FILES = CFG.flattenPagerFiles || [];
 
-  /* Bộ icon SVG nét mảnh 1.75px chuẩn đồng nhất trên mọi hệ điều hành */
   var SVG_PANEL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>';
   var SVG_SEARCH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
   var SVG_CHEVRON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
   var SVG_CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
-  /* Bậc 0: Hệ sinh thái 5 Môn lớp 6A03 (5/5 kho GitHub Pages đang LIVE) */
-  var ECOSYSTEM_6A03 = [
+  /* Bậc 0: Hệ sinh thái 5 Môn lớp 6A03 (mở cùng tab) */
+  var ECOSYSTEM_6A03 = CFG.ecosystem || window.SUBJECT_ECOSYSTEM || [
     { slug: 'lich-su-dia-ly-6', icon: '🌍', title: 'Lịch sử & Địa lí 6', href: 'https://tqakhome5.github.io/01-lich-su-dia-ly-6a03/' },
     { slug: 'khtn-6', icon: '🔬', title: 'Khoa học tự nhiên 6', href: 'https://tqakhome5.github.io/02-khoa-hoc-tu-nhien-6a03/' },
     { slug: 'tin-hoc-6', icon: '💻', title: 'Tin học 6', href: 'https://tqakhome5.github.io/03-tin-hoc/' },
@@ -29,93 +39,17 @@
     { slug: 'ngu-van-6', icon: '📖', title: 'Ngữ văn 6', href: 'https://tqakhome5.github.io/05-van-hoc-6a03/' }
   ];
 
-  /* Bậc 1–3: Cây Tri Thức Khoa học tự nhiên 6 */
-  var KHTN_ATLAS = [
-    {
-      key: 'hk1',
-      section: 'core',
-      title: 'Ôn thi Học kì I',
-      icon: '🔑',
-      accent: 'var(--accent)',
-      items: [
-        { title: '1. 5 Nguyên lý gốc (SVG)', href: 'on-tap-hk1.html#nguyen-ly', keywords: 'nguyen ly goc khuc go khay com 2110 chay bo vi khuan nhiet ke luc', progType: 'hk1-p' },
-        { title: '2. 12 Bài gọn & Thẻ lật', href: 'on-tap-hk1.html#kien-thuc', keywords: '12 bai tom tat flashcard the lat' },
-        { title: '3. 9 Bài đề cương', href: 'on-tap-hk1.html#de-cuong', keywords: 'de cuong bai 1 2 3 4 5 6 7 8 9 gas 2110 khoa luong phan 7h15 11h35 da bong', progType: 'hk1-t' },
-        { title: '4. Đề thi thử 45p & Checklist', href: 'on-tap-hk1.html#thi-thu', keywords: 'de thi thu 45 phut 16 cau tu luan checklist bi kip', progType: 'exam-hk1' }
-      ]
-    },
-    {
-      key: 'hoa',
-      section: 'subjects',
-      title: 'Hoá học (9 bài)',
-      icon: '🧪',
-      accent: 'var(--sub-hoa)',
-      items: [
-        { title: 'Tổng quan & 3 Nguyên lý Hoá', href: 'hoa-tong-quan-on-thi.html', keywords: 'tong quan hoa 6 mindmap on thi 20 cau', progType: 'exam-hoa' },
-        { title: 'Bài 9: Sự đa dạng của chất', href: 'hoa-bai-09-su-da-dang-cua-chat.html', keywords: 'bai 9 vat the chat dun muoi duong vat li hoa hoc', lessonId: 'hoa-bai-09' },
-        { title: 'Bài 10: Các thể của chất', href: 'hoa-bai-10-cac-the-cua-chat.html', keywords: 'bai 10 ran long khi nong chay dong dac bay hoi ngung tu soi 0 100', lessonId: 'hoa-bai-10' },
-        { title: 'Bài 11: Oxygen & Không khí', href: 'hoa-bai-11-oxygen-khong-khi.html', keywords: 'bai 11 oxygen oxi khong khi 78 21 up coc nen', lessonId: 'hoa-bai-11' },
-        { title: 'Bài 12: Một số vật liệu', href: 'hoa-bai-12-mot-so-vat-lieu.html', keywords: 'bai 12 vat lieu kim loai nhua cao su thuy tinh 3r mach dien', lessonId: 'hoa-bai-12' },
-        { title: 'Bài 13: Một số nguyên liệu', href: 'hoa-bai-13-mot-so-nguyen-lieu.html', keywords: 'bai 13 nguyen lieu da voi quang sat bauxite nhom acid', lessonId: 'hoa-bai-13' },
-        { title: 'Bài 14: Một số nhiên liệu', href: 'hoa-bai-14-mot-so-nhien-lieu.html', keywords: 'bai 14 nhien lieu hoa thach than da dau mo khi gas mo dau', lessonId: 'hoa-bai-14' },
-        { title: 'Bài 15: Lương thực, thực phẩm', href: 'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html', keywords: 'bai 15 luong thuc thuc pham dinh duong khay com carbohydrate protein lipid vitamin', lessonId: 'hoa-bai-15' },
-        { title: 'Bài 16: Hỗn hợp các chất', href: 'hoa-bai-16-hon-hop-cac-chat.html', keywords: 'bai 16 hon hop dung dich huyen phu nhu tuong', lessonId: 'hoa-bai-16' },
-        { title: 'Bài 17: Tách chất khỏi hỗn hợp', href: 'hoa-bai-17-tach-chat-khoi-hon-hop.html', keywords: 'bai 17 tach chat loc co can chiet pheu', lessonId: 'hoa-bai-17' }
-      ]
-    },
-    {
-      key: 'ly',
-      section: 'subjects',
-      title: 'Vật lí (16 bài)',
-      icon: '⚡',
-      accent: 'var(--sub-ly)',
-      items: [
-        { title: 'Tổng quan & 3 Nguyên lý Lí', href: 'ly-tong-quan-on-thi.html#ban-do', keywords: 'tong quan vat li 6 do luong luc nang luong', progType: 'exam-ly' },
-        { title: 'Mô phỏng Lò xo, Nhiệt kế & Ma sát', href: 'ly-tong-quan-on-thi.html#hinh-sgk', keywords: 'lo xo trong luong den led 100j nhiet ke ma sat' },
-        { title: '6 Bẫy thi & 16 Flashcard Lí', href: 'ly-tong-quan-on-thi.html#on-nhanh', keywords: 'bay thi flashcard vat li ghd dcnn' },
-        { title: 'Đề thi thử 25 câu Vật lí', href: 'ly-tong-quan-on-thi.html#thi-thu', keywords: 'de thi thu 25 cau vat li 6' }
-      ]
-    },
-    {
-      key: 'sinh',
-      section: 'subjects',
-      title: 'Sinh học (24 bài)',
-      icon: '🌿',
-      accent: 'var(--sub-sinh)',
-      items: [
-        { title: 'Tổng quan & 4 Nguyên lý Sinh', href: 'sinh-tong-quan-on-thi.html#ban-do', keywords: 'tong quan sinh hoc 6 te bao co the 5 gioi', progType: 'exam-sinh' },
-        { title: '🔬 Khởi sinh vs Nguyên sinh (X-Ray)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html', keywords: 'khoi sinh nguyen sinh nhan so nhan thuc vi khuan trung roi trung giay trung bien hinh rong bien khang sinh x-ray', lessonId: 'sinh-khoi-sinh-nguyen-sinh' },
-        { title: 'Tế bào, Kháng sinh & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', keywords: 'te bao dong vat thuc vat vi khuan virus khang sinh vaccine 5 gioi' },
-        { title: '6 Bẫy thi & 16 Flashcard Sinh', href: 'sinh-tong-quan-on-thi.html#on-nhanh', keywords: 'bay thi flashcard sinh hoc 6' },
-        { title: 'Đề thi thử 25 câu Sinh học', href: 'sinh-tong-quan-on-thi.html#thi-thu', keywords: 'de thi thu 25 cau sinh hoc 6' }
-      ]
-    },
-    {
-      key: 'thien-van',
-      section: 'subjects',
-      title: 'Thiên văn (4 bài + 3D)',
-      icon: '🌌',
-      accent: 'var(--sub-thien-van)',
-      items: [
-        { title: 'Tổng quan & 3 Nguyên lý TV', href: 'thien-van-tong-quan-on-thi.html#ban-do', keywords: 'tong quan thien van chuong x mat troi mat trang he mat troi ngan ha', progType: 'exam-tv' },
-        { title: '🪐 Mô phỏng 3D Mặt Trăng', href: 'thien-van-chuyen-de-mat-trang-3d.html', keywords: '3d mat trang nhat thuc nguyet thuc tuan trang 8 pha tra cuu ngay', lessonId: 'thien-van-3d' },
-        { title: '4 Mô phỏng SGK Vũ trụ', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', keywords: 'ngay dem 8 pha trang 8 hanh tinh ngan ha' },
-        { title: 'Đề thi thử 20 câu Thiên văn', href: 'thien-van-tong-quan-on-thi.html#thi-thu', keywords: 'de thi thu 20 cau thien van' }
-      ]
-    }
+  var SUBJECT_ATLAS = CFG.atlas || window.SUBJECT_ATLAS || [];
+  var SEARCH_LESSONS_INDEX = CFG.lessonsIndex || window.SEARCH_LESSONS_INDEX || [];
+  var CROSS_LINKS = CFG.crossLinks || window.SUBJECT_CROSS_LINKS || {};
+  var AUTO_COLLAPSE_PAGES = CFG.autoCollapsePages || window.SUBJECT_AUTO_COLLAPSE_PAGES || [];
+  var LEGACY_HASH_MAP = CFG.legacyHashMap || {};
+  var SEARCH_FILTERS = CFG.searchFilters || [
+    { key: 'all', label: 'Tất cả' },
+    { key: 'interactive', label: '🔬 Mô phỏng & Quiz' }
   ];
 
-  /* Cầu nối liên môn tinh gọn */
-  var CROSS_LINKS = {
-    'hoa-bai-10-cac-the-cua-chat.html': { label: '🔗 Liên kết Vật lí: Đo nhiệt độ 0°C – 100°C', href: 'on-tap-hk1.html#nguyen-ly' },
-    'hoa-bai-14-mot-so-nhien-lieu.html': { label: '🔗 Liên kết Vật lí: Năng lượng & Đèn LED 100 J', href: 'ly-tong-quan-on-thi.html#hinh-sgk' },
-    'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html': { label: '🔗 Liên kết HK1: Bài toán 2110 kcal & Chạy bộ', href: 'on-tap-hk1.html#de-cuong' },
-    'on-tap-hk1.html': { label: '🗺️ Xem Bản đồ tổng 4 phân môn', href: 'index.html#ban-do-tong' },
-    'thien-van-chuyen-de-mat-trang-3d.html': { label: '🔗 Tổng quan Chương X & Đề 20 câu', href: 'thien-van-tong-quan-on-thi.html' },
-    'ly-tong-quan-on-thi.html': { label: '🔗 Liên kết HK1: Nhiệt kế & Lực đá bóng', href: 'on-tap-hk1.html#nguyen-ly' },
-    'sinh-tong-quan-on-thi.html': { label: '🔬 Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html' },
-    'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html': { label: '🔗 Tổng quan Sinh 6 & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk' }
-  };
+  var doneKeysMap = {};
 
   function normalizeVi(str) {
     return (str || '')
@@ -128,102 +62,268 @@
       .trim();
   }
 
+  function escapeHtml(s) {
+    return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function highlightMatch(text, tokens) {
+    if (!tokens || !tokens.length) return escapeHtml(text);
+    var orig = String(text || '');
+    var chars = Array.from(orig);
+    var normChars = chars.map(function (ch) {
+      return ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    });
+    var normJoined = normChars.join('');
+    var marks = new Array(chars.length);
+    tokens.forEach(function (tk) {
+      if (!tk || tk.length < 2) return;
+      var pos = 0;
+      while ((pos = normJoined.indexOf(tk, pos)) !== -1) {
+        for (var i = pos; i < pos + tk.length && i < marks.length; i++) marks[i] = true;
+        pos += tk.length;
+      }
+    });
+    var out = '';
+    var inMark = false;
+    for (var j = 0; j < chars.length; j++) {
+      if (marks[j] && !inMark) { out += '<mark class="khtn-search-hl">'; inMark = true; }
+      else if (!marks[j] && inMark) { out += '</mark>'; inMark = false; }
+      out += escapeHtml(chars[j]);
+    }
+    if (inMark) out += '</mark>';
+    return out;
+  }
+
+  function getProgressAPI() {
+    return window.SubjectProgress || window.KHTNProgress || null;
+  }
+
+  function getVisitedMap() {
+    var api = getProgressAPI();
+    var persisted = (api && api.getVisitedNodes) ? api.getVisitedNodes() : {};
+    var merged = {};
+    Object.keys(persisted || {}).forEach(function (k) { if (persisted[k]) merged[k] = true; });
+    Object.keys(doneKeysMap || {}).forEach(function (k) { if (doneKeysMap[k]) merged[k] = true; });
+    return merged;
+  }
+
   function getCurrentFile() {
     var path = (window.location.pathname || '').split('/').pop();
     return path || 'index.html';
   }
 
+  function getCanonicalHash(file, rawHash) {
+    var h = rawHash || '';
+    var map = LEGACY_HASH_MAP[file];
+    if (map && Object.prototype.hasOwnProperty.call(map, h)) return map[h];
+    return h;
+  }
+
+  function splitHref(href) {
+    var parts = (href || '').split('#');
+    return { file: parts[0], hash: parts[1] ? ('#' + parts[1]) : '' };
+  }
+
   function getProgressBadge(item) {
-    if (!window.KHTNProgress) return '';
-    var s = window.KHTNProgress.getSummary();
-    if (item.progType === 'hk1-p' && s.hk1Principles > 0) return '<span class="khtn-tree-badge">' + s.hk1Principles + '/5</span>';
-    if (item.progType === 'hk1-t' && s.hk1Tasks > 0) return '<span class="khtn-tree-badge">' + s.hk1Tasks + '/9</span>';
-    if (item.progType && item.progType.indexOf('exam-') === 0) {
-      var ex = window.KHTNProgress.getBestScore(item.progType.replace('exam-', ''));
-      if (ex) return '<span class="khtn-tree-badge">' + ex.best + 'đ</span>';
+    var api = getProgressAPI();
+    var visited = getVisitedMap();
+    if (api) {
+      if (item.progType && item.progType.indexOf('exam-') === 0 && api.getBestScore) {
+        var ex = api.getBestScore(item.progType.replace('exam-', ''));
+        if (ex) return '<span class="khtn-tree-badge">' + ex.best + 'đ</span>';
+      }
+      if (item.lessonId && api.getLessonStars) {
+        var rec = api.getLessonStars(item.lessonId);
+        if (rec && rec.stars > 0) return '<span class="khtn-tree-badge">⭐' + rec.stars + '</span>';
+      }
     }
-    if (item.lessonId) {
-      var rec = window.KHTNProgress.getLessonStars(item.lessonId);
-      if (rec && rec.stars > 0) return '<span class="khtn-tree-badge">⭐' + rec.stars + '</span>';
+    if (item.trackKey && visited[item.trackKey]) {
+      return '<span class="khtn-tree-done" title="Đã khám phá">✓</span>';
     }
     return '';
   }
 
+  function collectItems(items, out) {
+    (items || []).forEach(function (it) {
+      out.push(it);
+      if (it.children && it.children.length) collectItems(it.children, out);
+    });
+  }
+
   function getBranchSummaryMeta(branch) {
-    if (!window.KHTNProgress) return '';
-    var s = window.KHTNProgress.getSummary();
-    if (branch.key === 'hk1') {
-      if (s.hk1Principles > 0) return '<span class="khtn-branch-meta">' + s.hk1Principles + '/5</span>';
-      if (s.hk1Tasks > 0) return '<span class="khtn-branch-meta">' + s.hk1Tasks + '/9</span>';
-      return '';
-    }
+    var api = getProgressAPI();
+    if (!api) return '';
     var starSum = 0;
     var bestExam = null;
-    branch.items.forEach(function (item) {
-      if (item.lessonId) {
-        var rec = window.KHTNProgress.getLessonStars(item.lessonId);
+    var seenLesson = {};
+    var flat = [];
+    collectItems(branch.items, flat);
+    flat.forEach(function (item) {
+      if (item.lessonId && !seenLesson[item.lessonId] && api.getLessonStars) {
+        seenLesson[item.lessonId] = true;
+        var rec = api.getLessonStars(item.lessonId);
         if (rec && rec.stars > 0) starSum += rec.stars;
       }
-      if (item.progType && item.progType.indexOf('exam-') === 0) {
-        var ex = window.KHTNProgress.getBestScore(item.progType.replace('exam-', ''));
-        if (ex) bestExam = ex.best;
+      if (item.progType && item.progType.indexOf('exam-') === 0 && api.getBestScore) {
+        var ex = api.getBestScore(item.progType.replace('exam-', ''));
+        if (ex && (bestExam === null || ex.best > bestExam)) bestExam = ex.best;
       }
     });
+    if (starSum > 0 && bestExam !== null) return '<span class="khtn-branch-meta">⭐' + starSum + ' · ' + bestExam + 'đ</span>';
     if (starSum > 0) return '<span class="khtn-branch-meta">⭐' + starSum + '</span>';
     if (bestExam !== null) return '<span class="khtn-branch-meta">' + bestExam + 'đ</span>';
     return '';
   }
 
+  function isNodeActive(node, file, hash) {
+    var p = splitHref(node.href);
+    if (p.file !== file) return false;
+    if (!p.hash) return true;
+    return p.hash === hash;
+  }
+
   function findCurrentLocation() {
     var file = getCurrentFile();
-    var hash = window.location.hash || '';
+    var hash = getCanonicalHash(file, window.location.hash || '');
     if (file === 'index.html') {
-      return { branch: null, item: { title: 'Bản đồ tổng KHTN 6', href: 'index.html' } };
+      return { branch: null, group: null, item: { title: 'Bản đồ tổng ' + SUBJECT_TITLE, href: 'index.html' } };
     }
-    var exactMatch = null;
-    var fileMatch = null;
-    KHTN_ATLAS.forEach(function (branch) {
-      branch.items.forEach(function (item) {
-        var parts = item.href.split('#');
-        var iFile = parts[0];
-        var iHash = parts[1] ? ('#' + parts[1]) : '';
-        if (iFile === file) {
-          if (!fileMatch) fileMatch = { branch: branch, item: item };
-          if (iHash && iHash === hash) exactMatch = { branch: branch, item: item };
+    var exact = null;
+    var fallback = null;
+    SUBJECT_ATLAS.forEach(function (branch) {
+      (branch.items || []).forEach(function (item) {
+        if (item.children && item.children.length) {
+          item.children.forEach(function (child) {
+            var cp = splitHref(child.href);
+            if (cp.file === file) {
+              if (!fallback) fallback = { branch: branch, group: item, item: child };
+              if ((cp.hash && cp.hash === hash) || (!cp.hash && !hash)) {
+                exact = { branch: branch, group: item, item: child };
+              }
+            }
+          });
+        } else {
+          var ip = splitHref(item.href);
+          if (ip.file === file) {
+            if (!fallback) fallback = { branch: branch, group: null, item: item };
+            if ((ip.hash && ip.hash === hash) || (!ip.hash && !hash)) {
+              exact = { branch: branch, group: null, item: item };
+            }
+          }
         }
       });
     });
-    return exactMatch || fileMatch || { branch: null, item: { title: document.title, href: file } };
+    return exact || fallback || { branch: null, group: null, item: { title: document.title || SUBJECT_TITLE, href: file } };
   }
 
-  function isItemActive(item, branch, file, hash) {
-    var parts = item.href.split('#');
-    var iFile = parts[0];
-    var iHash = parts[1] ? ('#' + parts[1]) : '';
-    return (iFile === file) && (!iHash || iHash === hash || (!hash && item === branch.items[0]));
+  function shortBranchLabel(branch) {
+    if (!branch) return '';
+    if (BRANCH_SHORT_TITLES[branch.key]) return BRANCH_SHORT_TITLES[branch.key];
+    return (branch.icon ? branch.icon + ' ' : '') + branch.title.replace(/\s*\([^)]*\)/g, '').trim();
   }
 
-  function renderBranchHTML(branch, openKeys, file, hash) {
-    var isOpen = !!openKeys[branch.key];
-    var hasActive = branch.items.some(function (it) { return isItemActive(it, branch, file, hash); });
+  function shortGroupLabel(group) {
+    if (!group) return '';
+    return group.title.replace(/\s*\([^)]*\)/g, '').trim();
+  }
+
+  /* Tự động ghi nhận lá đã xem & vị trí Học tiếp bền vững qua localStorage */
+  function recordCurrentVisit() {
+    var file = getCurrentFile();
+    if (file === 'index.html') return;
+    var api = getProgressAPI();
+    if (!api) return;
+    var loc = findCurrentLocation();
+    if (!loc || !loc.item) return;
+    if (loc.item.trackKey && api.markNodeVisited) {
+      api.markNodeVisited(loc.item.trackKey);
+    }
+    if (api.saveLastVisited && loc.item.href) {
+      var pathParts = [];
+      if (loc.branch) pathParts.push(shortBranchLabel(loc.branch));
+      if (loc.group) pathParts.push(shortGroupLabel(loc.group));
+      api.saveLastVisited({
+        href: loc.item.href,
+        title: loc.item.title,
+        path: pathParts.join(' › ')
+      });
+    }
+  }
+
+  /* Xây chuỗi tuần tự cho Bottom Pager (← Trước / Tiếp theo →) */
+  function getPagerContext() {
+    var file = getCurrentFile();
+    if (file === 'index.html') return null;
+    var hash = getCanonicalHash(file, window.location.hash || '');
+    var loc = findCurrentLocation();
+    if (!loc.branch) return null;
+
+    var seq = [];
+    if (FLATTEN_PAGER_FILES.indexOf(file) !== -1) {
+      (loc.branch.items || []).forEach(function (it) {
+        if (it.children && it.children.length) {
+          it.children.forEach(function (c) { if (!c.excludePager) seq.push(c); });
+        } else if (!it.excludePager) {
+          seq.push(it);
+        }
+      });
+    } else if (loc.group && loc.group.children && loc.group.children.length) {
+      loc.group.children.forEach(function (c) {
+        if (!c.excludePager) seq.push(c);
+      });
+    } else if (loc.branch.items && loc.branch.items.length > 1) {
+      loc.branch.items.forEach(function (it) {
+        if (!it.children && !it.excludePager) seq.push(it);
+      });
+    } else {
+      return null;
+    }
+
+    var idx = -1;
+    for (var i = 0; i < seq.length; i++) {
+      if (isNodeActive(seq[i], file, hash)) { idx = i; break; }
+    }
+    if (idx === -1) {
+      if (hash === '#all' && seq.length) {
+        return { prev: seq[seq.length - 1], next: seq[0] };
+      }
+      return null;
+    }
+    return {
+      prev: idx > 0 ? seq[idx - 1] : null,
+      next: idx < seq.length - 1 ? seq[idx + 1] : null
+    };
+  }
+
+  function isCurrentEcoSubject(sub) {
+    if (!CURRENT_SUBJECT_SLUG) return false;
+    if (sub.slug === CURRENT_SUBJECT_SLUG) return true;
+    return normalizeVi(CURRENT_SUBJECT_SLUG).replace(/\s+/g, '-') === normalizeVi(sub.slug).replace(/\s+/g, '-');
+  }
+
+  function renderSubgroupHTML(item, openSubKeys, file, hash) {
+    var isOpen = !!openSubKeys[item.key];
+    var hasActive = item.children.some(function (c) { return isNodeActive(c, file, hash); });
 
     var html =
-      '<div class="khtn-tree-group ' + (isOpen ? 'is-open ' : '') + (hasActive ? 'has-active' : '') + '" data-branch="' + branch.key + '" style="--branch-accent:' + branch.accent + ';">' +
-        '<button type="button" class="khtn-tree-branch" data-toggle-branch="' + branch.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
-          '<span class="flex items-center gap-1.5 min-w-0">' +
+      '<div class="khtn-tree-subgroup ' + (isOpen ? 'is-open ' : '') + (hasActive ? 'has-active' : '') + '" data-subgroup="' + item.key + '">' +
+        '<div class="khtn-tree-subrow">' +
+          '<button type="button" class="khtn-tree-subtoggle" data-toggle-subgroup="' + item.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="Mở hoặc thu gọn ' + escapeHtml(item.title) + '">' +
             '<span class="khtn-branch-chevron" aria-hidden="true">' + SVG_CHEVRON + '</span>' +
-            '<span class="truncate">' + branch.icon + ' ' + branch.title + '</span>' +
-          '</span>' +
-          getBranchSummaryMeta(branch) +
-        '</button>' +
-        '<div class="khtn-tree-children ' + (isOpen ? '' : 'hidden') + '">';
+          '</button>' +
+          '<a href="' + item.href + '" data-atlas-link="' + item.href + '" class="khtn-tree-sublink ' + (hasActive && !isOpen ? 'is-active' : '') + '">' +
+            '<span class="truncate">' + item.title + '</span>' +
+            getProgressBadge(item) +
+          '</a>' +
+        '</div>' +
+        '<div class="khtn-tree-subchildren ' + (isOpen ? '' : 'hidden') + '">';
 
-    branch.items.forEach(function (item) {
-      var active = isItemActive(item, branch, file, hash);
+    item.children.forEach(function (child) {
+      var active = isNodeActive(child, file, hash);
       html +=
-        '<a href="' + item.href + '" data-atlas-link="' + item.href + '" class="khtn-tree-leaf ' + (active ? 'is-active' : '') + '"' + (active ? ' aria-current="page"' : '') + '>' +
-          '<span class="truncate">' + item.title + '</span>' +
-          getProgressBadge(item) +
+        '<a href="' + child.href + '" data-atlas-link="' + child.href + '" class="khtn-tree-subleaf ' + (active ? 'is-active' : '') + '"' + (active ? ' aria-current="page"' : '') + '>' +
+          '<span class="truncate">' + child.title + '</span>' +
+          getProgressBadge(child) +
         '</a>';
     });
 
@@ -231,49 +331,83 @@
     return html;
   }
 
-  function renderSidebarHTML(openKeys, projectsOpen) {
-    var file = getCurrentFile();
-    var hash = window.location.hash || '';
-    var isHome = (file === 'index.html');
-    var summary = window.KHTNProgress ? window.KHTNProgress.getSummary() : null;
-
-    var coreBranches = KHTN_ATLAS.filter(function (b) { return b.section === 'core'; });
-    var subjectBranches = KHTN_ATLAS.filter(function (b) { return b.section !== 'core'; });
+  function renderBranchHTML(branch, openKeys, openSubKeys, file, hash) {
+    var isOpen = !!openKeys[branch.key];
+    var hasActive = (branch.items || []).some(function (it) {
+      if (it.children && it.children.length) {
+        return it.children.some(function (c) { return isNodeActive(c, file, hash); });
+      }
+      return isNodeActive(it, file, hash);
+    });
 
     var html =
-      /* ĐỈNH CỘT 52px ĐỒNG TRỤC VỚI TOP BAR PHẢI */
+      '<div class="khtn-tree-group ' + (isOpen ? 'is-open ' : '') + (hasActive ? 'has-active' : '') + '" data-branch="' + branch.key + '" style="--branch-accent:' + (branch.accent || 'var(--accent)') + ';">' +
+        '<button type="button" class="khtn-tree-branch" data-toggle-branch="' + branch.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+          '<span class="flex items-center gap-1.5 min-w-0">' +
+            '<span class="khtn-branch-chevron" aria-hidden="true">' + SVG_CHEVRON + '</span>' +
+            '<span class="truncate">' + (branch.icon ? branch.icon + ' ' : '') + branch.title + '</span>' +
+          '</span>' +
+          getBranchSummaryMeta(branch) +
+        '</button>' +
+        '<div class="khtn-tree-children ' + (isOpen ? '' : 'hidden') + '">';
+
+    (branch.items || []).forEach(function (item) {
+      if (item.children && item.children.length) {
+        html += renderSubgroupHTML(item, openSubKeys, file, hash);
+      } else {
+        var active = isNodeActive(item, file, hash);
+        html +=
+          '<a href="' + item.href + '" data-atlas-link="' + item.href + '" class="khtn-tree-leaf ' + (active ? 'is-active' : '') + '"' + (active ? ' aria-current="page"' : '') + '>' +
+            '<span class="truncate">' + item.title + '</span>' +
+            getProgressBadge(item) +
+          '</a>';
+      }
+    });
+
+    html += '</div></div>';
+    return html;
+  }
+
+  function renderSidebarHTML(openKeys, openSubKeys, projectsOpen) {
+    var file = getCurrentFile();
+    var hash = getCanonicalHash(file, window.location.hash || '');
+    var isHome = (file === 'index.html');
+    var api = getProgressAPI();
+    var summary = api && api.getSummary ? api.getSummary() : null;
+
+    var coreBranches = SUBJECT_ATLAS.filter(function (b) { return b.section === 'core'; });
+    var subjectBranches = SUBJECT_ATLAS.filter(function (b) { return b.section !== 'core'; });
+
+    var html =
       '<div class="khtn-sidebar-head">' +
         '<a href="index.html" class="khtn-sidebar-brand">' +
-          '<span aria-hidden="true">🔬</span><span class="truncate">KHTN 6 · Lớp 6A03</span>' +
+          '<span aria-hidden="true">🧭</span><span class="truncate">' + SUBJECT_TITLE + ' · ' + SUBJECT_CLASS + '</span>' +
         '</a>' +
         '<button type="button" id="atlasCollapseBtn" class="khtn-sidebar-icon-btn khtn-sidebar-collapse-desktop" aria-label="Thu gọn bản đồ" title="Thu gọn Cây Tri Thức">' + SVG_PANEL + '</button>' +
         '<button type="button" id="atlasMobileClose" class="khtn-sidebar-icon-btn khtn-sidebar-close-mobile" aria-label="Đóng bản đồ">' + SVG_CLOSE + '</button>' +
       '</div>' +
-
-      /* Ô TÌM NHANH TÍCH HỢP */
       '<div class="khtn-sidebar-search-wrap">' +
-        '<button type="button" id="atlasSidebarSearchBtn" class="khtn-sidebar-search" aria-label="Tìm nhanh bài học (Ctrl+K)">' +
-          '<span class="flex items-center gap-2 truncate">' + SVG_SEARCH + '<span>Tìm nhanh bài...</span></span>' +
+        '<button type="button" id="atlasSidebarSearchBtn" class="khtn-sidebar-search" aria-label="Tìm nhanh chương, bài học (Ctrl+K)">' +
+          '<span class="flex items-center gap-2 truncate">' + SVG_SEARCH + '<span>' + escapeHtml(SEARCH_PLACEHOLDER) + '</span></span>' +
           '<span class="khtn-sidebar-kbd">Ctrl K</span>' +
         '</button>' +
       '</div>' +
-
-      /* CÂY TRI THỨC PHÂN TẦNG */
-      '<nav class="khtn-sidebar-nav" aria-label="Cây tri thức Khoa học tự nhiên 6">' +
-        '<div class="khtn-tree-section-label">Tổng quan &amp; Trọng tâm</div>' +
+      '<nav class="khtn-sidebar-nav" aria-label="Cây tri thức ' + escapeHtml(SUBJECT_TITLE) + '">' +
+        '<div class="khtn-tree-section-label">Tổng quan môn học</div>' +
         '<a href="index.html" class="khtn-tree-home ' + (isHome ? 'is-active' : '') + '"' + (isHome ? ' aria-current="page"' : '') + '>' +
-          '<span class="truncate">🏠 Bản đồ tổng KHTN 6</span>' +
+          '<span class="truncate">' + HOME_LABEL + '</span>' +
           (summary && summary.totalStars > 0 ? '<span class="khtn-tree-badge">⭐' + summary.totalStars + '</span>' : '') +
         '</a>';
 
-    coreBranches.forEach(function (branch) { html += renderBranchHTML(branch, openKeys, file, hash); });
+    coreBranches.forEach(function (branch) { html += renderBranchHTML(branch, openKeys, openSubKeys, file, hash); });
 
-    html += '<div class="khtn-tree-section-label">4 Phân môn</div>';
-    subjectBranches.forEach(function (branch) { html += renderBranchHTML(branch, openKeys, file, hash); });
+    if (subjectBranches.length) {
+      html += '<div class="khtn-tree-section-label">' + escapeHtml(SECTION_LABEL) + '</div>';
+      subjectBranches.forEach(function (branch) { html += renderBranchHTML(branch, openKeys, openSubKeys, file, hash); });
+    }
 
     html += '</nav>';
 
-    /* NGĂN CHUYỂN NHANH 5 MÔN LỚP 6A03 (PROJECTS) */
     html +=
       '<div class="khtn-projects-box" aria-label="Chuyển nhanh giữa 5 môn học lớp 6A03">' +
         '<button type="button" id="atlasProjectsToggle" class="khtn-projects-head" aria-expanded="' + (projectsOpen ? 'true' : 'false') + '">' +
@@ -283,7 +417,7 @@
         '<div id="atlasProjectsList" class="khtn-projects-list ' + (projectsOpen ? '' : 'hidden') + '">';
 
     ECOSYSTEM_6A03.forEach(function (sub) {
-      var isCurrent = (sub.slug === CURRENT_SUBJECT_SLUG);
+      var isCurrent = isCurrentEcoSubject(sub);
       var href = isCurrent ? 'index.html' : sub.href;
       html +=
         '<a href="' + href + '" class="khtn-project-item ' + (isCurrent ? 'is-current' : '') + '"' + (isCurrent ? ' aria-current="true"' : '') + '>' +
@@ -302,105 +436,123 @@
   function renderTopBreadcrumbHTML() {
     var loc = findCurrentLocation();
     var file = getCurrentFile();
-    var parts = ['<a href="index.html" class="khtn-bc-link">KHTN 6</a>'];
+    var parts = ['<a href="index.html" class="khtn-bc-link khtn-bc-root">' + escapeHtml(SUBJECT_SHORT) + '</a>'];
     if (loc.branch) {
       parts.push('<span class="khtn-bc-sep khtn-bc-sep-mid" aria-hidden="true">/</span>');
-      parts.push('<span class="khtn-bc-branch">' + loc.branch.title + '</span>');
+      parts.push('<span class="khtn-bc-branch">' + shortBranchLabel(loc.branch) + '</span>');
+    }
+    if (loc.group && loc.item && loc.group.title !== loc.item.title) {
+      parts.push('<span class="khtn-bc-sep khtn-bc-sep-mid" aria-hidden="true">/</span>');
+      parts.push('<a href="' + loc.group.href + '" data-atlas-link="' + loc.group.href + '" class="khtn-bc-link khtn-bc-branch">' + shortGroupLabel(loc.group) + '</a>');
     }
     if (loc.item && file !== 'index.html') {
-      parts.push('<span class="khtn-bc-sep" aria-hidden="true">/</span>');
+      parts.push('<span class="khtn-bc-sep khtn-bc-sep-last" aria-hidden="true">/</span>');
       parts.push('<span class="khtn-bc-current">' + loc.item.title + '</span>');
     } else if (file === 'index.html') {
-      parts.push('<span class="khtn-bc-sep" aria-hidden="true">/</span>');
+      parts.push('<span class="khtn-bc-sep khtn-bc-sep-last" aria-hidden="true">/</span>');
       parts.push('<span class="khtn-bc-current">Bản đồ tổng</span>');
     }
     return parts.join('');
   }
 
   function buildSearchItems() {
-    var all = [{ title: '🏠 Cổng & Bản đồ tổng Mindmap KHTN 6', branch: 'Cổng môn học', href: 'index.html#ban-do-tong', search: 'cong ban do tong mindmap trang chu' }];
-    KHTN_ATLAS.forEach(function (b) {
-      b.items.forEach(function (it) {
-        all.push({
-          title: b.icon + ' ' + it.title,
-          branch: b.title,
-          href: it.href,
-          search: normalizeVi(b.title + ' ' + it.title + ' ' + (it.keywords || ''))
-        });
+    var all = [
+      {
+        title: HOME_LABEL,
+        path: 'Cổng môn học · ' + SUBJECT_TITLE,
+        href: 'index.html',
+        cat: 'all',
+        kind: 'tree',
+        kindLabel: '🏠 Cổng môn',
+        priority: 30,
+        searchTitle: normalizeVi(HOME_LABEL),
+        searchAll: normalizeVi('cong ban do tong mindmap trang chu ' + SUBJECT_TITLE)
+      }
+    ];
+
+    SUBJECT_ATLAS.forEach(function (b) {
+      (b.items || []).forEach(function (it) {
+        if (it.children && it.children.length) {
+          it.children.forEach(function (c) {
+            var k = c.kind || (c.progType ? 'quiz' : 'tree');
+            all.push({
+              title: c.title,
+              path: (b.icon ? b.icon + ' ' : '') + b.title + ' › ' + it.title,
+              href: c.href,
+              cat: b.key,
+              kind: k,
+              kindLabel: k === 'quiz' ? '🏆 Quiz' : (k === 'lab' ? '🔬 Mô phỏng' : '🌳 Cây tri thức'),
+              priority: 40,
+              searchTitle: normalizeVi(c.title),
+              searchAll: normalizeVi(b.title + ' ' + it.title + ' ' + c.title + ' ' + (c.keywords || '') + ' ' + (it.keywords || ''))
+            });
+          });
+        } else {
+          var k2 = it.kind || (it.progType ? 'quiz' : 'tree');
+          all.push({
+            title: it.title,
+            path: (b.icon ? b.icon + ' ' : '') + b.title,
+            href: it.href,
+            cat: b.key,
+            kind: k2,
+            kindLabel: k2 === 'quiz' ? '🏆 Quiz' : '🌳 Cây tri thức',
+            priority: 38,
+            searchTitle: normalizeVi(it.title),
+            searchAll: normalizeVi(b.title + ' ' + it.title + ' ' + (it.keywords || ''))
+          });
+        }
       });
     });
+
+    SEARCH_LESSONS_INDEX.forEach(function (ls) {
+      all.push({
+        title: ls.title,
+        path: ls.path,
+        href: ls.href,
+        cat: ls.cat || 'all',
+        kind: ls.kind || 'lesson',
+        kindLabel: '📖 Bài SGK',
+        priority: 22,
+        searchTitle: normalizeVi(ls.title),
+        searchAll: normalizeVi(ls.title + ' ' + ls.path + ' ' + (ls.kw || ''))
+      });
+    });
+
     ECOSYSTEM_6A03.forEach(function (sub) {
-      if (sub.slug !== CURRENT_SUBJECT_SLUG) {
+      if (!isCurrentEcoSubject(sub)) {
         all.push({
           title: sub.icon + ' Chuyển sang môn ' + sub.title,
-          branch: 'Môn học lớp 6A03',
+          path: 'Hệ sinh thái 5 Môn lớp 6A03',
           href: sub.href,
-          search: normalizeVi('mon hoc 6a03 ' + sub.title + ' ' + sub.slug)
+          cat: 'eco',
+          kind: 'eco',
+          kindLabel: '🧭 Môn 6A03',
+          priority: 10,
+          searchTitle: normalizeVi(sub.title),
+          searchAll: normalizeVi('mon hoc 6a03 ' + sub.title + ' ' + sub.slug)
         });
       }
     });
+
     return all;
   }
 
-  function openSearchModal() {
-    var modal = document.getElementById('khtnSearchModal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'khtnSearchModal';
-      modal.className = 'khtn-search-modal';
-      modal.setAttribute('role', 'dialog');
-      modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-label', 'Tìm nhanh bài học KHTN 6');
-      modal.innerHTML =
-        '<div class="khtn-search-backdrop" data-close-search="1"></div>' +
-        '<div class="khtn-search-dialog">' +
-          '<div class="khtn-search-head">' +
-            SVG_SEARCH +
-            '<input id="khtnSearchInput" type="search" placeholder="Gõ tên bài, hiện tượng hoặc môn khác (VD: nhiệt kế, toán, văn)..." autocomplete="off" />' +
-            '<button type="button" data-close-search="1" class="khtn-sidebar-icon-btn" aria-label="Đóng tìm kiếm">' + SVG_CLOSE + '</button>' +
-          '</div>' +
-          '<div id="khtnSearchResults" class="khtn-search-results"></div>' +
-        '</div>';
-      document.body.appendChild(modal);
-
-      modal.addEventListener('click', function (e) {
-        if (e.target && e.target.closest('[data-close-search]')) closeSearchModal();
-      });
-      var inp = document.getElementById('khtnSearchInput');
-      var allItems = buildSearchItems();
-      function renderResults(q) {
-        var norm = normalizeVi(q);
-        var list = !norm ? allItems.slice(0, 8) : allItems.filter(function (it) { return it.search.indexOf(norm) !== -1; });
-        var box = document.getElementById('khtnSearchResults');
-        if (!list.length) {
-          box.innerHTML = '<div class="p-4 text-center khtn-muted text-[15px]">Không tìm thấy bài phù hợp — thử gõ ngắn hơn như <strong>nhiệt kế</strong>, <strong>vi khuẩn</strong>, <strong>toán</strong>!</div>';
-          return;
-        }
-        box.innerHTML = list.slice(0, 12).map(function (it) {
-          return '<a href="' + it.href + '" class="khtn-search-item" data-search-go="1">' +
-            '<span class="font-bold text-[15px]">' + it.title + '</span>' +
-            '<span class="text-sm khtn-muted">' + it.branch + '</span>' +
-          '</a>';
-        }).join('');
-        box.querySelectorAll('[data-search-go]').forEach(function (a) {
-          a.addEventListener('click', function () { closeSearchModal(); });
-        });
-      }
-      inp.addEventListener('input', function () { renderResults(inp.value); });
-      modal._render = renderResults;
+  function scoreSearchItem(it, tokens, fullNorm) {
+    if (!tokens.length) return it.priority;
+    for (var i = 0; i < tokens.length; i++) {
+      if (it.searchAll.indexOf(tokens[i]) === -1) return -1;
     }
-    modal.classList.add('is-open');
-    var input = document.getElementById('khtnSearchInput');
-    if (input) {
-      input.value = '';
-      if (modal._render) modal._render('');
-      setTimeout(function () { input.focus(); }, 30);
-    }
-  }
-
-  function closeSearchModal() {
-    var modal = document.getElementById('khtnSearchModal');
-    if (modal) modal.classList.remove('is-open');
+    var score = it.priority;
+    if (it.searchTitle === fullNorm) score += 150;
+    else if (it.searchTitle.indexOf(fullNorm) === 0) score += 110;
+    else if (it.searchTitle.indexOf(fullNorm) !== -1) score += 75;
+    tokens.forEach(function (tk) {
+      if (it.searchTitle.indexOf(tk) === 0) score += 35;
+      else if (it.searchTitle.indexOf(' ' + tk) !== -1) score += 28;
+      else if (it.searchTitle.indexOf(tk) !== -1) score += 16;
+      else score += 6;
+    });
+    return score;
   }
 
   function mountAtlas() {
@@ -409,17 +561,34 @@
     if (!mainEl) return;
 
     var file = getCurrentFile();
-    var loc = findCurrentLocation();
     var openKeys = {};
-    if (loc.branch) openKeys[loc.branch.key] = true;
-    else openKeys['hk1'] = true;
+    var openSubKeys = {};
+
+    /* Accordion thông minh kiểu Docusaurus autoCollapseCategories */
+    function ensureActiveBranchesOpen(autoCollapseSiblings) {
+      var curLoc = findCurrentLocation();
+      if (curLoc.branch) {
+        if (autoCollapseSiblings) openKeys = {};
+        openKeys[curLoc.branch.key] = true;
+      } else {
+        SUBJECT_ATLAS.forEach(function (b) { openKeys[b.key] = true; });
+      }
+      if (curLoc.group && curLoc.group.key) {
+        if (autoCollapseSiblings) openSubKeys = {};
+        openSubKeys[curLoc.group.key] = true;
+      } else if (autoCollapseSiblings) {
+        openSubKeys = {};
+      }
+    }
+
+    recordCurrentVisit();
+    ensureActiveBranchesOpen(true);
 
     var projectsOpen = true;
     try {
       if (localStorage.getItem(PROJECTS_KEY) === '1') projectsOpen = false;
     } catch (e) {}
 
-    // 1. Tạo khung Full-Height Split-View App Shell (100vh): đưa <header>, <main>, <footer> vào cột phải
     var shell = document.createElement('div');
     shell.id = 'khtnAtlasShell';
     shell.className = 'khtn-atlas-shell';
@@ -431,8 +600,8 @@
     var sidebar = document.createElement('aside');
     sidebar.id = 'khtnAtlasSidebar';
     sidebar.className = 'khtn-sidebar';
-    sidebar.setAttribute('aria-label', 'Bản đồ Cây Tri Thức KHTN 6');
-    sidebar.innerHTML = renderSidebarHTML(openKeys, projectsOpen);
+    sidebar.setAttribute('aria-label', 'Bản đồ Cây Tri Thức ' + SUBJECT_TITLE);
+    sidebar.innerHTML = renderSidebarHTML(openKeys, openSubKeys, projectsOpen);
 
     var contentWrap = document.createElement('div');
     contentWrap.className = 'khtn-atlas-content';
@@ -450,16 +619,35 @@
     contentWrap.appendChild(mainEl);
     if (footerEl) contentWrap.appendChild(footerEl);
 
-    // 2. Cầu nối liên môn tinh gọn đầu <main> (nếu trang có liên kết chéo)
+    var mobileNodeBar = null;
+    if (file !== 'index.html') {
+      mobileNodeBar = document.createElement('div');
+      mobileNodeBar.id = 'khtnMobileNodeBar';
+      mobileNodeBar.className = 'khtn-mobile-node-bar';
+      mainEl.insertBefore(mobileNodeBar, mainEl.firstChild);
+    }
+
     var cross = CROSS_LINKS[file];
     if (cross) {
       var crossWrap = document.createElement('div');
       crossWrap.className = 'khtn-cross-strip';
       crossWrap.innerHTML = '<a href="' + cross.href + '" class="khtn-bc-cross">' + cross.label + ' →</a>';
-      mainEl.insertBefore(crossWrap, mainEl.firstChild);
+      if (mobileNodeBar && mobileNodeBar.nextSibling) {
+        mainEl.insertBefore(crossWrap, mobileNodeBar.nextSibling);
+      } else {
+        mainEl.insertBefore(crossWrap, mainEl.firstChild);
+      }
     }
 
-    // 3. Gộp Breadcrumb & nút mở Sidebar đơn nhất lên Top Bar 52px của cột phải
+    var pagerEl = null;
+    if (file !== 'index.html') {
+      pagerEl = document.createElement('nav');
+      pagerEl.id = 'khtnAtlasPager';
+      pagerEl.className = 'khtn-atlas-pager hidden';
+      pagerEl.setAttribute('aria-label', 'Chuyển nhanh sang mục trước hoặc tiếp theo');
+      mainEl.appendChild(pagerEl);
+    }
+
     var topBreadcrumbEl = null;
     var headerInner = headerEl ? headerEl.querySelector('.khtn-header-inner') : null;
     if (headerInner) {
@@ -495,7 +683,7 @@
         searchBtn.type = 'button';
         searchBtn.id = 'atlasSearchBtn';
         searchBtn.className = 'khtn-icon-btn';
-        searchBtn.setAttribute('aria-label', 'Tìm nhanh bài học (Ctrl+K)');
+        searchBtn.setAttribute('aria-label', 'Tìm nhanh chương, bài học (Ctrl+K)');
         searchBtn.innerHTML = SVG_SEARCH + '<span class="khtn-btn-text">Tìm bài</span>';
         actions.insertBefore(searchBtn, actions.firstChild);
         searchBtn.addEventListener('click', openSearchModal);
@@ -507,43 +695,291 @@
       });
     }
 
-    // 4. Trạng thái thu gọn thông minh (mặc định thu gọn trên trang 3D nhường sân khấu WebGL)
-    var is3DPage = (file === 'thien-van-chuyen-de-mat-trang-3d.html');
+    var isAutoCollapse = AUTO_COLLAPSE_PAGES.indexOf(file) !== -1;
     var savedCollapsed = null;
     try { savedCollapsed = localStorage.getItem(COLLAPSE_KEY); } catch (e) {}
-    var startCollapsed = is3DPage ? true : (savedCollapsed === '1');
+    var startCollapsed = isAutoCollapse ? true : (savedCollapsed === '1');
 
     function setCollapsed(collapsed, savePref) {
       shell.classList.toggle('is-collapsed', collapsed);
       document.body.classList.toggle('atlas-is-collapsed', collapsed);
-      if (savePref && !is3DPage) {
+      if (savePref && !isAutoCollapse) {
         try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch (e) {}
       }
-      setTimeout(function () {
-        window.dispatchEvent(new Event('resize'));
-      }, 220);
+      setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 220);
     }
 
     function toggleMobileDrawer(forceState) {
       var open = typeof forceState === 'boolean' ? forceState : !shell.classList.contains('is-drawer-open');
       shell.classList.toggle('is-drawer-open', open);
+      if (open) scrollActiveLeafIntoView();
+    }
+
+    function scrollActiveLeafIntoView() {
+      setTimeout(function () {
+        var act = sidebar.querySelector('.khtn-tree-subleaf.is-active, .khtn-tree-leaf.is-active');
+        if (act && act.scrollIntoView) {
+          try { act.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { act.scrollIntoView(false); }
+        }
+      }, 40);
+    }
+
+    function navigateToHref(href, opts) {
+      var p = splitHref(href);
+      var curFile = getCurrentFile();
+      if (p.file === curFile && p.hash) {
+        var targetHash = getCanonicalHash(curFile, p.hash);
+        if (history.replaceState) {
+          try { history.replaceState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
+        } else {
+          window.location.hash = targetHash;
+        }
+        if (typeof window.onAtlasRoute === 'function') {
+          window.onAtlasRoute(targetHash, opts || {});
+        } else if (/^#tab-(\d+)$/.test(p.hash) && typeof window.switchTab === 'function') {
+          window.switchTab(Number(p.hash.replace('#tab-', '')));
+        }
+        recordCurrentVisit();
+        toggleMobileDrawer(false);
+        ensureActiveBranchesOpen(true);
+        refreshAtlasActive();
+        scrollActiveLeafIntoView();
+        if (!opts || opts.scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return true;
+      }
+      toggleMobileDrawer(false);
+      window.location.href = href;
+      return false;
+    }
+
+    function renderMobileNodeBar() {
+      if (!mobileNodeBar) return;
+      var curLoc = findCurrentLocation();
+      var subText = curLoc.group ? shortGroupLabel(curLoc.group) : (curLoc.branch ? shortBranchLabel(curLoc.branch) : SUBJECT_TITLE);
+      var curTitle = curLoc.item ? curLoc.item.title : SUBJECT_TITLE;
+      mobileNodeBar.innerHTML =
+        '<div class="khtn-mobile-node-info">' +
+          '<span class="khtn-mobile-node-sub">' + escapeHtml(subText) + '</span>' +
+          '<span class="khtn-mobile-node-title">' + escapeHtml(curTitle) + '</span>' +
+        '</div>' +
+        '<button type="button" id="khtnMobileTreeOpen" class="khtn-mobile-node-btn" aria-label="Mở Cây Tri Thức để đổi mục">🌳 Đổi mục</button>';
+      var btn = document.getElementById('khtnMobileTreeOpen');
+      if (btn) btn.addEventListener('click', function () { toggleMobileDrawer(true); });
+    }
+
+    function renderBottomPager() {
+      if (!pagerEl) return;
+      var ctx = getPagerContext();
+      if (!ctx || (!ctx.prev && !ctx.next)) {
+        pagerEl.classList.add('hidden');
+        pagerEl.innerHTML = '';
+        return;
+      }
+      pagerEl.classList.remove('hidden');
+      var prevHtml = ctx.prev
+        ? '<a href="' + ctx.prev.href + '" data-atlas-link="' + ctx.prev.href + '" class="khtn-pager-btn is-prev">' +
+            '<span class="khtn-pager-label">← Mục trước</span>' +
+            '<span class="khtn-pager-title">' + escapeHtml(ctx.prev.title) + '</span>' +
+          '</a>'
+        : '<span class="khtn-pager-spacer"></span>';
+      var nextHtml = ctx.next
+        ? '<a href="' + ctx.next.href + '" data-atlas-link="' + ctx.next.href + '" class="khtn-pager-btn is-next">' +
+            '<span class="khtn-pager-label">Tiếp theo →</span>' +
+            '<span class="khtn-pager-title">' + escapeHtml(ctx.next.title) + '</span>' +
+          '</a>'
+        : '<span class="khtn-pager-spacer"></span>';
+      pagerEl.innerHTML = prevHtml + nextHtml;
+      bindAtlasLinks(pagerEl);
+    }
+
+    function bindAtlasLinks(root) {
+      if (!root) return;
+      root.querySelectorAll('[data-atlas-link]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var href = a.getAttribute('data-atlas-link') || '';
+          var p = splitHref(href);
+          if (p.file === getCurrentFile() && p.hash) {
+            e.preventDefault();
+            navigateToHref(href);
+          } else {
+            toggleMobileDrawer(false);
+          }
+        });
+      });
+    }
+
+    function openSearchModal() {
+      var modal = document.getElementById('khtnSearchModal');
+      if (!modal) {
+        var filterChipsHtml = SEARCH_FILTERS.map(function (f, i) {
+          return '<button type="button" class="khtn-search-chip ' + (i === 0 ? 'is-active' : '') + '" data-sfilter="' + escapeHtml(f.key) + '">' + escapeHtml(f.label) + '</button>';
+        }).join('');
+        modal = document.createElement('div');
+        modal.id = 'khtnSearchModal';
+        modal.className = 'khtn-search-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-label', 'Tìm nhanh chương, bài học ' + SUBJECT_TITLE);
+        modal.innerHTML =
+          '<div class="khtn-search-backdrop" data-close-search="1"></div>' +
+          '<div class="khtn-search-dialog">' +
+            '<div class="khtn-search-head">' +
+              SVG_SEARCH +
+              '<input id="khtnSearchInput" type="search" placeholder="' + escapeHtml(SEARCH_MODAL_PH) + '" autocomplete="off" />' +
+              '<button type="button" data-close-search="1" class="khtn-sidebar-icon-btn" aria-label="Đóng tìm kiếm">' + SVG_CLOSE + '</button>' +
+            '</div>' +
+            '<div class="khtn-search-filters" role="group" aria-label="Lọc nhanh kết quả">' + filterChipsHtml + '</div>' +
+            '<div id="khtnSearchResults" class="khtn-search-results"></div>' +
+            '<div class="khtn-search-foot">' +
+              '<span id="khtnSearchMeta">Tìm trong ' + escapeHtml(SEARCH_FOOT_HINT) + '</span>' +
+              '<span class="hidden sm:inline">↑↓ Chọn · Enter Mở · Esc Đóng</span>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(modal);
+
+        var allItems = buildSearchItems();
+        var activeFilter = 'all';
+        var selectedIdx = 0;
+        var currentList = [];
+
+        modal.addEventListener('click', function (e) {
+          if (e.target && e.target.closest('[data-close-search]')) closeSearchModal();
+        });
+
+        modal.querySelectorAll('[data-sfilter]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            activeFilter = chip.getAttribute('data-sfilter') || 'all';
+            modal.querySelectorAll('[data-sfilter]').forEach(function (c) {
+              c.classList.toggle('is-active', c === chip);
+            });
+            selectedIdx = 0;
+            renderResults(inp.value);
+            inp.focus();
+          });
+        });
+
+        var inp = document.getElementById('khtnSearchInput');
+
+        function updateSelectionUI() {
+          var box = document.getElementById('khtnSearchResults');
+          if (!box) return;
+          box.querySelectorAll('.khtn-search-item').forEach(function (el, idx) {
+            var isSel = (idx === selectedIdx);
+            el.classList.toggle('is-selected', isSel);
+            if (isSel && el.scrollIntoView) {
+              try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+            }
+          });
+        }
+
+        function triggerItem(it) {
+          closeSearchModal();
+          navigateToHref(it.href);
+        }
+
+        function renderResults(q) {
+          var norm = normalizeVi(q);
+          var tokens = norm ? norm.split(' ').filter(Boolean) : [];
+          var scored = [];
+          allItems.forEach(function (it) {
+            if (activeFilter === 'interactive') {
+              if (it.kind !== 'lab' && it.kind !== 'quiz') return;
+            } else if (activeFilter !== 'all' && it.cat !== activeFilter) {
+              return;
+            }
+            var sc = scoreSearchItem(it, tokens, norm);
+            if (sc >= 0) scored.push({ item: it, score: sc });
+          });
+          scored.sort(function (a, b) { return b.score - a.score; });
+
+          var cap = tokens.length ? 16 : 10;
+          currentList = scored.slice(0, cap).map(function (x) { return x.item; });
+          if (selectedIdx >= currentList.length) selectedIdx = 0;
+
+          var meta = document.getElementById('khtnSearchMeta');
+          if (meta) {
+            meta.textContent = tokens.length
+              ? ('Tìm thấy ' + scored.length + ' kết quả khớp')
+              : ('Đang lập chỉ mục ' + allItems.length + ' mục (' + SEARCH_FOOT_HINT + ')');
+          }
+
+          var box = document.getElementById('khtnSearchResults');
+          if (!currentList.length) {
+            box.innerHTML = '<div class="p-6 text-center khtn-muted text-base">Không thấy bài khớp — thử gõ từ khoá ngắn hơn không dấu nhé!</div>';
+            return;
+          }
+
+          box.innerHTML = currentList.map(function (it, idx) {
+            return '<a href="' + it.href + '" class="khtn-search-item ' + (idx === selectedIdx ? 'is-selected' : '') + '" data-sidx="' + idx + '">' +
+              '<div class="khtn-search-item-main">' +
+                '<span class="khtn-search-item-title">' + highlightMatch(it.title, tokens) + '</span>' +
+                '<span class="khtn-search-path">' + highlightMatch(it.path, tokens) + '</span>' +
+              '</div>' +
+              '<span class="khtn-search-kind">' + it.kindLabel + '</span>' +
+            '</a>';
+          }).join('');
+
+          box.querySelectorAll('[data-sidx]').forEach(function (a) {
+            a.addEventListener('mouseenter', function () {
+              selectedIdx = Number(a.getAttribute('data-sidx')) || 0;
+              updateSelectionUI();
+            });
+            a.addEventListener('click', function (e) {
+              e.preventDefault();
+              var idx = Number(a.getAttribute('data-sidx')) || 0;
+              if (currentList[idx]) triggerItem(currentList[idx]);
+            });
+          });
+        }
+
+        inp.addEventListener('input', function () { selectedIdx = 0; renderResults(inp.value); });
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (currentList.length) { selectedIdx = (selectedIdx + 1) % currentList.length; updateSelectionUI(); }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (currentList.length) { selectedIdx = (selectedIdx - 1 + currentList.length) % currentList.length; updateSelectionUI(); }
+          } else if (e.key === 'Enter') {
+            if (currentList[selectedIdx]) { e.preventDefault(); triggerItem(currentList[selectedIdx]); }
+          }
+        });
+
+        modal._render = renderResults;
+        modal._resetFilter = function () {
+          activeFilter = 'all';
+          selectedIdx = 0;
+          modal.querySelectorAll('[data-sfilter]').forEach(function (c) {
+            c.classList.toggle('is-active', c.getAttribute('data-sfilter') === 'all');
+          });
+        };
+      }
+      modal.classList.add('is-open');
+      var input = document.getElementById('khtnSearchInput');
+      if (input) {
+        input.value = '';
+        if (modal._resetFilter) modal._resetFilter();
+        if (modal._render) modal._render('');
+        setTimeout(function () { input.focus(); }, 30);
+      }
+    }
+
+    function closeSearchModal() {
+      var modal = document.getElementById('khtnSearchModal');
+      if (modal) modal.classList.remove('is-open');
     }
 
     setCollapsed(startCollapsed, false);
 
-    // 5. Gắn sự kiện tương tác Sidebar
     function bindSidebarEvents() {
       var colBtn = document.getElementById('atlasCollapseBtn');
       if (colBtn) colBtn.addEventListener('click', function () { setCollapsed(true, true); });
-
       var mobClose = document.getElementById('atlasMobileClose');
       if (mobClose) mobClose.addEventListener('click', function () { toggleMobileDrawer(false); });
-
       var sbSearch = document.getElementById('atlasSidebarSearchBtn');
-      if (sbSearch) sbSearch.addEventListener('click', function () {
-        toggleMobileDrawer(false);
-        openSearchModal();
-      });
+      if (sbSearch) sbSearch.addEventListener('click', function () { toggleMobileDrawer(false); openSearchModal(); });
 
       var projBtn = document.getElementById('atlasProjectsToggle');
       var projList = document.getElementById('atlasProjectsList');
@@ -568,56 +1004,93 @@
         });
       });
 
-      sidebar.querySelectorAll('[data-atlas-link]').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          var href = a.getAttribute('data-atlas-link') || '';
-          var parts = href.split('#');
-          if (parts[0] === getCurrentFile() && parts[1]) {
-            e.preventDefault();
-            var targetHash = parts[1];
-            if (typeof window.switchStage === 'function') window.switchStage(targetHash);
-            else if (typeof window.switchHubTab === 'function') window.switchHubTab(targetHash);
-            else window.location.hash = targetHash;
-            toggleMobileDrawer(false);
-            refreshAtlasActive();
-          } else {
-            toggleMobileDrawer(false);
-          }
+      sidebar.querySelectorAll('[data-toggle-subgroup]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var key = btn.getAttribute('data-toggle-subgroup');
+          openSubKeys[key] = !openSubKeys[key];
+          var grp = btn.closest('.khtn-tree-subgroup');
+          var kids = grp.querySelector('.khtn-tree-subchildren');
+          grp.classList.toggle('is-open', openSubKeys[key]);
+          kids.classList.toggle('hidden', !openSubKeys[key]);
+          btn.setAttribute('aria-expanded', openSubKeys[key] ? 'true' : 'false');
         });
       });
+
+      bindAtlasLinks(sidebar);
     }
 
     function refreshAtlasActive() {
-      sidebar.innerHTML = renderSidebarHTML(openKeys, projectsOpen);
+      sidebar.innerHTML = renderSidebarHTML(openKeys, openSubKeys, projectsOpen);
       bindSidebarEvents();
       setCollapsed(shell.classList.contains('is-collapsed'), false);
-      if (topBreadcrumbEl) topBreadcrumbEl.innerHTML = renderTopBreadcrumbHTML();
+      if (topBreadcrumbEl) {
+        topBreadcrumbEl.innerHTML = renderTopBreadcrumbHTML();
+        bindAtlasLinks(topBreadcrumbEl);
+      }
+      renderMobileNodeBar();
+      renderBottomPager();
     }
 
     backdrop.addEventListener('click', function () { toggleMobileDrawer(false); });
     bindSidebarEvents();
+    if (topBreadcrumbEl) bindAtlasLinks(topBreadcrumbEl);
+    renderMobileNodeBar();
+    renderBottomPager();
+    scrollActiveLeafIntoView();
 
-    window.addEventListener('hashchange', refreshAtlasActive);
-    document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openSearchModal();
-      } else if (e.key === 'Escape') {
-        closeSearchModal();
-        toggleMobileDrawer(false);
+    window.addEventListener('hashchange', function () {
+      var curFile = getCurrentFile();
+      var targetHash = getCanonicalHash(curFile, window.location.hash || '');
+      if (typeof window.onAtlasRoute === 'function') {
+        window.onAtlasRoute(targetHash, { fromHashChange: true });
       }
+      recordCurrentVisit();
+      ensureActiveBranchesOpen(true);
+      refreshAtlasActive();
+      scrollActiveLeafIntoView();
     });
 
-    window.KHTNAtlas = {
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+      else if (e.key === 'Escape') { closeSearchModal(); toggleMobileDrawer(false); }
+    });
+
+    window.SubjectAtlas = window.KHTNAtlas = {
       refresh: refreshAtlasActive,
       openSearch: openSearchModal,
-      toggleSidebar: function () { setCollapsed(!shell.classList.contains('is-collapsed'), true); }
+      toggleSidebar: function () { setCollapsed(!shell.classList.contains('is-collapsed'), true); },
+      setRoute: function (hash, opts) {
+        var curFile = getCurrentFile();
+        var clean = hash && hash.charAt(0) === '#' ? hash : ('#' + (hash || ''));
+        var targetHash = getCanonicalHash(curFile, clean);
+        if (history.replaceState) {
+          try { history.replaceState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
+        } else {
+          window.location.hash = targetHash;
+        }
+        recordCurrentVisit();
+        ensureActiveBranchesOpen(true);
+        refreshAtlasActive();
+        scrollActiveLeafIntoView();
+        if (opts && opts.scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      },
+      setDoneKeys: function (keys) {
+        doneKeysMap = {};
+        var api = getProgressAPI();
+        (keys || []).forEach(function (k) {
+          doneKeysMap[k] = true;
+          if (api && api.markNodeVisited) api.markNodeVisited(k);
+        });
+        refreshAtlasActive();
+      },
+      navigate: navigateToHref
     };
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountAtlas);
-  } else {
-    mountAtlas();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAtlas);
+  else mountAtlas();
 })();

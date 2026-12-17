@@ -26,6 +26,12 @@ chuong-10/
 chuong-*/
 phu-luc/
 
+# 3b. Chặn tuyệt đối kho đề cương nội bộ, phiếu bài tập & vở viết tay
+*-on-tap-de-cuong/
+11-on-tap-de-cuong/
+de-cuong/
+x1-de-cuong-*/
+
 # 4. File rác hệ thống, checkpoint & skill thử nghiệm cách ly
 .agent-state/
 .agents/skills/gemini-frontend-design/

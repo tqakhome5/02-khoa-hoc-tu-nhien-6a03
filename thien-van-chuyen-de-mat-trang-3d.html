@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
   <title>Chuyên đề 3D: Mặt Trời – Trái Đất – Mặt Trăng, 8 Pha Trăng, Nhật thực &amp; Nguyệt thực — KHTN 6</title>
   <meta name="description" content="Mô phỏng 3D tương tác chuyển động Mặt Trời – Trái Đất – Mặt Trăng trong 1 tuần trăng (29,5 ngày), giải thích độ nghiêng quỹ đạo 5°, 8 pha Mặt Trăng, ngày Không trăng, Nhật thực và Nguyệt thực." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +20,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/khtn-theme.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
     #sceneWrap canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
     #sceneWrap canvas:active { cursor: grabbing; }
@@ -79,7 +80,7 @@
           <h1 class="text-xl md:text-3xl font-extrabold">
             Mặt Trời, Trái Đất và Mặt Trăng trong 1 Tuần Trăng (29,5 ngày)
           </h1>
-          <p class="khtn-prose text-sm khtn-muted">
+          <p class="khtn-prose text-base khtn-muted">
             Xoay không gian 3D 360° quan sát <strong>độ nghiêng quỹ đạo 5°</strong>, <strong>Ngày Không Trăng</strong>, <strong>8 pha Trăng</strong> và cơ chế xảy ra <strong>Nhật thực &amp; Nguyệt thực</strong> (SGK Bài 53).
           </p>
         </div>
@@ -88,7 +89,7 @@
           <div>🔍 <strong>Cuộn chuột / 2 ngón:</strong> Phóng to – Thu nhỏ</div>
         </div>
       </div>
-      <div class="mt-3 p-3 rounded-xl border-l-4 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 text-sm md:text-base">
+      <div class="mt-3 p-3.5 rounded-xl border-l-4 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 text-base">
         <strong>🔑 Nguyên lý gốc 1 Tuần Trăng:</strong> Mặt Trăng <strong>không tự phát sáng</strong> — 8 pha Trăng Khải thấy mỗi tháng chỉ là <strong>góc nhìn từ Trái Đất</strong> vào nửa Mặt Trăng đang được Mặt Trời chiếu sáng!
       </div>
     </section>
@@ -100,7 +101,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white">📅 Tra cứu Pha Trăng Hôm Nay hoặc Bất Kỳ Ngày Nào</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn ngày Dương lịch bất kỳ → tính ngay <strong>Tuổi Trăng, Pha Trăng, Chu kỳ</strong> và <strong>tự động xoay mô hình 3D</strong> đúng vị trí ngày đó!</p>
+          <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Chọn ngày Dương lịch bất kỳ → tính ngay <strong>Tuổi Trăng, Pha Trăng, Chu kỳ</strong> và <strong>tự động xoay mô hình 3D</strong> đúng vị trí ngày đó!</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" onclick="stepLookupDate(-1)" class="px-2.5 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Lùi 1 ngày">◀ -1 ngày</button>
@@ -331,10 +332,10 @@
         <article class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="text-2xl">🌑</div>
           <h3 class="font-extrabold text-base text-indigo-700 dark:text-indigo-300">1. Ngày Không Trăng, Mặt Trăng ở đâu?</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Mặt Trăng <strong>không hề biến mất</strong>! Vào ngày Mùng 1 Âm lịch, nó nằm <strong>ngay giữa Mặt Trời và Trái Đất</strong>.
           </p>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Ánh nắng chiếu sáng nửa lưng quay về Mặt Trời, còn <strong>nửa mặt quay về Trái Đất lại tối om</strong> (lại ở cùng hướng Mặt Trời ban ngày) nên ta không nhìn thấy nó!
           </p>
         </article>
@@ -343,10 +344,10 @@
         <article class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="text-2xl">📐</div>
           <h3 class="font-extrabold text-base text-fuchsia-700 dark:text-fuchsia-300">2. Hai quỹ đạo có cùng 1 mặt phẳng không?</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             <strong>KHÔNG trùng nhau!</strong> Quỹ đạo Mặt Trăng quanh Trái Đất <strong>nghiêng khoảng 5,14°</strong> so với mặt phẳng quỹ đạo Trái Đất quanh Mặt Trời (mặt phẳng hoàng đạo).
           </p>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Vì nghiêng nên hầu hết các tháng, vào ngày Mùng 1 hay Rằm 15, Mặt Trăng nằm <strong>lệch lên trên hoặc xuống dưới</strong> bóng tối → Không có Nhật thực, Nguyệt thực mỗi tháng!
           </p>
         </article>
@@ -355,7 +356,7 @@
         <article class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="text-2xl">🌘🩸</div>
           <h3 class="font-extrabold text-base text-amber-700 dark:text-amber-300">3. Phân biệt Nhật thực &amp; Nguyệt thực</h3>
-          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+          <ul class="text-base text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
             <li>• <strong>🌑 Nhật thực (Ban ngày · Mùng 1):</strong> Thứ tự <em>Mặt Trời → <strong>Mặt Trăng</strong> → Trái Đất</em>. Mặt Trăng chen vào giữa, che khuất Mặt Trời.</li>
             <li>• <strong>🩸 Nguyệt thực (Ban đêm · Rằm 15):</strong> Thứ tự <em>Mặt Trời → <strong>Trái Đất</strong> → Mặt Trăng</em>. Trái Đất chen vào giữa, đổ bóng che khuất Mặt Trăng.</li>
           </ul>
@@ -375,10 +376,10 @@
               <div class="font-extrabold text-amber-800 dark:text-amber-300">🌑 1. Ngày NHẬT THỰC</div>
               <span class="text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">✅ ĐÚNG là Ngày Không Trăng!</span>
             </div>
-            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-base sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               Nhật thực <strong>LUÔN LUÔN</strong> thuộc pha <strong>🌑 Không Trăng (Mùng 1 Âm lịch)</strong>. Vì chỉ vào ngày Không Trăng, Mặt Trăng mới nằm <strong>giữa Mặt Trời và Trái Đất</strong> để che nắng ban ngày.
             </p>
-            <p class="text-sm text-slate-600 dark:text-slate-300">
+            <p class="text-base text-slate-600 dark:text-slate-300">
               <em>(Chú ý: Mọi ngày Nhật thực đều là Không Trăng, nhưng không phải ngày Không Trăng nào cũng có Nhật thực vì quỹ đạo nghiêng 5°!)</em>
             </p>
             <button type="button" onclick="jumpToEclipseDemo('solar')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold transition">👁️ Xem mô phỏng 3D Nhật thực ▲</button>
@@ -389,10 +390,10 @@
               <div class="font-extrabold text-rose-800 dark:text-rose-300">🩸 2. Ngày NGUYỆT THỰC</div>
               <span class="text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">❌ KHÔNG PHẢI Không Trăng!</span>
             </div>
-            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-base sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               Nguyệt thực <strong>LUÔN LUÔN</strong> thuộc pha <strong>🌕 Trăng Tròn (Rằm 15–16 Âm lịch)</strong>. Vì chỉ đêm Trăng tròn, Trái Đất mới nằm <strong>giữa Mặt Trời và Mặt Trăng</strong> để đổ bóng che khuất Mặt Trăng!
             </p>
-            <p class="text-sm text-slate-600 dark:text-slate-300">
+            <p class="text-base text-slate-600 dark:text-slate-300">
               <em>(Mặt Trăng chỉ bị tối/đỏ thành "Trăng máu" trong vài chục phút đến vài tiếng khi đi qua bóng Trái Đất, trước và sau đó vẫn là Trăng tròn sáng rực!)</em>
             </p>
             <button type="button" onclick="jumpToEclipseDemo('lunar')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition">👁️ Xem mô phỏng 3D Nguyệt thực ▲</button>
@@ -421,7 +422,7 @@
 
       <!-- Bảng tóm tắt 1 nhìn cho 1 Tuần Trăng -->
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-100 to-indigo-50/70 dark:from-slate-900 dark:to-indigo-950/30 border border-slate-200 dark:border-slate-800">
-        <h3 class="font-extrabold text-sm md:text-base text-slate-900 dark:text-white mb-2">🧭 Mẹo nhớ nhanh nửa đầu tháng &amp; nửa cuối tháng (Đứng ở Việt Nam)</h3>
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white mb-2">🧭 Mẹo nhớ nhanh nửa đầu tháng &amp; nửa cuối tháng (Đứng ở Việt Nam)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
           <div class="rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <span class="font-extrabold text-indigo-600 dark:text-indigo-400">🌒🌓🌔 Nửa đầu tháng (Mùng 1 → Rằm 15):</span>
@@ -442,7 +443,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">⭐ Thử thách 5 câu — Kiểm tra xem đã hình dung chuẩn chưa!</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn đáp án đúng để gom đủ 5 ngôi sao ⭐</p>
+          <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Chọn đáp án đúng để gom đủ 5 ngôi sao ⭐</p>
         </div>
         <div id="quizScore" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-sm font-extrabold">
           0 / 5 ⭐
@@ -462,6 +463,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
 
   <script>

@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
   <title>Chuyên đề Trực quan: Giới Khởi sinh vs Giới Nguyên sinh — Sinh học 6 (6A03)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
-  <link rel="stylesheet" href="assets/khtn-theme.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
     .xray-dim { opacity: 0.28; transition: opacity 220ms ease; }
     .xray-highlight { filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.7)); }
@@ -47,12 +48,9 @@
     <section class="khtn-masthead space-y-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="space-y-1">
-          <div class="text-sm font-extrabold uppercase tracking-wide" style="color: var(--sub-sinh);">
-            Chuyên đề Sinh học 6 · Bài 19, 25, 27 &amp; 30 (SGK tr. 67–105)
-          </div>
           <h1 class="text-2xl md:text-3xl font-extrabold">🔬 Khởi sinh vs Nguyên sinh: Đều đơn sơ, khác chỗ nào?</h1>
-          <p class="khtn-prose text-[15px] khtn-muted">
-            Cả hai đều nhỏ xíu, đa số chỉ có 1 tế bào — nhưng chỉ cần bật X-Ray soi vào trong là thấy ngay bước nhảy vọt lớn nhất thế giới sống!
+          <p class="khtn-prose text-base khtn-muted">
+            Bài 19, 25, 27 &amp; 30 (SGK tr. 67–105): Cả hai đều nhỏ xíu, đa số chỉ có 1 tế bào — bật X-Ray soi vào trong là thấy ngay bước nhảy vọt lớn nhất thế giới sống!
           </p>
         </div>
         <button
@@ -63,26 +61,15 @@
       </div>
 
       <!-- CÂU CHỐT NGUYÊN LÝ (<= 25 chữ cốt lõi) -->
-      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 text-[15px] md:text-base leading-relaxed">
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 text-base leading-relaxed">
         <strong>🔑 Nguyên lý gốc:</strong> Cùng đơn bào, nhưng <strong>Khởi sinh</strong> là <em>"phòng trọ không vách"</em> (<strong>Nhân sơ</strong>), còn <strong>Nguyên sinh</strong> có <em>"phòng kín &amp; đủ máy"</em> (<strong>Nhân thực</strong>)!
       </div>
     </section>
 
-    <!-- THANH TIẾN ĐỘ + STEPPER 4 CHẶNG (LUẬT #4: 1 MÀN HÌNH = 1 NHIỆM VỤ) -->
+    <!-- THANH TIẾN ĐỘ GỌN (ĐIỀU HƯỚNG 4 CHẶNG TRÊN CÂY TRI THỨC + BOTTOM PAGER) -->
     <section class="khtn-progress-strip">
-      <div class="khtn-stepper" role="tablist" aria-label="4 chặng học chuyên đề">
-        <button id="stepBtn-1" type="button" role="tab" aria-selected="true" onclick="switchStage(1)" class="khtn-step-btn is-active">
-          <span>1️⃣ Soi X-Ray</span>
-        </button>
-        <button id="stepBtn-2" type="button" role="tab" aria-selected="false" onclick="switchStage(2)" class="khtn-step-btn">
-          <span>2️⃣ Ranh giới 5 Giới</span>
-        </button>
-        <button id="stepBtn-3" type="button" role="tab" aria-selected="false" onclick="switchStage(3)" class="khtn-step-btn">
-          <span>3️⃣ Phân loại 6 loài</span>
-        </button>
-        <button id="stepBtn-4" type="button" role="tab" aria-selected="false" onclick="switchStage(4)" class="khtn-step-btn">
-          <span>4️⃣ Quiz 5 sao</span>
-        </button>
+      <div class="text-base font-bold khtn-muted">
+        🌳 Chọn từng chặng trên <strong>Cây Tri Thức bên trái</strong> hoặc bấm <strong>← Trước / Tiếp theo →</strong> ở đáy bài
       </div>
       <div class="flex items-center gap-3">
         <span id="lessonStarBadge" class="khtn-star-pill">⭐ 0/5 sao</span>
@@ -96,34 +83,20 @@
     <section id="stage-1" class="stage-panel khtn-principle-stage space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-sm font-extrabold uppercase" style="color: var(--sub-sinh);">Chặng 1 · Chạm thử SVG (Hình 19.2, 27.2 &amp; 30.1 SGK)</span>
-          <h2 class="text-xl font-extrabold mt-0.5">🔬 Kính hiển vi X-Ray: Soi bên trong 2 sinh vật "1 tế bào"</h2>
+          <h2 class="text-xl font-extrabold">🔬 Chặng 1 — Kính hiển vi X-Ray: Soi bên trong 2 sinh vật "1 tế bào"</h2>
+          <p class="text-base khtn-muted">Chạm trực tiếp lên hình (Hình 19.2, 27.2 &amp; 30.1 SGK) hoặc đổi mẫu soi bên phải.</p>
         </div>
         <button id="xrayToggleBtn" type="button" onclick="toggleXray()" class="khtn-cta" aria-pressed="false">
           🩻 Bật chế độ Soi Màng Nhân
         </button>
       </div>
 
-      <!-- BỘ CHỌN ĐẠI DIỆN NGUYÊN SINH VẬT (3 ĐẠI DIỆN THẬT TRONG HÌNH 30.1 SGK) -->
-      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl khtn-surface-soft">
-        <span class="text-[15px] font-bold">Đổi mẫu soi bên phải (Giới Nguyên sinh):</span>
-        <div class="flex flex-wrap gap-2">
-          <button id="protist-btn-trungroi" type="button" onclick="selectProtist('trungroi')" class="khtn-step-btn is-active">
-            🟢 Trùng roi xanh
-          </button>
-          <button id="protist-btn-trunggiay" type="button" onclick="selectProtist('trunggiay')" class="khtn-step-btn">
-            👟 Trùng giày
-          </button>
-          <button id="protist-btn-bienhinh" type="button" onclick="selectProtist('bienhinh')" class="khtn-step-btn">
-            🫧 Trùng biến hình
-          </button>
-        </div>
-      </div>
-
-      <!-- SVG ĐỐI CHIẾU TƯƠNG TÁC THẬT -->
-      <div class="khtn-svg-canvas block overflow-x-auto">
-        <p class="sm:hidden text-sm font-semibold khtn-muted mb-2">↔ Vuốt ngang để soi trọn 2 tế bào trên màn hình nhỏ</p>
-        <svg id="compareSvg" viewBox="0 0 840 340" class="w-full min-w-[600px] mx-auto h-auto" role="img" aria-label="Kính hiển vi X-Ray so sánh Vi khuẩn Giới Khởi sinh và Nguyên sinh vật Giới Nguyên sinh">
+      <!-- SPLIT-WORKBENCH NGANG 2 CỘT: SÂN KHẤU X-RAY (TRÁI) ↔ ĐIỀU KHIỂN & GIẢI THÍCH SỐNG (PHẢI) -->
+      <div class="khtn-lab-split">
+        <div class="khtn-lab-stage">
+          <div class="w-full overflow-x-auto">
+            <p class="sm:hidden text-base font-semibold khtn-muted mb-2">↔ Vuốt ngang để soi trọn 2 tế bào trên màn hình nhỏ</p>
+            <svg id="compareSvg" viewBox="0 0 840 340" class="w-full min-w-[560px] mx-auto h-auto" role="img" aria-label="Kính hiển vi X-Ray so sánh Vi khuẩn Giới Khởi sinh và Nguyên sinh vật Giới Nguyên sinh">
           <defs>
             <linearGradient id="bgLeft" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#fffbeb" />
@@ -271,25 +244,34 @@
           <rect x="454" y="268" width="352" height="46" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="1.5" />
           <text x="630" y="288" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">✅ CÓ màng nhân kín bọc vật chất di truyền</text>
           <text id="protistFooter" x="630" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0e7490">Đủ bào quan: Ti thể · Không bào · Lục lạp quang hợp</text>
-        </svg>
-      </div>
+            </svg>
+          </div>
+        </div>
 
-      <!-- DÃY NÚT CHẠM NHANH BỘ PHẬN (>= 44px) + HỘP GIẢI THÍCH -->
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="inspectPart('vung-nhan')" class="khtn-step-btn">🔴 Vùng nhân (Khởi sinh)</button>
-        <button type="button" onclick="inspectPart('nhan-thuc')" class="khtn-step-btn">🟣 Nhân có màng (Nguyên sinh)</button>
-        <button type="button" onclick="inspectPart('ribosome')" class="khtn-step-btn">🟤 Ribosome (Khởi sinh)</button>
-        <button type="button" onclick="inspectPart('bao-quan')" class="khtn-step-btn">🟠 Ti thể &amp; Không bào</button>
-        <button type="button" onclick="inspectPart('luc-lap')" class="khtn-step-btn">🟢 Lục lạp (Trùng roi / Tảo)</button>
-        <button type="button" onclick="inspectPart('vandong-ns')" class="khtn-step-btn">🏊 Roi · Lông bơi · Chân giả</button>
-      </div>
+        <!-- CỘT PHẢI: CHỌN MẪU SOI + CHẠM NHANH BỘ PHẬN + HỘP GIẢI THÍCH SỐNG -->
+        <div class="khtn-lab-controls">
+          <div class="p-3 rounded-xl khtn-surface-soft space-y-2">
+            <div class="text-sm font-bold khtn-muted">Đổi mẫu soi bên phải (Giới Nguyên sinh):</div>
+            <div class="flex flex-wrap gap-2">
+              <button id="protist-btn-trungroi" type="button" onclick="selectProtist('trungroi')" class="khtn-step-btn is-active">🟢 Trùng roi xanh</button>
+              <button id="protist-btn-trunggiay" type="button" onclick="selectProtist('trunggiay')" class="khtn-step-btn">👟 Trùng giày</button>
+              <button id="protist-btn-bienhinh" type="button" onclick="selectProtist('bienhinh')" class="khtn-step-btn">🫧 Trùng biến hình</button>
+            </div>
+          </div>
 
-      <div id="partDetailBox" class="khtn-sol-drawer text-[15px] md:text-base">
-        <strong>👆 Thử chạm vào sợi đỏ bên trái hoặc hình cầu tím bên phải</strong> (hoặc bấm nút <strong>🩻 Bật chế độ Soi Màng Nhân</strong> ở góc trên) để xem điểm khác biệt cốt lõi nhất giữa 2 giới!
-      </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="inspectPart('vung-nhan')" class="khtn-step-btn">🔴 Vùng nhân</button>
+            <button type="button" onclick="inspectPart('nhan-thuc')" class="khtn-step-btn">🟣 Nhân có màng</button>
+            <button type="button" onclick="inspectPart('ribosome')" class="khtn-step-btn">🟤 Ribosome</button>
+            <button type="button" onclick="inspectPart('bao-quan')" class="khtn-step-btn">🟠 Ti thể &amp; Không bào</button>
+            <button type="button" onclick="inspectPart('luc-lap')" class="khtn-step-btn">🟢 Lục lạp</button>
+            <button type="button" onclick="inspectPart('vandong-ns')" class="khtn-step-btn">🏊 Roi · Lông bơi</button>
+          </div>
 
-      <div class="flex justify-end">
-        <button type="button" onclick="switchStage(2)" class="khtn-cta">Sang Chặng 2: Ranh giới 5 Giới →</button>
+          <div id="partDetailBox" class="khtn-lab-readout">
+            <strong>👆 Thử chạm vào sợi đỏ bên trái hoặc hình cầu tím bên phải</strong> (hoặc bấm <strong>🩻 Bật chế độ Soi Màng Nhân</strong>) để xem điểm khác biệt cốt lõi nhất giữa 2 giới!
+          </div>
+        </div>
       </div>
     </section>
 
@@ -299,8 +281,7 @@
     <section id="stage-2" class="stage-panel is-hidden khtn-principle-stage space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-sm font-extrabold uppercase" style="color: var(--sub-sinh);">Chặng 2 · Rễ trước Lá (Mô phỏng Hình 25.4 SGK tr. 88)</span>
-          <h2 class="text-xl font-extrabold mt-0.5">🪜 Vạch chia lịch sử giữa Nhân sơ và Nhân thực</h2>
+          <h2 class="text-xl font-extrabold">🪜 Chặng 2 — Vạch chia lịch sử giữa Nhân sơ và Nhân thực (Hình 25.4 SGK)</h2>
         </div>
         <button
           type="button"
@@ -364,7 +345,7 @@
             💊 3. Kháng sinh diệt được cả hai?
           </button>
         </div>
-        <div id="mythDetailBox" class="khtn-trap-callout text-[15px] md:text-base">
+        <div id="mythDetailBox" class="khtn-trap-callout text-base">
           <strong>🤔 Mẹo nhớ tên trong 3 giây:</strong> <strong>"Khởi"</strong> là <em>khởi đầu</em> sơ khai nhất (chưa kịp xây màng nhân → <strong>Nhân sơ</strong>). <strong>"Nguyên"</strong> là nhóm <strong>Nhân thực</strong> đầu tiên (đã xây xong màng nhân kín!).
         </div>
       </div>
@@ -385,7 +366,7 @@
           <h2 class="text-xl font-extrabold mt-0.5">🎯 Đưa 6 sinh vật về đúng nhà: Khởi sinh hay Nguyên sinh?</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span id="sortScoreBadge" class="px-3 py-1.5 rounded-xl font-extrabold text-[15px] bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 khtn-nums">Đúng: 0 / 6</span>
+          <span id="sortScoreBadge" class="px-3 py-1.5 rounded-xl font-extrabold text-base bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 khtn-nums">Đúng: 0 / 6</span>
           <button type="button" onclick="resetSortGame()" class="khtn-cta-subtle">🔄 Chơi lại</button>
         </div>
       </div>
@@ -400,7 +381,7 @@
         <div id="notesDrawer" class="hidden khtn-sol-drawer space-y-3">
           <div class="font-extrabold text-base">📝 Bảng so sánh chuẩn SGK (Bài 19, 25, 27, 30):</div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse khtn-surface text-[15px]">
+            <table class="w-full text-left border-collapse khtn-surface text-base">
               <thead>
                 <tr class="bg-emerald-700 text-white">
                   <th class="p-3">Tiêu chí</th>
@@ -455,7 +436,7 @@
           <span class="text-sm font-extrabold uppercase" style="color: var(--sub-sinh);">Chặng 4 · Kiểm chứng Hiểu lõi (gồm câu đổi bối cảnh thực tế)</span>
           <h2 class="text-xl font-extrabold mt-0.5">⭐ Thử thách 5 Sao: Chinh phục Khởi sinh vs Nguyên sinh</h2>
         </div>
-        <span id="quizProgressLabel" class="px-3 py-1.5 rounded-xl font-extrabold text-[15px] bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 khtn-nums">Câu 1 / 5</span>
+        <span id="quizProgressLabel" class="px-3 py-1.5 rounded-xl font-extrabold text-base bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 khtn-nums">Câu 1 / 5</span>
       </div>
 
       <!-- THANH CHỌN CÂU NHANH -->
@@ -467,7 +448,7 @@
       <!-- TỔNG KẾT SAO & LƯU KHTNProgress -->
       <div id="quizSummaryBox" class="hidden p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 space-y-3">
         <div id="quizSummaryTitle" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-200"></div>
-        <p id="quizSummaryText" class="text-[15px] md:text-base"></p>
+        <p id="quizSummaryText" class="text-base"></p>
         <div class="flex flex-wrap gap-2.5">
           <button type="button" onclick="resetQuiz()" class="khtn-cta-subtle">🔄 Làm lại để săn đủ 5 sao</button>
           <a href="sinh-tong-quan-on-thi.html#thi-thu" class="khtn-cta">Làm tiếp Đề Sinh học 25 câu →</a>
@@ -482,6 +463,7 @@
   </main>
 
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script>
     (function () {
@@ -496,8 +478,8 @@
       /* =====================================================================
        * 1. CHUYỂN 4 CHẶNG (STEPPER) & CHẾ ĐỘ XEM TẤT CẢ
        * ===================================================================== */
-      function switchStage(n) {
-        currentStage = n;
+      function switchStage(n, skipRoute) {
+        currentStage = Math.max(1, Math.min(4, Number(n) || 1));
         if (showAllMode) {
           showAllMode = false;
           document.getElementById('lessonRoot').classList.remove('show-all-stages');
@@ -505,15 +487,20 @@
         }
         for (var i = 1; i <= 4; i++) {
           var panel = document.getElementById('stage-' + i);
-          var btn = document.getElementById('stepBtn-' + i);
-          if (panel) panel.classList.toggle('is-hidden', i !== n);
-          if (btn) {
-            btn.classList.toggle('is-active', i === n);
-            btn.setAttribute('aria-selected', i === n ? 'true' : 'false');
-          }
+          if (panel) panel.classList.toggle('is-hidden', i !== currentStage);
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!skipRoute && window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+          window.SubjectAtlas.setRoute('#stage-' + currentStage, { scrollTop: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
+
+      window.onAtlasRoute = function (hash) {
+        var m = String(hash || '').match(/stage-(\d)/);
+        var num = m ? Number(m[1]) : 1;
+        switchStage(num, true);
+      };
 
       function toggleShowAll() {
         showAllMode = !showAllMode;
@@ -652,14 +639,14 @@
           var feedback = '';
           if (picked) {
             feedback = isRight
-              ? '<div class="text-[15px] font-semibold text-emerald-700 dark:text-emerald-300">✅ ' + item.why + '</div>'
-              : '<div class="text-[15px] font-semibold text-rose-700 dark:text-rose-300">💡 Chưa đúng rồi! Soi gợi ý nhé: ' + item.hint + '</div>';
+              ? '<div class="text-base font-semibold text-emerald-700 dark:text-emerald-300">✅ ' + item.why + '</div>'
+              : '<div class="text-base font-semibold text-rose-700 dark:text-rose-300">💡 Chưa đúng rồi! Soi gợi ý nhé: ' + item.hint + '</div>';
           }
 
           return (
             '<div class="p-4 rounded-2xl khtn-surface space-y-2.5">' +
               '<div class="font-extrabold text-base">' + item.name + '</div>' +
-              '<p class="text-[15px] khtn-muted">' + item.hint + '</p>' +
+              '<p class="text-base khtn-muted">' + item.hint + '</p>' +
               '<div class="grid grid-cols-2 gap-2">' +
                 '<button type="button" onclick="pickSort(\'' + item.id + '\', \'khoisinh\')" class="' + ksClass + '">🦠 Khởi sinh</button>' +
                 '<button type="button" onclick="pickSort(\'' + item.id + '\', \'nguyensinh\')" class="' + nsClass + '">🧫 Nguyên sinh</button>' +
@@ -799,8 +786,8 @@
         if (picked !== undefined) {
           var ok = picked === qItem.ans;
           expHtml = ok
-            ? '<div class="khtn-sol-drawer text-[15px] md:text-base">⭐ <strong>Chính xác!</strong> ' + qItem.why + '</div>'
-            : '<div class="khtn-trap-callout text-[15px] md:text-base">⚠️ <strong>Gần đúng rồi Khải ơi!</strong> ' + qItem.why + '</div>';
+            ? '<div class="khtn-sol-drawer text-base">⭐ <strong>Chính xác!</strong> ' + qItem.why + '</div>'
+            : '<div class="khtn-trap-callout text-base">⚠️ <strong>Gần đúng rồi Khải ơi!</strong> ' + qItem.why + '</div>';
         }
 
         var nextBtn = (quizIndex < QUIZ_DATA.length - 1)
@@ -886,6 +873,8 @@
       window.resetQuiz = resetQuiz;
 
       document.addEventListener('DOMContentLoaded', function () {
+        var initM = String(window.location.hash || '').match(/stage-(\d)/);
+        switchStage(initM ? Number(initM[1]) : 1, true);
         renderSortGame();
         renderQuiz();
         refreshStarBadge();

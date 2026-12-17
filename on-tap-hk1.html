@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
   <title>Ôn tập Học kì I — KHTN 6 (Dành cho Khải · 6A03)</title>
   <meta name="description" content="Phòng thí nghiệm ôn tập Học kì I KHTN 6 cho học sinh lớp 6: 5 Nguyên lý gốc SVG tương tác, 12 bài siêu gọn, 9 nhiệm vụ đề cương và đề thi thử 45 phút." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +20,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/khtn-theme.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
     .fc-card { perspective: 900px; }
     .fc-inner { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; min-height: 176px; }
@@ -53,21 +54,21 @@
 
   <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- MASTHEAD THÂN THIỆN CHO KHẢI -->
-    <section class="khtn-masthead space-y-3">
+    <!-- MASTHEAD THÂN THIỆN CHO KHẢI + LỚP 1: THANH CẤP BẬC 4 HẠNG -->
+    <section class="khtn-masthead space-y-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="space-y-1">
           <h1 class="text-2xl md:text-3xl font-extrabold">Ôn thi Học kì I cùng Khải — KHTN 6</h1>
-          <p class="khtn-prose text-[15px] khtn-muted">
-            Không cần học vẹt cả cuốn đề cương! Khải chỉ cần <strong>bấm thử 5 Nguyên lý gốc</strong> là suy ra ngay cách làm trọn bộ 9 bài đề cương (Hoá · Sinh · Lí).
+          <p class="khtn-prose text-base khtn-muted">
+            Không cần học vẹt cả cuốn đề cương! Bấm thử <strong>5 Nguyên lý gốc</strong>, đấu <strong>Phản xạ 60 giây</strong>, chinh phục đủ <strong>9 bài đề cương (3 dạng TN + Tự luận)</strong> và chạm mốc 10 điểm!
           </p>
         </div>
-        <button type="button" onclick="switchStage('nguyen-ly')" class="khtn-cta shrink-0">Bắt đầu từ Nguyên lý 1 →</button>
+        <button type="button" onclick="switchStage('phan-xa')" class="khtn-cta shrink-0">⚡ Đấu Phản xạ 60s →</button>
       </div>
 
-      <!-- Thanh tiến độ sống của Khải (lưu bền vững qua KHTNProgress) -->
+      <!-- Thanh tiến độ sống của Khải (lưu bền vững qua SubjectProgress) -->
       <div class="khtn-progress-strip">
-        <div class="flex flex-wrap items-center gap-4 text-[15px] font-bold khtn-nums">
+        <div class="flex flex-wrap items-center gap-4 text-base font-bold khtn-nums">
           <span id="progPrinciples">🔑 0 / 5 Nguyên lý</span>
           <span id="progTasks">🎮 0 / 9 Bài đề cương</span>
           <span id="progBestExam" class="khtn-star-pill">🏆 Điểm cao nhất: Chưa thi</span>
@@ -76,27 +77,17 @@
           <div id="hk1OverallBar" class="h-full bg-teal-600 transition-[width] duration-300" style="width: 0%"></div>
         </div>
       </div>
+
+      <!-- Lớp 1: Thanh Cấp bậc & Danh hiệu sống 0%–100% -->
+      <div id="hk1RankBar"></div>
     </section>
 
-    <!-- 4 CHẶNG HỌC TẬP RÕ RÀNG -->
-    <nav aria-label="4 chặng ôn tập HK1" class="khtn-tablist grid-cols-2 sm:grid-cols-4">
-      <button type="button" onclick="switchStage('nguyen-ly')" id="stage-btn-nguyen-ly" class="khtn-tab-btn">
-        <div class="font-extrabold text-[15px]">🔑 1. 5 Nguyên lý gốc</div>
-        <div class="text-sm khtn-muted mt-0.5">Nhìn hình &amp; bấm thử</div>
-      </button>
-      <button type="button" onclick="switchStage('kien-thuc')" id="stage-btn-kien-thuc" class="khtn-tab-btn">
-        <div class="font-extrabold text-[15px]">🧩 2. 12 Bài &amp; Thẻ lật</div>
-        <div class="text-sm khtn-muted mt-0.5">Mỗi bài 1 thẻ siêu gọn</div>
-      </button>
-      <button type="button" onclick="switchStage('de-cuong')" id="stage-btn-de-cuong" class="khtn-tab-btn">
-        <div class="font-extrabold text-[15px]">🎮 3. 9 Bài đề cương</div>
-        <div class="text-sm khtn-muted mt-0.5">Làm từng bài + Dàn ý</div>
-      </button>
-      <button type="button" onclick="switchStage('thi-thu')" id="stage-btn-thi-thu" class="khtn-tab-btn">
-        <div class="font-extrabold text-[15px]">🏆 4. Thi thử &amp; Chuẩn bị</div>
-        <div class="text-sm khtn-muted mt-0.5">16 TN + 4 TL + Checklist</div>
-      </button>
-    </nav>
+    <!-- =====================================================================
+         CHẶNG 1B: LỚP 2 — ĐẤU PHẢN XẠ 60 GIÂY HK1 (24 CÂU · COMBO STREAK 🔥)
+         ===================================================================== -->
+    <section id="stage-panel-phan-xa" class="stage-panel hidden space-y-5">
+      <div id="hk1BlitzBox"></div>
+    </section>
 
     <!-- =====================================================================
          CHẶNG 1: 5 NGUYÊN LÝ GỐC HK1 (TRỰC QUAN BẰNG 5 SÂN KHẤU SVG TƯƠNG TÁC)
@@ -117,12 +108,12 @@
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1">
             <h2 class="text-xl font-extrabold">Nguyên lý 1 (Hoá): Cùng 1 thứ — Đổi cách dùng là Đổi tên gọi!</h2>
-            <p class="khtn-prose text-[15px] khtn-muted">Đừng học thuộc lòng từng ví dụ! Chỉ cần hỏi: <strong>Con người đang làm gì với nó?</strong></p>
+            <p class="khtn-prose text-base khtn-muted">Đừng học thuộc lòng từng ví dụ! Chỉ cần hỏi: <strong>Con người đang làm gì với nó?</strong></p>
           </div>
           <button type="button" onclick="startTTS('p1', 'Nguyên lý 1 Hoá học', 'Cùng một khúc gỗ, đổi cách dùng sẽ đổi tên gọi. Làm ngôi nhà hay bàn ghế là Vật liệu. Đem nghiền chế biến thành tờ giấy mới là Nguyên liệu. Còn đốt cháy lấy nhiệt nấu ăn là Nhiên liệu.')" class="khtn-cta-subtle">🔊 Nghe 15 giây</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="khtn-lab-split">
           <!-- SVG Biến hình khúc gỗ -->
           <div class="khtn-svg-canvas">
             <svg viewBox="0 0 380 225" class="w-full max-w-[380px] h-auto" role="img" aria-label="Minh hoạ 1 khúc gỗ biến hình thành Vật liệu, Nguyên liệu, Nhiên liệu">
@@ -170,7 +161,7 @@
           </div>
 
           <div class="space-y-3">
-            <p class="font-bold text-[15px]">Khải bấm thử 3 cách dùng khúc gỗ bên dưới:</p>
+            <p class="font-bold text-base">Khải bấm thử 3 cách dùng khúc gỗ bên dưới:</p>
             <div class="grid grid-cols-1 gap-2">
               <button type="button" id="wood-btn-house" onclick="setWoodMode('house')" class="khtn-choice-btn is-selected">🏠 Đóng thành ngôi nhà, bàn ghế</button>
               <button type="button" id="wood-btn-paper" onclick="setWoodMode('paper')" class="khtn-choice-btn">📄 Nghiền ra sản xuất giấy viết</button>
@@ -184,13 +175,13 @@
 
         <!-- Kiểm chứng hiểu lõi (Đổi bối cảnh ngoài SGK) -->
         <div class="khtn-surface-soft p-4 space-y-2.5">
-          <div class="font-extrabold text-[15px]">🔥 Kiểm chứng Hiểu lõi (Đổi ví dụ ngoài SGK): Hạt cát đem nấu chảy làm tấm kính thuỷ tinh — lúc này cát là gì?</div>
+          <div class="font-extrabold text-base">🔥 Kiểm chứng Hiểu lõi (Đổi ví dụ ngoài SGK): Hạt cát đem nấu chảy làm tấm kính thuỷ tinh — lúc này cát là gì?</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="checkTransfer(1,0,1)" data-tr="1-0" class="khtn-choice-btn">Vật liệu</button>
             <button type="button" onclick="checkTransfer(1,1,1)" data-tr="1-1" class="khtn-choice-btn">Nguyên liệu</button>
             <button type="button" onclick="checkTransfer(1,2,1)" data-tr="1-2" class="khtn-choice-btn">Nhiên liệu</button>
           </div>
-          <div id="tr-fb-1" class="text-[15px] font-bold"></div>
+          <div id="tr-fb-1" class="text-base font-bold"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t khtn-divider">
@@ -204,12 +195,12 @@
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1">
             <h2 class="text-xl font-extrabold">Nguyên lý 2 (Hoá): Khay cơm 4 ngăn &amp; Luật chia 4 – 4 – 9 kcal</h2>
-            <p class="khtn-prose text-[15px] khtn-muted">Bấm vào từng ngăn trên khay cơm của Khải để nhớ ngay vai trò và công thức tính gam (Bài 3c)!</p>
+            <p class="khtn-prose text-base khtn-muted">Bấm vào từng ngăn trên khay cơm của Khải để nhớ ngay vai trò và công thức tính gam (Bài 3c)!</p>
           </div>
           <button type="button" onclick="startTTS('p2', 'Nguyên lý 2 Dinh dưỡng', 'Bữa cơm chuẩn có 4 ngăn: Bột đường cho năng lượng chính, 1 gam bằng 4 kilocalo. Chất đạm xây cơ thể, 1 gam bằng 4 kilocalo. Chất béo giữ ấm và dự trữ, 1 gam bằng 9 kilocalo, nặng hơn gấp đôi. Vitamin và khoáng trong rau quả giúp sáng mắt và chắc xương.')" class="khtn-cta-subtle">🔊 Nghe 15 giây</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="khtn-lab-split">
           <!-- SVG Khay cơm 4 ngăn chạm được -->
           <div class="khtn-svg-canvas">
             <svg viewBox="0 0 360 220" class="w-full max-w-[360px] h-auto" role="img" aria-label="Khay cơm 4 nhóm chất dinh dưỡng chạm được">
@@ -238,7 +229,7 @@
           </div>
 
           <div class="space-y-3">
-            <div id="nutriInfo" class="khtn-surface-soft p-4 space-y-2 text-[15px]">
+            <div id="nutriInfo" class="khtn-surface-soft p-4 space-y-2 text-base">
               <div class="font-extrabold text-base">🍚 Carbohydrate (Bột đường) — 1 g = 4 kcal</div>
               <p><strong>Vai trò:</strong> Nguồn năng lượng chính cho Khải chạy nhảy, học bài.</p>
               <p><strong>5 ví dụ dễ nhớ:</strong> Cơm, ngô, khoai lang, bánh mì, mía.</p>
@@ -262,13 +253,13 @@
 
         <!-- Kiểm chứng hiểu lõi (Đổi bối cảnh ngoài SGK) -->
         <div class="khtn-surface-soft p-4 space-y-2.5">
-          <div class="font-extrabold text-[15px]">🔥 Kiểm chứng Hiểu lõi: 1 gói bánh có 10 g Bột đường và 5 g Chất béo — cung cấp tổng bao nhiêu kcal?</div>
+          <div class="font-extrabold text-base">🔥 Kiểm chứng Hiểu lõi: 1 gói bánh có 10 g Bột đường và 5 g Chất béo — cung cấp tổng bao nhiêu kcal?</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="checkTransfer(2,0,1)" data-tr="2-0" class="khtn-choice-btn">60 kcal</button>
             <button type="button" onclick="checkTransfer(2,1,1)" data-tr="2-1" class="khtn-choice-btn">85 kcal (10×4 + 5×9)</button>
             <button type="button" onclick="checkTransfer(2,2,1)" data-tr="2-2" class="khtn-choice-btn">135 kcal</button>
           </div>
-          <div id="tr-fb-2" class="text-[15px] font-bold"></div>
+          <div id="tr-fb-2" class="text-base font-bold"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t khtn-divider">
@@ -282,12 +273,12 @@
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1">
             <h2 class="text-xl font-extrabold">Nguyên lý 3 (Sinh): Ghép Lego 5 tầng &amp; Bộ 3 khi chạy bộ</h2>
-            <p class="khtn-prose text-[15px] khtn-muted">Cơ thể đa bào ghép từ nhỏ lên lớn như xếp Lego; khi chạy bộ, 3 hệ cơ quan bật chế độ tăng tốc cùng lúc!</p>
+            <p class="khtn-prose text-base khtn-muted">Cơ thể đa bào ghép từ nhỏ lên lớn như xếp Lego; khi chạy bộ, 3 hệ cơ quan bật chế độ tăng tốc cùng lúc!</p>
           </div>
           <button type="button" onclick="startTTS('p3', 'Nguyên lý 3 Sinh học', 'Cơ thể đa bào ghép theo đúng 5 tầng từ nhỏ đến lớn: Tế bào ghép thành Mô, Mô tạo Cơ quan, Cơ quan tạo Hệ cơ quan, rồi thành Cơ thể. Khi Khải chạy bộ: Phổi thở nhanh hút oxy, Tim đập mạnh bơm máu, Da toát mồ hôi làm mát cơ thể.')" class="khtn-cta-subtle">🔊 Nghe 15 giây</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="khtn-lab-split">
           <!-- SVG Người chạy bộ + 5 bậc Lego -->
           <div class="khtn-svg-canvas flex-col gap-3">
             <svg viewBox="0 0 360 220" class="w-full max-w-[360px] h-auto" role="img" aria-label="Sơ đồ 3 hệ cơ quan phối hợp khi chạy bộ">
@@ -331,7 +322,7 @@
 
           <div class="space-y-4">
             <div class="space-y-2">
-              <div class="font-extrabold text-[15px]">1. Thử bấm để thấy 3 hệ phối hợp (Bài 4d):</div>
+              <div class="font-extrabold text-base">1. Thử bấm để thấy 3 hệ phối hợp (Bài 4d):</div>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="run-btn-rest" onclick="setRunState(false)" class="khtn-choice-btn is-selected">🪑 Đang ngồi nghỉ</button>
                 <button type="button" id="run-btn-go" onclick="setRunState(true)" class="khtn-choice-btn">🏃 Bắt đầu chạy bộ!</button>
@@ -339,8 +330,8 @@
             </div>
 
             <div class="space-y-2">
-              <div class="font-extrabold text-[15px]">2. Thang Lego 5 tầng (Thấp → Cao · Bài 4c):</div>
-              <div class="flex flex-wrap items-center gap-1.5 font-bold text-[15px]">
+              <div class="font-extrabold text-base">2. Thang Lego 5 tầng (Thấp → Cao · Bài 4c):</div>
+              <div class="flex flex-wrap items-center gap-1.5 font-bold text-base">
                 <span class="px-2.5 py-1 rounded-lg khtn-surface-soft">1. Tế bào</span>
                 <span>→</span>
                 <span class="px-2.5 py-1 rounded-lg khtn-surface-soft">2. Mô</span>
@@ -361,13 +352,13 @@
 
         <!-- Kiểm chứng hiểu lõi (Đổi bối cảnh ngoài SGK) -->
         <div class="khtn-surface-soft p-4 space-y-2.5">
-          <div class="font-extrabold text-[15px]">🔥 Kiểm chứng Hiểu lõi: Khi Khải leo nhanh cầu thang 5 tầng, hệ cơ quan nào làm nhiệm vụ bơm máu chở O₂ tới cơ chân?</div>
+          <div class="font-extrabold text-base">🔥 Kiểm chứng Hiểu lõi: Khi Khải leo nhanh cầu thang 5 tầng, hệ cơ quan nào làm nhiệm vụ bơm máu chở O₂ tới cơ chân?</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="checkTransfer(3,0,1)" data-tr="3-0" class="khtn-choice-btn">Hệ hô hấp</button>
             <button type="button" onclick="checkTransfer(3,1,1)" data-tr="3-1" class="khtn-choice-btn">Hệ tuần hoàn (Tim)</button>
             <button type="button" onclick="checkTransfer(3,2,1)" data-tr="3-2" class="khtn-choice-btn">Hệ bài tiết</button>
           </div>
-          <div id="tr-fb-3" class="text-[15px] font-bold"></div>
+          <div id="tr-fb-3" class="text-base font-bold"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t khtn-divider">
@@ -381,12 +372,12 @@
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1">
             <h2 class="text-xl font-extrabold">Nguyên lý 4 (Sinh): Cây kéo chia đôi 5 Giới &amp; Phép nhân đôi 2ⁿ</h2>
-            <p class="khtn-prose text-[15px] khtn-muted">Vi khuẩn thuộc giới <strong>Khởi sinh (duy nhất nhân sơ)</strong> — cứ mỗi 20 phút lại tách đôi chứ KHÔNG cộng thêm 1!</p>
+            <p class="khtn-prose text-base khtn-muted">Vi khuẩn thuộc giới <strong>Khởi sinh (duy nhất nhân sơ)</strong> — cứ mỗi 20 phút lại tách đôi chứ KHÔNG cộng thêm 1!</p>
           </div>
           <button type="button" onclick="startTTS('p4', 'Nguyên lý 4 Phân loại và Vi khuẩn', 'Giới Khởi sinh là giới duy nhất có tế bào nhân sơ. Bảy bậc phân loại từ lớn đến nhỏ nhớ câu Giờ Này Làm Bài Học Cho Lẹ: Giới, Ngành, Lớp, Bộ, Họ, Chi, Loài. Vi khuẩn cứ 20 phút tách đôi một lần: sau 1 giờ là 3 lần tách đôi, tạo ra 2 mũ 3 bằng 8 vi khuẩn!')" class="khtn-cta-subtle">🔊 Nghe 15 giây</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="khtn-lab-split">
           <!-- SVG Vi khuẩn nhân đôi 1 -> 2 -> 4 -> 8 -->
           <div class="khtn-svg-canvas flex-col gap-3">
             <svg id="p4BacteriaSvg" viewBox="0 0 360 190" class="w-full max-w-[360px] h-auto" role="img" aria-label="Mô phỏng vi khuẩn tách đôi theo thời gian"></svg>
@@ -398,7 +389,7 @@
             </div>
           </div>
 
-          <div class="space-y-3 text-[15px]">
+          <div class="space-y-3 text-base">
             <div class="khtn-surface-soft p-4 space-y-2">
               <div class="font-extrabold">🗂️ Mẹo thuộc 7 bậc trong 3 giây (Bài 5a):</div>
               <p><strong>Lớn → Nhỏ:</strong> <em>"<strong>G</strong>iờ <strong>N</strong>ày <strong>L</strong>àm <strong>B</strong>ài <strong>H</strong>ọc <strong>C</strong>ho <strong>L</strong>ẹ"</em><br/>(Giới · Ngành · Lớp · Bộ · Họ · Chi · Loài)</p>
@@ -416,13 +407,13 @@
 
         <!-- Kiểm chứng hiểu lõi (Đổi bối cảnh ngoài SGK) -->
         <div class="khtn-surface-soft p-4 space-y-2.5">
-          <div class="font-extrabold text-[15px]">🔥 Kiểm chứng Hiểu lõi: Nếu ban đầu có 2 vi khuẩn (cứ 20 phút tách đôi 1 lần), sau 40 phút có bao nhiêu vi khuẩn?</div>
+          <div class="font-extrabold text-base">🔥 Kiểm chứng Hiểu lõi: Nếu ban đầu có 2 vi khuẩn (cứ 20 phút tách đôi 1 lần), sau 40 phút có bao nhiêu vi khuẩn?</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="checkTransfer(4,0,1)" data-tr="4-0" class="khtn-choice-btn">4 vi khuẩn</button>
             <button type="button" onclick="checkTransfer(4,1,1)" data-tr="4-1" class="khtn-choice-btn">8 vi khuẩn (2 × 2²)</button>
             <button type="button" onclick="checkTransfer(4,2,1)" data-tr="4-2" class="khtn-choice-btn">16 vi khuẩn</button>
           </div>
-          <div id="tr-fb-4" class="text-[15px] font-bold"></div>
+          <div id="tr-fb-4" class="text-base font-bold"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t khtn-divider">
@@ -436,15 +427,15 @@
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1">
             <h2 class="text-xl font-extrabold">Nguyên lý 5 (Vật lí): Không vượt Giới hạn đo · Soi Lực bằng 2 câu hỏi</h2>
-            <p class="khtn-prose text-[15px] khtn-muted">Khải thử nhúng 2 loại nhiệt kế vào nước sôi <strong>100 °C</strong> xem điều gì xảy ra, rồi bấm sút quả bóng!</p>
+            <p class="khtn-prose text-base khtn-muted">Khải thử nhúng 2 loại nhiệt kế vào nước sôi <strong>100 °C</strong> xem điều gì xảy ra, rồi bấm sút quả bóng!</p>
           </div>
           <button type="button" onclick="startTTS('p5', 'Nguyên lý 5 Vật lí', 'Khi đo thời gian hay nhiệt độ, luôn chọn dụng cụ có giới hạn đo phù hợp. Nhiệt kế y tế chỉ đo tới 42 độ C nên nhúng vào nước sôi 100 độ C sẽ vỡ ngay! Với bài Lực, chỉ cần hỏi 2 câu: Hai vật có chạm nhau không để biết lực tiếp xúc hay không tiếp xúc; và lực làm vật đổi tốc độ, đổi hướng hay biến dạng.')" class="khtn-cta-subtle">🔊 Nghe 15 giây</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+        <div class="khtn-lab-split">
           <!-- Mini-lab 5A: Thử nhúng nhiệt kế vào nước sôi 100°C -->
           <div class="space-y-3">
-            <div class="font-extrabold text-[15px]">🌡️ Thí nghiệm 5A: Nhúng vào nồi nước sôi 100 °C!</div>
+            <div class="font-extrabold text-base">🌡️ Thí nghiệm 5A: Nhúng vào nồi nước sôi 100 °C!</div>
             <div class="khtn-svg-canvas">
               <svg viewBox="0 0 320 190" class="w-full max-w-[320px] h-auto" role="img" aria-label="Thử nhúng nhiệt kế y tế và nhiệt kế thí nghiệm vào nước sôi 100 độ C">
                 <!-- Cốc nước sôi -->
@@ -473,14 +464,14 @@
               <button type="button" id="therm-btn-lab" onclick="setThermTest('lab')" class="khtn-choice-btn is-selected">🧪 Nhiệt kế TN (110°C)</button>
               <button type="button" id="therm-btn-med" onclick="setThermTest('med')" class="khtn-choice-btn">🩺 Nhiệt kế Y tế (42°C)</button>
             </div>
-            <div id="thermNote" class="khtn-surface-soft p-3 text-[15px]">
+            <div id="thermNote" class="khtn-surface-soft p-3 text-base">
               ✅ <strong>An toàn!</strong> Nhiệt kế phòng thí nghiệm có GHĐ <strong>110 °C</strong> &gt; 100 °C nên đo nước sôi chuẩn xác.
             </div>
           </div>
 
           <!-- Mini-lab 5B: Sút bóng soi 2 loại lực -->
           <div class="space-y-3">
-            <div class="font-extrabold text-[15px]">⚽ Thí nghiệm 5B: Đá quả bóng bay lên rồi rơi xuống!</div>
+            <div class="font-extrabold text-base">⚽ Thí nghiệm 5B: Đá quả bóng bay lên rồi rơi xuống!</div>
             <div class="khtn-svg-canvas">
               <svg viewBox="0 0 320 190" class="w-full max-w-[320px] h-auto" role="img" aria-label="Quả bóng chịu lực tiếp xúc từ chân và lực không tiếp xúc từ Trái Đất">
                 <rect x="0" y="152" width="320" height="38" rx="6" fill="#BBF7D0"/>
@@ -509,7 +500,7 @@
               <button type="button" id="kick-btn-1" onclick="setKickPhase(1)" class="khtn-choice-btn is-selected">1. Lúc chân đá bóng</button>
               <button type="button" id="kick-btn-2" onclick="setKickPhase(2)" class="khtn-choice-btn">2. Lúc bóng bay trên trời</button>
             </div>
-            <div id="kickNote" class="khtn-surface-soft p-3 text-[15px]">
+            <div id="kickNote" class="khtn-surface-soft p-3 text-base">
               🔴 <strong>Lực tiếp xúc:</strong> Chân chạm bóng → làm bóng từ đứng yên <strong>bắt đầu bay lên</strong> (đổi tốc độ).
             </div>
           </div>
@@ -517,13 +508,13 @@
 
         <!-- Kiểm chứng hiểu lõi (Đổi bối cảnh ngoài SGK) -->
         <div class="khtn-surface-soft p-4 space-y-2.5">
-          <div class="font-extrabold text-[15px]">🔥 Kiểm chứng Hiểu lõi: Đưa chiếc đinh sắt lại gần nam châm thấy đinh tự hút dính vào — đây là loại lực nào?</div>
+          <div class="font-extrabold text-base">🔥 Kiểm chứng Hiểu lõi: Đưa chiếc đinh sắt lại gần nam châm thấy đinh tự hút dính vào — đây là loại lực nào?</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="checkTransfer(5,0,1)" data-tr="5-0" class="khtn-choice-btn">Lực tiếp xúc</button>
             <button type="button" onclick="checkTransfer(5,1,1)" data-tr="5-1" class="khtn-choice-btn">Lực không tiếp xúc</button>
             <button type="button" onclick="checkTransfer(5,2,1)" data-tr="5-2" class="khtn-choice-btn">Không có lực</button>
           </div>
-          <div id="tr-fb-5" class="text-[15px] font-bold"></div>
+          <div id="tr-fb-5" class="text-base font-bold"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t khtn-divider">
@@ -543,7 +534,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold">🧩 Chọn 1 bài để xem nhanh trong 20 giây</h2>
-            <p class="text-[15px] khtn-muted mt-0.5">Mỗi lần chỉ hiện đúng 1 bài siêu gọn (3 ý chính + 1 bẫy thi) để Khải không bị hoa mắt.</p>
+            <p class="text-base khtn-muted mt-0.5">Mỗi lần chỉ hiện đúng 1 bài siêu gọn (3 ý chính + 1 bẫy thi) để Khải không bị hoa mắt.</p>
           </div>
           <div class="khtn-segmented" role="group" aria-label="Lọc 12 bài theo phân môn">
             <button type="button" onclick="filterLessonButtons('all')" data-lf="all" class="lf-btn khtn-seg-btn is-active">Tất cả (12)</button>
@@ -559,12 +550,39 @@
         <div id="activeLessonCard" class="khtn-surface-soft p-5 space-y-3"></div>
       </div>
 
-      <!-- 12 FLASHCARD LẬT NHANH (CHỮ TO 15-16PX, LỌC THEO MÔN) -->
+      <!-- LỚP 3A: MA TRẬN SO SÁNH TRỌNG TÂM HK1 (CHẾ ĐỘ 🙈 CHE Ô TỰ KIỂM TRA) -->
+      <div class="khtn-surface p-5 space-y-3">
+        <div>
+          <h2 class="text-xl font-extrabold">🛡️ Ma trận so sánh 3 phân môn HK1 (Chế độ Che ô tự kiểm tra)</h2>
+          <p class="text-base khtn-muted mt-0.5">Bấm nút <strong>🙈 Che ô để tự nhẩm</strong>, đọc cột trái rồi chạm từng ô để kiểm tra trí nhớ cốt lõi!</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse khtn-surface text-base khtn-maskable-table">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                <th class="p-3 font-extrabold">Chủ điểm trọng tâm HK1</th>
+                <th class="p-3 font-extrabold">Nguyên lý / Công thức chốt</th>
+                <th class="p-3 font-extrabold">Bẫy đề trường hay gài</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="p-3 font-bold">Vật · Nguyên · Nhiên liệu</td><td class="p-3">Làm đồ = <strong>Vật liệu</strong> · Chế biến = <strong>Nguyên liệu</strong> · Đốt lấy nhiệt = <strong>Nhiên liệu</strong></td><td class="p-3">Cùng 1 khúc gỗ đổi cách dùng là đổi tên!</td></tr>
+              <tr><td class="p-3 font-bold">Tính năng lượng bữa ăn (Bài 15)</td><td class="p-3">Đạm &amp; Bột đường: <strong>4 kcal/g</strong> · Chất béo: <strong>9 kcal/g</strong></td><td class="p-3">Quên chia 9 cho Chất béo (đề hay hỏi 2110 kcal)</td></tr>
+              <tr><td class="p-3 font-bold">5 Cấp độ &amp; 5 Giới (Bài 23–25)</td><td class="p-3">Tế bào → Mô → Cơ quan → Hệ CQ → Cơ thể · 5 Giới: Khởi, Nguyên, Nấm, TV, ĐV</td><td class="p-3">Khởi sinh Nhân sơ; Nguyên sinh đã có màng nhân</td></tr>
+              <tr><td class="p-3 font-bold">Vi khuẩn phân đôi (Bài 27)</td><td class="p-3">Mỗi 20 phút chia đôi 1 lần → 1 giờ = 3 lần → <strong>2³ = 8 vi khuẩn</strong></td><td class="p-3">Hay nhân nhầm 1 × 3 = 3 hoặc 2 × 3 = 6!</td></tr>
+              <tr><td class="p-3 font-bold">Giờ học &amp; Nhiệt kế (Bài 7–8)</td><td class="p-3">5 tiết 45p + 4 nghỉ (20p+5p+5p+5p) = 260p → 7h15 đến <strong>11h35</strong></td><td class="p-3">5 tiết chỉ có <strong>4 lần nghỉ</strong>; Nhiệt kế y tế có chỗ thắt</td></tr>
+              <tr><td class="p-3 font-bold">Tác dụng của Lực (Bài 40)</td><td class="p-3">Gây <strong>biến đổi chuyển động</strong> (nhanh/chậm/đổi hướng) hoặc <strong>biến dạng</strong></td><td class="p-3">Đá quả bóng: gây ra <strong>CẢ HAI</strong> tác dụng cùng lúc!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 12 FLASHCARD LẬT NHANH (CHỮ TO 16PX, LỌC THEO MÔN) -->
       <div class="khtn-surface p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-xl font-extrabold">🃏 12 Thẻ lật trí nhớ (Flashcard)</h2>
-            <p class="text-[15px] khtn-muted">Khải tự nhẩm câu trả lời trong 3 giây rồi chạm vào thẻ để lật kiểm tra!</p>
+            <p class="text-base khtn-muted">Khải tự nhẩm câu trả lời trong 3 giây rồi chạm vào thẻ để lật kiểm tra!</p>
           </div>
           <div class="khtn-segmented" role="group" aria-label="Lọc Flashcard theo phân môn">
             <button type="button" onclick="filterFlashcards('all')" data-fcf="all" class="fcf-btn khtn-seg-btn is-active">Tất cả (12)</button>
@@ -586,7 +604,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold">🎮 Chinh phục 9 Bài Đề cương HK1</h2>
-            <p class="text-[15px] khtn-muted">Làm gọn từng bài một! Làm xong bấm nút xanh để lưu dấu ✅ vào tiến độ.</p>
+            <p class="text-base khtn-muted">Làm gọn từng bài một! Làm xong bấm nút xanh để lưu dấu ✅ vào tiến độ.</p>
           </div>
           <button type="button" id="dcViewModeBtn" onclick="toggleDcViewAll()" class="khtn-cta-subtle">📄 Xem cả 9 bài cùng lúc</button>
         </div>
@@ -612,17 +630,17 @@
           <button type="button" onclick="markDcDone(1)" id="dc-done-1" class="khtn-cta-subtle">⬜ Đánh dấu xong Bài 1</button>
         </div>
 
-        <div id="bai1Form" class="space-y-3 text-[15px] leading-relaxed">
-          <p><strong>a.</strong> Gỗ vừa là (1) <select data-b1="1" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> để làm nhà, vừa là (2) <select data-b1="2" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> sản xuất giấy, vừa là (3) <select data-b1="3" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> để đun nấu.</p>
-          <p><strong>b.</strong> Nước biển là (4) <select data-b1="4" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> sản xuất muối ăn; muối ăn là (5) <select data-b1="5" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> sản xuất nước muối sinh lí.</p>
-          <p><strong>c.</strong> Xi măng là (6) <select data-b1="6" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> làm bê tông xây dựng. Đá vôi là (7) <select data-b1="7" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> sản xuất xi măng.</p>
-          <p><strong>d.</strong> Động vật phải lấy (8) <select data-b1="8" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> qua ăn thức ăn. Sau khi ăn xảy ra các quá trình (9) <select data-b1="9" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[15px] font-bold"></select> biến thức ăn thành chất cơ thể cần.</p>
+        <div id="bai1Form" class="space-y-3 text-base leading-relaxed">
+          <p><strong>a.</strong> Gỗ vừa là (1) <select data-b1="1" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> để làm nhà, vừa là (2) <select data-b1="2" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> sản xuất giấy, vừa là (3) <select data-b1="3" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> để đun nấu.</p>
+          <p><strong>b.</strong> Nước biển là (4) <select data-b1="4" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> sản xuất muối ăn; muối ăn là (5) <select data-b1="5" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> sản xuất nước muối sinh lí.</p>
+          <p><strong>c.</strong> Xi măng là (6) <select data-b1="6" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> làm bê tông xây dựng. Đá vôi là (7) <select data-b1="7" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> sản xuất xi măng.</p>
+          <p><strong>d.</strong> Động vật phải lấy (8) <select data-b1="8" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> qua ăn thức ăn. Sau khi ăn xảy ra các quá trình (9) <select data-b1="9" class="b1-sel rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-base font-bold"></select> biến thức ăn thành chất cơ thể cần.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button type="button" onclick="gradeBai1()" class="khtn-cta">✅ Chấm điểm Bài 1</button>
           <button type="button" onclick="fillBai1Answer()" class="khtn-cta-subtle">📖 Điền đáp án chuẩn</button>
-          <span id="bai1Result" class="text-[15px] font-extrabold"></span>
+          <span id="bai1Result" class="text-base font-extrabold"></span>
         </div>
       </article>
 
@@ -634,9 +652,9 @@
         </div>
 
         <div class="khtn-surface-soft p-4 space-y-3">
-          <div class="font-extrabold text-[15px]">🔥 Mini-game Bài 2b: Khải bấm chọn hành động nào NÊN LÀM, hành động nào CẤM LÀM!</div>
+          <div class="font-extrabold text-base">🔥 Mini-game Bài 2b: Khải bấm chọn hành động nào NÊN LÀM, hành động nào CẤM LÀM!</div>
           <div id="gasGameList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
-          <div id="gasGameScore" class="text-[15px] font-extrabold"></div>
+          <div id="gasGameScore" class="text-base font-extrabold"></div>
         </div>
 
         <button type="button" onclick="toggleSol('sol-b2', this)" class="khtn-cta-subtle">📖 Xem dàn ý chép vở Bài 2 (a, b, c)</button>
@@ -660,29 +678,29 @@
         </div>
 
         <div class="khtn-surface-soft p-4 space-y-3">
-          <div class="font-extrabold text-[15px]">🧮 Bài 3c: Học sinh cần 2110 kcal/ngày (19% Đạm · 13% Béo · 68% Bột đường). Tính số gam mỗi chất!</div>
+          <div class="font-extrabold text-base">🧮 Bài 3c: Học sinh cần 2110 kcal/ngày (19% Đạm · 13% Béo · 68% Bột đường). Tính số gam mỗi chất!</div>
           <div class="w-full h-7 rounded-xl overflow-hidden flex text-sm font-extrabold text-white khtn-nums">
             <div class="bg-rose-600 flex items-center justify-center" style="width:19%">19% Đạm</div>
             <div class="bg-amber-600 flex items-center justify-center" style="width:13%">13%</div>
             <div class="bg-sky-700 flex items-center justify-center" style="width:68%">68% Bột đường</div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[15px]">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-base">
             <label class="khtn-surface p-3 space-y-1.5">
               <span class="font-bold block">🍗 Protein (÷ 4 kcal/g):</span>
-              <input id="b3-pro" type="number" step="0.01" placeholder="VD: 100.23" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-[15px] font-bold khtn-nums"/>
+              <input id="b3-pro" type="number" step="0.01" placeholder="VD: 100.23" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-base font-bold khtn-nums"/>
             </label>
             <label class="khtn-surface p-3 space-y-1.5">
               <span class="font-bold block">🥜 Lipid (÷ 9 kcal/g):</span>
-              <input id="b3-lip" type="number" step="0.01" placeholder="VD: 30.48" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-[15px] font-bold khtn-nums"/>
+              <input id="b3-lip" type="number" step="0.01" placeholder="VD: 30.48" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-base font-bold khtn-nums"/>
             </label>
             <label class="khtn-surface p-3 space-y-1.5">
               <span class="font-bold block">🍚 Carbohydrate (÷ 4 kcal/g):</span>
-              <input id="b3-carb" type="number" step="0.01" placeholder="VD: 358.7" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-[15px] font-bold khtn-nums"/>
+              <input id="b3-carb" type="number" step="0.01" placeholder="VD: 358.7" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-base font-bold khtn-nums"/>
             </label>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" onclick="calcBai3c()" class="khtn-cta">✅ Kiểm tra kết quả 3c</button>
-            <span id="b3cResult" class="text-[15px] font-extrabold"></span>
+            <span id="b3cResult" class="text-base font-extrabold"></span>
           </div>
         </div>
 
@@ -714,14 +732,14 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="khtn-surface-soft p-4 space-y-2.5">
-            <div class="font-extrabold text-[15px]">🐾 4a. Bấm chọn đúng 3 VẬT SỐNG:</div>
+            <div class="font-extrabold text-base">🐾 4a. Bấm chọn đúng 3 VẬT SỐNG:</div>
             <div id="livingGameBox" class="grid grid-cols-2 gap-2"></div>
-            <div id="livingGameMsg" class="text-[15px] font-bold"></div>
+            <div id="livingGameMsg" class="text-base font-bold"></div>
           </div>
           <div class="khtn-surface-soft p-4 space-y-2.5">
-            <div class="font-extrabold text-[15px]">🦠 4b. Bấm chọn đúng 3 CƠ THỂ ĐƠN BÀO:</div>
+            <div class="font-extrabold text-base">🦠 4b. Bấm chọn đúng 3 CƠ THỂ ĐƠN BÀO:</div>
             <div id="singleCellBox" class="grid grid-cols-2 gap-2"></div>
-            <div id="singleCellMsg" class="text-[15px] font-bold"></div>
+            <div id="singleCellMsg" class="text-base font-bold"></div>
           </div>
         </div>
 
@@ -748,7 +766,7 @@
 
         <!-- Trò chơi tự đi theo Khoá lưỡng phân -->
         <div class="khtn-surface-soft p-4 space-y-3">
-          <div class="font-extrabold text-[15px]">🔍 Thử tự dò Khoá lưỡng phân! Chọn 1 sinh vật trong đầu rồi bấm Có / Không:</div>
+          <div class="font-extrabold text-base">🔍 Thử tự dò Khoá lưỡng phân! Chọn 1 sinh vật trong đầu rồi bấm Có / Không:</div>
           <div id="dichoQuizBox" class="khtn-surface p-4 space-y-3"></div>
         </div>
 
@@ -757,7 +775,7 @@
           <p><strong>a. 7 bậc (Nhỏ → Lớn):</strong> <strong>Loài → Chi (Giống) → Họ → Bộ → Lớp → Ngành → Giới</strong>.</p>
           <p><strong>b. Tên khoa học (viết nghiêng 2 từ):</strong> Tên Chi viết hoa + tên loài viết thường. VD: <em>Panthera leo</em> (sư tử), <em>Apis cerana</em> (ong mật).</p>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse khtn-surface text-[15px]">
+            <table class="w-full text-left border-collapse khtn-surface text-base khtn-maskable-table">
               <thead>
                 <tr class="bg-emerald-700 text-white">
                   <th class="p-2.5">Giới sinh vật</th>
@@ -850,14 +868,14 @@
           </div>
 
           <div class="khtn-surface-soft p-4 space-y-3">
-            <div class="font-extrabold text-[15px]">🦠 Bài 6b: Bấm từng mốc 20 phút để thấy đáp án!</div>
+            <div class="font-extrabold text-base">🦠 Bài 6b: Bấm từng mốc 20 phút để thấy đáp án!</div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="stepViKhuan(0)" id="vk-btn-0" class="khtn-step-btn is-active">0p</button>
               <button type="button" onclick="stepViKhuan(1)" id="vk-btn-1" class="khtn-step-btn">20p</button>
               <button type="button" onclick="stepViKhuan(2)" id="vk-btn-2" class="khtn-step-btn">40p</button>
               <button type="button" onclick="stepViKhuan(3)" id="vk-btn-3" class="khtn-step-btn">60p</button>
             </div>
-            <div id="vkVisual" class="khtn-surface p-3.5 text-center text-[15px]"></div>
+            <div id="vkVisual" class="khtn-surface p-3.5 text-center text-base"></div>
           </div>
         </div>
 
@@ -876,7 +894,7 @@
         </div>
 
         <div class="khtn-surface-soft p-4 space-y-3">
-          <div class="font-extrabold text-[15px]">⏰ Bấm từng tiết học trên trục để xem tổng thời gian cộng dồn (5 tiết chỉ có 4 lần nghỉ!):</div>
+          <div class="font-extrabold text-base">⏰ Bấm từng tiết học trên trục để xem tổng thời gian cộng dồn (5 tiết chỉ có 4 lần nghỉ!):</div>
           <div id="schoolTimeline" class="flex flex-wrap gap-2"></div>
           <div id="timelineCalc" class="khtn-trap-callout khtn-nums font-bold">
             Bắt đầu: <strong>7:15</strong> · Bấm vào Tiết 1 → Tiết 5 bên trên để tự cộng giờ tan học!
@@ -899,11 +917,11 @@
         </div>
 
         <div class="khtn-surface-soft p-4 space-y-3">
-          <div class="font-extrabold text-[15px]">🌡️ Bài 8c: Khải chọn loại nhiệt kế đúng cho từng việc nhé!</div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[15px]">
+          <div class="font-extrabold text-base">🌡️ Bài 8c: Khải chọn loại nhiệt kế đúng cho từng việc nhé!</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-base">
             <div class="khtn-surface p-3.5 space-y-2">
               <div class="font-bold">1. Đo cơ thể người (~37 °C)</div>
-              <select id="b8-1" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-2 text-[15px] font-semibold">
+              <select id="b8-1" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-2 text-base font-semibold">
                 <option value="">-- Chọn nhiệt kế --</option>
                 <option value="A">A. 35 °C → 42 °C (ĐCNN 0,1°C)</option>
                 <option value="B">B. -20 °C → 50 °C (ĐCNN 1°C)</option>
@@ -912,7 +930,7 @@
             </div>
             <div class="khtn-surface p-3.5 space-y-2">
               <div class="font-bold">2. Đo không khí phòng học</div>
-              <select id="b8-2" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-2 text-[15px] font-semibold">
+              <select id="b8-2" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-2 text-base font-semibold">
                 <option value="">-- Chọn nhiệt kế --</option>
                 <option value="A">A. 35 °C → 42 °C (ĐCNN 0,1°C)</option>
                 <option value="B">B. -20 °C → 50 °C (ĐCNN 1°C)</option>
@@ -921,7 +939,7 @@
             </div>
             <div class="khtn-surface p-3.5 space-y-2">
               <div class="font-bold">3. Đo nước đang sôi (100 °C)</div>
-              <select id="b8-3" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-2 text-[15px] font-semibold">
+              <select id="b8-3" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-2 text-base font-semibold">
                 <option value="">-- Chọn nhiệt kế --</option>
                 <option value="A">A. 35 °C → 42 °C (ĐCNN 0,1°C)</option>
                 <option value="B">B. -20 °C → 50 °C (ĐCNN 1°C)</option>
@@ -931,7 +949,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" onclick="gradeBai8c()" class="khtn-cta">✅ Kiểm tra câu 8c</button>
-            <span id="b8cResult" class="text-[15px] font-extrabold"></span>
+            <span id="b8cResult" class="text-base font-extrabold"></span>
           </div>
         </div>
 
@@ -951,7 +969,7 @@
         </div>
 
         <div class="khtn-surface-soft p-4 space-y-3">
-          <div class="font-extrabold text-[15px]">⚽ Mini-game Bài 9b: Lực trong mỗi tình huống gây ra tác dụng nào?</div>
+          <div class="font-extrabold text-base">⚽ Mini-game Bài 9b: Lực trong mỗi tình huống gây ra tác dụng nào?</div>
           <div id="forceGameBox" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
         </div>
 
@@ -967,6 +985,30 @@
           </ul>
         </div>
       </article>
+      <!-- LUYỆN THÊM 2 DẠNG ĐỀ TRƯỜNG: ĐÚNG/SAI TƯ LIỆU & ĐIỀN KHUYẾT CHẠM-ĐIỀN -->
+      <div class="khtn-surface p-5 space-y-5" style="border-top: 3px solid var(--accent);">
+        <div class="space-y-1">
+          <h3 class="text-xl font-extrabold">🎯 Rèn đủ 3 dạng trắc nghiệm đề trường (Đúng/Sai tư liệu &amp; Chạm-điền có từ nhiễu)</h3>
+          <p class="text-base khtn-muted">Ngoài trắc nghiệm nhiều lựa chọn ở Đề 45 phút, Khải luyện nhanh 2 dạng hay gài bẫy nhất trong đề kiểm tra HK1 nhé!</p>
+        </div>
+
+        <!-- Dạng 2: Đúng / Sai theo tư liệu -->
+        <div class="space-y-3">
+          <h4 class="text-lg font-extrabold" style="color: var(--sub-sinh);">⚖️ Dạng 2: Đúng / Sai theo tư liệu (Phá bẫy tuyệt đối hoá)</h4>
+          <div id="hk1TfBox" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Dạng 3: Điền khuyết chạm-điền có từ nhiễu -->
+        <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold" style="color: var(--sub-hoa);">🧩 Dạng 3: Chạm-điền từ vào chỗ trống (Có 2 từ nhiễu bẫy!)</h4>
+            <button type="button" onclick="resetHk1Cloze()" class="khtn-cta-subtle">↺ Làm lại</button>
+          </div>
+          <div id="hk1ClozeBank" class="flex flex-wrap gap-2"></div>
+          <div id="hk1ClozeSentence" class="p-4 rounded-xl khtn-surface-soft text-base leading-loose"></div>
+          <div id="hk1ClozeFb" class="hidden rounded-xl p-3.5 text-base font-semibold border"></div>
+        </div>
+      </div>
     </section>
 
     <!-- =====================================================================
@@ -982,13 +1024,13 @@
         </div>
 
         <div id="examTimerWrap" class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl khtn-surface-soft text-[15px] font-bold">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl khtn-surface-soft text-base font-bold">
             <span aria-hidden="true">⏱️</span>
             <span id="examTimerDisplay" class="khtn-nums font-extrabold">45:00</span>
             <button type="button" id="timerToggleBtn" onclick="toggleExamTimer()" class="khtn-cta !py-1 !px-3 !text-sm">Bắt đầu</button>
             <button type="button" onclick="resetExamTimer()" class="khtn-cta-subtle !py-1 !px-2.5 !text-sm" title="Đặt lại 45 phút">↺</button>
           </div>
-          <div id="examScoreBadge" class="hidden px-3.5 py-1.5 rounded-xl khtn-surface-soft font-extrabold text-[15px] khtn-nums" style="color: var(--accent);"></div>
+          <div id="examScoreBadge" class="hidden px-3.5 py-1.5 rounded-xl khtn-surface-soft font-extrabold text-base khtn-nums" style="color: var(--accent);"></div>
         </div>
       </div>
 
@@ -1001,7 +1043,7 @@
 
         <!-- Thanh nhảy câu khi bật Chế độ Tập trung -->
         <div id="examFocusNav" class="hidden khtn-surface p-4 space-y-3">
-          <div class="flex items-center justify-between text-[15px] font-bold khtn-nums">
+          <div class="flex items-center justify-between text-base font-bold khtn-nums">
             <span id="examFocusCounter">Câu 1 / 16</span>
             <div class="flex gap-2">
               <button type="button" onclick="stepExamFocus(-1)" class="khtn-cta-subtle">← Câu trước</button>
@@ -1020,10 +1062,10 @@
 
         <div class="khtn-surface p-5 space-y-4">
           <div>
-            <h2 class="text-xl font-extrabold">✍️ Phần II: 4 Câu Tự Luận Vận Dụng (46,67%)</h2>
-            <p class="text-[15px] khtn-muted mt-0.5">Khải tự nhẩm ý chính rồi bấm mở dàn ý ăn điểm tối đa để tự chấm!</p>
+            <h2 class="text-xl font-extrabold">✍️ Phần II: 4 Câu Tự Luận Vận Dụng (46,67% · Song song Danh sách &amp; Flashcard)</h2>
+            <p class="text-base khtn-muted mt-0.5">Giữ trọn <strong>100% dàn ý chuẩn barem</strong> — Khải có thể xem toàn bộ Danh sách hoặc chuyển sang <strong>🃏 Flashcard tự nói 5 giây</strong> kèm 🔊 Nghe đọc!</p>
           </div>
-          <div id="essayContainer" class="space-y-3"></div>
+          <div id="essayContainer"></div>
         </div>
       </div>
 
@@ -1031,7 +1073,7 @@
       <div id="stage4-check" class="hidden space-y-5">
         <div class="khtn-surface p-5 space-y-3" style="border-left: 3px solid var(--sub-ly);">
           <h2 class="text-xl font-extrabold">🛡️ 5 Bí kíp phòng thi (Đọc 1 lần trước khi ngủ)</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[15px]">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-base">
             <div class="khtn-surface-soft p-3.5"><strong>1. Ghi đủ đơn vị:</strong> Gam ghi <strong>g</strong>, nhiệt độ ghi <strong>°C</strong>, thời gian ghi <strong>s / phút / giờ</strong>.</div>
             <div class="khtn-surface-soft p-3.5"><strong>2. Soi kỹ bẫy đếm:</strong> 5 tiết có <strong>4 lần nghỉ</strong>; 1 giờ = 3 lần phân đôi → <strong>2³ = 8 vi khuẩn</strong>.</div>
             <div class="khtn-surface-soft p-3.5"><strong>3. Không nhầm 4 và 9:</strong> Đạm &amp; Bột đường chia <strong>4</strong>; riêng Chất béo chia <strong>9</strong>!</div>
@@ -1044,10 +1086,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-xl font-extrabold">✅ Checklist 26 mục sẵn sàng phòng thi</h2>
-              <p class="text-[15px] khtn-muted">Tích vào từng mục khi Khải đã làm xong — máy tự lưu tiến độ!</p>
+              <p class="text-base khtn-muted">Tích vào từng mục khi Khải đã làm xong — máy tự lưu tiến độ!</p>
             </div>
             <div class="text-right">
-              <div id="progressText" class="text-[15px] font-extrabold khtn-nums" style="color: var(--accent);">0 / 26 mục</div>
+              <div id="progressText" class="text-base font-extrabold khtn-nums" style="color: var(--accent);">0 / 26 mục</div>
               <div class="w-44 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-1">
                 <div id="progressBar" class="h-full bg-teal-600 transition-[width] duration-300" style="width: 0%"></div>
               </div>
@@ -1079,35 +1121,35 @@
   </footer>
 
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
+  <script src="assets/study-arcade.js"></script>
   <script>
     /* =========================================================================
-     * 1. ĐIỀU HƯỚNG 4 CHẶNG & CẬP NHẬT THANH TIẾN ĐỘ (KHTNProgress)
+     * 1. ĐIỀU HƯỚNG 5 CHẶNG ĐỒNG BỘ 2 CHIỀU ATLAS v3.2 & TIẾN ĐỘ (SubjectProgress)
      * ========================================================================= */
-    var STAGES = ['nguyen-ly', 'kien-thuc', 'de-cuong', 'thi-thu'];
+    var STAGES = ['nguyen-ly', 'phan-xa', 'kien-thuc', 'de-cuong', 'thi-thu'];
 
-    function switchStage(key) {
+    function switchStage(key, skipRoute) {
       if (key === 'checklist') {
-        switchStage('thi-thu');
+        switchStage('thi-thu', skipRoute);
         switchStage4Sub('check');
         return;
       }
       if (STAGES.indexOf(key) === -1) key = 'nguyen-ly';
       STAGES.forEach(function (k) {
-        var btn = document.getElementById('stage-btn-' + k);
         var pnl = document.getElementById('stage-panel-' + k);
-        var active = (k === key);
-        if (btn) {
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        }
-        if (pnl) pnl.classList.toggle('hidden', !active);
+        if (pnl) pnl.classList.toggle('hidden', k !== key);
       });
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#' + key);
+      if (!skipRoute && window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute('#' + key, { scrollTop: true });
       }
-      if (window.KHTNAtlas) window.KHTNAtlas.refresh();
     }
+
+    window.onAtlasRoute = function (hash) {
+      var k = String(hash || '').replace('#', '') || 'nguyen-ly';
+      switchStage(k, true);
+    };
 
     function switchStage4Sub(sub) {
       var isExam = (sub !== 'check');
@@ -1144,6 +1186,7 @@
         if (dBtn) dBtn.textContent = done ? ('🌟 Đã thông Nguyên lý ' + i + ' (Bấm để bỏ)') : ('✅ Khải đã thông Nguyên lý ' + i + '!');
       }
 
+      if (window.KHTNArcade) window.KHTNArcade.refreshRank('hk1-rank');
       for (var j = 1; j <= 9; j++) {
         var td = !!tDone['b' + j];
         var ds = document.getElementById('dc-step-' + j);
@@ -1374,11 +1417,11 @@
             '<button type="button" onclick="jumpToDcTask(' + item.dc + ')" class="khtn-cta">Luyện Bài ' + item.dc + ' đề cương →</button>' +
           '</div>' +
         '</div>' +
-        '<ul class="list-disc pl-5 space-y-1.5 text-[15px]">' +
+        '<ul class="list-disc pl-5 space-y-1.5 text-base">' +
           item.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
         '</ul>' +
         '<div class="khtn-trap-callout"><strong>⚠️ Bẫy thi hay mất điểm:</strong> ' + item.trap + '</div>' +
-        (item.link ? '<div><a href="' + item.link + '" class="font-bold text-[15px] underline" style="color: var(--sub-hoa);">🔬 Mở thêm bài thí nghiệm ảo 5 phút →</a></div>' : '');
+        (item.link ? '<div><a href="' + item.link + '" class="font-bold text-base underline" style="color: var(--sub-hoa);">🔬 Mở thêm bài thí nghiệm ảo 5 phút →</a></div>' : '');
     }
 
     /* 12 FLASHCARD */
@@ -1408,12 +1451,12 @@
           '<div class="fc-inner">' +
             '<div class="fc-face khtn-surface p-4 flex flex-col justify-between">' +
               '<span class="text-sm font-bold" style="color: var(--accent);">' + c.tag + ' · Thẻ ' + (i + 1) + '</span>' +
-              '<p class="text-[15px] font-bold my-2 leading-snug">' + c.q + '</p>' +
+              '<p class="text-base font-bold my-2 leading-snug">' + c.q + '</p>' +
               '<span class="text-sm khtn-muted">👆 Chạm để lật xem đáp án</span>' +
             '</div>' +
             '<div class="fc-face fc-back rounded-2xl p-4 bg-teal-700 text-white flex flex-col justify-between">' +
               '<span class="text-sm font-bold text-teal-100">💡 Đáp án ghi nhớ</span>' +
-              '<p class="text-[15px] font-bold leading-snug my-2">' + c.a + '</p>' +
+              '<p class="text-base font-bold leading-snug my-2">' + c.a + '</p>' +
               '<span class="text-sm text-teal-100">👆 Chạm để lật lại</span>' +
             '</div>' +
           '</div>' +
@@ -1509,7 +1552,7 @@
         var cls = p === undefined ? '' : (p === it.should ? 'border-emerald-600' : 'border-rose-500');
         var msg = p === undefined ? '' : (p === it.should ? '✅ Chính xác!' : '💡 Nhầm rồi, đọc lại mẹo an toàn nhé!');
         return '<div class="khtn-surface p-3.5 space-y-2 ' + cls + '">' +
-          '<div class="text-[15px] font-bold">' + (idx + 1) + '. ' + it.text + '</div>' +
+          '<div class="text-base font-bold">' + (idx + 1) + '. ' + it.text + '</div>' +
           '<div class="grid grid-cols-2 gap-2">' +
             '<button type="button" onclick="pickGas(' + idx + ', true)" class="khtn-choice-btn !min-h-[40px] ' + (p === true ? (it.should ? 'is-correct' : 'is-wrong') : '') + '">✅ Nên làm</button>' +
             '<button type="button" onclick="pickGas(' + idx + ', false)" class="khtn-choice-btn !min-h-[40px] ' + (p === false ? (!it.should ? 'is-correct' : 'is-wrong') : '') + '">🚫 Cấm làm</button>' +
@@ -1598,7 +1641,7 @@
         if (window.KHTNProgress) { window.KHTNProgress.markTaskDone('hk1', 'b5', true); refreshTopProgress(); }
         return;
       }
-      box.innerHTML = '<div class="text-[15px] font-extrabold">' + n.q + '</div>' +
+      box.innerHTML = '<div class="text-base font-extrabold">' + n.q + '</div>' +
         '<div class="grid grid-cols-2 gap-2.5">' +
           '<button type="button" onclick="renderDicho(\'' + n.yes + '\')" class="khtn-choice-btn">✅ CÓ</button>' +
           '<button type="button" onclick="renderDicho(\'' + n.no + '\')" class="khtn-choice-btn">❌ KHÔNG</button>' +
@@ -1670,7 +1713,7 @@
       document.getElementById('forceGameBox').innerHTML = FORCE_CASES.map(function (c, i) {
         var picked = forceSel[i];
         return '<div class="khtn-surface p-3.5 space-y-2">' +
-          '<div class="text-[15px] font-bold">' + c.q + '</div>' +
+          '<div class="text-base font-bold">' + c.q + '</div>' +
           '<div class="space-y-1.5">' +
             FORCE_OPTS.map(function (o, oi) {
               var cls = picked === oi ? (oi === c.ans ? 'is-correct' : 'is-wrong') : '';
@@ -1746,7 +1789,7 @@
       var list = EXAM_BANK.filter(function (q) { return activeExamIds.indexOf(q.id) !== -1; });
       box.innerHTML = list.map(function (q, idx) {
         var inputHtml = q.type === 'num'
-          ? '<div class="mt-3"><input type="text" inputmode="numeric" name="q_' + q.id + '" id="input_q_' + q.id + '" placeholder="Nhập đáp số..." class="w-48 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-[15px] font-bold khtn-nums"/></div>'
+          ? '<div class="mt-3"><input type="text" inputmode="numeric" name="q_' + q.id + '" id="input_q_' + q.id + '" placeholder="Nhập đáp số..." class="w-48 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-base font-bold khtn-nums"/></div>'
           : '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">' +
             q.opts.map(function (opt, oi) {
               var lbl = q.type === 'tf' ? opt : String.fromCharCode(65 + oi) + '. ' + opt;
@@ -1760,7 +1803,7 @@
             '<span class="text-sm font-extrabold" style="color: var(--accent);">Câu ' + (idx + 1) + ' · ' + q.tag + '</span>' +
             '<span id="qstatus_' + q.id + '" class="text-sm font-extrabold"></span>' +
           '</div>' +
-          '<p class="text-[15px] md:text-base font-bold leading-snug">' + q.q + '</p>' +
+          '<p class="text-base md:text-base font-bold leading-snug">' + q.q + '</p>' +
           inputHtml +
           '<div id="qexp_' + q.id + '" class="hidden mt-3 khtn-sol-drawer"></div>' +
         '</div>';
@@ -1830,15 +1873,179 @@
     }
 
     function renderEssays() {
-      document.getElementById('essayContainer').innerHTML = ESSAY_BANK.map(function (e, i) {
-        return '<div class="khtn-surface-soft p-4 space-y-2.5">' +
-          '<p class="text-[15px] font-bold">' + e.title + '</p>' +
-          '<button type="button" onclick="document.getElementById(\'ess_' + i + '\').classList.toggle(\'hidden\')" class="khtn-cta-subtle">📖 Xem dàn ý ăn điểm tối đa</button>' +
-          '<ul id="ess_' + i + '" class="hidden list-disc pl-5 text-[15px] space-y-1.5 pt-1">' +
-            e.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
-          '</ul>' +
+      if (window.KHTNArcade) {
+        var HK1_ESSAY_KW = [
+          ['Vật liệu · Nguyên liệu · Nhiên liệu', 'An toàn khí gas: khoá van, mở cửa, không bật công tắc'],
+          ['4 kcal/g (Đạm, Bột đường)', '9 kcal/g (Chất béo) · Tổng 2110 kcal'],
+          ['7 bậc phân loại & Tên khoa học', '5 Giới · Vi khuẩn phân đôi 2ⁿ'],
+          ['5 tiết + 4 nghỉ = 260 phút → 11h35', 'Chỗ thắt nhiệt kế y tế · 2 tác dụng của lực']
+        ];
+        window.KHTNArcade.mountDualEssays('essayContainer', {
+          pageId: 'hk1',
+          items: ESSAY_BANK.map(function (e, i) {
+            return {
+              id: 'hk1-e-' + (i + 1),
+              q: e.title,
+              keywords: HK1_ESSAY_KW[i] || [],
+              a: '<ul class="list-disc pl-5 space-y-1.5">' + e.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>',
+              plainAnswer: e.points.join('. ')
+            };
+          }),
+          onChange: function () { refreshTopProgress(); }
+        });
+      }
+    }
+
+    /* ===== 3 LỚP GÂY HỨNG THÚ TUỔI 11 + DẠNG ĐÚNG/SAI & CHẠM-ĐIỀN HK1 ===== */
+    var HK1_BLITZ_BANK = [
+      { q: 'Khúc gỗ dùng đóng bàn ghế, tủ sách được gọi là gì?', opts: ['Vật liệu', 'Nguyên liệu', 'Nhiên liệu'], ans: 0, tip: 'Dùng làm đồ vật xây dựng, đồ dùng là Vật liệu.' },
+      { q: 'Khúc gỗ đem nghiền chế biến thành giấy là vai trò gì?', opts: ['Vật liệu', 'Nguyên liệu', 'Nhiên liệu'], ans: 1, tip: 'Đem chế biến tạo sản phẩm mới là Nguyên liệu.' },
+      { q: 'Củi gỗ đem đốt lấy nhiệt nấu ăn là vai trò gì?', opts: ['Vật liệu', 'Nguyên liệu', 'Nhiên liệu'], ans: 2, tip: 'Đốt cháy toả nhiệt lấy năng lượng là Nhiên liệu.' },
+      { q: 'Phát hiện mùi khí gas rò rỉ trong bếp, việc CẤM LÀM ngay lúc đó là:', opts: ['Mở cửa thông thoáng', 'Khoá van bình gas', 'Bật công tắc đèn hoặc quạt điện'], ans: 2, tip: 'Tia lửa điện từ công tắc đèn/quạt sẽ kích nổ khí gas ngay lập tức!' },
+      { q: '1 gam Carbohydrate (tinh bột, đường) cung cấp bao nhiêu kcal?', opts: ['4 kcal', '9 kcal', '12 kcal'], ans: 0, tip: 'Nhớ cặp 4–9: Đạm & Bột đường = 4 kcal/g; Chất béo = 9 kcal/g.' },
+      { q: '1 gam Lipid (chất béo) cung cấp bao nhiêu kcal?', opts: ['4 kcal', '9 kcal', '15 kcal'], ans: 1, tip: 'Chất béo giàu năng lượng nhất: 9 kcal/g.' },
+      { q: 'Muốn lấy 450 kcal từ chất béo, cần ăn bao nhiêu gam chất béo?', opts: ['45 g', '50 g', '90 g'], ans: 1, tip: '450 : 9 = 50 gam chất béo!' },
+      { q: 'Nhóm thực phẩm chính xây dựng cơ bắp, tế bào cho cơ thể đang lớn là:', opts: ['Protein (Chất đạm)', 'Carbohydrate', 'Chất xơ'], ans: 0, tip: 'Protein (thịt, cá, trứng, đậu) xây dựng cơ thể.' },
+      { q: 'Tại sao robot biết đi lại, nói chuyện vẫn KHÔNG phải là vật sống?', opts: ['Vì chạy chậm hơn người', 'Vì không có cấu tạo tế bào, không lớn lên & sinh sản', 'Vì làm bằng kim loại'], ans: 1, tip: 'Vật sống phải cấu tạo từ tế bào và có đủ các đặc trưng sống.' },
+      { q: 'Thang 5 cấp độ tổ chức cơ thể đa bào từ nhỏ đến lớn là:', opts: ['Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể', 'Mô → Tế bào → Cơ quan → Cơ thể', 'Tế bào → Cơ quan → Mô → Cơ thể'], ans: 0, tip: 'Nhớ thang Lego 5 bậc: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể.' },
+      { q: 'Thứ tự 7 bậc phân loại sinh vật từ LỚN đến NHỎ là:', opts: ['Giới → Ngành → Lớp → Bộ → Họ → Chi → Loài', 'Loài → Chi → Họ → Bộ → Lớp → Ngành → Giới', 'Giới → Lớp → Ngành → Bộ → Họ → Chi → Loài'], ans: 0, tip: 'Mẹo: "Giỏi Nhất Lớp Bởi Học Chăm Luôn"!' },
+      { q: 'Cách viết tên khoa học ĐÚNG chuẩn quốc tế cho loài sư tử là:', opts: ['Panthera leo (in nghiêng, chữ đầu chi viết HOA)', 'panthera Leo', 'PANTHERA LEO'], ans: 0, tip: 'Tên khoa học gồm 2 từ in nghiêng: Tên chi viết hoa chữ đầu + tên loài viết thường.' },
+      { q: 'Sinh vật nào sau đây thuộc Giới Khởi sinh (tế bào Nhân sơ)?', opts: ['Vi khuẩn E. coli', 'Trùng roi xanh', 'Nấm men'], ans: 0, tip: 'Chỉ Vi khuẩn thuộc Giới Khởi sinh (Nhân sơ); trùng roi là Nguyên sinh (Nhân thực).' },
+      { q: 'Nguyên tắc cốt lõi khi lập Khoá lưỡng phân là:', opts: ['Mỗi bước chia thành 2 nhánh theo 1 đặc điểm đối lập', 'Chia ngẫu nhiên thành 5 nhóm', 'Chỉ sắp xếp theo màu sắc'], ans: 0, tip: 'Lưỡng phân = chia đôi liên tiếp bằng cặp đặc điểm đối lập (Có / Không).' },
+      { q: '1 tế bào vi khuẩn cứ 20 phút phân đôi 1 lần. Sau 1 giờ (60 phút) có bao nhiêu vi khuẩn?', opts: ['3 vi khuẩn', '6 vi khuẩn', '8 vi khuẩn'], ans: 2, tip: '60 : 20 = 3 lần phân đôi → 2³ = 8 vi khuẩn!' },
+      { q: 'Từ 2 tế bào vi khuẩn ban đầu, sau 1 giờ (3 lần phân đôi) tạo ra:', opts: ['8 vi khuẩn', '16 vi khuẩn', '6 vi khuẩn'], ans: 1, tip: 'Công thức a × 2ⁿ = 2 × 2³ = 16 vi khuẩn!' },
+      { q: 'Trường học 5 tiết (mỗi tiết 45p) có bao nhiêu lần nghỉ giữa các tiết?', opts: ['5 lần nghỉ', '4 lần nghỉ', '3 lần nghỉ'], ans: 1, tip: 'Bẫy đếm cực hay gặp: 5 tiết chỉ có 4 khoảng nghỉ giữa các tiết!' },
+      { q: 'Vào lớp lúc 7h15, tổng thời gian 5 tiết + 4 nghỉ là 260 phút (4h20p). Tan học lúc:', opts: ['11h15', '11h35', '11h45'], ans: 1, tip: '7h15 + 4h20 = 11h35.' },
+      { q: 'Nhiệt kế y tế thuỷ ngân có giới hạn đo khoảng:', opts: ['0°C đến 100°C', '35°C đến 42°C', '−20°C đến 50°C'], ans: 1, tip: 'Nhiệt kế y tế chỉ đo thân nhiệt người từ 35°C đến 42°C.' },
+      { q: 'Chỗ thắt nhỏ trên bầu nhiệt kế y tế thuỷ ngân dùng để làm gì?', opts: ['Ngăn cột thuỷ ngân tụt ngay xuống bầu khi lấy ra đọc', 'Giúp đo được nước sôi 100°C', 'Trang trí cho đẹp'], ans: 0, tip: 'Nhờ chỗ thắt mà ta kịp đọc chính xác nhiệt độ cơ thể (trước khi đo tiếp phải vẩy mạnh!).' },
+      { q: 'Khi Khải sút mạnh vào quả bóng nằm yên trên sân cỏ, lực chân tác dụng lên bóng gây ra:', opts: ['Chỉ làm biến dạng bóng', 'Chỉ làm bóng chuyển động', 'Cả hai: vừa làm bóng biến dạng nhẹ vừa biến đổi chuyển động'], ans: 2, tip: 'Bẫy Câu 9 đề cương! Khi chân chạm bóng, bóng hơi móp (biến dạng) và bay vọt đi (biến đổi chuyển động).' },
+      { q: 'Kéo dãn lò xo bằng tay rồi giữ yên là ví dụ về tác dụng nào của lực?', opts: ['Làm biến dạng vật', 'Làm vật chuyển động nhanh dần', 'Làm vật đổi hướng'], ans: 0, tip: 'Lò xo thay đổi hình dạng/chiều dài → tác dụng làm biến dạng vật.' },
+      { q: 'Khi đang chạy bộ, cơ thể lấy khí nào và thải ra khí nào?', opts: ['Lấy Oxygen (O₂), thải Carbon dioxide (CO₂)', 'Lấy CO₂, thải O₂', 'Chỉ lấy Nitrogen'], ans: 0, tip: 'Hô hấp ở người lấy O₂ để đốt cháy năng lượng từ thức ăn và thải CO₂.' },
+      { q: 'Nhiên liệu hoá thạch (than đá, dầu mỏ, khí thiên nhiên) có đặc điểm chung là:', opts: ['Vô hạn, không bao giờ cạn', 'Hữu hạn, hình thành hàng triệu năm và cháy sinh CO₂', 'Không cháy được'], ans: 1, tip: 'Nhiên liệu hoá thạch sẽ cạn kiệt nên cần dùng tiết kiệm và chuyển dần sang năng lượng tái tạo!' }
+    ];
+
+    var HK1_TF_ITEMS = [
+      { id: 'tf1', text: '1. Nhiệt kế y tế thuỷ ngân có thể dùng để đo nhiệt độ nước đang sôi 100°C vì làm bằng thuỷ tinh chịu nhiệt.', isTrue: false, why: 'SAI! Nhiệt kế y tế chỉ có GHĐ 42°C, nhúng vào nước sôi 100°C thuỷ ngân nở mạnh làm vỡ ngay!' },
+      { id: 'tf2', text: '2. Khi ngửi thấy mùi khí gas trong bếp, tuyệt đối KHÔNG bật công tắc đèn điện hay quạt hút mà phải khoá van gas và mở cửa thông thoáng.', isTrue: true, why: 'ĐÚNG! Tia lửa điện nhỏ khi đóng/ngắt công tắc điện có thể gây cháy nổ hỗn hợp khí gas + không khí.' },
+      { id: 'tf3', text: '3. Mọi sinh vật có kích thước nhỏ bé chỉ gồm 1 tế bào đều thuộc Giới Khởi sinh.', isTrue: false, why: 'SAI (bẫy tuyệt đối hoá "Mọi")! Trùng roi xanh, trùng giày, trùng biến hình, nấm men đều 1 tế bào nhưng có màng nhân → thuộc Giới Nguyên sinh hoặc Giới Nấm!' },
+      { id: 'tf4', text: '4. Khi cầu thủ sút quả bóng đang nằm yên, lực đá của bàn chân gây ra đồng thời cả biến đổi chuyển động lẫn biến dạng nhẹ ở quả bóng.', isTrue: true, why: 'ĐÚNG! Bóng vừa bị móp nhẹ tại điểm chạm (biến dạng) vừa bay đi (biến đổi chuyển động).' }
+    ];
+
+    var HK1_CLOZE_WORDS = ['4 kcal', '9 kcal', '8 vi khuẩn', 'chỗ thắt', '6 vi khuẩn', '100°C'];
+    var HK1_CLOZE_ANS = ['4 kcal', '9 kcal', '8 vi khuẩn', 'chỗ thắt'];
+    var hk1ClozeState = [null, null, null, null];
+    var hk1ActiveBlank = 0;
+
+    function renderHk1TrueFalse() {
+      var box = document.getElementById('hk1TfBox');
+      if (!box) return;
+      box.innerHTML = HK1_TF_ITEMS.map(function (it) {
+        return '<div class="p-4 rounded-xl khtn-surface-soft space-y-2.5">' +
+          '<p class="text-base font-bold">' + it.text + '</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="button" onclick="pickHk1Tf(\'' + it.id + '\', true)" id="btn_' + it.id + '_t" class="khtn-cta-subtle">✅ Đúng</button>' +
+            '<button type="button" onclick="pickHk1Tf(\'' + it.id + '\', false)" id="btn_' + it.id + '_f" class="khtn-cta-subtle">❌ Sai</button>' +
+          '</div>' +
+          '<div id="fb_' + it.id + '" class="hidden text-base font-semibold pt-1"></div>' +
         '</div>';
       }).join('');
+    }
+    window.pickHk1Tf = function (id, choice) {
+      var item = HK1_TF_ITEMS.filter(function (x) { return x.id === id; })[0];
+      if (!item) return;
+      var ok = (choice === item.isTrue);
+      var fb = document.getElementById('fb_' + id);
+      fb.classList.remove('hidden');
+      fb.className = 'text-base font-semibold pt-1 ' + (ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300');
+      fb.textContent = (ok ? '🌟 Chuẩn xác! ' : '💡 Bị bẫy rồi Khải ơi! ') + item.why;
+      if (window.KHTNArcade) window.KHTNArcade.playSfx(ok ? 'ok' : 'err');
+    };
+
+    function renderHk1Cloze() {
+      var bank = document.getElementById('hk1ClozeBank');
+      var sent = document.getElementById('hk1ClozeSentence');
+      if (!bank || !sent) return;
+      bank.innerHTML = HK1_CLOZE_WORDS.map(function (w) {
+        var used = hk1ClozeState.indexOf(w) !== -1;
+        return '<button type="button" onclick="tapHk1ClozeWord(\'' + w + '\')" ' + (used ? 'disabled' : '') + ' class="px-3.5 py-2 min-h-[44px] rounded-xl text-base font-bold border transition-colors ' +
+          (used ? 'opacity-40 border-slate-300 dark:border-slate-700' : 'border-teal-500 bg-white dark:bg-slate-900 hover:bg-teal-50 dark:hover:bg-teal-950/40') + '">' + w + '</button>';
+      }).join('');
+
+      function slot(i) {
+        var val = hk1ClozeState[i];
+        var isCur = (i === hk1ActiveBlank);
+        return '<button type="button" onclick="selectHk1Blank(' + i + ')" class="inline-flex items-center px-3 py-1 mx-1 rounded-lg text-base font-extrabold border-2 ' +
+          (isCur ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/50' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900') + '">' +
+          (val ? val : '___ (' + (i + 1) + ') ___') + '</button>';
+      }
+      sent.innerHTML =
+        '1 gam tinh bột cho ' + slot(0) + ', còn 1 gam chất béo cho tới ' + slot(1) + '. ' +
+        'Một vi khuẩn sau 1 giờ (3 lần phân đôi) tạo ra ' + slot(2) + '. ' +
+        'Nhiệt kế y tế giữ nguyên mực thuỷ ngân khi lấy ra đọc là nhờ có ' + slot(3) + ' nhỏ phía trên bầu!';
+
+      var fb = document.getElementById('hk1ClozeFb');
+      if (hk1ClozeState.every(Boolean)) {
+        var right = 0;
+        for (var i = 0; i < 4; i++) { if (hk1ClozeState[i] === HK1_CLOZE_ANS[i]) right++; }
+        fb.classList.remove('hidden');
+        if (right === 4) {
+          fb.className = 'rounded-xl p-3.5 text-base font-bold border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200';
+          fb.textContent = '🎉 Trúng phóc cả 4/4 ô! Khải tránh sạch 2 từ nhiễu ("6 vi khuẩn" và "100°C") rồi!';
+          if (window.KHTNArcade) window.KHTNArcade.playSfx('streak');
+        } else {
+          fb.className = 'rounded-xl p-3.5 text-base font-bold border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200';
+          fb.textContent = '💡 Đúng ' + right + '/4 ô — bấm vào ô muốn đổi hoặc bấm "Làm lại" (nhớ 2 từ nhiễu là "6 vi khuẩn" và "100°C" nhé!).';
+          if (window.KHTNArcade) window.KHTNArcade.playSfx('err');
+        }
+      } else if (fb) {
+        fb.classList.add('hidden');
+      }
+    }
+    window.selectHk1Blank = function (i) { hk1ClozeState[i] = null; hk1ActiveBlank = i; renderHk1Cloze(); };
+    window.tapHk1ClozeWord = function (w) {
+      var idx = hk1ClozeState[hk1ActiveBlank] ? hk1ClozeState.indexOf(null) : hk1ActiveBlank;
+      if (idx === -1) return;
+      hk1ClozeState[idx] = w;
+      var nextNull = hk1ClozeState.indexOf(null);
+      hk1ActiveBlank = nextNull !== -1 ? nextNull : 0;
+      renderHk1Cloze();
+    };
+    window.resetHk1Cloze = function () { hk1ClozeState = [null, null, null, null]; hk1ActiveBlank = 0; renderHk1Cloze(); };
+
+    function initHk1Arcade() {
+      if (!window.KHTNArcade) return;
+      window.KHTNArcade.enhanceMaskTables('#stage-panel-kien-thuc');
+      window.KHTNArcade.enhanceMaskTables('#stage-panel-de-cuong');
+      window.KHTNArcade.mountBlitz60('hk1BlitzBox', {
+        pageId: 'hk1',
+        title: '⚡ Đấu Phản xạ 60 giây — Tổng ôn HK1 (24 câu trọng tâm Hoá · Sinh · Lí)',
+        subtitle: 'Tốc chiến 60 giây với Combo Streak 🔥 — bấm đúng liên tiếp nhân x2, x3 điểm và nhận ngay bảng đúng các câu vừa nhầm!',
+        questions: HK1_BLITZ_BANK,
+        onFinish: function () { refreshTopProgress(); }
+      });
+      window.KHTNArcade.mountRankBar('hk1RankBar', {
+        id: 'hk1-rank',
+        compute: function () {
+          var api = window.SubjectProgress || window.KHTNProgress;
+          if (!api) return { pct: 0, detail: 'Hoàn thành 5 Nguyên lý & 9 Bài đề cương để thăng hạng!' };
+          var pCnt = Object.keys(api.getPrinciplesDone('hk1') || {}).length;
+          var tCnt = Object.keys(api.getTasksDone('hk1') || {}).length;
+          var ex = api.getBestScore('hk1');
+          var bl = api.getBlitzBest ? api.getBlitzBest('hk1') : null;
+          var es = api.getEssaysMastered ? Object.keys(api.getEssaysMastered('hk1')).length : 0;
+          var pct = Math.round(
+            Math.min(25, (pCnt / 5) * 25) +
+            Math.min(30, (tCnt / 9) * 30) +
+            Math.min(15, bl ? (bl.best / 150) * 15 : 0) +
+            Math.min(10, (es / 4) * 10) +
+            Math.min(20, ex ? (ex.best / 10) * 20 : 0)
+          );
+          return {
+            pct: pct,
+            detail: 'NL: ' + pCnt + '/5 · ĐC: ' + tCnt + '/9 · Phản xạ: ' + (bl ? bl.best + 'đ' : '0đ') + ' · TL: ' + es + '/4 · Thi 45p: ' + (ex ? ex.best + 'đ' : 'chưa thi')
+          };
+        }
+      });
     }
 
     /* ĐỒNG HỒ 45 PHÚT */
@@ -1884,7 +2091,7 @@
       var state = loadCheck();
       function item(k, txt) {
         var c = !!state[k];
-        return '<label class="flex items-start gap-2.5 p-2.5 rounded-xl khtn-surface-soft cursor-pointer text-[15px]">' +
+        return '<label class="flex items-start gap-2.5 p-2.5 rounded-xl khtn-surface-soft cursor-pointer text-base">' +
           '<input type="checkbox" ' + (c ? 'checked' : '') + ' onchange="toggleCheck(\'' + k + '\', this.checked)" class="h-4 w-4 mt-1 accent-teal-700 shrink-0"/>' +
           '<span class="' + (c ? 'line-through khtn-muted' : 'font-medium') + '">' + txt + '</span></label>';
       }
@@ -1922,12 +2129,15 @@
 
       renderExam();
       renderEssays();
+      renderHk1TrueFalse();
+      renderHk1Cloze();
+      initHk1Arcade();
       updateExamTimerUI();
       renderChecklist();
       refreshTopProgress();
 
       var hash = (window.location.hash || '').replace('#', '');
-      switchStage(hash || 'nguyen-ly');
+      switchStage(hash || 'nguyen-ly', true);
     })();
   </script>
 </body>

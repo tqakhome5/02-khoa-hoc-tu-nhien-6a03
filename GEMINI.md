@@ -19,18 +19,18 @@ Dự án xây dựng học liệu tương tác môn **Khoa học tự nhiên 6 (
 - Với các file `.html` dài hơn 500 dòng, **CẤM** đọc từ đầu đến cuối.
 - Bắt buộc tra **Code Map** trong `INDEX.md` hoặc dùng `Select-String` tìm số dòng chính xác rồi gọi `read_file(StartLine, EndLine)`.
 
-## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Skill, 9 Luật Thép & Hệ Bản Đồ Atlas Dùng Chung
-- Bắt buộc áp dụng Skill [.agents/skills/bai-giang-truc-quan/SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) (gồm **Chân dung Khải · 11 tuổi · 2015 · Ngôi Sao Hoàng Mai** và **Hiến chương 9 Luật Thép Nghiệm Thu**: Luật #0 Bản đồ Cái Cây luôn đồng hành, Nguyên lý gốc đi đầu, cỡ chữ học chính ≥ `15px–16px`, ngân sách chữ ≤ 45 chữ/thẻ & Visual-First không "mô phỏng giả", 1 màn hình = 1 nhiệm vụ, vòng lặp 4 nhịp + kiểm chứng hiểu lõi đổi bối cảnh, lưu tiến độ xuyên trang `KHTNProgress`, 0 lỗi LaTeX/Markdown thô & 0 thẻ chết, giọng đồng hành thân thiện).
-- Bắt buộc nhúng `<link rel="stylesheet" href="assets/khtn-theme.css" />`, `<script src="assets/common.js"></script>` và `<script src="assets/atlas-nav.js"></script>` cho mọi trang HTML.
-- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`), `copyShareLink`, `KHTNProgress` hay menu Cây Tri Thức trong từng file HTML.
-- **CẤM** nhúng ảnh Base64 (`data:image/...`), **CẤM** `transition-all`; ưu tiên vẽ **SVG tương tác gọn nhẹ**.
-- Chỉ được coi là "Hoàn thành" sau khi vượt qua kiểm định tự động 9 Luật Thép và kiểm thử trực quan trình duyệt Desktop/Mobile (Light & Dark Mode).
-- Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng sản phẩm trong `INDEX.md`, dữ liệu `KHTN_ATLAS` trong `assets/atlas-nav.js` và gắn liên kết trên `index.html`.
+## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Skill, 9 Luật Thép v3.2 & Hạ Tầng Atlas Data-Driven
+- Bắt buộc áp dụng Skill [.agents/skills/bai-giang-truc-quan/SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) cùng Global Skill `sgk-to-web` **v3.2** (Chân dung Khải · 11 tuổi · 6A03 · Ngôi Sao Hoàng Mai; **9 Luật Thép Nghiệm Thu**: Luật #0 Atlas v3.2 Single-Tree dọc + `Adaptive Dual-Axis` Split-Workbench `.khtn-lab-split` + Smart Search `Ctrl K` đủ 55 bài SGK; Luật #1 Nguyên lý gốc; Luật #2 thân bài đọc chính **`16px` (`text-base`)**, sàn nhãn phụ **`≥ 14px`**, `0` chữ `< 13.5px` ngoài `<svg>`; Luật #3–5 Vòng lặp 4 nhịp + **3 Lớp Gây Hứng Thú Tuổi 11** giữ 100% chi tiết barem qua `assets/study-arcade.js`; Luật #6 `SubjectProgress` v3.2 nhớ lá `✓` & `▶️ Học tiếp`; Luật #7–8 sạch tuyệt đối).
+- Bắt buộc nhúng `<meta name="subject-theme-key" content="khtn6_theme" />`, `<link rel="stylesheet" href="assets/theme-warm-lab.css" />`, `<script src="assets/common.js"></script>`, `<script src="assets/atlas-data.js"></script>` và `<script src="assets/atlas-nav.js"></script>` (kèm `<script src="assets/study-arcade.js"></script>` cho các trang Ôn thi/Tổng quan).
+- **CẤM** đặt thanh `<nav class="khtn-tablist">` hoặc `<nav class="sticky">` tab ngang trùng lặp với Cây Tri Thức dọc bên trái; **CẤM** viết lặp logic Dark Mode, TTS (`#ttsBar`), `copyShareLink`, `SubjectProgress`, Atlas hay 3 Lớp Gây Hứng Thú trong từng file HTML.
+- **CẤM** nhúng ảnh Base64 (`data:image/...`), **CẤM** `transition-all`, **CẤM** `font-mono`; ưu tiên vẽ **SVG tương tác gọn nhẹ**.
+- Chỉ được coi là "Hoàn thành" sau khi vượt qua **3 Cổng Nghiệm Thu Cứng**: `audit_pedagogy.ps1` đạt `100% PASS`, kiểm thử trình duyệt thật Desktop (`1280×800`) & Mobile (`390×844`) cả Light & Dark Mode (đo DOM thật `fontSize`), và kiểm tra bản quyền Git.
+- Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng Deliverables + Code Map (`> 500` dòng) trong `INDEX.md`, dữ liệu Cây 4 tầng trong `assets/atlas-data.js` và gắn liên kết trên `index.html`.
 
-## Quy tắc 6: Quy Trình GitHub Pages & GitHub Issues (Bắt Buộc)
+## Quy tắc 6: Quy Trình GitHub Pages, Kho Đề Cương Cục Bộ & GitHub Issues (Bắt Buộc)
 - **Kho GitHub (Public):** `tqakhome5/02-khoa-hoc-tu-nhien-6a03` (`https://github.com/tqakhome5/02-khoa-hoc-tu-nhien-6a03`)
 - **Link Web GitHub Pages:** `https://tqakhome5.github.io/02-khoa-hoc-tu-nhien-6a03/`
-- **BẢO VỆ BẢN QUYỀN:** Không bao giờ bỏ qua `.gitignore` hay đẩy file `.pdf`, thư mục `pages/`, hoặc các thư mục `.md` trích xuất SGK (`00-mo-dau/`, `chuong-*/`, `phu-luc/`) lên kho Public.
+- **BẢO VỆ BẢN QUYỀN & QUYỀN RIÊNG TƯ:** Không bao giờ bỏ qua `.gitignore` hay đẩy file `.pdf`, thư mục `pages/`, kho `.md` trích xuất SGK (`00-mo-dau/`, `chuong-*/`, `phu-luc/`), kho đề cương nội bộ & vở viết tay (`11-on-tap-de-cuong/`, `*-on-tap-de-cuong/`, `de-cuong/`), hay `.agent-state/` lên kho Public.
 - Khi nhận nhiệm vụ mới (tạo bài giảng, bản đồ môn học, ôn tập, thí nghiệm ảo, sửa lỗi), thực hiện trọn gói 4 bước:
   1. **Tạo Issue:**
      ```powershell

@@ -106,10 +106,24 @@ body.khtn-page {
   background-color: var(--bg);
   color: var(--ink);
   font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.96875rem; /* 15.5px — dễ đọc, không mỏi mắt cho HS lớp 6 (11 tuổi) */
-  line-height: 1.65;
+  font-size: 1rem; /* 16px — chuẩn đọc sâu đẳng cấp thế giới cho HS lớp 6 (11 tuổi) */
+  line-height: 1.68;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+/* World-Class Vietnamese EdTech Typography Guard trong <main> */
+body.khtn-page main p,
+body.khtn-page main li,
+body.khtn-page main td {
+  line-height: 1.65;
+}
+body.khtn-page main table th {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+body.khtn-page main table td {
+  font-size: 0.96875rem;
 }
 
 body.khtn-page h1,
@@ -330,7 +344,7 @@ html.dark .khtn-cta {
   background-color: var(--surface-soft);
   color: var(--ink);
   border: 1px solid var(--border);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
@@ -440,7 +454,8 @@ html.dark .khtn-cta {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  flex-shrink: 0;
+  max-width: 100%;
+  flex-shrink: 1;
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 12px;
@@ -723,13 +738,13 @@ body.khtn-page textarea:focus-visible {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 46px;
-  padding: 0.625rem 0.9375rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
   border-radius: 12px;
   border: 1.5px solid var(--border);
   background-color: var(--surface);
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -760,20 +775,20 @@ body.khtn-page textarea:focus-visible {
 }
 
 .khtn-trap-callout {
-  padding: 0.875rem 1rem;
+  padding: 1rem 1.125rem;
   border-radius: 12px;
   background-color: var(--sub-ly-soft);
   border-left: 3px solid var(--sub-ly);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.68;
 }
 
 .khtn-sol-drawer {
-  padding: 1rem 1.125rem;
+  padding: 1rem 1.25rem;
   border-radius: 14px;
   background-color: var(--sub-sinh-soft);
   border-left: 3px solid var(--sub-sinh);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -829,8 +844,15 @@ html.dark .khtn-star-pill {
 .khtn-atlas-content {
   flex: 1;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.khtn-atlas-content > main {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .khtn-atlas-content > .khtn-header {
@@ -910,12 +932,18 @@ html.dark .khtn-atlas-content > .khtn-header {
 .khtn-bc-branch {
   color: var(--muted);
   font-weight: 600;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .khtn-bc-current {
   color: var(--ink);
   font-weight: 700;
+  flex-shrink: 0;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -925,6 +953,7 @@ html.dark .khtn-atlas-content > .khtn-header {
 .khtn-cross-strip {
   display: flex;
   justify-content: flex-end;
+  max-width: 100%;
   margin-bottom: -0.35rem;
 }
 
@@ -932,11 +961,15 @@ html.dark .khtn-atlas-content > .khtn-header {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8125rem;
+  max-width: 100%;
+  white-space: normal;
+  text-align: right;
+  line-height: 1.4;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--accent);
   text-decoration: none;
-  padding: 0.2rem 0.5rem;
+  padding: 0.25rem 0.55rem;
   border-radius: 7px;
   transition: background-color 140ms var(--ease-out);
 }
@@ -1232,6 +1265,46 @@ html.dark .khtn-atlas-content > .khtn-header {
   flex-shrink: 0;
 }
 
+/* Atlas v3.0 — Nhánh con cấp 2 (Subgroup / Subchildren) */
+.khtn-tree-subgroup { margin-top: 2px; }
+.khtn-tree-subrow { position: relative; display: flex; align-items: center; gap: 2px; border-radius: 7px; transition: background-color 140ms var(--ease-out); }
+.khtn-tree-subrow:hover { background-color: var(--sidebar-hover); }
+.khtn-tree-subgroup.has-active > .khtn-tree-subrow > .khtn-tree-sublink { color: var(--ink); font-weight: 700; }
+.khtn-tree-subgroup.has-active:not(.is-open) > .khtn-tree-subrow { background-color: var(--sidebar-active); }
+.khtn-tree-subgroup.has-active:not(.is-open) > .khtn-tree-subrow::before { content: ""; position: absolute; left: -0.6875rem; top: 6px; bottom: 6px; width: 2.5px; border-radius: 999px; background-color: var(--branch-accent, var(--accent)); }
+.khtn-tree-subtoggle { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 30px; flex-shrink: 0; border: none; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.khtn-tree-subtoggle:hover { color: var(--ink); background-color: var(--sidebar-active); }
+.khtn-tree-subgroup.is-open > .khtn-tree-subrow .khtn-branch-chevron { transform: rotate(90deg); color: var(--ink); }
+.khtn-tree-sublink { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.375rem; min-height: 33px; padding: 0.3125rem 0.5rem 0.3125rem 0.125rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.khtn-tree-sublink.is-active { color: var(--ink); font-weight: 700; }
+.khtn-tree-subchildren { margin-left: 0.75rem; padding-left: 0.5625rem; border-left: 1px solid var(--sidebar-guide); display: flex; flex-direction: column; gap: 2px; margin-top: 2px; margin-bottom: 0.375rem; }
+.khtn-tree-subleaf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.375rem; min-height: 31px; padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.8125rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out); }
+.khtn-tree-subleaf:hover { background-color: var(--sidebar-hover); color: var(--ink); }
+.khtn-tree-subleaf.is-active { background-color: var(--sidebar-active); color: var(--ink); font-weight: 700; }
+.khtn-tree-subleaf.is-active::before { content: ""; position: absolute; left: -0.625rem; top: 5px; bottom: 5px; width: 2.5px; border-radius: 999px; background-color: var(--branch-accent, var(--accent)); }
+.khtn-tree-done { display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: var(--ok); flex-shrink: 0; }
+
+/* Atlas v3.0 — Mobile Node Bar (< 1024px) & Bottom Pager */
+.khtn-mobile-node-bar { display: none; }
+@media (max-width: 1023px) {
+  .khtn-mobile-node-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; padding: 0.625rem 0.875rem; margin-bottom: 1rem; border-radius: 14px; background-color: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--page-accent); }
+  .khtn-mobile-node-info { flex: 1 1 0%; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 1px; }
+  .khtn-mobile-node-sub { font-size: 0.875rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .khtn-mobile-node-title { font-size: 0.9375rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .khtn-mobile-node-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 44px; padding: 0 0.875rem; border-radius: 10px; border: 1px solid var(--page-accent); background-color: var(--accent-soft); color: var(--ink); font-size: 0.875rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .khtn-tree-subleaf, .khtn-tree-sublink { min-height: 38px; }
+}
+.khtn-atlas-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.khtn-pager-btn { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; min-height: 68px; padding: 0.875rem 1.125rem; border-radius: 14px; border: 1px solid var(--border); background-color: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.khtn-pager-btn:hover { border-color: var(--page-accent); background-color: var(--surface-soft); }
+.khtn-pager-btn.is-next { text-align: right; align-items: flex-end; border-right: 3px solid var(--page-accent); }
+.khtn-pager-btn.is-prev { text-align: left; align-items: flex-start; border-left: 3px solid var(--border-strong); }
+.khtn-pager-label { font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.khtn-pager-btn.is-next .khtn-pager-label { color: var(--page-accent); }
+.khtn-pager-title { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.khtn-pager-spacer { display: block; }
+@media (max-width: 639px) { .khtn-atlas-pager { grid-template-columns: 1fr; } .khtn-pager-spacer { display: none; } }
+
 /* Vùng 3: Ngăn chuyển nhanh 5 Môn học lớp 6A03 (Projects Switcher kiểu Antigravity) */
 .khtn-projects-box {
   border-top: 1px solid var(--border);
@@ -1320,9 +1393,16 @@ html.dark .khtn-atlas-content > .khtn-header {
     gap: 0.375rem;
   }
 
+  .khtn-top-breadcrumb .khtn-bc-root,
   .khtn-top-breadcrumb .khtn-bc-branch,
-  .khtn-top-breadcrumb .khtn-bc-sep-mid {
+  .khtn-top-breadcrumb .khtn-bc-sep-mid,
+  .khtn-top-breadcrumb .khtn-bc-sep-last {
     display: none;
+  }
+
+  .khtn-top-breadcrumb .khtn-bc-current {
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .khtn-sidebar {
@@ -1390,60 +1470,321 @@ html.dark .khtn-atlas-content > .khtn-header {
   background: rgba(14, 19, 24, 0.55);
 }
 
-.khtn-search-dialog {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 560px;
-  border-radius: 16px;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+.khtn-search-dialog { position: relative; z-index: 1; width: 100%; max-width: 640px; border-radius: 16px; background-color: var(--surface); border: 1px solid var(--border); overflow: hidden; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28); }
+.khtn-search-head { display: flex; align-items: center; gap: 0.625rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--border); }
+.khtn-search-head input { flex: 1; min-width: 0; border: none; background: transparent; color: var(--ink); font-size: 1rem; font-weight: 600; outline: none; }
+.khtn-search-filters { display: flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--border); background-color: var(--surface-soft); overflow-x: auto; }
+.khtn-search-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.25rem; min-height: 36px; padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); background-color: var(--surface); color: var(--muted); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.khtn-search-chip:hover { color: var(--ink); border-color: var(--accent); }
+.khtn-search-chip.is-active { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+html.dark .khtn-search-chip.is-active { color: #0E1318; }
+.khtn-search-results { max-height: 54vh; overflow-y: auto; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.khtn-search-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6875rem 0.875rem; border-radius: 10px; border-left: 3px solid transparent; color: var(--ink); text-decoration: none; transition: background-color 140ms var(--ease-out); }
+.khtn-search-item:hover, .khtn-search-item.is-selected { background-color: var(--accent-soft); border-left-color: var(--accent); }
+.khtn-search-item-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.khtn-search-item-title { font-size: 0.96875rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.khtn-search-path { font-size: 0.875rem; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.khtn-search-kind { flex-shrink: 0; padding: 0.1875rem 0.5625rem; border-radius: 999px; border: 1px solid var(--border); background-color: var(--surface-soft); color: var(--muted); font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+.khtn-search-hl { background-color: rgba(251, 191, 36, 0.35); color: inherit; border-radius: 3px; padding: 0 2px; }
+html.dark .khtn-search-hl { background-color: rgba(251, 191, 36, 0.28); }
+.khtn-search-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.875rem; border-top: 1px solid var(--border); background-color: var(--surface-soft); font-size: 0.875rem; color: var(--muted); }
+
+/* ==========================================================================
+ * 8b. Atlas v3.2 Adaptive Dual-Axis Split-Workbench & 3 Lớp Gây Hứng Thú Tuổi 11
+ * ========================================================================== */
+
+/* Split-Workbench ngang 2 cột (61% Sân khấu SVG/3D ↔ 39% Điều khiển & Thông số sống) */
+.khtn-lab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+  align-items: start;
 }
 
-.khtn-search-head {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
+@media (min-width: 1024px) {
+  .khtn-lab-split {
+    grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
+    gap: 1.375rem;
+  }
 }
 
-.khtn-search-head input {
-  flex: 1;
+.khtn-lab-stage {
   min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--ink);
-  font-size: 0.96875rem;
-  font-weight: 600;
-  outline: none;
-}
-
-.khtn-search-results {
-  max-height: 60vh;
-  overflow-y: auto;
-  padding: 0.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+  padding: 0.875rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
 }
 
-.khtn-search-item {
+.khtn-lab-controls {
+  min-width: 0;
   display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.khtn-lab-readout {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--page-accent);
+  background-color: var(--surface-soft);
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* Segmented Control gọn cục bộ (2–4 lựa chọn bên trong 1 thẻ) */
+.khtn-seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+}
+
+.khtn-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0.4375rem 0.9375rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.khtn-seg-btn:hover {
+  color: var(--ink);
+}
+
+.khtn-seg-btn.is-active {
+  background-color: var(--surface);
+  border-color: var(--page-accent);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Thẻ ▶️ Học tiếp từ chỗ đang dở trên index.html */
+.khtn-resume-card {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.625rem 0.75rem;
-  border-radius: 10px;
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color 140ms var(--ease-out);
+  gap: 0.75rem 1rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  background-color: var(--accent-soft);
 }
 
-.khtn-search-item:hover {
-  background-color: var(--accent-soft);
+/* Lớp 1: Thanh Cấp bậc & Danh hiệu sống (0%–100%) */
+.khtn-rank-card {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.khtn-rank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.khtn-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.khtn-rank-pct {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--page-accent);
+}
+
+.khtn-rank-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.khtn-rank-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--page-accent);
+  transition: width 240ms var(--ease-out);
+}
+
+.khtn-rank-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.khtn-rank-tiers .is-reached {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* Lớp 2: Đấu Phản xạ 60 giây (Combo Streak 🔥) */
+.khtn-blitz-box {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--page-accent);
+  background-color: var(--surface);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.khtn-blitz-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.khtn-blitz-stat {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.khtn-blitz-opt {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.khtn-blitz-opt:hover:not(:disabled) {
+  border-color: var(--page-accent);
+  background-color: var(--page-accent-soft);
+}
+
+.khtn-blitz-opt.is-ok {
+  border-color: #15803D;
+  background-color: #F0FDF4;
+  color: #14532D;
+}
+
+html.dark .khtn-blitz-opt.is-ok {
+  border-color: #4ADE80;
+  background-color: rgba(21, 128, 61, 0.24);
+  color: #DCFCE7;
+}
+
+.khtn-blitz-opt.is-err {
+  border-color: #BE123C;
+  background-color: #FFF1F2;
+  color: #881337;
+}
+
+html.dark .khtn-blitz-opt.is-err {
+  border-color: #FB7185;
+  background-color: rgba(190, 18, 60, 0.24);
+  color: #FFE4E6;
+}
+
+/* Lớp 3a: Bảng So Sánh / Bẫy Thi có chế độ 🙈 Che ô tự kiểm tra */
+.khtn-mask-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+}
+
+.khtn-mask-cell {
+  position: relative;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.khtn-mask-active .khtn-mask-cell:not(.is-revealed) {
+  color: transparent !important;
+  user-select: none;
+  background-color: var(--surface-soft);
+}
+
+.khtn-mask-active .khtn-mask-cell:not(.is-revealed) * {
+  visibility: hidden;
+}
+
+.khtn-mask-active .khtn-mask-cell:not(.is-revealed)::after {
+  content: "🙈 Chạm để mở";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--page-accent);
+  visibility: visible;
+}
+
+/* Lớp 3b: Tự luận 2 chế độ song song (Danh sách barem <-> Flashcard Active Recall) */
+.khtn-essay-fc-card {
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  border-top: 3px solid var(--page-accent);
+  background-color: var(--surface);
+  padding: 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 /* ==========================================================================

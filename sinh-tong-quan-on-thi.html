@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
   <title>Tổng Quan &amp; Ôn Thi 10 Điểm — Sinh học 6 (Lớp 6A03)</title>
   <meta name="description" content="Bản đồ tư duy, 4 nguyên lý gốc, 4 hình SGK tương tác SVG, 6 bẫy thi kinh điển, 16 flashcard, 10 câu tự luận và Đề thi thử 25 câu thang 10 điểm môn Sinh học 6." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
-  <link rel="stylesheet" href="assets/khtn-theme.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
 </head>
 <body class="khtn-page font-sans antialiased" data-subject="sinh">
 
@@ -33,42 +34,19 @@
 
   <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- MASTHEAD GỌN -->
-    <section class="khtn-masthead">
+    <!-- MASTHEAD GỌN + LỚP 1: THANH CẤP BẬC 4 HẠNG -->
+    <section class="khtn-masthead space-y-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <h1 class="text-2xl md:text-3xl font-extrabold">Tổng quan &amp; Ôn thi 10 điểm Sinh học 6</h1>
-          <p class="khtn-prose text-sm khtn-muted">Gom gọn 24 bài (Kính hiển vi, Tế bào, Cơ thể, Đa dạng thế giới sống) vào 4 nguyên lý gốc, 4 sơ đồ SGK tương tác, 6 bẫy thi và Đề thi thử 25 câu.</p>
+          <p class="khtn-prose text-base khtn-muted">Gom gọn 24 bài (Kính hiển vi, Tế bào, Cơ thể, Đa dạng thế giới sống) vào 4 nguyên lý gốc, Đấu Phản xạ 60s, 4 sơ đồ SGK tương tác, 6 bẫy thi che ô, 10 tự luận 2 chế độ và Đề thi thử 25 câu.</p>
         </div>
         <button type="button" onclick="startTTS('sinh-4-nguyen-ly', '4 Nguyên lý gốc của Sinh học lớp 6', 'Toàn bộ 24 bài Sinh học lớp 6 thực ra chỉ xoay quanh đúng 4 nguyên lý gốc rất dễ nhớ. Nguyên lý 1 là Tế bào là viên gạch xây sự sống: mọi sinh vật đều cấu tạo từ tế bào; tế bào lớn lên rồi chia đôi từ 1 thành 2, 4, 8 giúp cơ thể lớn lên và lành vết thương. Nguyên lý 2 là Từ nhỏ ghép thành lớn theo 5 bậc: Tế bào ghép thành Mô, Mô tạo Cơ quan, Cơ quan tạo Hệ cơ quan, Hệ cơ quan tạo nên Cơ thể. Nguyên lý 3 là Phân loại bằng đặc điểm đối lập: nhìn vào có màng nhân không, đơn bào hay đa bào, tự quang hợp hay ăn chất có sẵn là xếp đúng ngay vào 5 Giới sinh vật và lập được khoá lưỡng phân. Nguyên lý 4 là Cấu tạo đi đôi với môi trường sống: từ Rêu chưa có mạch sống nơi ẩm tới Thực vật hạt kín có hoa quả khắp nơi, và từ Cá thở mang dưới nước tới Thú đẻ con nuôi con bằng sữa!')" class="khtn-cta shrink-0">
           🔊 Nghe 4 Nguyên lý gốc
         </button>
       </div>
+      <div id="hubRankBar"></div>
     </section>
-
-    <!-- 5 TAB CHÍNH -->
-    <nav class="khtn-tablist grid-cols-2 sm:grid-cols-5" aria-label="5 phần ôn tập Sinh học 6">
-      <button id="hub-tab-ban-do" type="button" onclick="switchHubTab('ban-do')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">🗺️ 1. Bản đồ</div>
-        <div class="text-[13px] khtn-muted mt-0.5">Mind Map + 4 Nguyên lý</div>
-      </button>
-      <button id="hub-tab-hinh-sgk" type="button" onclick="switchHubTab('hinh-sgk')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">🖼️ 2. Hình SGK</div>
-        <div class="text-[13px] khtn-muted mt-0.5">4 Sơ đồ chạm để học</div>
-      </button>
-      <button id="hub-tab-on-nhanh" type="button" onclick="switchHubTab('on-nhanh')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">⚡ 3. Bẫy &amp; Thẻ</div>
-        <div class="text-[13px] khtn-muted mt-0.5">6 Bẫy + 16 Flashcard</div>
-      </button>
-      <button id="hub-tab-tu-luan" type="button" onclick="switchHubTab('tu-luan')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">💬 4. Tự luận</div>
-        <div class="text-[13px] khtn-muted mt-0.5">10 câu ăn điểm 9–10</div>
-      </button>
-      <button id="hub-tab-thi-thu" type="button" onclick="switchHubTab('thi-thu')" class="hub-tab khtn-tab-btn col-span-2 sm:col-span-1">
-        <div class="font-extrabold text-[13px] md:text-sm">📝 5. Đề 25 câu</div>
-        <div class="text-[13px] khtn-muted mt-0.5">Thang 10 + Ôn sai</div>
-      </button>
-    </nav>
 
     <!-- =================================================================== -->
     <!-- TAB 1: BẢN ĐỒ MIND MAP SVG & 4 NGUYÊN LÝ GỐC                         -->
@@ -77,7 +55,7 @@
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div>
           <h2 class="text-lg font-extrabold">🗺️ Bản Đồ Tư Duy Trọn Bộ Sinh Học 6 (Bấm vào từng ô để xem nhanh!)</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">24 bài Sinh học 6 là 1 hành trình phóng to từ siêu nhỏ ra thiên nhiên rộng lớn: <strong>Kính soi → Tế bào → Cơ thể → Thế giới sống 5 Giới</strong>.</p>
+          <p class="text-base text-slate-500 dark:text-slate-400">24 bài Sinh học 6 là 1 hành trình phóng to từ siêu nhỏ ra thiên nhiên rộng lớn: <strong>Kính soi → Tế bào → Cơ thể → Thế giới sống 5 Giới</strong>.</p>
         </div>
 
         <!-- SVG MIND MAP TƯƠNG TÁC -->
@@ -186,24 +164,32 @@
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-emerald-200 dark:border-emerald-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-emerald-600">Nguyên lý 1 · Chương V</div>
           <h3 class="font-extrabold text-base">🧱 Tế bào là "viên gạch" xây sự sống</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Mọi cơ thể sống đều làm từ tế bào (nhỏ xíu phải soi kính hiển vi). Tế bào <strong>lớn lên</strong> rồi <strong>chia đôi</strong> (1 → 2 → 4 → 8) giúp cơ thể lớn lên và thay tế bào già, làm lành vết thương.</p>
+          <p class="text-base text-slate-600 dark:text-slate-300">Mọi cơ thể sống đều làm từ tế bào (nhỏ xíu phải soi kính hiển vi). Tế bào <strong>lớn lên</strong> rồi <strong>chia đôi</strong> (1 → 2 → 4 → 8) giúp cơ thể lớn lên và thay tế bào già, làm lành vết thương.</p>
         </div>
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-amber-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-amber-600">Nguyên lý 2 · Chương VI</div>
           <h3 class="font-extrabold text-base">🏗️ Từ nhỏ ghép thành lớn (Thang 5 bậc)</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Đơn bào</strong> = 1 tế bào tự lo hết. <strong>Đa bào</strong> = hàng tỉ tế bào phân công việc theo đúng 5 cấp: <strong>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</strong>.</p>
+          <p class="text-base text-slate-600 dark:text-slate-300"><strong>Đơn bào</strong> = 1 tế bào tự lo hết. <strong>Đa bào</strong> = hàng tỉ tế bào phân công việc theo đúng 5 cấp: <strong>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</strong>.</p>
         </div>
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-violet-200 dark:border-violet-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-violet-600">Nguyên lý 3 · Bài 25–33</div>
           <h3 class="font-extrabold text-base">🗂️ Phân loại bằng câu hỏi "Có / Không"</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Muốn xếp đúng vào <strong>5 Giới</strong> hay lập <strong>Khoá lưỡng phân</strong>, chỉ cần hỏi đặc điểm đối lập: <em>Có màng nhân không? Đơn bào hay đa bào? Tự quang hợp hay dị dưỡng?</em></p>
+          <p class="text-base text-slate-600 dark:text-slate-300">Muốn xếp đúng vào <strong>5 Giới</strong> hay lập <strong>Khoá lưỡng phân</strong>, chỉ cần hỏi đặc điểm đối lập: <em>Có màng nhân không? Đơn bào hay đa bào? Tự quang hợp hay dị dưỡng?</em></p>
         </div>
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-sky-600">Nguyên lý 4 · Bài 34–38</div>
           <h3 class="font-extrabold text-base">🌍 Cấu tạo đi đôi với môi trường sống</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Sinh vật tiến hoá từ đơn giản đến phức tạp: <strong>Rêu → Dương xỉ → Hạt trần → Hạt kín</strong>; <strong>Cá → Lưỡng cư → Bò sát → Chim → Thú</strong>. Nhìn cấu tạo (lông, vảy, mang, phổi, hoa, nón) là đoán trúng nhóm!</p>
+          <p class="text-base text-slate-600 dark:text-slate-300">Sinh vật tiến hoá từ đơn giản đến phức tạp: <strong>Rêu → Dương xỉ → Hạt trần → Hạt kín</strong>; <strong>Cá → Lưỡng cư → Bò sát → Chim → Thú</strong>. Nhìn cấu tạo (lông, vảy, mang, phổi, hoa, nón) là đoán trúng nhóm!</p>
         </div>
       </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- =================================================================== -->
+    <!-- TAB 1B: LỚP 2 — ĐẤU PHẢN XẠ 60 GIÂY SINH HỌC 6                      -->
+    <!-- =================================================================== -->
+    <section id="hub-panel-phan-xa" class="hub-panel hidden space-y-5">
+      <div id="sinhBlitzBox"></div>
     </section>
 
     <!-- =================================================================== -->
@@ -214,10 +200,7 @@
       <!-- HÌNH 1: HÌNH 19.2 & 19.3 SGK — SO SÁNH 3 LOẠI TẾ BÀO -->
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-sm font-extrabold uppercase text-emerald-600">Mô phỏng Hình 19.2 &amp; Hình 19.3 SGK (tr. 67–68)</span>
-            <h2 class="text-lg font-extrabold">🔬 1. Chạm vào từng bộ phận của 3 loại Tế bào để nhớ lâu!</h2>
-          </div>
+          <h2 class="text-lg font-extrabold">🔬 1. Chạm vào từng bộ phận của 3 loại Tế bào (Hình 19.2–19.3 SGK)</h2>
           <span class="text-sm font-semibold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Hay ra thi nhất Chương V</span>
         </div>
 
@@ -306,7 +289,7 @@
           </div>
         </div>
         <div id="orgLadder" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
-        <p class="text-sm text-slate-500 dark:text-slate-400">💡 <strong>Mẹo nhớ nhanh Hình 23.8 SGK:</strong> Cây xanh có 2 hệ cơ quan chính là <strong>Hệ chồi</strong> (thân, lá, hoa, quả) và <strong>Hệ rễ</strong> (rễ chính, rễ bên).</p>
+        <p class="text-base text-slate-500 dark:text-slate-400">💡 <strong>Mẹo nhớ nhanh Hình 23.8 SGK:</strong> Cây xanh có 2 hệ cơ quan chính là <strong>Hệ chồi</strong> (thân, lá, hoa, quả) và <strong>Hệ rễ</strong> (rễ chính, rễ bên).</p>
       </div>
 
       <!-- HÌNH 3: HÌNH 27.2 & 29.2 SGK — VI KHUẨN VS VIRUS -->
@@ -332,7 +315,7 @@
 
           <!-- SVG VI KHUẨN -->
           <div id="bioBactCard" class="rounded-2xl p-4 bg-amber-50/70 dark:bg-slate-800/60 border border-amber-200 dark:border-amber-800 space-y-2">
-            <div class="font-extrabold text-sm md:text-base text-amber-800 dark:text-amber-300">🦠 Vi khuẩn (Hình 27.2) — CÓ cấu tạo tế bào</div>
+            <div class="font-extrabold text-base text-amber-800 dark:text-amber-300">🦠 Vi khuẩn (Hình 27.2) — CÓ cấu tạo tế bào</div>
             <svg viewBox="0 0 360 175" class="w-full h-auto" role="img" aria-label="Cấu tạo vi khuẩn theo Hình 27.2 SGK">
               <path d="M235 90 Q270 65 295 90 T345 85" fill="none" stroke="#d97706" stroke-width="3.5" />
               <!-- Lông quanh thành -->
@@ -350,7 +333,7 @@
               <text x="275" y="65" font-size="10.5" font-weight="700" fill="#92400e">Roi (di chuyển)</text>
               <text x="135" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Thành TB · Màng TB · Tế bào chất · Vùng nhân</text>
             </svg>
-            <ul class="text-sm space-y-1 text-slate-700 dark:text-slate-300">
+            <ul class="text-base space-y-1 text-slate-700 dark:text-slate-300">
               <li>• Là cơ thể <strong>đơn bào nhân sơ</strong> (Giới Khởi sinh), sống độc lập được.</li>
               <li>• Có lợi (làm sữa chua, muối dưa, phân huỷ rác) &amp; có hại (tả, lao phổi, uốn ván).</li>
               <li>• 💊 Chữa bệnh do vi khuẩn bằng <strong>thuốc kháng sinh</strong>.</li>
@@ -359,7 +342,7 @@
 
           <!-- SVG VIRUS -->
           <div id="bioVirusCard" class="rounded-2xl p-4 bg-violet-50/70 dark:bg-slate-800/60 border border-violet-200 dark:border-violet-800 space-y-2">
-            <div class="font-extrabold text-sm md:text-base text-violet-800 dark:text-violet-300">👾 Virus (Hình 29.2) — CHƯA có cấu tạo tế bào!</div>
+            <div class="font-extrabold text-base text-violet-800 dark:text-violet-300">👾 Virus (Hình 29.2) — CHƯA có cấu tạo tế bào!</div>
             <svg viewBox="0 0 360 175" class="w-full h-auto" role="img" aria-label="Cấu tạo virus có vỏ ngoài theo Hình 29.2 SGK">
               <!-- Gai glycoprotein -->
               <g stroke="#7c3aed" stroke-width="3">
@@ -384,7 +367,7 @@
               <text x="235" y="102" font-size="10.5" font-weight="700" fill="#4c1d95">Vỏ protein</text>
               <text x="235" y="132" font-size="10.5" font-weight="700" fill="#dc2626">Vật chất di truyền</text>
             </svg>
-            <ul class="text-sm space-y-1 text-slate-700 dark:text-slate-300">
+            <ul class="text-base space-y-1 text-slate-700 dark:text-slate-300">
               <li>• <strong>KHÔNG thuộc 5 Giới sinh vật</strong>; chỉ gồm vỏ protein + lõi di truyền (+ vỏ ngoài ở một số loài).</li>
               <li>• Bắt buộc <strong>kí sinh nội bào</strong> (ra ngoài tế bào chủ là "vật không sống").</li>
               <li>• 💉 Phòng bằng <strong>VACCINE</strong>! <strong>Thuốc kháng sinh KHÔNG diệt được virus!</strong></li>
@@ -452,7 +435,7 @@
           <a href="sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html" class="khtn-cta">🔬 Soi X-Ray: Khởi sinh vs Nguyên sinh →</a>
         </div>
 
-        <div id="kingdomDetailBox" class="rounded-2xl p-4 bg-emerald-50/70 dark:bg-slate-800/70 border border-emerald-200 dark:border-slate-700 text-sm md:text-base space-y-1.5">
+        <div id="kingdomDetailBox" class="rounded-2xl p-4 bg-emerald-50/70 dark:bg-slate-800/70 border border-emerald-200 dark:border-slate-700 text-base space-y-1.5">
           <div class="font-extrabold text-emerald-800 dark:text-emerald-300">🌿 4. Giới Thực vật — Thang tiến hoá 4 Nhóm (Bài 34)</div>
           <p>1️⃣ <strong>Rêu:</strong> Chưa có mạch dẫn, rễ giả, sinh sản bằng <em>bào tử</em>. &nbsp;|&nbsp; 2️⃣ <strong>Dương xỉ:</strong> Có mạch dẫn, lá non cuộn tròn (dương xỉ, <strong>bèo ong</strong>).</p>
           <p>3️⃣ <strong>Hạt trần:</strong> Có hạt lộ trên nón — <em>chưa có hoa &amp; quả</em> (thông, vạn tuế). &nbsp;|&nbsp; 4️⃣ <strong>Hạt kín:</strong> Có hoa và quả chứa hạt (lúa, cam, <strong>bèo tấm</strong>).</p>
@@ -465,8 +448,30 @@
     <!-- =================================================================== -->
     <section id="hub-panel-on-nhanh" class="hub-panel hidden space-y-6">
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold">🛡️ Ma Trận So Sánh Bẫy Thi Sinh Học 6 (Chế độ Che ô tự kiểm tra)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse khtn-surface text-base khtn-maskable-table">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                <th class="p-3 font-extrabold">Nhóm / Tác nhân dễ nhầm</th>
+                <th class="p-3 font-extrabold">Bản chất sinh học chốt</th>
+                <th class="p-3 font-extrabold">Ví dụ &amp; Cách xử lí đúng</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="p-3 font-bold">Vi khuẩn (Khởi sinh) vs Virus</td><td class="p-3">VK: tế bào Nhân sơ · Virus: <strong>chưa có tế bào</strong></td><td class="p-3">VK trị bằng kháng sinh · Virus phòng bằng <strong>Vaccine</strong></td></tr>
+              <tr><td class="p-3 font-bold">Khởi sinh vs Nguyên sinh</td><td class="p-3">Khởi sinh: Nhân sơ · Nguyên sinh: <strong>Nhân thực</strong></td><td class="p-3">Trùng roi, trùng giày, rong biển thuộc Giới Nguyên sinh</td></tr>
+              <tr><td class="p-3 font-bold">Sốt rét vs Sốt xuất huyết</td><td class="p-3">Sốt rét: Trùng sốt rét (NSV) · SXH: Virus Dengue</td><td class="p-3">Muỗi Anophen (Sốt rét) · Muỗi vằn (Sốt xuất huyết)</td></tr>
+              <tr><td class="p-3 font-bold">4 Nhóm Thực vật</td><td class="p-3">Rêu (chưa mạch) → Dương xỉ → Hạt trần → Hạt kín</td><td class="p-3">Bèo ong = Dương xỉ · Bèo tấm = Hạt kín · Thông = Hạt trần</td></tr>
+              <tr><td class="p-3 font-bold">Bẫy "Tên giả" Động vật</td><td class="p-3">Cá voi/dơi = <strong>Thú</strong> · Cá sấu = <strong>Bò sát</strong></td><td class="p-3">Cá cóc = Lưỡng cư · Chim cánh cụt = Chim (lông vũ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <h2 class="text-lg font-extrabold">⚡ 6 Bẫy Thi Sinh Học 6 Kinh Điển (Đọc kỹ để KHÔNG mất điểm oan!)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm md:text-base">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
           <div class="rounded-2xl p-4 bg-rose-50/70 dark:bg-slate-800/60 border border-rose-200 dark:border-slate-700 space-y-1.5">
             <div class="font-extrabold text-rose-700 dark:text-rose-400">1. Bẫy "Tên giả" Động vật (Hay gài nhất!)</div>
             <p>• <strong>Cá voi, cá heo, dơi</strong> → Lớp <strong>Thú</strong> (thở phổi, đẻ con, nuôi con bằng sữa).</p>
@@ -515,7 +520,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold">🃏 16 Thẻ Flashcard Lật Nhanh (Bố mẹ cầm hỏi miệng con cực tiện!)</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Con tự trả lời trong đầu rồi bấm thẻ để kiểm tra đáp án nhé!</p>
+            <p class="text-base text-slate-500 dark:text-slate-400">Con tự trả lời trong đầu rồi bấm thẻ để kiểm tra đáp án nhé!</p>
           </div>
           <button type="button" onclick="resetFlashcards()" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Úp lại tất cả</button>
         </div>
@@ -531,11 +536,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold">💬 10 Câu Tự Luận "Tại sao?" &amp; Dạng Bài Tập Ăn Điểm 9–10</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Con tự nói miệng (hoặc nháp ra giấy) rồi mở <strong>Khung trả lời 2 bước</strong> để chấm xem đã đủ ý chưa nhé!</p>
+            <p class="text-base text-slate-600 dark:text-slate-300">Giữ nguyên <strong>100% khung trả lời 2 bước chuẩn barem</strong> — xem toàn bộ Danh sách hoặc chuyển sang <strong>🃏 Flashcard tự nói 5 giây</strong> có 🔊 Nghe đọc!</p>
           </div>
-          <span id="essayCount" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">✅ Đã thuộc 0 / 10 câu</span>
         </div>
-        <div id="essayList" class="space-y-3"></div>
+        <div id="essayList"></div>
       </div>
     </section>
 
@@ -547,7 +551,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold">📝 Đề Thi Thử Tổng Hợp Sinh Học 6 (25 câu · Thang 10 điểm)</h2>
-            <p id="examSubtitle" class="text-sm text-slate-500 dark:text-slate-400">Phủ đủ 4 mảng trọng tâm (0,4 điểm/câu), có sẵn các câu gài bẫy thi thật. Nộp bài xong xem ngay điểm 10 và mảng con cần ôn lại!</p>
+            <p id="examSubtitle" class="text-base text-slate-500 dark:text-slate-400">Phủ đủ 4 mảng trọng tâm (0,4 điểm/câu), có sẵn các câu gài bẫy thi thật. Nộp bài xong xem ngay điểm 10 và mảng con cần ôn lại!</p>
           </div>
           <button type="button" onclick="startFullExam()" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại cả 25 câu</button>
         </div>
@@ -556,7 +560,7 @@
         <div id="examContainer" class="space-y-4"></div>
 
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button id="submitExamBtn" type="button" onclick="gradeExam()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm md:text-base shadow-md transition">
+          <button id="submitExamBtn" type="button" onclick="gradeExam()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-md transition">
             ✅ Nộp bài &amp; Chấm điểm 10
           </button>
         </div>
@@ -570,25 +574,25 @@
   </footer>
 
   <script>
-    /* ===== 1. ĐIỀU KHIỂN 5 TAB CHÍNH ===== */
-    var HUB_TABS = ['ban-do', 'hinh-sgk', 'on-nhanh', 'tu-luan', 'thi-thu'];
-    function switchHubTab(key) {
+    /* ===== 1. ĐIỀU KHIỂN 6 CHẶNG ĐỒNG BỘ 2 CHIỀU ATLAS v3.2 ===== */
+    var HUB_TABS = ['ban-do', 'phan-xa', 'hinh-sgk', 'on-nhanh', 'tu-luan', 'thi-thu'];
+    function switchHubTab(key, skipRoute) {
       if (HUB_TABS.indexOf(key) === -1) key = 'ban-do';
       HUB_TABS.forEach(function (k) {
-        var btn = document.getElementById('hub-tab-' + k);
         var pnl = document.getElementById('hub-panel-' + k);
-        var active = (k === key);
-        if (btn) {
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        }
-        if (pnl) pnl.classList.toggle('hidden', !active);
+        if (pnl) pnl.classList.toggle('hidden', k !== key);
       });
-      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + key);
+      if (!skipRoute && window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute('#' + key, { scrollTop: true });
+      }
     }
+    window.onAtlasRoute = function (hash) {
+      var k = String(hash || '').replace('#', '') || 'ban-do';
+      switchHubTab(k, true);
+    };
     (function () {
       var h = (window.location.hash || '').replace('#', '');
-      switchHubTab(HUB_TABS.indexOf(h) !== -1 ? h : 'ban-do');
+      switchHubTab(HUB_TABS.indexOf(h) !== -1 ? h : 'ban-do', true);
     })();
 
     /* ===== 2. BẢN ĐỒ TƯ DUY SVG ===== */
@@ -664,7 +668,7 @@
         card.innerHTML =
           '<div class="text-sm font-extrabold text-amber-700 dark:text-amber-400">' + step.lvl + (idx < 4 ? ' →' : ' ★') + '</div>' +
           '<div class="text-2xl">' + step.icon + '</div>' +
-          '<div class="font-extrabold text-sm md:text-base">' + step.name + '</div>' +
+          '<div class="font-extrabold text-base">' + step.name + '</div>' +
           '<div class="text-sm text-slate-500 dark:text-slate-400">' + step.desc + '</div>';
         box.appendChild(card);
       });
@@ -699,7 +703,7 @@
         btn.dataset.flipped = '0';
         btn.onclick = function () { toggleCard(idx); };
         btn.className = 'text-left rounded-2xl p-4 min-h-[132px] border-2 border-emerald-200 dark:border-slate-700 bg-emerald-50/50 dark:bg-slate-800/70 hover:border-emerald-400 transition flex flex-col justify-between';
-        btn.innerHTML = '<div class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-sm md:text-base mt-1">' + fc.q + '</div>';
+        btn.innerHTML = '<div class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-base mt-1">' + fc.q + '</div>';
         g.appendChild(btn);
       });
     }
@@ -709,10 +713,10 @@
       el.dataset.flipped = flipped ? '0' : '1';
       if (!flipped) {
         el.className = 'text-left rounded-2xl p-4 min-h-[132px] border-2 border-sky-500 bg-sky-50 dark:bg-sky-950/60 transition flex flex-col justify-between';
-        el.innerHTML = '<div class="text-sm font-bold text-sky-700 dark:text-sky-300">✅ Đáp án (Bấm úp lại)</div><div class="font-semibold text-sm md:text-base text-sky-950 dark:text-sky-100 mt-1">' + fc.a + '</div>';
+        el.innerHTML = '<div class="text-sm font-bold text-sky-700 dark:text-sky-300">✅ Đáp án (Bấm úp lại)</div><div class="font-semibold text-base text-sky-950 dark:text-sky-100 mt-1">' + fc.a + '</div>';
       } else {
         el.className = 'text-left rounded-2xl p-4 min-h-[132px] border-2 border-emerald-200 dark:border-slate-700 bg-emerald-50/50 dark:bg-slate-800/70 hover:border-emerald-400 transition flex flex-col justify-between';
-        el.innerHTML = '<div class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-sm md:text-base mt-1">' + fc.q + '</div>';
+        el.innerHTML = '<div class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-base mt-1">' + fc.q + '</div>';
       }
     }
     function resetFlashcards() { renderFlashcards(); }
@@ -731,42 +735,58 @@
       { q: 'Câu 9 (Bài 36 — Bẫy phân loại): Tại sao cá voi sống hoàn toàn dưới biển giống cá nhưng lại được xếp vào Lớp Động vật có vú (Thú), còn cá sấu sống cả dưới nước và trên cạn nhưng lại thuộc Lớp Bò sát?', step1: 'Phân loại động vật dựa vào đặc điểm cấu tạo sinh học cốt lõi, KHÔNG chỉ dựa vào tên gọi hay nơi sống.', step2: 'Cá voi hô hấp bằng PHỔI, đẻ con và nuôi con bằng sữa → Lớp Thú. Cá sấu có da khô phủ VẢY SỪNG, thở hoàn toàn bằng phổi (không thở qua da ẩm như ếch nhái) → Lớp Bò sát.' },
       { q: 'Câu 10 (Bài 38 — Đa dạng sinh học): Đa dạng sinh học có vai trò gì với tự nhiên và con người? Em học sinh lớp 6 có thể làm gì để bảo vệ đa dạng sinh học?', step1: 'Đa dạng sinh học là sự phong phú về loài, gen và hệ sinh thái trên Trái Đất.', step2: 'Vai trò: duy trì cân bằng tự nhiên, điều hoà khí hậu, chống xói mòn, cung cấp lương thực, thuốc chữa bệnh. Hành động của HS: trồng và chăm sóc cây xanh, không xả rác nhựa, không săn bắt/mua bán động vật hoang dã, tuyên truyền mọi người bảo vệ rừng.' }
     ];
-    var masteredEssays = {};
-    function renderEssays() {
-      var box = document.getElementById('essayList'); box.innerHTML = '';
-      ESSAYS.forEach(function (e, i) {
-        var div = document.createElement('div');
-        div.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5';
-        div.innerHTML =
-          '<div class="font-bold text-sm md:text-base">' + e.q + '</div>' +
-          '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" onclick="toggleEssay(' + i + ')" id="ebtn-' + i + '" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200 transition">💡 Xem khung trả lời 2 bước</button>' +
-            '<button type="button" onclick="markEssay(' + i + ')" id="emrk-' + i + '" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition">⬜ Đánh dấu đã hiểu</button>' +
-          '</div>' +
-          '<div id="eans-' + i + '" class="hidden rounded-xl p-3.5 bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-sm md:text-base space-y-1.5">' +
-            '<div><span class="font-extrabold text-sky-700 dark:text-sky-400">Bước 1 (Nêu bản chất):</span> ' + e.step1 + '</div>' +
-            '<div><span class="font-extrabold text-emerald-700 dark:text-emerald-400">Bước 2 (Giải thích ăn trọn điểm):</span> ' + e.step2 + '</div>' +
-          '</div>';
-        box.appendChild(div);
+    var ESSAY_KEYWORDS = [
+      ['Lục lạp chứa diệp lục', 'Quang hợp (tự dưỡng) vs Dị dưỡng'],
+      ['a × 2ⁿ = 3 × 2⁴ = 48 tế bào', 'Giúp lớn lên & lành vết thương'],
+      ['Đủ đặc trưng sống + Tế bào', 'Ô tô không có tế bào, không sinh sản'],
+      ['Đặc điểm đối lập Có / Không', 'Xương sống → Vây bơi → Lông vũ'],
+      ['Kháng sinh chỉ diệt Vi khuẩn', 'Virus phòng bằng Vaccine'],
+      ['Vi khuẩn lactic làm sữa chua', 'Nấm mốc sinh độc tố nơi ẩm ấm'],
+      ['Muỗi Anophen / Muỗi vằn', 'Ăn chín uống sôi ngừa Amip lị'],
+      ['Rêu chưa có mạch dẫn, rễ giả', 'Hạt kín có mạch dẫn + hoa quả'],
+      ['Cá voi thở phổi, nuôi con bằng sữa', 'Cá sấu da khô vảy sừng → Bò sát'],
+      ['Cân bằng hệ sinh thái', 'Trồng cây, không xả nhựa, bảo vệ rừng']
+    ];
+    function initSinhArcade() {
+      if (!window.KHTNArcade) return;
+      window.KHTNArcade.enhanceMaskTables('#hub-panel-on-nhanh');
+      window.KHTNArcade.mountDualEssays('essayList', {
+        pageId: 'sinh',
+        items: ESSAYS.map(function (e, i) {
+          return {
+            id: 'sinh-e-' + (i + 1),
+            q: e.q,
+            keywords: ESSAY_KEYWORDS[i] || [],
+            a: '<p class="mb-2"><strong class="text-sky-700 dark:text-sky-400">Bước 1 (Nêu bản chất):</strong> ' + e.step1 + '</p>' +
+               '<p><strong class="text-emerald-700 dark:text-emerald-400">Bước 2 (Giải thích ăn trọn điểm):</strong> ' + e.step2 + '</p>',
+            plainAnswer: 'Bước 1: ' + e.step1 + ' Bước 2: ' + e.step2
+          };
+        })
+      });
+      window.KHTNArcade.mountBlitz60('sinhBlitzBox', {
+        pageId: 'sinh',
+        title: '⚡ Đấu Phản xạ 60 giây — Sinh học 6 (25 câu trọng tâm)',
+        subtitle: 'Phủ trọn Kính hiển vi · Tế bào · Cơ thể · 5 Giới — giữ Combo Streak 🔥 để nhân điểm & soi lại câu sai sau 60 giây!',
+        questions: EXAM_BANK.map(function (x) { return { q: x.q, opts: x.opts, ans: x.ans, tip: x.why }; })
+      });
+      window.KHTNArcade.mountRankBar('hubRankBar', {
+        id: 'sinh-rank',
+        compute: function () {
+          var api = window.SubjectProgress || window.KHTNProgress;
+          if (!api) return { pct: 0, detail: 'Bắt đầu học để tăng cấp bậc!' };
+          var ex = api.getBestScore('sinh');
+          var bl = api.getBlitzBest ? api.getBlitzBest('sinh') : null;
+          var es = api.getEssaysMastered ? Object.keys(api.getEssaysMastered('sinh')).length : 0;
+          var pExam = ex ? Math.min(40, (ex.best / 10) * 40) : 0;
+          var pEssay = Math.min(30, (es / ESSAYS.length) * 30);
+          var pBlitz = bl ? Math.min(30, (bl.best / 150) * 30) : 0;
+          return {
+            pct: Math.round(pExam + pEssay + pBlitz),
+            detail: 'Đề 25 câu: ' + (ex ? ex.best + 'đ' : 'chưa thi') + ' · Tự luận: ' + es + '/' + ESSAYS.length + ' · Phản xạ: ' + (bl ? bl.best + 'đ' : '0đ')
+          };
+        }
       });
     }
-    function toggleEssay(i) {
-      var a = document.getElementById('eans-' + i), b = document.getElementById('ebtn-' + i);
-      var show = a.classList.contains('hidden');
-      a.classList.toggle('hidden');
-      b.textContent = show ? '🙈 Ẩn khung trả lời' : '💡 Xem khung trả lời 2 bước';
-    }
-    function markEssay(i) {
-      masteredEssays[i] = !masteredEssays[i];
-      var b = document.getElementById('emrk-' + i);
-      b.textContent = masteredEssays[i] ? '✅ Con đã trả lời được!' : '⬜ Đánh dấu đã hiểu';
-      b.className = masteredEssays[i]
-        ? 'px-3 py-1.5 rounded-xl text-sm font-bold bg-emerald-600 text-white transition'
-        : 'px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 hover:bg-emerald-50 transition';
-      var cnt = Object.values(masteredEssays).filter(Boolean).length;
-      document.getElementById('essayCount').textContent = '✅ Đã thuộc ' + cnt + ' / ' + ESSAYS.length + ' câu';
-    }
-    renderEssays();
 
     /* ===== 6. ĐỀ THI THỬ 25 CÂU (THANG 10 + PHÂN TÍCH LỖI SAI + LÀM LẠI CÂU SAI) ===== */
     var EXAM_BANK = [
@@ -821,13 +841,13 @@
       activeQuestions.forEach(function (item, idx) {
         var card = document.createElement('div');
         card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5';
-        var html = '<div class="flex items-start justify-between gap-2"><div class="font-bold text-sm">Câu ' + (idx + 1) + ': ' + item.q + '</div><span class="shrink-0 text-sm font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">' + item.bai + '</span></div><div class="grid grid-cols-1 gap-2">';
+        var html = '<div class="flex items-start justify-between gap-2"><div class="font-bold text-base">Câu ' + (idx + 1) + ': ' + item.q + '</div><span class="shrink-0 text-sm font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">' + item.bai + '</span></div><div class="grid grid-cols-1 gap-2">';
         item.opts.forEach(function (opt, oIdx) {
-          html += '<label id="ex-lbl-' + item.id + '-' + oIdx + '" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 cursor-pointer transition">' +
+          html += '<label id="ex-lbl-' + item.id + '-' + oIdx + '" class="flex items-center gap-2.5 px-3.5 py-2.5 min-h-[48px] rounded-xl text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 cursor-pointer transition">' +
             '<input type="radio" name="exq-' + item.id + '" value="' + oIdx + '" onchange="userChoices[' + item.id + ']=' + oIdx + '" class="accent-emerald-600" />' +
             '<span>' + opt + '</span></label>';
         });
-        html += '</div><div id="ex-fb-' + item.id + '" class="hidden text-sm font-semibold pt-1"></div>';
+        html += '</div><div id="ex-fb-' + item.id + '" class="hidden text-base font-semibold pt-1"></div>';
         card.innerHTML = html;
         box.appendChild(card);
       });
@@ -850,21 +870,21 @@
         item.opts.forEach(function (_, i) {
           var lbl = document.getElementById('ex-lbl-' + item.id + '-' + i);
           if (i === item.ans) {
-            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
+            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 min-h-[48px] rounded-xl text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
           } else if (i === picked && !isRight) {
-            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
+            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 min-h-[48px] rounded-xl text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
           }
         });
 
         if (isRight) {
           correct++;
           if (grpStats[item.grp]) grpStats[item.grp].ok++;
-          fb.className = 'text-sm font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
+          fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
           fb.textContent = '✅ Chính xác! ' + item.why;
         } else {
           lastWrongIds.push(item.id);
           weakBai[item.bai] = (weakBai[item.bai] || 0) + 1;
-          fb.className = 'text-sm font-semibold pt-1 text-rose-600 dark:text-rose-400';
+          fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400';
           fb.textContent = '❌ Chưa đúng (' + (picked === undefined ? 'chưa chọn' : 'sai') + ')! ' + item.why;
         }
       });
@@ -873,19 +893,20 @@
       if (window.KHTNProgress) {
         window.KHTNProgress.saveExamScore('sinh', parseFloat(score10));
         if (window.KHTNAtlas) window.KHTNAtlas.refresh();
+        if (window.KHTNArcade) window.KHTNArcade.refreshRank('sinh-rank');
       }
       var res = document.getElementById('examResult');
       res.classList.remove('hidden');
 
       var weakKeys = Object.keys(weakBai);
       var weakHtml = weakKeys.length
-        ? '<div class="text-sm md:text-base"><strong>📌 Các bài con nên xem lại ở Tab 2 &amp; Tab 3:</strong> ' +
+        ? '<div class="text-base"><strong>📌 Các bài con nên xem lại ở Tab 2 &amp; Tab 3:</strong> ' +
             weakKeys.map(function (k) { return '<span class="inline-block ml-1 mt-1 px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-200 font-bold">' + k + ' (' + weakBai[k] + ' câu)</span>'; }).join('') +
           '</div>'
         : '';
 
       var retryWrongBtn = lastWrongIds.length
-        ? '<button type="button" onclick="retryWrongOnly()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm md:text-base font-extrabold shadow transition">🔁 Chỉ làm lại ' + lastWrongIds.length + ' câu con vừa sai!</button>'
+        ? '<button type="button" onclick="retryWrongOnly()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-base font-extrabold shadow transition">🔁 Chỉ làm lại ' + lastWrongIds.length + ' câu con vừa sai!</button>'
         : '<div class="font-extrabold text-emerald-700 dark:text-emerald-300">🏆 TUYỆT ĐỐI 10/10! Con đã chinh phục trọn bộ Sinh học 6 rồi!</div>';
 
       res.innerHTML =
@@ -969,8 +990,11 @@
     }
 
     startFullExam();
+    document.addEventListener('DOMContentLoaded', initSinhArcade);
   </script>
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
+  <script src="assets/study-arcade.js"></script>
 </body>
 </html>

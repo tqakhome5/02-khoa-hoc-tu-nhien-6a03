@@ -9,59 +9,57 @@
 
 | STT | Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập & Bản đồ tổng Mindmap KHTN 6 | [index.html](index.html) | ✅ Sẵn sàng | Bản đồ tổng 4 Đảo + Cầu nối liên môn + Gợi ý bước tiếp + 0 thẻ chết |
-| 2 | Hạ tầng | Hệ thống Design Tokens & Warm Interactive Lab + Atlas CSS | [assets/khtn-theme.css](assets/khtn-theme.css) | ✅ Sẵn sàng | Chữ thân 15,5–16px, nút chạm ≥ 44px, Atlas Sidebar, Light/Dark Mode dịu mắt |
-| 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share + Tiến độ sao) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `khtn6_theme`, TTS `< 170` ký tự, `#ttsBar`, `window.KHTNProgress` (`khtn6_progress_v1`) |
-| 4 | Hạ tầng | Động cơ Atlas Cây Tri Thức v2.2 đồng bộ 17 trang | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Full-Height Split-View App Shell (`100vh` đồng trục `52px`), Single Toggle SVG, Breadcrumb gộp Top Bar, cây 4 bậc + đèn hiệu nhánh cha, ngăn 5 môn lớp 6A03 LIVE |
-| 5 | Hạ tầng | Quy tắc Fast-Path, 9 Luật Thép & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, 9 Luật Thép Nghiệm Thu & xuất bản |
-| 6 | Hạ tầng | Skill thiết kế trực quan lớp 6 (9 Luật Thép) | [SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) | ✅ Sẵn sàng | Chân dung Khải (11 tuổi · 2015 · Ngôi Sao Hoàng Mai) + Hiến chương 9 Luật Thép |
-| 7 | **Hoá học** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Hoá 6** | [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 3 Nguyên lý + 12 Flashcard + 8 Tự luận + Đề thi 20 câu |
-| 8 | **Hoá học** | **Bài 9: Sự đa dạng của chất** (SGK tr. 28–29) | [hoa-bai-09-su-da-dang-cua-chat.html](hoa-bai-09-su-da-dang-cua-chat.html) | ✅ Sẵn sàng | Thí nghiệm đun muối & đường (Hình 9.3) + Quiz 5 sao |
-| 9 | **Hoá học** | **Bài 10: Các thể của chất và sự chuyển thể** (SGK tr. 30–35) | [hoa-bai-10-cac-the-cua-chat.html](hoa-bai-10-cac-the-cua-chat.html) | ✅ Sẵn sàng | Mô phỏng nhiệt độ -10°C→120°C + Quiz 5 sao |
-| 10 | **Hoá học** | **Bài 11: Oxygen. Không khí** (SGK tr. 36–41) | [hoa-bai-11-oxygen-khong-khi.html](hoa-bai-11-oxygen-khong-khi.html) | ✅ Sẵn sàng | Úp cốc lên nến (Hình 11.5) & Biểu đồ 78–21–1% + Quiz 5 sao |
-| 11 | **Hoá học** | **Bài 12: Một số vật liệu** (SGK tr. 42–45) | [hoa-bai-12-mot-so-vat-lieu.html](hoa-bai-12-mot-so-vat-lieu.html) | ✅ Sẵn sàng | Mạch điện kẹp thử dẫn điện (Hình 12.3) & 3R + Quiz 5 sao |
-| 12 | **Hoá học** | **Bài 13: Một số nguyên liệu** (SGK tr. 46–49) | [hoa-bai-13-mot-so-nguyen-lieu.html](hoa-bai-13-mot-so-nguyen-lieu.html) | ✅ Sẵn sàng | Thử đá vôi với acid & các loại quặng + Quiz 5 sao |
-| 13 | **Hoá học** | **Bài 14: Một số nhiên liệu** (SGK tr. 50–51) | [hoa-bai-14-mot-so-nhien-lieu.html](hoa-bai-14-mot-so-nhien-lieu.html) | ✅ Sẵn sàng | Cấu trúc 3 lớp mỏ dầu (Hình 14.2) + Quiz 5 sao |
-| 14 | **Hoá học** | **Bài 15: Một số lương thực, thực phẩm** (SGK tr. 52–55) | [hoa-bai-15-mot-so-luong-thuc-thuc-pham.html](hoa-bai-15-mot-so-luong-thuc-thuc-pham.html) | ✅ Sẵn sàng | Tự xếp khay cơm đủ 4 nhóm chất + Quiz 5 sao |
-| 15 | **Hoá học** | **Bài 16: Hỗn hợp các chất** (SGK tr. 56–59) | [hoa-bai-16-hon-hop-cac-chat.html](hoa-bai-16-hon-hop-cac-chat.html) | ✅ Sẵn sàng | Quầy pha Dung dịch · Huyền phù · Nhũ tương (Hình 16.3) + Quiz 5 sao |
-| 16 | **Hoá học** | **Bài 17: Tách chất khỏi hỗn hợp** (SGK tr. 60–63) | [hoa-bai-17-tach-chat-khoi-hon-hop.html](hoa-bai-17-tach-chat-khoi-hon-hop.html) | ✅ Sẵn sàng | 3 bộ dụng cụ Lọc · Cô cạn · Chiết (Hình 17.4–17.6) + Quiz 5 sao |
-| 17 | **Sinh học** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Sinh 6** | [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 4 Nguyên lý + 4 Mô phỏng tương tác (Kháng sinh vs Vaccine, Cây 5 Giới có vạch Nhân sơ/Nhân thực) + Đề 25 câu (`KHTNProgress`) |
-| 18 | **Sinh học** | **🔬 Chuyên đề X-Ray: Giới Khởi sinh vs Giới Nguyên sinh** (Bài 19, 25, 27, 30) | [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | ✅ Sẵn sàng | Kính hiển vi X-Ray đối chiếu Vi khuẩn vs 3 Nguyên sinh vật + Ranh giới Hình 25.4 + Phân loại 6 loài + Quiz 5 sao (`KHTNProgress`) |
-| 19 | **Vật lí** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Vật lí 6** | [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 3 Nguyên lý + 4 Mô phỏng SVG tương tác thật (Lò xo, Đèn LED 100J, 4 Nhiệt kế, 3 Mặt Ma sát) + Đề 25 câu (`KHTNProgress`) |
-| 20 | **Thiên văn** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Thiên văn 6** | [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | ✅ Sẵn sàng | Mind Map SVG + 3 Nguyên lý + 4 Mô phỏng SGK + 6 Bẫy + 12 Flashcard + 8 Tự luận + Đề 20 câu (`KHTNProgress`) |
-| 21 | **Thiên văn** | **🪐 Chuyên đề 3D: Mặt Trời – Trái Đất – Mặt Trăng (1 Tuần Trăng)** | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | ✅ Sẵn sàng | Nguyên lý gốc 1 Tuần Trăng + Three.js 3D xoay 360° + Tra cứu pha Trăng + Quiz 5 sao lưu `KHTNProgress` |
-| 22 | **Tổng hợp HK1** | **🔑 Phòng Thí Nghiệm Ôn Tập Học Kì I (2026–2027)** | [on-tap-hk1.html](on-tap-hk1.html) | ✅ Sẵn sàng | 5 Nguyên lý gốc SVG + 5 Thử thách Hiểu lõi + 12 bài 1-thẻ & Flashcard + 9 nhiệm vụ đề cương tương tác + Đề 45p & Checklist |
-| 23 | **Kho Đề cương** | **📂 Kho lưu trữ Đề cương ôn thi (Khải · 6A03)** | [de-cuong/README.md](de-cuong/README.md) | ✅ Sẵn sàng | Thư mục chuẩn `de-cuong/` lưu trữ nhiều đề cương `.md` + `de-cuong/pdf/` (cục bộ), đã lưu Đề cương HK1 2026–2027 |
+| 1 | Hạ tầng | Cổng Học Tập & Bản đồ tổng Mindmap KHTN 6 | [index.html](index.html) | ✅ v3.2 | Atlas v3.2 + Thẻ `▶️ Học tiếp` + 4 Đảo + Cầu nối liên môn + Chữ `16px` + 0 thẻ chết |
+| 2 | Hạ tầng | Design System Warm Interactive Lab + Split-Lab + 3-Layer CSS | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ v3.2 | Thân đọc `16px` / sàn `≥ 14px`, Atlas v3.2 Shell, `.khtn-lab-split` (`61/39`), Quiet-Chrome Gamification |
+| 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS ≥14px + `SubjectProgress` v3.2) | [assets/common.js](assets/common.js) | ✅ v3.2 | `khtn6_theme`, TTS `< 170` ký tự, `SubjectProgress` (tương thích `KHTNProgress`), nhớ lá `✓`, `Học tiếp`, Kỉ lục Phản xạ |
+| 4 | Hạ tầng | Cấu hình Cây Tri Thức 4 tầng & Chỉ mục 55 Bài SGK | [assets/atlas-data.js](assets/atlas-data.js) | ✅ v3.2 | Data-Driven kiểu `sidebars.js`, 4 tầng đệ quy, đủ 55 bài SGK (`lessonsIndex`), `autoCollapsePages` 3D |
+| 5 | Hạ tầng | Động cơ Atlas v3.2 dùng chung 100% 5 môn 6A03 | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ v3.2 | Single-Tree dọc `100vh`, Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl K` đa từ |
+| 6 | Hạ tầng | Module 3 Lớp Gây Hứng Thú dùng chung (`KHTNArcade`) | [assets/study-arcade.js](assets/study-arcade.js) | ✅ v3.2 | Cấp bậc 4 hạng · Phản xạ 60s Combo Streak 🔥 (Web Audio) · 🙈 Che ô Ma trận · Tự luận 2 chế độ (DS/Flashcard + TTS) |
+| 7 | Hạ tầng | Quy tắc Fast-Path, 9 Luật Thép v3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ v3.2 | 6 quy tắc Fast-Path, chuẩn Atlas v3.2, bảo vệ bản quyền SGK & kho đề cương |
+| 8 | Hạ tầng | Skill thiết kế trực quan lớp 6 (9 Luật Thép v3.2) | [SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) | ✅ v3.2 | Chân dung Khải (11 tuổi · 6A03) + 9 Luật Thép v3.2 + Adaptive Dual-Axis + 3 Lớp Gây Hứng Thú |
+| 9 | **Tổng hợp HK1** | **🔑 Phòng Thí Nghiệm Ôn Tập Học Kì I (2026–2027)** | [on-tap-hk1.html](on-tap-hk1.html) | ✅ v3.2 | Atlas v3.2 (5 lá) · Split-Lab 5 Nguyên lý · Cấp bậc · Phản xạ 60s (24 câu) · Che ô · Đủ 3 dạng TN + 4 TL 2 chế độ · Thi 45p |
+| 10 | **Hoá học** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Hoá 6** | [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | ✅ v3.2 | Atlas v3.2 (5 lá) · Cấp bậc · Phản xạ 60s (20 câu) · Che ô · 12 Flashcard · 8 TL 2 chế độ · Đề 20 câu |
+| 11 | **Hoá học** | **Bài 9: Sự đa dạng của chất** (SGK tr. 28–29) | [hoa-bai-09-su-da-dang-cua-chat.html](hoa-bai-09-su-da-dang-cua-chat.html) | ✅ v3.2 | Split-Lab đun muối & đường (H.9.3) + Quiz 5 sao (`16px`) |
+| 12 | **Hoá học** | **Bài 10: Các thể của chất và sự chuyển thể** (SGK tr. 30–35) | [hoa-bai-10-cac-the-cua-chat.html](hoa-bai-10-cac-the-cua-chat.html) | ✅ v3.2 | Split-Lab nhiệt độ −10°C→120°C + Quiz 5 sao (`16px`) |
+| 13 | **Hoá học** | **Bài 11: Oxygen. Không khí** (SGK tr. 36–41) | [hoa-bai-11-oxygen-khong-khi.html](hoa-bai-11-oxygen-khong-khi.html) | ✅ v3.2 | Split-Lab úp cốc nến (H.11.5) & 78–21–1% + Quiz 5 sao (`16px`) |
+| 14 | **Hoá học** | **Bài 12: Một số vật liệu** (SGK tr. 42–45) | [hoa-bai-12-mot-so-vat-lieu.html](hoa-bai-12-mot-so-vat-lieu.html) | ✅ v3.2 | Split-Lab mạch kẹp thử dẫn điện (H.12.3) & 3R + Quiz 5 sao (`16px`) |
+| 15 | **Hoá học** | **Bài 13: Một số nguyên liệu** (SGK tr. 46–49) | [hoa-bai-13-mot-so-nguyen-lieu.html](hoa-bai-13-mot-so-nguyen-lieu.html) | ✅ v3.2 | Split-Lab thử đá vôi với acid & quặng + Quiz 5 sao (`16px`) |
+| 16 | **Hoá học** | **Bài 14: Một số nhiên liệu** (SGK tr. 50–51) | [hoa-bai-14-mot-so-nhien-lieu.html](hoa-bai-14-mot-so-nhien-lieu.html) | ✅ v3.2 | Split-Lab cấu trúc 3 lớp mỏ dầu (H.14.2) + Quiz 5 sao (`16px`) |
+| 17 | **Hoá học** | **Bài 15: Một số lương thực, thực phẩm** (SGK tr. 52–55) | [hoa-bai-15-mot-so-luong-thuc-thuc-pham.html](hoa-bai-15-mot-so-luong-thuc-thuc-pham.html) | ✅ v3.2 | Split-Lab xếp khay cơm 4 nhóm chất + Quiz 5 sao (`16px`) |
+| 18 | **Hoá học** | **Bài 16: Hỗn hợp các chất** (SGK tr. 56–59) | [hoa-bai-16-hon-hop-cac-chat.html](hoa-bai-16-hon-hop-cac-chat.html) | ✅ v3.2 | Split-Lab quầy pha Dung dịch · Huyền phù · Nhũ tương + Quiz 5 sao (`16px`) |
+| 19 | **Hoá học** | **Bài 17: Tách chất khỏi hỗn hợp** (SGK tr. 60–63) | [hoa-bai-17-tach-chat-khoi-hon-hop.html](hoa-bai-17-tach-chat-khoi-hon-hop.html) | ✅ v3.2 | Split-Lab 3 bộ dụng cụ Lọc · Cô cạn · Chiết + Quiz 5 sao (`16px`) |
+| 20 | **Vật lí** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Vật lí 6** | [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | ✅ v3.2 | Atlas v3.2 (6 lá) · Cấp bậc · Phản xạ 60s (25 câu) · 4 Split-Lab SVG · Che ô · 10 TL 2 chế độ · Đề 25 câu |
+| 21 | **Sinh học** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Sinh 6** | [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | ✅ v3.2 | Atlas v3.2 (6 lá) · Cấp bậc · Phản xạ 60s (25 câu) · 4 Mô phỏng SGK · Che ô · 10 TL 2 chế độ · Đề 25 câu |
+| 22 | **Sinh học** | **🔬 Chuyên đề X-Ray: Giới Khởi sinh vs Giới Nguyên sinh** | [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | ✅ v3.2 | Atlas v3.2 (4 lá `onAtlasRoute`) · Split-Lab Kính hiển vi X-Ray · Ranh giới H.25.4 · Phân loại 6 loài · Quiz 5 sao |
+| 23 | **Thiên văn** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Thiên văn 6** | [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | ✅ v3.2 | Atlas v3.2 (6 lá) · Cấp bậc · Phản xạ 60s (20 câu) · 4 Mô phỏng SGK · Che ô · 8 TL 2 chế độ · Đề 20 câu |
+| 24 | **Thiên văn** | **🪐 Chuyên đề 3D: Mặt Trời – Trái Đất – Mặt Trăng** | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | ✅ v3.2 | Atlas v3.2 (`autoCollapsePages`) · Three.js 3D xoay 360° · Tra cứu pha Trăng · Quiz 5 sao (`16px`) |
+| 25 | **Kho Đề cương** | **📂 Kho Đề cương & Phiếu Ôn tập Đa đợt (Cục bộ)** | [11-on-tap-de-cuong/README.md](11-on-tap-de-cuong/README.md) | 🔒 Cục bộ | Cấu trúc `<nam-hoc>/<ky-thi>/{raw/, text/, TONG-HOP-*.md}` — chặn triệt để trong `.gitignore` |
 
-### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
+### CODE MAP (Định vị mã nguồn cho tất cả 8 file HTML > 500 dòng)
 
 | File HTML | Khu vực / Section | Khoảng dòng (`StartLine–EndLine`) | Ghi chú nhanh |
 | :--- | :--- | :---: | :--- |
-| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Tab 1: Mind Map SVG & 3 Nguyên lý gốc (HTML) | `72–172` | Sơ đồ tư duy 3 Chương & 9 bài click được |
-| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Tab 2: 5 Bẫy hay ra thi & 12 Flashcard (HTML) | `173–222` | Bảng so sánh & lưới thẻ lật |
-| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Tab 3: 8 Câu Tự luận "Tại sao?" (HTML) | `223–238` | Container 8 câu tự luận ăn điểm 9–10 |
-| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Tab 4: Đề Thi Thử 20 câu (HTML) | `239–268` | Khung chấm thang 10 + nút nộp bài |
-| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Script: Tabs, Mind Map, Flashcards, Essays | `270–400` | Dữ liệu `MAP_NODES`, `FLASHCARDS`, `ESSAYS` |
-| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Script: Đề thi 20 câu & Làm lại câu sai | `401–544` | `EXAM_BANK`, `gradeExam()`, `KHTNProgress`, `retryWrongOnly()` |
-| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Tab 1: Mind Map SVG & 4 Nguyên lý gốc (HTML) | `76–211` | Sơ đồ tư duy 4 mảng (24 bài) click được |
-| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Tab 2: 4 Mô phỏng SVG Tương tác thật (HTML) | `212–484` | Tế bào · 5 cấp · Thử Kháng sinh/Vaccine (VK–Virus) · Cây 5 Giới có vạch Nhân sơ/Nhân thực & link X-Ray |
-| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Tab 3: 6 Bẫy thi kinh điển & 16 Flashcard (HTML) | `485–547` | 6 bảng vượt bẫy (đã bổ sung Khởi sinh vs Nguyên sinh) + lưới 16 thẻ lật |
-| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Tab 4 & 5: 10 Tự luận & Đề Thi Thử 25 câu (HTML) | `548–592` | Khung 10 câu 9–10 điểm + Đề 25 câu thang 10 |
-| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Script: Tabs, Mind Map, Mô phỏng, Flashcard, Essays & Đề 25 câu | `594–976` | `testBioTreatment()`, `selectKingdom()`, `EXAM_BANK`, `KHTNProgress` |
-| [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | Chặng 1–4: X-Ray SVG, Ranh giới 5 Giới, Phân loại 6 loài & Quiz 5 sao (HTML) | `1–476` | Kính hiển vi X-Ray Vi khuẩn vs 3 Nguyên sinh vật · Ranh giới H.25.4 · Stepper 4 chặng |
-| [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | Script: X-Ray, 3 Đại diện, 3 Bẫy, Phân loại 6 loài & Quiz 5 sao | `478–895` | `toggleXray()`, `selectProtist()`, `inspectPart()`, `pickSort()`, `answerQuiz()`, `KHTNProgress` |
-| [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Tab 1–2: Mind Map SVG, 3 Nguyên lý & 4 Mô phỏng SVG thật (HTML) | `76–340` | Lò xo · Đèn LED 100 J · 4 Nhiệt kế (chỗ thắt) · 3 Mặt đường Ma sát |
-| [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Tab 3–5: 6 Bẫy, 16 Flashcard, 10 Tự luận & Đề 25 câu (HTML) | `341–432` | 6 bảng vượt bẫy + 10 tự luận + khung đề 25 câu |
-| [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Script: Tabs, 4 Mô phỏng SVG, Flashcard & Đề 25 câu | `434–821` | `updateSpringSim()`, `selectLamp()`, `selectLyThermo()`, `selectLyFriction()`, `KHTNProgress` |
-| [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | Tab 1–2: Mind Map SVG, 3 Nguyên lý & 4 Mô phỏng SGK (HTML) | `76–317` | Ngày đêm · 8 Pha Mặt Trăng · 8 Hành tinh · Ngân Hà |
-| [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | Tab 3–5: 6 Bẫy, 12 Flashcard, 8 Tự luận & Đề 20 câu (HTML) | `318–409` | 6 bảng vượt bẫy + 8 tự luận + khung đề 20 câu |
-| [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | Script: Tabs, Mô phỏng, Flashcard, Tự luận & Đề 20 câu | `411–745` | `updateSunSim()`, `selectMoonPhase()`, `selectPlanet()`, `KHTNProgress` |
-| [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | Giao diện 3D, Nguyên lý gốc, Góc nhìn Trái Đất, Hỏi-Đáp & Quiz 5 sao | `50–665` | 3 kịch bản (Thường · Nhật thực · Nguyệt thực), 4 góc camera, 8 nút pha |
-| [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | Script Three.js 3D, Canvas 2D Pha Trăng, TTS & Quiz `KHTNProgress` | `667–1609` | `init3D()`, `updateSimulation()`, `updateEarthView2D()`, `QUIZ_DATA`, `KHTNProgress` |
-| [on-tap-hk1.html](on-tap-hk1.html) | Chặng 1: 5 Nguyên lý gốc HK1 kèm 5 SVG & 5 Thử thách Hiểu lõi (HTML) | `104–538` | Khúc gỗ 3 vai · Khay cơm 4–9 · Lego & Chạy bộ · Vi khuẩn 2ⁿ · Nhiệt kế & Sút bóng + 5 Transfer Checks |
-| [on-tap-hk1.html](on-tap-hk1.html) | Chặng 2: 12 Bài siêu gọn (1 bài/thẻ) & 12 Flashcard (HTML) | `539–582` | Bộ lọc phân môn, 1 thẻ ≤ 45 chữ, Flashcard chữ 15–16px |
-| [on-tap-hk1.html](on-tap-hk1.html) | Chặng 3: 9 Nhiệm vụ Đề cương 1-bài/màn hình (HTML) | `583–974` | Stepper 9 bài + nút xem tất cả + tương tác đủ 9 bài (gồm Gas, Vật sống, Lưỡng phân, Lực) |
-| [on-tap-hk1.html](on-tap-hk1.html) | Chặng 4 & Script: Đề thi thử 45p (1-câu/cả-đề), Checklist & JS | `975–1934` | `switchStage()`, `checkTransfer()`, `LESSONS_12`, `EXAM_BANK`, `KHTNProgress`, `CHECK_KEY` |
+| [index.html](index.html) | Masthead, Thẻ Học tiếp & Bản đồ Mindmap SVG (Desktop + Mobile) | `50–247` | Tiến độ sống `SubjectProgress` + thẻ `▶️ Học tiếp` + 4 Đảo |
+| [index.html](index.html) | 4 Panel phân môn (Hoá · Vật lí · Sinh · Thiên văn) | `248–618` | Không thẻ chết, link trực tiếp vào lá Atlas v3.2 |
+| [index.html](index.html) | Script: Chọn phân môn & Đồng bộ tiến độ sống | `621–697` | `selectSubject()`, `renderHomeProgress()`, `getLastVisited()` |
+| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Masthead + Rank Bar, Bản đồ SVG, Phản xạ 60s, Bẫy che ô, Tự luận, Đề 20 câu | `36–275` | Atlas v3.2 5 lá (`ban-do`, `phan-xa`, `on-nhanh`, `tu-luan`, `thi-thu`) |
+| [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Script: `onAtlasRoute`, Mind Map, Arcade 3 Lớp & Đề 20 câu | `278–573` | `initHoaArcade()`, `EXAM_BANK`, `gradeExam()`, `retryWrongOnly()` |
+| [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Masthead + Rank Bar, Bản đồ, Phản xạ 60s & 4 Mô phỏng Split-Lab | `36–317` | Lò xo · Đèn LED 100 J · 4 Nhiệt kế · 3 Mặt đường Ma sát |
+| [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Bẫy che ô, 16 Flashcard, 10 Tự luận & Đề 25 câu (HTML) | `318–425` | Ma trận che ô + 6 bảng bẫy + khung đề 25 câu |
+| [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Script: `onAtlasRoute`, 4 Mô phỏng SVG, `initLyArcade()` & Đề 25 câu | `429–843` | `updateSpringSim()`, `selectLyThermo()`, `selectLyFriction()`, `KHTNArcade` |
+| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Masthead + Rank Bar, Bản đồ, Phản xạ 60s & 4 Mô phỏng SGK | `36–448` | Tế bào · 5 cấp · Kháng sinh/Vaccine · Cây 5 Giới + link X-Ray |
+| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Bẫy che ô, 16 Flashcard, 10 Tự luận & Đề 25 câu (HTML) | `449–572` | Ma trận che ô + 6 bẫy + 10 tự luận + đề 25 câu |
+| [sinh-tong-quan-on-thi.html](sinh-tong-quan-on-thi.html) | Script: `onAtlasRoute`, Mô phỏng, `initSinhArcade()` & Đề 25 câu | `576–1000` | `testBioTreatment()`, `selectKingdom()`, `EXAM_BANK`, `KHTNArcade` |
+| [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | Chặng 1–4: X-Ray Split-Lab, Ranh giới H.25.4, Phân loại 6 loài & Quiz 5 sao | `45–465` | Đồng bộ 4 lá trên Cây Atlas v3.2 + Bottom Pager |
+| [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | Script: `onAtlasRoute`, X-Ray, 3 Đại diện, Phân loại & Quiz 5 sao | `468–885` | `toggleXray()`, `selectProtist()`, `inspectPart()`, `pickSort()`, `KHTNProgress` |
+| [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | Masthead + Rank Bar, Bản đồ, Phản xạ 60s & 4 Mô phỏng Vũ trụ | `36–299` | Ngày đêm · 8 Pha Mặt Trăng · 8 Hành tinh · Ngân Hà |
+| [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | Bẫy che ô, 12 Flashcard, 8 Tự luận & Đề 20 câu (HTML + Script) | `300–766` | `initTvArcade()`, `updateSunSim()`, `selectMoonPhase()`, `EXAM_BANK` |
+| [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | Masthead, Tra cứu ngày, Sân khấu 3D, Hỏi-Đáp & Quiz 5 sao | `48–668` | `autoCollapsePages` · 3 kịch bản (Thường · Nhật thực · Nguyệt thực) |
+| [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | Script Three.js 3D, Canvas 2D Pha Trăng, TTS & Quiz `SubjectProgress` | `670–1611` | `init3D()`, `updateSimulation()`, `updateEarthView2D()`, `QUIZ_DATA` |
+| [on-tap-hk1.html](on-tap-hk1.html) | Masthead + Rank Bar, Phản xạ 60s (24 câu) & 5 Nguyên lý Split-Lab | `55–529` | 5 Sân khấu SVG `.khtn-lab-split` + 5 Transfer Checks |
+| [on-tap-hk1.html](on-tap-hk1.html) | 12 Bài siêu gọn, Ma trận Che ô, 12 Flashcard & 9 Bài Đề cương + 3 dạng TN | `530–1016` | Đủ Nhiều lựa chọn · Đúng/Sai tư liệu · Chạm-điền có từ nhiễu |
+| [on-tap-hk1.html](on-tap-hk1.html) | Đề thi thử 45p (16 TN + 4 TL 2 chế độ) & Checklist 26 mục | `1017–1124` | Có `retryWrongOnly()` & Đồng hồ 45 phút |
+| [on-tap-hk1.html](on-tap-hk1.html) | Script: `onAtlasRoute`, 9 Bài Đề cương, Đề 45p, `initHk1Arcade()` & Checklist | `1127–2144` | `HK1_BLITZ_BANK` (24 câu), `HK1_TF_ITEMS`, `HK1_CLOZE`, `KHTNArcade` |
 
 ---
 

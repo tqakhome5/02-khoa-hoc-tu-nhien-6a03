@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
   <title>Tổng Quan &amp; Ôn Thi 10 Điểm — Vật lí 6 (Lớp 6A03)</title>
   <meta name="description" content="Bản đồ tư duy, 3 nguyên lý gốc, 4 mô phỏng chuẩn SGK (GHĐ-ĐCNN, Lực & Lò xo, Ma sát, Sơ đồ đèn LED 100J), 6 bẫy thi, 16 flashcard, 10 câu tự luận và Đề thi thử 25 câu thang 10 điểm Vật lí 6." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
-  <link rel="stylesheet" href="assets/khtn-theme.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
 </head>
 <body class="khtn-page font-sans antialiased" data-subject="ly">
 
@@ -33,42 +34,19 @@
 
   <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
 
-    <!-- MASTHEAD GỌN -->
-    <section class="khtn-masthead">
+    <!-- MASTHEAD GỌN + LỚP 1: THANH CẤP BẬC 4 HẠNG -->
+    <section class="khtn-masthead space-y-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <h1 class="text-2xl md:text-3xl font-extrabold">Tổng quan &amp; Ôn thi 10 điểm Vật lí 6</h1>
-          <p class="khtn-prose text-sm khtn-muted">Gom trọn 16 bài (Đo lường, Lực trong đời sống, Năng lượng) vào 3 nguyên lý gốc, 4 mô phỏng SGK, 6 bẫy thi, 10 tự luận và Đề thi thử 25 câu.</p>
+          <p class="khtn-prose text-base khtn-muted">Gom trọn 16 bài (Đo lường, Lực trong đời sống, Năng lượng) vào 3 nguyên lý gốc, Đấu Phản xạ 60s, 4 mô phỏng Split-Lab, 6 bẫy thi che ô, 10 tự luận 2 chế độ và Đề thi thử 25 câu.</p>
         </div>
         <button type="button" onclick="startTTS('ly-3-nguyen-ly', '3 Nguyên lý gốc của Vật lí lớp 6', 'Toàn bộ 16 bài Vật lí lớp 6 chỉ xoay quanh đúng 3 nguyên lý rất rõ ràng. Nguyên lý 1 là Đo lường chuẩn xác: trước khi đo chiều dài, khối lượng, thời gian hay nhiệt độ, luôn ước lượng để chọn dụng cụ có giới hạn đo và độ chia nhỏ nhất phù hợp, chỉnh về vạch 0 và đặt mắt nhìn vuông góc. Nguyên lý 2 là Lực làm thay đổi chuyển động hoặc biến dạng vật: mỗi lực biểu diễn bằng 1 mũi tên gồm 4 yếu tố điểm đặt, phương, chiều và độ lớn; nhớ phân biệt khối lượng đo bằng kilôgam không đổi ở mọi nơi, còn trọng lượng đo bằng niutơn gần bằng 10 lần khối lượng. Nguyên lý 3 là Bảo toàn và Hao phí năng lượng: năng lượng không tự sinh ra hay mất đi mà chỉ chuyển hoá giữa 7 dạng, nhưng khi chuyển hoá luôn có phần hao phí thường dưới dạng nhiệt năng nên cần dùng đèn LED và tiết kiệm năng lượng!')" class="khtn-cta shrink-0">
           🔊 Nghe 3 Nguyên lý gốc
         </button>
       </div>
+      <div id="hubRankBar"></div>
     </section>
-
-    <!-- 5 TAB CHÍNH -->
-    <nav class="khtn-tablist grid-cols-2 sm:grid-cols-5" aria-label="5 phần ôn tập Vật lí 6">
-      <button id="hub-tab-ban-do" type="button" onclick="switchHubTab('ban-do')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">🗺️ 1. Bản đồ</div>
-        <div class="text-[13px] khtn-muted mt-0.5">Mind Map + 3 Nguyên lý</div>
-      </button>
-      <button id="hub-tab-hinh-sgk" type="button" onclick="switchHubTab('hinh-sgk')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">🎛️ 2. Mô phỏng</div>
-        <div class="text-[13px] khtn-muted mt-0.5">4 Hình kéo thả SGK</div>
-      </button>
-      <button id="hub-tab-on-nhanh" type="button" onclick="switchHubTab('on-nhanh')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">⚡ 3. Bẫy &amp; Thẻ</div>
-        <div class="text-[13px] khtn-muted mt-0.5">6 Bẫy + 16 Flashcard</div>
-      </button>
-      <button id="hub-tab-tu-luan" type="button" onclick="switchHubTab('tu-luan')" class="hub-tab khtn-tab-btn">
-        <div class="font-extrabold text-[13px] md:text-sm">💬 4. Tự luận</div>
-        <div class="text-[13px] khtn-muted mt-0.5">10 câu ăn điểm 9–10</div>
-      </button>
-      <button id="hub-tab-thi-thu" type="button" onclick="switchHubTab('thi-thu')" class="hub-tab khtn-tab-btn col-span-2 sm:col-span-1">
-        <div class="font-extrabold text-[13px] md:text-sm">📝 5. Đề 25 câu</div>
-        <div class="text-[13px] khtn-muted mt-0.5">Thang 10 + Ôn sai</div>
-      </button>
-    </nav>
 
     <!-- =================================================================== -->
     <!-- TAB 1: BẢN ĐỒ MIND MAP SVG & 3 NGUYÊN LÝ GỐC                         -->
@@ -77,7 +55,7 @@
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div>
           <h2 class="text-lg font-extrabold">🗺️ Bản Đồ Tư Duy Trọn Bộ Vật Lí 6 (Bấm vào từng ô để xem nhanh!)</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">16 bài Vật lí 6 chia thành 3 mảng cực kỳ mạch lạc: <strong>Đo lường (Bài 5–8) → Lực (Bài 40–45) → Năng lượng (Bài 46–51)</strong>.</p>
+          <p class="text-base text-slate-500 dark:text-slate-400">16 bài Vật lí 6 chia thành 3 mảng cực kỳ mạch lạc: <strong>Đo lường (Bài 5–8) → Lực (Bài 40–45) → Năng lượng (Bài 46–51)</strong>.</p>
         </div>
 
         <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 p-2 overflow-x-auto">
@@ -166,38 +144,43 @@
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-sky-600">Nguyên lý 1 · Bài 5–8</div>
           <h3 class="font-extrabold text-base">📏 Đo chuẩn = Đúng GHĐ/ĐCNN + Mắt vuông góc</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Đơn vị SI: <strong>m, kg, s</strong> (và <strong>°C</strong>). Luôn ước lượng trước để chọn dụng cụ vừa đủ, chỉnh về vạch <strong>0</strong>, nhìn <strong>vuông góc</strong> với vạch chia.</p>
+          <p class="text-base text-slate-600 dark:text-slate-300">Đơn vị SI: <strong>m, kg, s</strong> (và <strong>°C</strong>). Luôn ước lượng trước để chọn dụng cụ vừa đủ, chỉnh về vạch <strong>0</strong>, nhìn <strong>vuông góc</strong> với vạch chia.</p>
         </div>
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-amber-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-amber-600">Nguyên lý 2 · Bài 40–45</div>
           <h3 class="font-extrabold text-base">🧲 Lực đổi chuyển động &amp; biến dạng (N)</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Mũi tên lực có 4 yếu tố. <strong>Khối lượng (kg)</strong> cố định; <strong>Trọng lượng (N)</strong> là lực hút Trái Đất (<strong>P ≈ 10 × m</strong>). Ma sát có thể cản trở HOẶC thúc đẩy!</p>
+          <p class="text-base text-slate-600 dark:text-slate-300">Mũi tên lực có 4 yếu tố. <strong>Khối lượng (kg)</strong> cố định; <strong>Trọng lượng (N)</strong> là lực hút Trái Đất (<strong>P ≈ 10 × m</strong>). Ma sát có thể cản trở HOẶC thúc đẩy!</p>
         </div>
         <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border-2 border-emerald-200 dark:border-emerald-800 shadow-sm space-y-2">
           <div class="text-sm font-extrabold uppercase text-emerald-600">Nguyên lý 3 · Bài 46–51</div>
           <h3 class="font-extrabold text-base">🔋 Bảo toàn 100% — Nhưng luôn hao phí nhiệt</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">7 dạng năng lượng (đơn vị <strong>J</strong>) không tự mất đi mà chuyển hoá cho nhau; phần hao phí thường là <strong>nhiệt năng</strong> → dùng đèn LED &amp; năng lượng tái tạo!</p>
+          <p class="text-base text-slate-600 dark:text-slate-300">7 dạng năng lượng (đơn vị <strong>J</strong>) không tự mất đi mà chuyển hoá cho nhau; phần hao phí thường là <strong>nhiệt năng</strong> → dùng đèn LED &amp; năng lượng tái tạo!</p>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: 4 MÔ PHỎNG HÌNH SGK TƯƠNG TÁC SVG                             -->
+    <!-- =================================================================== -->
+    <!-- TAB 1B: LỚP 2 — ĐẤU PHẢN XẠ 60 GIÂY VẬT LÍ 6                        -->
+    <!-- =================================================================== -->
+    <section id="hub-panel-phan-xa" class="hub-panel hidden space-y-5">
+      <div id="lyBlitzBox"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 4 MÔ PHỎNG HÌNH SGK TƯƠNG TÁC SVG (SPLIT-WORKBENCH)           -->
     <!-- =================================================================== -->
     <section id="hub-panel-hinh-sgk" class="hub-panel hidden space-y-6">
 
       <!-- MÔ PHỎNG 1: HÌNH 41.6 & 42.2 — KÉO LÒ XO, BIỂU DIỄN LỰC & P ≈ 10×m -->
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-sm font-extrabold uppercase text-amber-600">Mô phỏng Hình 41.6, 42.2 &amp; 43 SGK (tr. 149–156)</span>
-            <h2 class="text-lg font-extrabold">🧲 1. Treo Quả Nặng Thử Độ Dãn Lò Xo &amp; Vẽ Mũi Tên Trọng Lực!</h2>
-          </div>
+          <h2 class="text-lg font-extrabold">🧲 1. Treo Quả Nặng Thử Độ Dãn Lò Xo &amp; Trọng Lực (H.41.6–42.2)</h2>
           <span id="springBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">m = 2 kg · P ≈ 20 N · Δl = 4 cm</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 p-3">
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
             <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Mô phỏng lò xo treo quả nặng và mũi tên biểu diễn trọng lực">
               <!-- Giá treo -->
               <rect x="60" y="12" width="120" height="10" rx="4" fill="#64748b" />
@@ -226,12 +209,12 @@
             </svg>
           </div>
 
-          <div class="space-y-3 text-sm md:text-base">
+          <div class="space-y-3 text-base">
             <div>
               <label for="massSlider" class="font-bold block mb-1">Chọn khối lượng vật treo (m = 1 kg → 5 kg):</label>
               <input id="massSlider" type="range" min="1" max="5" step="1" value="2" oninput="updateSpringSim(this.value)" class="w-full accent-amber-600" />
             </div>
-            <div class="rounded-2xl p-3.5 bg-amber-50 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 space-y-1.5 text-sm md:text-base">
+            <div class="rounded-2xl p-3.5 bg-amber-50 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 space-y-1.5 text-base">
               <p>• <strong>Độ dãn lò xo (Δl = l − l₀):</strong> Tỉ lệ thuận với khối lượng vật treo! (Treo gấp đôi → dãn gấp đôi).</p>
               <p>• <strong>Quy tắc nhớ nhanh (SGK tr. 156):</strong> Trọng lượng <strong>P (N) ≈ 10 × m (kg)</strong>.</p>
               <p>• <strong>⚠️ Cảnh báo:</strong> Không treo vật nặng vượt quá GHĐ kẻo lò xo <em>mất tính đàn hồi</em>!</p>
@@ -243,10 +226,7 @@
       <!-- MÔ PHỎNG 2: HÌNH 49.3 SGK — SƠ ĐỒ SANKEY 100 J ĐIỆN Ở 3 LOẠI ĐÈN -->
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-sm font-extrabold uppercase text-emerald-600">Mô phỏng Hình 49.3 SGK (tr. 172)</span>
-            <h2 class="text-lg font-extrabold">💡 2. Soi 100 J Điện Vào 3 Loại Bóng Đèn (Hữu Ích vs Hao Phí Nhiệt)</h2>
-          </div>
+          <h2 class="text-lg font-extrabold">💡 2. Soi 100 J Điện Vào 3 Loại Bóng Đèn (Hình 49.3 SGK)</h2>
           <div class="flex gap-1.5">
             <button id="lamp-btn-soi" type="button" onclick="selectLamp('soi')" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Đèn sợi đốt</button>
             <button id="lamp-btn-compact" type="button" onclick="selectLamp('compact')" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Đèn compact</button>
@@ -255,33 +235,25 @@
         </div>
 
         <div class="space-y-3">
-          <div class="w-full h-11 rounded-2xl overflow-hidden flex font-extrabold text-sm md:text-base text-white shadow-inner">
+          <div class="w-full h-11 rounded-2xl overflow-hidden flex font-extrabold text-base text-white shadow-inner">
             <div id="lampUsefulBar" class="bg-emerald-600 flex items-center justify-center transition-[width] duration-300 khtn-nums" style="width: 80%">✨ 80 J Ánh sáng</div>
             <div id="lampWasteBar" class="bg-rose-600 flex items-center justify-center transition-[width] duration-300 khtn-nums" style="width: 20%">🔥 20 J Nhiệt</div>
           </div>
-          <div id="lampDesc" class="rounded-2xl p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm md:text-base">
+          <div id="lampDesc" class="rounded-2xl p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-base">
             <strong>⭐ Đèn LED (Tiết kiệm nhất!):</strong> Trong <strong>100 J</strong> điện năng đưa vào, có tới <strong>80 J</strong> biến thành ánh sáng có ích, chỉ hao phí <strong>20 J</strong> nhiệt năng — hiệu quả gấp <strong>16 lần</strong> đèn sợi đốt!
           </div>
         </div>
       </div>
 
-      <!-- MÔ PHỎNG 3 & 4: ĐO LƯỜNG (HÌNH 5.2 & 8.5) + MA SÁT & NĂNG LƯỢNG (HÌNH 44.6 & 50.1) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-          <div class="text-sm font-extrabold text-sky-700 dark:text-sky-400">Hình 5.2 &amp; Hình 8.5 SGK (tr. 18, 26)</div>
-          <h3 class="text-base md:text-lg font-extrabold">🌡️ 3. Bấm Chọn 4 Loại Nhiệt Kế (Quan Sát Chỗ Thắt)</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="selectLyThermo('yte')" id="ly-th-yte" class="px-3 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white">Y tế</button>
-            <button type="button" onclick="selectLyThermo('ruou')" id="ly-th-ruou" class="px-3 py-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Rượu</button>
-            <button type="button" onclick="selectLyThermo('dau')" id="ly-th-dau" class="px-3 py-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Dầu (TN)</button>
-            <button type="button" onclick="selectLyThermo('hongngoai')" id="ly-th-hongngoai" class="px-3 py-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Hồng ngoại</button>
-          </div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 p-3">
-            <svg viewBox="0 0 340 132" class="w-full h-auto" role="img" aria-label="Mô phỏng cấu tạo nhiệt kế và chỗ thắt y tế">
+      <!-- MÔ PHỎNG 3: 4 LOẠI NHIỆT KẾ (SPLIT-WORKBENCH) -->
+      <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold">🌡️ 3. Bấm Chọn 4 Loại Nhiệt Kế — Quan Sát Chỗ Thắt (H.5.2 &amp; H.8.5 SGK)</h3>
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg viewBox="0 0 340 132" class="w-full max-w-[440px] h-auto" role="img" aria-label="Mô phỏng cấu tạo nhiệt kế và chỗ thắt y tế">
               <rect x="20" y="48" width="230" height="24" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
               <circle cx="34" cy="60" r="16" id="lyThBulb" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
               <rect x="46" y="55" id="lyThCol" width="128" height="10" rx="5" fill="#dc2626" />
-              <!-- Vòng phóng đại chỗ thắt (chỉ hiện ở nhiệt kế Y tế) -->
               <g id="lyThConstriction">
                 <path d="M56 54 L63 58 L70 54 M56 66 L63 62 L70 66" fill="none" stroke="#991b1b" stroke-width="2.5" />
                 <circle cx="63" cy="60" r="14" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2" />
@@ -293,39 +265,48 @@
               <text id="lyThRead" x="296" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">37,0°C</text>
             </svg>
           </div>
-          <div id="lyThDesc" class="p-3.5 rounded-xl bg-rose-50 dark:bg-slate-800/70 border border-rose-200 dark:border-slate-700 text-sm">
-            <strong>Nhiệt kế y tế thuỷ ngân:</strong> Có <strong>chỗ thắt nhỏ</strong> trên bầu giúp thuỷ ngân không tụt khi lấy ra đọc (phải vẩy mạnh trước khi đo). <em>⚠️ Cấm đo nước sôi 100 °C vì sẽ vỡ!</em>
+          <div class="khtn-lab-controls">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectLyThermo('yte')" id="ly-th-yte" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold bg-rose-600 text-white">Y tế</button>
+              <button type="button" onclick="selectLyThermo('ruou')" id="ly-th-ruou" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Rượu</button>
+              <button type="button" onclick="selectLyThermo('dau')" id="ly-th-dau" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Dầu (TN)</button>
+              <button type="button" onclick="selectLyThermo('hongngoai')" id="ly-th-hongngoai" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">Hồng ngoại</button>
+            </div>
+            <div id="lyThDesc" class="khtn-lab-readout">
+              <strong>Nhiệt kế y tế thuỷ ngân:</strong> Có <strong>chỗ thắt nhỏ</strong> trên bầu giúp thuỷ ngân không tụt khi lấy ra đọc (phải vẩy mạnh trước khi đo). <em>⚠️ Cấm đo nước sôi 100 °C vì sẽ vỡ!</em>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-          <div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">Hình 44.4–45.3 &amp; Hình 50.1 SGK</div>
-          <h3 class="text-base md:text-lg font-extrabold">⚙️ 4. Thử Mặt Đường Ma Sát &amp; 9 Nguồn Năng Lượng</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="selectLyFriction('bang')" id="ly-fr-bang" class="px-3 py-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">🧊 Băng trơn</button>
-            <button type="button" onclick="selectLyFriction('go')" id="ly-fr-go" class="px-3 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white">🪵 Mặt gỗ</button>
-            <button type="button" onclick="selectLyFriction('nhua')" id="ly-fr-nhua" class="px-3 py-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">🛣️ Đường nhám</button>
-          </div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 p-3">
-            <svg viewBox="0 0 340 120" class="w-full h-auto" role="img" aria-label="Mô phỏng lực ma sát trượt trên các bề mặt khác nhau">
+      <!-- MÔ PHỎNG 4: MA SÁT TRÊN 3 MẶT ĐƯỜNG (SPLIT-WORKBENCH) -->
+      <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold">⚙️ 4. Thử Mặt Đường Ma Sát &amp; 9 Nguồn Năng Lượng (H.44.4–50.1 SGK)</h3>
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg viewBox="0 0 340 120" class="w-full max-w-[440px] h-auto" role="img" aria-label="Mô phỏng lực ma sát trượt trên các bề mặt khác nhau">
               <rect id="lyFrGround" x="12" y="84" width="316" height="22" rx="6" fill="#d97706" opacity="0.28" />
               <line x1="12" y1="84" x2="328" y2="84" stroke="#64748b" stroke-width="2.5" />
-              <!-- Thùng hàng -->
               <rect x="132" y="42" width="76" height="42" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5" />
               <text x="170" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Thùng gỗ</text>
-              <!-- Mũi tên lực kéo sang phải -->
               <line x1="208" y1="63" x2="288" y2="63" stroke="#15803d" stroke-width="4" />
               <polygon points="284,56 298,63 284,70" fill="#15803d" />
               <text x="255" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">Lực kéo →</text>
-              <!-- Mũi tên ma sát ngược chiều -->
               <line id="lyFrArrowLine" x1="132" y1="76" x2="72" y2="76" stroke="#dc2626" stroke-width="4" />
               <polygon id="lyFrArrowHead" points="76,69 62,76 76,83" fill="#dc2626" />
               <text id="lyFrArrowText" x="76" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">Ma sát vừa</text>
             </svg>
           </div>
-          <div id="lyFrDesc" class="p-3.5 rounded-xl bg-amber-50 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-sm space-y-1">
-            <p id="lyFrMainText"><strong>🪵 Mặt gỗ:</strong> Ma sát trượt vừa phải. Muốn đẩy nhẹ hơn hãy kê <strong>con lăn / ổ bi</strong> hoặc bôi dầu mỡ!</p>
-            <p><strong>⚡ Nhớ nhanh Năng lượng:</strong> 5 Tái tạo (Mặt Trời, Gió, Nước, Địa nhiệt, Sinh khối) · 4 Không tái tạo (Than, Dầu, Khí tự nhiên, <strong>Urani U²³⁵</strong>).</p>
+          <div class="khtn-lab-controls">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectLyFriction('bang')" id="ly-fr-bang" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">🧊 Băng trơn</button>
+              <button type="button" onclick="selectLyFriction('go')" id="ly-fr-go" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold bg-amber-600 text-white">🪵 Mặt gỗ</button>
+              <button type="button" onclick="selectLyFriction('nhua')" id="ly-fr-nhua" class="px-3 py-2 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">🛣️ Đường nhám</button>
+            </div>
+            <div id="lyFrDesc" class="khtn-lab-readout space-y-1.5">
+              <p id="lyFrMainText"><strong>🪵 Mặt gỗ:</strong> Ma sát trượt vừa phải. Muốn đẩy nhẹ hơn hãy kê <strong>con lăn / ổ bi</strong> hoặc bôi dầu mỡ!</p>
+              <p><strong>⚡ Nhớ nhanh Năng lượng:</strong> 5 Tái tạo (Mặt Trời, Gió, Nước, Địa nhiệt, Sinh khối) · 4 Không tái tạo (Than, Dầu, Khí tự nhiên, <strong>Urani U²³⁵</strong>).</p>
+            </div>
           </div>
         </div>
       </div>
@@ -336,8 +317,30 @@
     <!-- =================================================================== -->
     <section id="hub-panel-on-nhanh" class="hub-panel hidden space-y-6">
       <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold">🛡️ Ma Trận So Sánh Vật Lí 6 (Chế độ Che ô tự kiểm tra)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse khtn-surface text-base khtn-maskable-table">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                <th class="p-3 font-extrabold">Đại lượng / Cặp hay nhầm</th>
+                <th class="p-3 font-extrabold">Bản chất &amp; Đơn vị chuẩn</th>
+                <th class="p-3 font-extrabold">Mẹo né bẫy đề thi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="p-3 font-bold">Khối lượng (m) vs Trọng lượng (P)</td><td class="p-3">m đo bằng <strong>kg</strong> · P đo bằng <strong>N</strong> (P ≈ 10 × m)</td><td class="p-3">Lên Mặt Trăng: m <strong>không đổi</strong>, P giảm ~6 lần</td></tr>
+              <tr><td class="p-3 font-bold">Nhiệt kế Y tế vs Phòng TN</td><td class="p-3">Y tế: 35–42°C (có chỗ thắt) · Dầu: −10–110°C</td><td class="p-3">Cấm dùng nhiệt kế y tế đo nước sôi 100°C</td></tr>
+              <tr><td class="p-3 font-bold">Ma sát nghỉ · trượt · lăn</td><td class="p-3">Nghỉ giữ vật đứng yên; lăn nhỏ hơn trượt nhiều</td><td class="p-3">Đi bộ cần ma sát có ích; trục xe lắp ổ bi giảm ma sát</td></tr>
+              <tr><td class="p-3 font-bold">Đèn LED vs Đèn sợi đốt (100 J)</td><td class="p-3">LED: 80 J sáng / 20 J nhiệt · Sợi đốt: 5 J sáng / 95 J nhiệt</td><td class="p-3">LED tiết kiệm ánh sáng gấp 16 lần sợi đốt</td></tr>
+              <tr><td class="p-3 font-bold">Nguồn tái tạo vs Không tái tạo</td><td class="p-3">Tái tạo: Mặt Trời, Gió, Nước, Địa nhiệt, Sinh khối</td><td class="p-3">Hạt nhân (Urani) là <strong>KHÔNG tái tạo</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-3xl p-5 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <h2 class="text-lg font-extrabold">⚡ 6 Bẫy Thi Vật Lí 6 Kinh Điển (Đọc kỹ để KHÔNG mất điểm oan!)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm md:text-base">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
           <div class="rounded-2xl p-4 bg-sky-50/70 dark:bg-slate-800/60 border border-sky-200 dark:border-slate-700 space-y-1">
             <div class="font-extrabold text-sky-700 dark:text-sky-400">1. Bẫy GHĐ, ĐCNN &amp; Đặt mắt xiên (Hình 5.2–5.3)</div>
             <p>Thước có mỗi 1 cm chia làm 2 khoảng nhỏ → <strong>ĐCNN = 0,5 cm</strong> (không phải 1 cm!). Đọc kết quả phải nhìn <strong>vuông góc</strong> cạnh thước và ghi đúng theo ĐCNN.</p>
@@ -370,7 +373,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold">🃏 16 Thẻ Flashcard Lật Nhanh Vật Lí 6</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Bố mẹ cầm hỏi miệng con từng thẻ, bấm để kiểm tra đáp án ngay!</p>
+            <p class="text-base text-slate-500 dark:text-slate-400">Bố mẹ cầm hỏi miệng con từng thẻ, bấm để kiểm tra đáp án ngay!</p>
           </div>
           <button type="button" onclick="resetFlashcards()" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Úp lại tất cả</button>
         </div>
@@ -386,11 +389,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold">💬 10 Câu Tự Luận "Tại sao?" &amp; Bài Tập Ăn Điểm 9–10 Vật Lí 6</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Con tự trả lời trước rồi bấm mở <strong>Khung trả lời 2 bước</strong> để chấm xem đã đủ ý ăn trọn điểm chưa nhé!</p>
+            <p class="text-base text-slate-600 dark:text-slate-300">Giữ nguyên <strong>100% khung trả lời 2 bước chuẩn barem</strong> — xem đủ Danh sách hoặc chuyển sang <strong>🃏 Flashcard tự nói 5 giây</strong> có 🔊 Nghe đọc!</p>
           </div>
-          <span id="essayCount" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">✅ Đã thuộc 0 / 10 câu</span>
         </div>
-        <div id="essayList" class="space-y-3"></div>
+        <div id="essayList"></div>
       </div>
     </section>
 
@@ -402,7 +404,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold">📝 Đề Thi Thử Tổng Hợp Vật Lí 6 (25 câu · Thang 10 điểm)</h2>
-            <p id="examSubtitle" class="text-sm text-slate-500 dark:text-slate-400">Phủ đủ 3 mảng (Đo lường · Lực · Năng lượng — 0,4 điểm/câu), gài sẵn bẫy thi thật. Nộp bài xem điểm 10 và làm lại riêng câu sai!</p>
+            <p id="examSubtitle" class="text-base text-slate-500 dark:text-slate-400">Phủ đủ 3 mảng (Đo lường · Lực · Năng lượng — 0,4 điểm/câu), gài sẵn bẫy thi thật. Nộp bài xem điểm 10 và làm lại riêng câu sai!</p>
           </div>
           <button type="button" onclick="startFullExam()" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại cả 25 câu</button>
         </div>
@@ -411,7 +413,7 @@
         <div id="examContainer" class="space-y-4"></div>
 
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button id="submitExamBtn" type="button" onclick="gradeExam()" class="px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm md:text-base shadow-md transition">
+          <button id="submitExamBtn" type="button" onclick="gradeExam()" class="px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-base shadow-md transition">
             ✅ Nộp bài &amp; Chấm điểm 10
           </button>
         </div>
@@ -425,25 +427,25 @@
   </footer>
 
   <script>
-    /* ===== 1. ĐIỀU KHIỂN 5 TAB CHÍNH ===== */
-    var HUB_TABS = ['ban-do', 'hinh-sgk', 'on-nhanh', 'tu-luan', 'thi-thu'];
-    function switchHubTab(key) {
+    /* ===== 1. ĐIỀU KHIỂN 6 CHẶNG ĐỒNG BỘ 2 CHIỀU ATLAS v3.2 ===== */
+    var HUB_TABS = ['ban-do', 'phan-xa', 'hinh-sgk', 'on-nhanh', 'tu-luan', 'thi-thu'];
+    function switchHubTab(key, skipRoute) {
       if (HUB_TABS.indexOf(key) === -1) key = 'ban-do';
       HUB_TABS.forEach(function (k) {
-        var btn = document.getElementById('hub-tab-' + k);
         var pnl = document.getElementById('hub-panel-' + k);
-        var active = (k === key);
-        if (btn) {
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        }
-        if (pnl) pnl.classList.toggle('hidden', !active);
+        if (pnl) pnl.classList.toggle('hidden', k !== key);
       });
-      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + key);
+      if (!skipRoute && window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute('#' + key, { scrollTop: true });
+      }
     }
+    window.onAtlasRoute = function (hash) {
+      var k = String(hash || '').replace('#', '') || 'ban-do';
+      switchHubTab(k, true);
+    };
     (function () {
       var h = (window.location.hash || '').replace('#', '');
-      switchHubTab(HUB_TABS.indexOf(h) !== -1 ? h : 'ban-do');
+      switchHubTab(HUB_TABS.indexOf(h) !== -1 ? h : 'ban-do', true);
     })();
 
     /* ===== 2. BẢN ĐỒ TƯ DUY ===== */
@@ -548,7 +550,7 @@
         btn.type = 'button'; btn.id = 'fc-' + idx; btn.dataset.flipped = '0';
         btn.onclick = function () { toggleCard(idx); };
         btn.className = 'text-left rounded-2xl p-4 min-h-[132px] border-2 border-amber-200 dark:border-slate-700 bg-amber-50/50 dark:bg-slate-800/70 hover:border-amber-400 transition flex flex-col justify-between';
-        btn.innerHTML = '<div class="text-sm font-bold text-amber-700 dark:text-amber-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-sm md:text-base mt-1">' + fc.q + '</div>';
+        btn.innerHTML = '<div class="text-sm font-bold text-amber-700 dark:text-amber-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-base mt-1">' + fc.q + '</div>';
         g.appendChild(btn);
       });
     }
@@ -558,10 +560,10 @@
       el.dataset.flipped = flipped ? '0' : '1';
       if (!flipped) {
         el.className = 'text-left rounded-2xl p-4 min-h-[132px] border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 transition flex flex-col justify-between';
-        el.innerHTML = '<div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">✅ Đáp án (Bấm úp lại)</div><div class="font-semibold text-sm md:text-base text-emerald-950 dark:text-emerald-100 mt-1">' + fc.a + '</div>';
+        el.innerHTML = '<div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">✅ Đáp án (Bấm úp lại)</div><div class="font-semibold text-base text-emerald-950 dark:text-emerald-100 mt-1">' + fc.a + '</div>';
       } else {
         el.className = 'text-left rounded-2xl p-4 min-h-[132px] border-2 border-amber-200 dark:border-slate-700 bg-amber-50/50 dark:bg-slate-800/70 hover:border-amber-400 transition flex flex-col justify-between';
-        el.innerHTML = '<div class="text-sm font-bold text-amber-700 dark:text-amber-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-sm md:text-base mt-1">' + fc.q + '</div>';
+        el.innerHTML = '<div class="text-sm font-bold text-amber-700 dark:text-amber-400">Thẻ ' + (idx + 1) + ' · Bấm lật đáp án 🔄</div><div class="font-bold text-base mt-1">' + fc.q + '</div>';
       }
     }
     function resetFlashcards() { renderFlashcards(); }
@@ -580,42 +582,58 @@
       { q: 'Câu 9 (Bài 48 — Bẫy Bảo toàn năng lượng): Thả một quả bóng tennis từ độ cao 1 m xuống sàn (Hình 48.7 SGK), thấy bóng chỉ nảy lên được khoảng 0,7 m. Hiện tượng này có vi phạm Định luật bảo toàn năng lượng không? Vì sao?', step1: 'Định luật bảo toàn năng lượng luôn đúng: năng lượng không tự mất đi.', step2: 'KHÔNG vi phạm! Khi bóng rơi, đập xuống sàn và đi qua không khí, một phần cơ năng đã chuyển hoá thành NHIỆT NĂNG (làm nóng nhẹ bóng và sàn) và NĂNG LƯỢNG ÂM (tiếng "bộp") → tổng năng lượng vẫn bảo toàn 100%.' },
       { q: 'Câu 10 (Bài 49 & 51): Tại sao gia đình nên thay bóng đèn sợi đốt bằng đèn LED, và tại sao chúng ta phải tiết kiệm năng lượng?', step1: 'So sánh tỉ lệ năng lượng hữu ích và hao phí nhiệt (Hình 49.3 SGK).', step2: 'Với 100 J điện, đèn LED cho tới 80 J ánh sáng (chỉ hao phí 20 J nhiệt), tiết kiệm gấp 16 lần đèn sợi đốt (chỉ 5 J sáng, 95 J nhiệt). Tiết kiệm năng lượng giúp giảm tiền điện, bảo tồn nguồn nhiên liệu không tái tạo (than, dầu, khí) và giảm ô nhiễm môi trường.' }
     ];
-    var masteredEssays = {};
-    function renderEssays() {
-      var box = document.getElementById('essayList'); box.innerHTML = '';
-      ESSAYS.forEach(function (e, i) {
-        var div = document.createElement('div');
-        div.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5';
-        div.innerHTML =
-          '<div class="font-bold text-sm md:text-base">' + e.q + '</div>' +
-          '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" onclick="toggleEssay(' + i + ')" id="ebtn-' + i + '" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 hover:bg-amber-200 transition">💡 Xem khung trả lời 2 bước</button>' +
-            '<button type="button" onclick="markEssay(' + i + ')" id="emrk-' + i + '" class="px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition">⬜ Đánh dấu đã hiểu</button>' +
-          '</div>' +
-          '<div id="eans-' + i + '" class="hidden rounded-xl p-3.5 bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-sm md:text-base space-y-1.5">' +
-            '<div><span class="font-extrabold text-amber-700 dark:text-amber-400">Bước 1 (Nêu bản chất):</span> ' + e.step1 + '</div>' +
-            '<div><span class="font-extrabold text-emerald-700 dark:text-emerald-400">Bước 2 (Giải thích ăn trọn điểm):</span> ' + e.step2 + '</div>' +
-          '</div>';
-        box.appendChild(div);
+    var ESSAY_KEYWORDS = [
+      ['GHĐ & ĐCNN phù hợp', 'Đo 1 lần, tránh hỏng dụng cụ'],
+      ['Chỗ thắt giữ thuỷ ngân', 'Vẩy mạnh tụt xuống dưới 35°C'],
+      ['4 yếu tố mũi tên lực', '30 N : 10 N = 3 cm'],
+      ['Δl tỉ lệ thuận khối lượng', '100g→2cm, 250g→5cm → l = 15 cm'],
+      ['P ≈ 10 × m = 1200 N', 'Lên Mặt Trăng: m không đổi, P giảm 6 lần'],
+      ['Tăng ma sát bám đường', 'Lót ván/cát tăng độ nhám thoát lầy'],
+      ['Ổ bi: trượt → lăn', 'Tra dầu mỡ giảm ma sát có hại'],
+      ['Hình thuôn dài, đầu nhọn', 'Giảm diện tích cản → giảm lực cản'],
+      ['Bảo toàn năng lượng 100%', 'Cơ năng → Nhiệt năng + Âm thanh'],
+      ['LED 80J sáng / 20J nhiệt', 'Tiết kiệm gấp 16 lần sợi đốt']
+    ];
+    function initLyArcade() {
+      if (!window.KHTNArcade) return;
+      window.KHTNArcade.enhanceMaskTables('#hub-panel-on-nhanh');
+      window.KHTNArcade.mountDualEssays('essayList', {
+        pageId: 'ly',
+        items: ESSAYS.map(function (e, i) {
+          return {
+            id: 'ly-e-' + (i + 1),
+            q: e.q,
+            keywords: ESSAY_KEYWORDS[i] || [],
+            a: '<p class="mb-2"><strong class="text-amber-700 dark:text-amber-400">Bước 1 (Nêu bản chất):</strong> ' + e.step1 + '</p>' +
+               '<p><strong class="text-emerald-700 dark:text-emerald-400">Bước 2 (Giải thích ăn trọn điểm):</strong> ' + e.step2 + '</p>',
+            plainAnswer: 'Bước 1: ' + e.step1 + ' Bước 2: ' + e.step2
+          };
+        })
+      });
+      window.KHTNArcade.mountBlitz60('lyBlitzBox', {
+        pageId: 'ly',
+        title: '⚡ Đấu Phản xạ 60 giây — Vật lí 6 (25 câu trọng tâm)',
+        subtitle: 'Phủ trọn Đo lường · Lực · Năng lượng — giữ Combo Streak 🔥 để nhân điểm & soi ngay câu sai sau 60 giây!',
+        questions: EXAM_BANK.map(function (x) { return { q: x.q, opts: x.opts, ans: x.ans, tip: x.why }; })
+      });
+      window.KHTNArcade.mountRankBar('hubRankBar', {
+        id: 'ly-rank',
+        compute: function () {
+          var api = window.SubjectProgress || window.KHTNProgress;
+          if (!api) return { pct: 0, detail: 'Bắt đầu học để tăng cấp bậc!' };
+          var ex = api.getBestScore('ly');
+          var bl = api.getBlitzBest ? api.getBlitzBest('ly') : null;
+          var es = api.getEssaysMastered ? Object.keys(api.getEssaysMastered('ly')).length : 0;
+          var pExam = ex ? Math.min(40, (ex.best / 10) * 40) : 0;
+          var pEssay = Math.min(30, (es / ESSAYS.length) * 30);
+          var pBlitz = bl ? Math.min(30, (bl.best / 150) * 30) : 0;
+          return {
+            pct: Math.round(pExam + pEssay + pBlitz),
+            detail: 'Đề 25 câu: ' + (ex ? ex.best + 'đ' : 'chưa thi') + ' · Tự luận: ' + es + '/' + ESSAYS.length + ' · Phản xạ: ' + (bl ? bl.best + 'đ' : '0đ')
+          };
+        }
       });
     }
-    function toggleEssay(i) {
-      var a = document.getElementById('eans-' + i), b = document.getElementById('ebtn-' + i);
-      var show = a.classList.contains('hidden');
-      a.classList.toggle('hidden');
-      b.textContent = show ? '🙈 Ẩn khung trả lời' : '💡 Xem khung trả lời 2 bước';
-    }
-    function markEssay(i) {
-      masteredEssays[i] = !masteredEssays[i];
-      var b = document.getElementById('emrk-' + i);
-      b.textContent = masteredEssays[i] ? '✅ Con đã trả lời được!' : '⬜ Đánh dấu đã hiểu';
-      b.className = masteredEssays[i]
-        ? 'px-3 py-1.5 rounded-xl text-sm font-bold bg-emerald-600 text-white transition'
-        : 'px-3 py-1.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 hover:bg-emerald-50 transition';
-      var cnt = Object.values(masteredEssays).filter(Boolean).length;
-      document.getElementById('essayCount').textContent = '✅ Đã thuộc ' + cnt + ' / ' + ESSAYS.length + ' câu';
-    }
-    renderEssays();
 
     /* ===== 6. ĐỀ THI THỬ 25 CÂU ===== */
     var EXAM_BANK = [
@@ -667,13 +685,13 @@
       activeQuestions.forEach(function (item, idx) {
         var card = document.createElement('div');
         card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5';
-        var html = '<div class="flex items-start justify-between gap-2"><div class="font-bold text-sm">Câu ' + (idx + 1) + ': ' + item.q + '</div><span class="shrink-0 text-sm font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">' + item.bai + '</span></div><div class="grid grid-cols-1 gap-2">';
+        var html = '<div class="flex items-start justify-between gap-2"><div class="font-bold text-base">Câu ' + (idx + 1) + ': ' + item.q + '</div><span class="shrink-0 text-sm font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">' + item.bai + '</span></div><div class="grid grid-cols-1 gap-2">';
         item.opts.forEach(function (opt, oIdx) {
-          html += '<label id="ex-lbl-' + item.id + '-' + oIdx + '" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400 cursor-pointer transition">' +
+          html += '<label id="ex-lbl-' + item.id + '-' + oIdx + '" class="flex items-center gap-2.5 px-3.5 py-2.5 min-h-[48px] rounded-xl text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400 cursor-pointer transition">' +
             '<input type="radio" name="exq-' + item.id + '" value="' + oIdx + '" onchange="userChoices[' + item.id + ']=' + oIdx + '" class="accent-amber-600" />' +
             '<span>' + opt + '</span></label>';
         });
-        html += '</div><div id="ex-fb-' + item.id + '" class="hidden text-sm font-semibold pt-1"></div>';
+        html += '</div><div id="ex-fb-' + item.id + '" class="hidden text-base font-semibold pt-1"></div>';
         card.innerHTML = html;
         box.appendChild(card);
       });
@@ -696,21 +714,21 @@
         item.opts.forEach(function (_, i) {
           var lbl = document.getElementById('ex-lbl-' + item.id + '-' + i);
           if (i === item.ans) {
-            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
+            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 min-h-[48px] rounded-xl text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
           } else if (i === picked && !isRight) {
-            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
+            lbl.className = 'flex items-center gap-2.5 px-3.5 py-2.5 min-h-[48px] rounded-xl text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
           }
         });
 
         if (isRight) {
           correct++;
           if (grpStats[item.grp]) grpStats[item.grp].ok++;
-          fb.className = 'text-sm font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
+          fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
           fb.textContent = '✅ Chính xác! ' + item.why;
         } else {
           lastWrongIds.push(item.id);
           weakBai[item.bai] = (weakBai[item.bai] || 0) + 1;
-          fb.className = 'text-sm font-semibold pt-1 text-rose-600 dark:text-rose-400';
+          fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400';
           fb.textContent = '❌ Chưa đúng (' + (picked === undefined ? 'chưa chọn' : 'sai') + ')! ' + item.why;
         }
       });
@@ -719,19 +737,20 @@
       if (window.KHTNProgress) {
         window.KHTNProgress.saveExamScore('ly', parseFloat(score10));
         if (window.KHTNAtlas) window.KHTNAtlas.refresh();
+        if (window.KHTNArcade) window.KHTNArcade.refreshRank('ly-rank');
       }
       var res = document.getElementById('examResult');
       res.classList.remove('hidden');
 
       var weakKeys = Object.keys(weakBai);
       var weakHtml = weakKeys.length
-        ? '<div class="text-sm md:text-base"><strong>📌 Các bài con nên xem lại ở Tab 2 &amp; Tab 3:</strong> ' +
+        ? '<div class="text-base"><strong>📌 Các bài con nên xem lại ở Tab 2 &amp; Tab 3:</strong> ' +
             weakKeys.map(function (k) { return '<span class="inline-block ml-1 mt-1 px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-200 font-bold">' + k + ' (' + weakBai[k] + ' câu)</span>'; }).join('') +
           '</div>'
         : '';
 
       var retryWrongBtn = lastWrongIds.length
-        ? '<button type="button" onclick="retryWrongOnly()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm md:text-base font-extrabold shadow transition">🔁 Chỉ làm lại ' + lastWrongIds.length + ' câu con vừa sai!</button>'
+        ? '<button type="button" onclick="retryWrongOnly()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-base font-extrabold shadow transition">🔁 Chỉ làm lại ' + lastWrongIds.length + ' câu con vừa sai!</button>'
         : '<div class="font-extrabold text-emerald-700 dark:text-emerald-300">🏆 TUYỆT ĐỐI 10/10! Con đã chinh phục trọn bộ Vật lí 6 rồi!</div>';
 
       res.innerHTML =
@@ -814,8 +833,11 @@
     }
 
     startFullExam();
+    document.addEventListener('DOMContentLoaded', initLyArcade);
   </script>
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
+  <script src="assets/study-arcade.js"></script>
 </body>
 </html>

@@ -1,0 +1,315 @@
+/**
+ * assets/atlas-data.js — Cấu Hình Cây Tri Thức 4 Tầng & Chỉ Mục 55 Bài SGK (KHTN 6 · 6A03)
+ * Chuẩn Atlas v3.2 Data-Driven (Meta Docusaurus sidebars.js + Khan Academy Mastery):
+ * Tách sạch dữ liệu riêng của KHTN 6 khỏi động cơ dùng chung assets/atlas-nav.js.
+ */
+window.SUBJECT_ATLAS_CONFIG = {
+  subjectTitle: 'KHTN 6',
+  subjectShort: 'KHTN 6',
+  subjectClass: 'Lớp 6A03',
+  currentSlug: 'khtn-6',
+  storagePrefix: 'khtn6',
+  homeLabel: '🏠 Bản đồ tổng KHTN 6',
+  sectionLabel: '4 Phân môn KHTN 6',
+  searchPlaceholder: 'Tìm bài, thí nghiệm...',
+  searchModalPlaceholder: 'Gõ tên bài, hiện tượng hoặc từ khoá không dấu (VD: bai 10, nhiet ke, vi khuan, 3d)...',
+  searchFootHint: 'Cây Tri Thức & 55 Bài SGK KHTN 6',
+  searchFilters: [
+    { key: 'all', label: 'Tất cả' },
+    { key: 'hk1', label: '🔑 Ôn thi HK1' },
+    { key: 'hoa', label: '🧪 Hoá học' },
+    { key: 'ly', label: '⚡ Vật lí' },
+    { key: 'sinh', label: '🌿 Sinh học' },
+    { key: 'thien-van', label: '🌌 Thiên văn' },
+    { key: 'interactive', label: '🔬 Mô phỏng & Quiz' }
+  ],
+  branchShortTitles: {
+    hk1: 'Ôn thi HK1',
+    hoa: 'Hoá học',
+    ly: 'Vật lí',
+    sinh: 'Sinh học',
+    'thien-van': 'Thiên văn'
+  },
+  flattenPagerFiles: [
+    'on-tap-hk1.html',
+    'hoa-tong-quan-on-thi.html',
+    'ly-tong-quan-on-thi.html',
+    'sinh-tong-quan-on-thi.html',
+    'thien-van-tong-quan-on-thi.html',
+    'thien-van-chuyen-de-mat-trang-3d.html',
+    'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html'
+  ],
+  autoCollapsePages: [
+    'thien-van-chuyen-de-mat-trang-3d.html'
+  ],
+  legacyHashMap: {
+    'on-tap-hk1.html': { '': '#nguyen-ly', '#ban-do': '#nguyen-ly' },
+    'hoa-tong-quan-on-thi.html': { '': '#ban-do' },
+    'ly-tong-quan-on-thi.html': { '': '#ban-do' },
+    'sinh-tong-quan-on-thi.html': { '': '#ban-do' },
+    'thien-van-tong-quan-on-thi.html': { '': '#ban-do' },
+    'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html': { '': '#stage-1' }
+  },
+
+  /* =========================================================================
+   * CÂY TRI THỨC 4 TẦNG KHOA HỌC TỰ NHIÊN 6
+   * ========================================================================= */
+  atlas: [
+    {
+      key: 'hk1',
+      section: 'core',
+      title: 'Ôn thi Học kì I',
+      icon: '🔑',
+      accent: 'var(--accent)',
+      items: [
+        {
+          key: 'hk1-hub',
+          title: 'Phòng Thí Nghiệm Ôn thi HK1',
+          href: 'on-tap-hk1.html#nguyen-ly',
+          keywords: 'on thi hoc ki 1 hk1 ngoi sao hoang mai de cuong 5 nguyen ly phan xa 60s',
+          progType: 'exam-hk1',
+          children: [
+            { title: '1. 5 Nguyên lý gốc (SVG Split-Lab)', href: 'on-tap-hk1.html#nguyen-ly', trackKey: 'hk1:nguyen-ly', kind: 'lab', keywords: 'nguyen ly goc khuc go khay com 2110 chay bo vi khuan 2n nhiet ke luc', progType: 'hk1-p' },
+            { title: '2. Đấu Phản xạ 60s & Cấp bậc', href: 'on-tap-hk1.html#phan-xa', trackKey: 'hk1:phan-xa', kind: 'quiz', keywords: 'dau phan xa 60 giay combo streak cap bac tan binh huyen thoai 10 diem' },
+            { title: '3. 12 Bài gọn, Ma trận & Thẻ lật', href: 'on-tap-hk1.html#kien-thuc', trackKey: 'hk1:kien-thuc', kind: 'lesson', keywords: '12 bai tom tat ma tran so sanh che o flashcard the lat' },
+            { title: '4. 9 Bài đề cương (3 dạng + Tự luận)', href: 'on-tap-hk1.html#de-cuong', trackKey: 'hk1:de-cuong', kind: 'lab', keywords: '9 bai de cuong gas 2110 khoa luong phan 7h15 11h35 da bong dung sai dien khuyet', progType: 'hk1-t' },
+            { title: '5. Phòng Thi thử 45p & Checklist', href: 'on-tap-hk1.html#thi-thu', trackKey: 'hk1:thi-thu', kind: 'quiz', keywords: 'de thi thu 45 phut 16 cau tu luan checklist lam lai cau sai', progType: 'exam-hk1' }
+          ]
+        }
+      ]
+    },
+    {
+      key: 'hoa',
+      section: 'subjects',
+      title: 'Hoá học (Chương II–IV)',
+      icon: '🧪',
+      accent: 'var(--sub-hoa)',
+      items: [
+        {
+          key: 'hoa-hub',
+          title: '⭐ Trung tâm Ôn thi Hoá 6',
+          href: 'hoa-tong-quan-on-thi.html#ban-do',
+          keywords: 'tong quan hoa hoc 6 mindmap 3 nguyen ly bay thi flashcard tu luan 20 cau',
+          progType: 'exam-hoa',
+          children: [
+            { title: '1. Bản đồ SVG & 3 Nguyên lý Hoá', href: 'hoa-tong-quan-on-thi.html#ban-do', trackKey: 'hoa:ban-do', kind: 'lab', keywords: 'ban do tu duy hoa 6 3 nguyen ly goc hat nhiet do chat moi' },
+            { title: '2. Đấu Phản xạ 60s Hoá 6', href: 'hoa-tong-quan-on-thi.html#phan-xa', trackKey: 'hoa:phan-xa', kind: 'quiz', keywords: 'phan xa 60 giay hoa hoc combo streak' },
+            { title: '3. 5 Bẫy thi (Che ô) & 12 Flashcard', href: 'hoa-tong-quan-on-thi.html#on-nhanh', trackKey: 'hoa:on-nhanh', kind: 'lesson', keywords: 'bay thi hoa 6 che o so sanh flashcard' },
+            { title: '4. 8 Tự luận (Danh sách / Flashcard)', href: 'hoa-tong-quan-on-thi.html#tu-luan', trackKey: 'hoa:tu-luan', kind: 'lesson', keywords: '8 cau tu luan tai sao hoa 6 barem' },
+            { title: '5. Đề thi thử 20 câu Hoá 6', href: 'hoa-tong-quan-on-thi.html#thi-thu', trackKey: 'hoa:thi-thu', kind: 'quiz', keywords: 'de thi thu 20 cau hoa 6 lam lai cau sai', progType: 'exam-hoa' }
+          ]
+        },
+        {
+          key: 'hoa-c2',
+          title: 'Chương II: Chất quanh ta',
+          href: 'hoa-bai-09-su-da-dang-cua-chat.html',
+          keywords: 'chuong 2 chat quanh ta the ran long khi oxygen khong khi',
+          children: [
+            { title: 'Bài 9: Sự đa dạng của chất', href: 'hoa-bai-09-su-da-dang-cua-chat.html', trackKey: 'hoa:b9', kind: 'lab', lessonId: 'hoa-bai-09', keywords: 'bai 9 vat the chat dun muoi duong vat li hoa hoc' },
+            { title: 'Bài 10: Các thể của chất', href: 'hoa-bai-10-cac-the-cua-chat.html', trackKey: 'hoa:b10', kind: 'lab', lessonId: 'hoa-bai-10', keywords: 'bai 10 ran long khi nong chay dong dac bay hoi ngung tu soi 0 100' },
+            { title: 'Bài 11: Oxygen & Không khí', href: 'hoa-bai-11-oxygen-khong-khi.html', trackKey: 'hoa:b11', kind: 'lab', lessonId: 'hoa-bai-11', keywords: 'bai 11 oxygen oxi khong khi 78 21 up coc nen' }
+          ]
+        },
+        {
+          key: 'hoa-c3',
+          title: 'Chương III: Vật · Nguyên · Nhiên · TP',
+          href: 'hoa-bai-12-mot-so-vat-lieu.html',
+          keywords: 'chuong 3 vat lieu nguyen lieu nhien lieu luong thuc thuc pham',
+          children: [
+            { title: 'Bài 12: Một số vật liệu', href: 'hoa-bai-12-mot-so-vat-lieu.html', trackKey: 'hoa:b12', kind: 'lab', lessonId: 'hoa-bai-12', keywords: 'bai 12 vat lieu kim loai nhua cao su thuy tinh 3r mach dien' },
+            { title: 'Bài 13: Một số nguyên liệu', href: 'hoa-bai-13-mot-so-nguyen-lieu.html', trackKey: 'hoa:b13', kind: 'lab', lessonId: 'hoa-bai-13', keywords: 'bai 13 nguyen lieu da voi quang sat bauxite nhom acid' },
+            { title: 'Bài 14: Một số nhiên liệu', href: 'hoa-bai-14-mot-so-nhien-lieu.html', trackKey: 'hoa:b14', kind: 'lab', lessonId: 'hoa-bai-14', keywords: 'bai 14 nhien lieu hoa thach than da dau mo khi gas mo dau' },
+            { title: 'Bài 15: Lương thực, thực phẩm', href: 'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html', trackKey: 'hoa:b15', kind: 'lab', lessonId: 'hoa-bai-15', keywords: 'bai 15 luong thuc thuc pham dinh duong khay com carbohydrate protein lipid vitamin' }
+          ]
+        },
+        {
+          key: 'hoa-c4',
+          title: 'Chương IV: Hỗn hợp & Tách chất',
+          href: 'hoa-bai-16-hon-hop-cac-chat.html',
+          keywords: 'chuong 4 hon hop tach chat dung dich huyen phu nhu tuong loc co can chiet',
+          children: [
+            { title: 'Bài 16: Hỗn hợp các chất', href: 'hoa-bai-16-hon-hop-cac-chat.html', trackKey: 'hoa:b16', kind: 'lab', lessonId: 'hoa-bai-16', keywords: 'bai 16 hon hop dung dich huyen phu nhu tuong' },
+            { title: 'Bài 17: Tách chất khỏi hỗn hợp', href: 'hoa-bai-17-tach-chat-khoi-hon-hop.html', trackKey: 'hoa:b17', kind: 'lab', lessonId: 'hoa-bai-17', keywords: 'bai 17 tach chat loc co can chiet pheu' }
+          ]
+        }
+      ]
+    },
+    {
+      key: 'ly',
+      section: 'subjects',
+      title: 'Vật lí (Chương I, VIII, IX)',
+      icon: '⚡',
+      accent: 'var(--sub-ly)',
+      items: [
+        {
+          key: 'ly-hub',
+          title: '⭐ Trung tâm Ôn thi Vật lí 6',
+          href: 'ly-tong-quan-on-thi.html#ban-do',
+          keywords: 'tong quan vat li 6 do luong luc nang luong 25 cau',
+          progType: 'exam-ly',
+          children: [
+            { title: '1. Bản đồ SVG & 3 Nguyên lý Lí', href: 'ly-tong-quan-on-thi.html#ban-do', trackKey: 'ly:ban-do', kind: 'lab', keywords: 'ban do vat li 6 3 nguyen ly goc do luong luc nang luong' },
+            { title: '2. Đấu Phản xạ 60s Vật lí 6', href: 'ly-tong-quan-on-thi.html#phan-xa', trackKey: 'ly:phan-xa', kind: 'quiz', keywords: 'phan xa 60 giay vat li combo streak' },
+            { title: '3. 4 Mô phỏng SVG Split-Lab', href: 'ly-tong-quan-on-thi.html#hinh-sgk', trackKey: 'ly:hinh-sgk', kind: 'lab', keywords: 'lo xo trong luong den led 100j nhiet ke y te ma sat' },
+            { title: '4. 6 Bẫy thi (Che ô) & 16 Flashcard', href: 'ly-tong-quan-on-thi.html#on-nhanh', trackKey: 'ly:on-nhanh', kind: 'lesson', keywords: 'bay thi flashcard vat li ghd dcnn p 10m' },
+            { title: '5. 10 Tự luận (Danh sách / Flashcard)', href: 'ly-tong-quan-on-thi.html#tu-luan', trackKey: 'ly:tu-luan', kind: 'lesson', keywords: '10 cau tu luan tai sao vat li 6' },
+            { title: '6. Đề thi thử 25 câu Vật lí 6', href: 'ly-tong-quan-on-thi.html#thi-thu', trackKey: 'ly:thi-thu', kind: 'quiz', keywords: 'de thi thu 25 cau vat li 6 lam lai cau sai', progType: 'exam-ly' }
+          ]
+        }
+      ]
+    },
+    {
+      key: 'sinh',
+      section: 'subjects',
+      title: 'Sinh học (Chương V–VII)',
+      icon: '🌿',
+      accent: 'var(--sub-sinh)',
+      items: [
+        {
+          key: 'sinh-hub',
+          title: '⭐ Trung tâm Ôn thi Sinh học 6',
+          href: 'sinh-tong-quan-on-thi.html#ban-do',
+          keywords: 'tong quan sinh hoc 6 te bao co the 5 gioi vi khuan virus 25 cau',
+          progType: 'exam-sinh',
+          children: [
+            { title: '1. Bản đồ SVG & 4 Nguyên lý Sinh', href: 'sinh-tong-quan-on-thi.html#ban-do', trackKey: 'sinh:ban-do', kind: 'lab', keywords: 'ban do sinh hoc 6 4 nguyen ly goc te bao 5 gioi' },
+            { title: '2. Đấu Phản xạ 60s Sinh học 6', href: 'sinh-tong-quan-on-thi.html#phan-xa', trackKey: 'sinh:phan-xa', kind: 'quiz', keywords: 'phan xa 60 giay sinh hoc combo streak' },
+            { title: '3. 4 Mô phỏng Tế bào, Kháng sinh & 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', trackKey: 'sinh:hinh-sgk', kind: 'lab', keywords: 'te bao dong vat thuc vat vi khuan virus khang sinh vaccine cay 5 gioi' },
+            { title: '4. 6 Bẫy thi (Che ô) & 16 Flashcard', href: 'sinh-tong-quan-on-thi.html#on-nhanh', trackKey: 'sinh:on-nhanh', kind: 'lesson', keywords: 'bay thi flashcard sinh hoc 6 khoi sinh nguyen sinh' },
+            { title: '5. 10 Tự luận (Danh sách / Flashcard)', href: 'sinh-tong-quan-on-thi.html#tu-luan', trackKey: 'sinh:tu-luan', kind: 'lesson', keywords: '10 cau tu luan tai sao sinh hoc 6' },
+            { title: '6. Đề thi thử 25 câu Sinh học 6', href: 'sinh-tong-quan-on-thi.html#thi-thu', trackKey: 'sinh:thi-thu', kind: 'quiz', keywords: 'de thi thu 25 cau sinh hoc 6 lam lai cau sai', progType: 'exam-sinh' }
+          ]
+        },
+        {
+          key: 'sinh-xray',
+          title: '🔬 X-Ray: Khởi sinh vs Nguyên sinh',
+          href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1',
+          keywords: 'khoi sinh nguyen sinh nhan so nhan thuc vi khuan trung roi trung giay trung bien hinh x-ray',
+          lessonId: 'sinh-khoi-sinh-nguyen-sinh',
+          children: [
+            { title: '1. Soi Kính hiển vi X-Ray', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1', trackKey: 'xray:1', kind: 'lab', keywords: 'kinh hien vi x-ray mang nhan nhan so nhan thuc' },
+            { title: '2. Ranh giới Cây 5 Giới (H.25.4)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-2', trackKey: 'xray:2', kind: 'lab', keywords: 'ranh gioi 5 gioi hinh 25.4 khang sinh' },
+            { title: '3. Phân loại 6 loài sinh vật', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-3', trackKey: 'xray:3', kind: 'quiz', keywords: 'phan loai 6 loai vi khuan tao trung roi' },
+            { title: '4. Quiz 5 sao Chuyên đề', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-4', trackKey: 'xray:4', kind: 'quiz', lessonId: 'sinh-khoi-sinh-nguyen-sinh', keywords: 'quiz 5 sao khoi sinh nguyen sinh' }
+          ]
+        }
+      ]
+    },
+    {
+      key: 'thien-van',
+      section: 'subjects',
+      title: 'Thiên văn (Chương X + 3D)',
+      icon: '🌌',
+      accent: 'var(--sub-thien-van)',
+      items: [
+        {
+          key: 'tv-hub',
+          title: '⭐ Trung tâm Ôn thi Thiên văn 6',
+          href: 'thien-van-tong-quan-on-thi.html#ban-do',
+          keywords: 'tong quan thien van chuong 10 mat troi mat trang he mat troi ngan ha 20 cau',
+          progType: 'exam-tv',
+          children: [
+            { title: '1. Bản đồ SVG & 3 Nguyên lý Vũ trụ', href: 'thien-van-tong-quan-on-thi.html#ban-do', trackKey: 'tv:ban-do', kind: 'lab', keywords: 'ban do thien van 3 nguyen ly goc tay sang dong' },
+            { title: '2. Đấu Phản xạ 60s Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#phan-xa', trackKey: 'tv:phan-xa', kind: 'quiz', keywords: 'phan xa 60 giay thien van combo streak' },
+            { title: '3. 4 Mô phỏng SGK Vũ trụ Split-Lab', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', trackKey: 'tv:hinh-sgk', kind: 'lab', keywords: 'ngay dem 8 pha trang 8 hanh tinh ngan ha' },
+            { title: '4. 6 Bẫy thi (Che ô) & 12 Flashcard', href: 'thien-van-tong-quan-on-thi.html#on-nhanh', trackKey: 'tv:on-nhanh', kind: 'lesson', keywords: 'bay thi flashcard thien van 6' },
+            { title: '5. 8 Tự luận (Danh sách / Flashcard)', href: 'thien-van-tong-quan-on-thi.html#tu-luan', trackKey: 'tv:tu-luan', kind: 'lesson', keywords: '8 cau tu luan tai sao thien van 6' },
+            { title: '6. Đề thi thử 20 câu Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#thi-thu', trackKey: 'tv:thi-thu', kind: 'quiz', keywords: 'de thi thu 20 cau thien van lam lai cau sai', progType: 'exam-tv' }
+          ]
+        },
+        {
+          title: '🪐 Mô phỏng 3D Mặt Trăng (Tuần Trăng)',
+          href: 'thien-van-chuyen-de-mat-trang-3d.html',
+          trackKey: 'tv:3d',
+          kind: 'lab',
+          lessonId: 'thien-van-3d',
+          keywords: '3d mat trang nhat thuc nguyet thuc tuan trang 29.5 ngay 8 pha tra cuu ngay'
+        }
+      ]
+    }
+  ],
+
+  /* =========================================================================
+   * CHỈ MỤC SÂU ĐỦ 55/55 BÀI HỌC SGK KHTN 6 (KẾT NỐI TRI THỨC)
+   * ========================================================================= */
+  lessonsIndex: [
+    /* Chương I — Mở đầu & Đo lường (Bài 1–8) */
+    { title: 'Bài 1: Giới thiệu về Khoa học tự nhiên', path: 'Chương I · Mở đầu (SGK tr. 7–10)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 1 gioi thieu khoa hoc tu nhien vat song vat khong song' },
+    { title: 'Bài 2: An toàn trong phòng thực hành', path: 'Chương I · Mở đầu (SGK tr. 11–12)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 2 an toan phong thuc hanh ky hieu canh bao' },
+    { title: 'Bài 3: Sử dụng kính lúp', path: 'Chương I · Mở đầu (SGK tr. 13–14)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 3 kinh lup phong dai vat nho' },
+    { title: 'Bài 4: Sử dụng kính hiển vi quang học', path: 'Chương I · Mở đầu (SGK tr. 15–16)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 4 kinh hien vi quang hoc thi kinh vat kinh do phong dai' },
+    { title: 'Bài 5: Đo chiều dài', path: 'Chương I · Đo lường (SGK tr. 17–19)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn' },
+    { title: 'Bài 6: Đo khối lượng', path: 'Chương I · Đo lường (SGK tr. 20–21)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 6 do khoi luong can kilogam kg' },
+    { title: 'Bài 7: Đo thời gian', path: 'Chương I · Đo lường (SGK tr. 22–23)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 7 do thoi gian dong ho bam giay' },
+    { title: 'Bài 8: Đo nhiệt độ', path: 'Chương I · Đo lường (SGK tr. 24–27)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C1', keywords: 'bai 8 do nhiet do nhiet ke y te thuy ngan cho that 35 42 do c' },
+
+    /* Chương II–IV — Hoá học (Bài 9–17) */
+    { title: 'Bài 9: Sự đa dạng của chất', path: 'Chương II · Hoá học (SGK tr. 28–29)', href: 'hoa-bai-09-su-da-dang-cua-chat.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 9 su da dang cua chat vat the tinh chat vat li hoa hoc' },
+    { title: 'Bài 10: Các thể của chất và sự chuyển thể', path: 'Chương II · Hoá học (SGK tr. 30–35)', href: 'hoa-bai-10-cac-the-cua-chat.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 10 cac the ran long khi nong chay dong dac bay hoi ngung tu soi' },
+    { title: 'Bài 11: Oxygen. Không khí', path: 'Chương II · Hoá học (SGK tr. 36–41)', href: 'hoa-bai-11-oxygen-khong-khi.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 11 oxygen oxi khong khi 78 nitrogen 21 o2 o nhiem' },
+    { title: 'Bài 12: Một số vật liệu', path: 'Chương III · Hoá học (SGK tr. 42–45)', href: 'hoa-bai-12-mot-so-vat-lieu.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 12 vat lieu kim loai nhua cao su thuy tinh gom 3r' },
+    { title: 'Bài 13: Một số nguyên liệu', path: 'Chương III · Hoá học (SGK tr. 46–49)', href: 'hoa-bai-13-mot-so-nguyen-lieu.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 13 nguyen lieu da voi quang sat bauxite nhom' },
+    { title: 'Bài 14: Một số nhiên liệu', path: 'Chương III · Hoá học (SGK tr. 50–51)', href: 'hoa-bai-14-mot-so-nhien-lieu.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 14 nhien lieu than da dau mo khi thien nhien gas an toan' },
+    { title: 'Bài 15: Một số lương thực, thực phẩm', path: 'Chương III · Hoá học (SGK tr. 52–55)', href: 'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 15 luong thuc thuc pham tinh bot protein lipid vitamin 4 9 kcal' },
+    { title: 'Bài 16: Hỗn hợp các chất', path: 'Chương IV · Hoá học (SGK tr. 56–59)', href: 'hoa-bai-16-hon-hop-cac-chat.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 16 hon hop chat tinh khiet dung dich huyen phu nhu tuong' },
+    { title: 'Bài 17: Tách chất khỏi hỗn hợp', path: 'Chương IV · Hoá học (SGK tr. 60–63)', href: 'hoa-bai-17-tach-chat-khoi-hon-hop.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 17 tach chat loc co can chiet pheu chiet' },
+
+    /* Chương V–VII — Sinh học (Bài 18–39) */
+    { title: 'Bài 18: Tế bào – Đơn vị cơ bản của sự sống', path: 'Chương V · Sinh học (SGK tr. 64–66)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C5', keywords: 'bai 18 te bao don vi co ban su song' },
+    { title: 'Bài 19: Cấu tạo và chức năng thành phần tế bào', path: 'Chương V · Sinh học (SGK tr. 67–69)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C5', keywords: 'bai 19 cau tao te bao nhan so nhan thuc luc lap thanh te bao mang te bao' },
+    { title: 'Bài 20: Sự lớn lên và sinh sản của tế bào', path: 'Chương V · Sinh học (SGK tr. 70–72)', href: 'on-tap-hk1.html#nguyen-ly', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C5', keywords: 'bai 20 lon len sinh san phan chia te bao 2 mu n' },
+    { title: 'Bài 21: Thực hành: Quan sát & phân biệt tế bào', path: 'Chương V · Sinh học (SGK tr. 73–74)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C5', keywords: 'bai 21 thuc hanh quan sat te bao bieu bi hanh trung ca' },
+    { title: 'Bài 22: Cơ thể sinh vật', path: 'Chương VI · Sinh học (SGK tr. 75–78)', href: 'on-tap-hk1.html#de-cuong', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C6', keywords: 'bai 22 co the sinh vat don bao da bao vat song dac trung song' },
+    { title: 'Bài 23: Tổ chức cơ thể đa bào', path: 'Chương VI · Sinh học (SGK tr. 79–82)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C6', keywords: 'bai 23 to chuc co the da bao 5 cap do te bao mo co quan he co quan' },
+    { title: 'Bài 24: Thực hành: Cơ thể đơn bào & đa bào', path: 'Chương VI · Sinh học (SGK tr. 83–85)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C6', keywords: 'bai 24 thuc hanh don bao da bao' },
+    { title: 'Bài 25: Hệ thống phân loại sinh vật', path: 'Chương VII · Sinh học (SGK tr. 86–89)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-2', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 25 he thong phan loai 5 gioi khoi sinh nguyen sinh nam thuc vat dong vat' },
+    { title: 'Bài 26: Khoá lưỡng phân', path: 'Chương VII · Sinh học (SGK tr. 90–91)', href: 'on-tap-hk1.html#de-cuong', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 26 khoa luong phan chia doi dac diem doi lap' },
+    { title: 'Bài 27: Vi khuẩn', path: 'Chương VII · Sinh học (SGK tr. 92–95)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 27 vi khuan nhan so khang sinh sua chua 2n' },
+    { title: 'Bài 28: Thực hành: Làm sữa chua & quan sát vi khuẩn', path: 'Chương VII · Sinh học (SGK tr. 96–97)', href: 'sinh-tong-quan-on-thi.html#tu-luan', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 28 lam sua chua len men vi khuan lactic' },
+    { title: 'Bài 29: Virus', path: 'Chương VII · Sinh học (SGK tr. 98–101)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 29 virus chua co cau tao te bao vaccine khang sinh cum covid' },
+    { title: 'Bài 30: Nguyên sinh vật', path: 'Chương VII · Sinh học (SGK tr. 102–105)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 30 nguyen sinh vat trung roi trung giay trung bien hinh sot ret kiet li' },
+    { title: 'Bài 31: Thực hành: Quan sát nguyên sinh vật', path: 'Chương VII · Sinh học (SGK tr. 106–107)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 31 thuc hanh quan sat nguyen sinh vat nuoc ao ho' },
+    { title: 'Bài 32: Nấm', path: 'Chương VII · Sinh học (SGK tr. 108–111)', href: 'sinh-tong-quan-on-thi.html#on-nhanh', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 32 nam don bao da bao nam men nam moc nam dam doc khong quang hop' },
+    { title: 'Bài 33: Thực hành: Quan sát các loại nấm', path: 'Chương VII · Sinh học (SGK tr. 112–114)', href: 'sinh-tong-quan-on-thi.html#on-nhanh', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 33 thuc hanh quan sat nam' },
+    { title: 'Bài 34: Thực vật', path: 'Chương VII · Sinh học (SGK tr. 115–122)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 34 thuc vat reu duong xi hat tran hat kin mach dan quang hop' },
+    { title: 'Bài 35: Thực hành: Phân biệt các nhóm thực vật', path: 'Chương VII · Sinh học (SGK tr. 123–124)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 35 thuc hanh phan biet nhom thuc vat' },
+    { title: 'Bài 36: Động vật', path: 'Chương VII · Sinh học (SGK tr. 125–132)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 36 dong vat khong xuong song co xuong song ca luong cu bo sat chim thu' },
+    { title: 'Bài 37: Thực hành: Nhận biết nhóm động vật', path: 'Chương VII · Sinh học (SGK tr. 133–134)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 37 thuc hanh nhan biet dong vat' },
+    { title: 'Bài 38: Đa dạng sinh học', path: 'Chương VII · Sinh học (SGK tr. 135–138)', href: 'sinh-tong-quan-on-thi.html#tu-luan', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 38 da dang sinh hoc bao ve rung sach do' },
+    { title: 'Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên', path: 'Chương VII · Sinh học (SGK tr. 139–143)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 39 tim hieu sinh vat ngoai thien nhien' },
+
+    /* Chương VIII–IX — Vật lí (Bài 40–51) */
+    { title: 'Bài 40: Lực là gì?', path: 'Chương VIII · Vật lí (SGK tr. 144–146)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C8', keywords: 'bai 40 luc la gi day keo bien dang bien doi chuyen dong' },
+    { title: 'Bài 41: Biểu diễn lực', path: 'Chương VIII · Vật lí (SGK tr. 147–150)', href: 'on-tap-hk1.html#nguyen-ly', cat: 'ly', kind: 'lab', kindLabel: 'SGK C8', keywords: 'bai 41 bieu dien luc mui ten diem dat phuong chieu do lon newton' },
+    { title: 'Bài 42: Biến dạng của lò xo', path: 'Chương VIII · Vật lí (SGK tr. 151–153)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C8', keywords: 'bai 42 bien dang lo xo do dan luc ke' },
+    { title: 'Bài 43: Trọng lượng, lực hấp dẫn', path: 'Chương VIII · Vật lí (SGK tr. 154–156)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C8', keywords: 'bai 43 trong luong trong luc luc hap dan p 10m khoi luong' },
+    { title: 'Bài 44: Lực ma sát', path: 'Chương VIII · Vật lí (SGK tr. 157–159)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C8', keywords: 'bai 44 luc ma sat truot lan nghi co loi co hai' },
+    { title: 'Bài 45: Lực cản của nước', path: 'Chương VIII · Vật lí (SGK tr. 160–161)', href: 'ly-tong-quan-on-thi.html#tu-luan', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C8', keywords: 'bai 45 luc can cua nuoc hinh thoi tau ngam ca boi' },
+    { title: 'Bài 46: Năng lượng và sự truyền năng lượng', path: 'Chương IX · Vật lí (SGK tr. 162–164)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 46 nang luong truyen nang luong jun joule' },
+    { title: 'Bài 47: Một số dạng năng lượng', path: 'Chương IX · Vật lí (SGK tr. 165–167)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 47 dong nang the nang quang nang nhiet nang dien nang hoa nang' },
+    { title: 'Bài 48: Sự chuyển hoá năng lượng', path: 'Chương IX · Vật lí (SGK tr. 168–170)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C9', keywords: 'bai 48 chuyen hoa bao toan nang luong den led 100j' },
+    { title: 'Bài 49: Năng lượng hao phí', path: 'Chương IX · Vật lí (SGK tr. 171–172)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C9', keywords: 'bai 49 nang luong hao phi nhiet nang bong den soi dot' },
+    { title: 'Bài 50: Năng lượng tái tạo', path: 'Chương IX · Vật lí (SGK tr. 173–175)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 50 nang luong tai tao mat troi gio thuy trieu sinh khoi' },
+    { title: 'Bài 51: Tiết kiệm năng lượng', path: 'Chương IX · Vật lí (SGK tr. 176–178)', href: 'ly-tong-quan-on-thi.html#tu-luan', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 51 tiet kiem nang luong dien xanh' },
+
+    /* Chương X — Thiên văn (Bài 52–55) */
+    { title: 'Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể', path: 'Chương X · Thiên văn (SGK tr. 179–182)', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', cat: 'thien-van', kind: 'lab', kindLabel: 'SGK C10', keywords: 'bai 52 mat troi moc dong lan tay trai dat tu quay tay sang dong thien the' },
+    { title: 'Bài 53: Mặt Trăng', path: 'Chương X · Thiên văn (SGK tr. 183–186)', href: 'thien-van-chuyen-de-mat-trang-3d.html', cat: 'thien-van', kind: 'lab', kindLabel: '3D + SGK', keywords: 'bai 53 mat trang 8 pha tuan trang 29.5 ngay nhat thuc nguyet thuc 3d' },
+    { title: 'Bài 54: Hệ Mặt Trời', path: 'Chương X · Thiên văn (SGK tr. 187–189)', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', cat: 'thien-van', kind: 'lab', kindLabel: 'SGK C10', keywords: 'bai 54 he mat troi 8 hanh tinh thuy kim trai dat hoa moc tho thien vuong hai vuong' },
+    { title: 'Bài 55: Ngân Hà', path: 'Chương X · Thiên văn (SGK tr. 190–192)', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', cat: 'thien-van', kind: 'lab', kindLabel: 'SGK C10', keywords: 'bai 55 ngan ha milky way xoan oc nam anh sang' }
+  ],
+
+  /* Cầu nối liên môn tinh gọn */
+  crossLinks: {
+    'hoa-bai-10-cac-the-cua-chat.html': { label: '🔗 Liên kết Vật lí: Đo nhiệt độ 0°C – 100°C', href: 'ly-tong-quan-on-thi.html#hinh-sgk' },
+    'hoa-bai-14-mot-so-nhien-lieu.html': { label: '🔗 Liên kết Vật lí: Năng lượng & Đèn LED 100 J', href: 'ly-tong-quan-on-thi.html#hinh-sgk' },
+    'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html': { label: '🔗 Liên kết HK1: Bài toán 2110 kcal & Chạy bộ', href: 'on-tap-hk1.html#de-cuong' },
+    'on-tap-hk1.html': { label: '🗺️ Xem Bản đồ tổng 4 phân môn KHTN 6', href: 'index.html#ban-do-tong' },
+    'hoa-tong-quan-on-thi.html': { label: '🧪 Mở ngay Bài 9–17 (9 thí nghiệm ảo Hoá)', href: 'hoa-bai-09-su-da-dang-cua-chat.html' },
+    'thien-van-chuyen-de-mat-trang-3d.html': { label: '🔗 Tổng quan Chương X & Đề 20 câu Thiên văn', href: 'thien-van-tong-quan-on-thi.html#ban-do' },
+    'thien-van-tong-quan-on-thi.html': { label: '🪐 Mở Mô phỏng 3D Mặt Trăng xoay 360°', href: 'thien-van-chuyen-de-mat-trang-3d.html' },
+    'ly-tong-quan-on-thi.html': { label: '🔗 Liên kết HK1: Nhiệt kế & Lực đá bóng', href: 'on-tap-hk1.html#nguyen-ly' },
+    'sinh-tong-quan-on-thi.html': { label: '🔬 Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1' },
+    'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html': { label: '🔗 Tổng quan Sinh 6 & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk' }
+  }
+};
