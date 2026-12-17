@@ -305,6 +305,25 @@
     return normalizeVi(CURRENT_SUBJECT_SLUG).replace(/\s+/g, '-') === normalizeVi(sub.slug).replace(/\s+/g, '-');
   }
 
+  function getSubgroupMasteryBadge(item) {
+    var base = getProgressBadge(item);
+    if (base) return base;
+    if (!item || !item.children || !item.children.length) return '';
+    var api = getProgressAPI();
+    var lessonChildren = item.children.filter(function (c) { return !!c.lessonId; });
+    if (!lessonChildren.length || !api || !api.getLessonStars) return '';
+    var done = 0;
+    lessonChildren.forEach(function (c) {
+      var rec = api.getLessonStars(c.lessonId);
+      if (rec && rec.stars > 0) done += 1;
+    });
+    if (done === 0) return '';
+    if (done >= lessonChildren.length) {
+      return '<span class="khtn-tree-done" title="Đã hoàn thành trọn chương (' + done + '/' + lessonChildren.length + ' bài)">✓</span>';
+    }
+    return '<span class="khtn-tree-submeta" title="Đã học ' + done + '/' + lessonChildren.length + ' bài trong chương">' + done + '/' + lessonChildren.length + '</span>';
+  }
+
   function renderSubgroupHTML(item, openSubKeys, file, hash) {
     var isOpen = !!openSubKeys[item.key];
     var hasActive = item.children.some(function (c) { return isNodeActive(c, file, hash); });
@@ -317,7 +336,7 @@
           '</button>' +
           '<a href="' + item.href + '" data-atlas-link="' + item.href + '" title="' + escapeHtml(item.title) + '" class="khtn-tree-sublink ' + (hasActive && !isOpen ? 'is-active' : '') + '">' +
             '<span class="truncate">' + item.title + '</span>' +
-            getProgressBadge(item) +
+            getSubgroupMasteryBadge(item) +
           '</a>' +
         '</div>' +
         '<div class="khtn-tree-subchildren ' + (isOpen ? '' : 'hidden') + '">';

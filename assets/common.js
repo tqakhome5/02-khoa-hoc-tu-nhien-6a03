@@ -579,11 +579,28 @@
         if (it && it.stars) totalStars += Number(it.stars) || 0;
         if (it && it.stars >= (it.max || it.total || 5)) lessonsCompleted += 1;
       });
+      var dynamicMaxStars = 55;
+      try {
+        var cfg = window.SUBJECT_ATLAS_CONFIG;
+        if (cfg && Array.isArray(cfg.atlas)) {
+          var seenIds = {};
+          var scan = function (arr) {
+            (arr || []).forEach(function (node) {
+              if (node && node.lessonId && !seenIds[node.lessonId]) seenIds[node.lessonId] = true;
+              if (node && node.items) scan(node.items);
+              if (node && node.children) scan(node.children);
+            });
+          };
+          scan(cfg.atlas);
+          var count = Object.keys(seenIds).length;
+          if (count > 0) dynamicMaxStars = count * 5;
+        }
+      } catch (e) {}
       var hk1Principles = Object.keys(data.principles.hk1 || {}).length;
       var hk1Tasks = Object.keys(data.tasks.hk1 || {}).length;
       return {
         totalStars: totalStars,
-        maxStars: 55,
+        maxStars: dynamicMaxStars,
         lessonsCompleted: lessonsCompleted,
         lessonsDone: Object.keys(data.lessons).length,
         visitedCount: Object.keys(data.visitedNodes || {}).length,

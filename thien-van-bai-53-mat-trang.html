@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 53: Mặt Trăng — Thiên văn 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="thien-van">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#thien-van" class="khtn-back-link">← Môn Thiên văn</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 53: Mặt Trăng</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-thien-van);">Thiên văn 6 · Chương X · SGK tr. 183–186 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Mặt Trăng luôn là khối cầu tròn vẹn — vì sao có hôm ta thấy hình lưỡi liềm, có hôm tròn vành vạnh như chiếc bánh Trung Thu?</p>
+        </div>
+        <button type="button" onclick="startTTS('tv53', 'Tóm tắt Bài 53: Mặt Trăng', 'Mặt Trăng là vệ tinh tự nhiên duy nhất của Trái Đất và không tự phát sáng. Ta nhìn thấy Mặt Trăng vì nó phản chiếu ánh sáng Mặt Trời. Phía Mặt Trăng hướng về Mặt Trời lúc nào cũng sáng một nửa. Khi Mặt Trăng quay quanh Trái Đất, góc nhìn từ Trái Đất thay đổi liên tục tạo ra 8 pha Mặt Trăng: từ Không Trăng mùng 1, Trăng khuyết, Bán nguyệt đầu tháng sáng nửa phải, đến Trăng tròn rằm 15 16, rồi khuyết dần sang nửa trái. Chu kì một Tuần Trăng dài 29,5 ngày, tức khoảng 4 tuần giữa hai lần Trăng tròn liên tiếp.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 53:</strong> Mặt Trăng luôn có đúng <strong>1 nửa hướng về Mặt Trời được chiếu sáng</strong>; khi nó quay quanh Trái Đất, <strong>góc nhìn từ Trái Đất thay đổi</strong> tạo ra 8 pha Mặt Trăng (Tuần Trăng <strong>29,5 ngày</strong>)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + QUỸ ĐẠO 8 PHA (HÌNH 53.2 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạm trực tiếp 8 vị trí Mặt Trăng trên quỹ đạo (Hình 53.2 SGK)</h2>
+        <span id="phaseBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">Vị trí 1 · Không Trăng</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage is-space">
+          <svg viewBox="0 0 430 270" class="w-full h-auto" role="img" aria-label="Sơ đồ 8 vị trí Mặt Trăng quay quanh Trái Đất và hình dạng nhìn thấy tương ứng">
+            <!-- Ánh sáng Mặt Trời từ bên trái -->
+            <g stroke="#fbbf24" stroke-width="2" opacity="0.85">
+              <line x1="10" y1="60" x2="54" y2="60" /><polygon points="56,60 48,56 48,64" fill="#fbbf24" />
+              <line x1="10" y1="135" x2="54" y2="135" /><polygon points="56,135 48,131 48,139" fill="#fbbf24" />
+              <line x1="10" y1="210" x2="54" y2="210" /><polygon points="56,210 48,206 48,214" fill="#fbbf24" />
+            </g>
+            <text x="32" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#fde047">☀️ Ánh sáng</text>
+            <text x="32" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde047">Mặt Trời</text>
+
+            <!-- Quỹ đạo Mặt Trăng (tâm Trái Đất ở 185, 135) -->
+            <circle cx="185" cy="135" r="88" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" />
+            <!-- Trái Đất ở tâm -->
+            <circle cx="185" cy="135" r="24" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+            <path d="M185 111 A24 24 0 0 0 185 159 Z" fill="#38bdf8" />
+            <text x="185" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#93c5fd">🌍 Trái Đất</text>
+
+            <!-- 8 nút vị trí Mặt Trăng (nhấn trực tiếp) -->
+            <g id="orbitNodes"></g>
+
+            <!-- Góc nhìn từ Trái Đất (khung bên phải) -->
+            <rect x="304" y="28" width="114" height="214" rx="16" fill="#111827" stroke="#334155" stroke-width="1.5" />
+            <text x="361" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e2e8f0">Nhìn từ Trái Đất</text>
+            <g id="earthViewMoon" transform="translate(361, 128)"></g>
+            <text id="earthViewName" x="361" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">Không Trăng</text>
+            <text id="earthViewDay" x="361" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">Ngày Âm: Mùng 1</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="space-y-1.5">
+            <div class="text-sm font-bold khtn-muted">Chọn nhanh 8 vị trí theo Hình 53.2 SGK:</div>
+            <div id="phaseBtns" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <div id="phaseExplain" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Vị trí 1 (Không Trăng · Mùng 1):</strong> Mặt Trăng nằm giữa Mặt Trời và Trái Đất, nửa tối hướng hoàn toàn về phía ta nên bầu trời tối không thấy Trăng.
+          </div>
+
+          <div class="rounded-2xl p-3.5 border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-base"><strong>🪐 Muốn xoay 360° trong không gian 3D?</strong> Xem độ nghiêng 5°, Nhật thực và Nguyệt thực!</div>
+            <a href="thien-van-chuyen-de-mat-trang-3d.html" class="khtn-cta shrink-0">Mở mô phỏng 3D →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 183–186)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">🌗 Quy luật đoán ngày Âm lịch từ dáng Trăng</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Nửa đầu tháng (Mùng 1 → 15):</strong> Phần sáng nằm bên <strong>PHẢI</strong> và lớn dần (Lưỡi liềm → Bán nguyệt → Trăng tròn rằm 15–16).</li>
+            <li><strong>Nửa cuối tháng (16 → 29):</strong> Phần sáng nằm bên <strong>TRÁI</strong> và nhỏ dần cho tới khi về Không Trăng.</li>
+            <li>Chu kì 1 <strong>Tuần Trăng = 29,5 ngày</strong> (giữa 2 lần Trăng tròn liên tiếp cách nhau khoảng <strong>4 tuần</strong>).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">🧠 Mẹo tránh 2 bẫy kinh điển</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Bẫy 1:</strong> Không phải Trái Đất che bóng tạo ra Trăng khuyết hàng tháng! (Trái Đất che bóng là <em>Nguyệt thực</em> — chỉ xảy ra rất hiếm khi 3 thiên thể thẳng hàng).</li>
+            <li><strong>Bẫy 2:</strong> Ta luôn chỉ nhìn thấy <strong>1 mặt duy nhất</strong> của Mặt Trăng ("chú Cuội cây đa") vì thời gian nó tự quay 1 vòng bằng đúng thời gian quay quanh Trái Đất (27,32 ngày).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 53!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi ta nhìn thấy Trăng khuyết (chỉ sáng một mảnh lưỡi liềm), trong vũ trụ thực tế bao nhiêu phần bề mặt Mặt Trăng đang được Mặt Trời chiếu sáng?',
+        choices: ['Chỉ sáng một mảnh nhỏ', 'Vẫn luôn sáng ĐÚNG MỘT NỬA', 'Sáng toàn bộ nhưng bị mây che'],
+        correctIndex: 1,
+        revealText: 'Dù ở bất kỳ vị trí nào trên quỹ đạo, nửa Mặt Trăng hướng về Mặt Trời lúc nào cũng sáng đúng một nửa! Ta thấy khuyết chỉ vì góc nhìn từ Trái Đất thay đổi.'
+      });
+
+      /* 8 vị trí theo Hình 53.2 SGK: ngược chiều kim đồng hồ từ bên trái (180°) */
+      var PHASES = [
+        { id: 1, angle: 180, name: 'Không Trăng', short: '1. Mùng 1', day: 'Ngày 1 (Không Trăng)', desc: '<strong>Vị trí 1 (Không Trăng · Mùng 1):</strong> Mặt Trăng nằm giữa Mặt Trời và Trái Đất, nửa tối hướng hoàn toàn về phía ta nên không thấy Trăng.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="2" />' },
+        { id: 2, angle: 135, name: 'Trăng khuyết đầu', short: '2. Ngày 4', day: '4 ngày sau', desc: '<strong>Vị trí 2 (4 ngày sau — Trăng lưỡi liềm):</strong> Phần sáng hình lưỡi liềm xuất hiện ở <strong>bên phải</strong> và đang lớn dần.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="1.5" /><path d="M0 -38 A38 38 0 0 1 0 38 A18 38 0 0 0 0 -38 Z" fill="#fef08a" />' },
+        { id: 3, angle: 90, name: 'Bán nguyệt đầu', short: '3. Ngày 8', day: '8 ngày sau', desc: '<strong>Vị trí 3 (8 ngày sau — Bán nguyệt):</strong> Góc Mặt Trời–Trái Đất–Mặt Trăng vuông 90° → ta thấy đúng <strong>nửa bên phải</strong> sáng.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="1.5" /><path d="M0 -38 A38 38 0 0 1 0 38 Z" fill="#fef08a" />' },
+        { id: 4, angle: 45, name: 'Trăng khuyết lớn', short: '4. Ngày 12', day: '12 ngày sau', desc: '<strong>Vị trí 4 (12 ngày sau — Trăng khuyết lớn):</strong> Hơn 3/4 đĩa Trăng bên phải tỏa sáng, sắp đến ngày Rằm.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="1.5" /><path d="M0 -38 A38 38 0 0 1 0 38 A18 38 0 0 1 0 -38 Z" fill="#fef08a" />' },
+        { id: 5, angle: 0, name: 'Trăng tròn (Rằm)', short: '5. Ngày 16', day: '15–16 Âm lịch', desc: '<strong>Vị trí 5 (Trăng tròn · Rằm):</strong> Trái Đất nằm giữa Mặt Trời và Mặt Trăng (lệch nhẹ 5° nên không che bóng) → ta thấy trọn vẹn <strong>cả nửa sáng</strong>!', svg: '<circle r="38" fill="#fef08a" stroke="#f59e0b" stroke-width="2" />' },
+        { id: 6, angle: 315, name: 'Trăng khuyết cuối', short: '6. Ngày 19', day: '19 ngày sau', desc: '<strong>Vị trí 6 (19 ngày sau):</strong> Sang nửa cuối tháng, phần sáng bắt đầu thu hẹp dần về <strong>bên trái</strong>.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="1.5" /><path d="M0 -38 A38 38 0 0 0 0 38 A18 38 0 0 0 0 -38 Z" fill="#fef08a" />' },
+        { id: 7, angle: 270, name: 'Bán nguyệt cuối', short: '7. Ngày 23', day: '23 ngày sau', desc: '<strong>Vị trí 7 (23 ngày sau — Bán nguyệt cuối tháng):</strong> Ta nhìn thấy đúng <strong>nửa bên trái</strong> sáng rực.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="1.5" /><path d="M0 -38 A38 38 0 0 0 0 38 Z" fill="#fef08a" />' },
+        { id: 8, angle: 225, name: 'Lưỡi liềm cuối', short: '8. Ngày 27', day: '27 ngày sau', desc: '<strong>Vị trí 8 (27 ngày sau):</strong> Chỉ còn một mảnh lưỡi liềm mảnh ở <strong>bên trái</strong> trước khi khép lại Tuần Trăng 29,5 ngày.', svg: '<circle r="38" fill="#1e293b" stroke="#475569" stroke-width="1.5" /><path d="M0 -38 A38 38 0 0 0 0 38 A18 38 0 0 1 0 -38 Z" fill="#fef08a" />' }
+      ];
+
+      var orbitGroup = document.getElementById('orbitNodes');
+      var btnWrap = document.getElementById('phaseBtns');
+      var activeId = 1;
+
+      function renderOrbit() {
+        var html = '';
+        PHASES.forEach(function (p) {
+          var rad = (p.angle * Math.PI) / 180;
+          var x = 185 + 88 * Math.cos(rad);
+          var y = 135 + 88 * Math.sin(rad);
+          var isSel = (p.id === activeId);
+          html +=
+            '<g class="cursor-pointer" data-orbit-id="' + p.id + '" role="button" tabindex="0" aria-label="Vị trí ' + p.id + ': ' + p.name + '">' +
+              (isSel ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="19" fill="none" stroke="#f43f5e" stroke-width="2.5" />' : '') +
+              '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />' +
+              '<path d="M' + x.toFixed(1) + ' ' + (y - 13).toFixed(1) + ' A13 13 0 0 0 ' + x.toFixed(1) + ' ' + (y + 13).toFixed(1) + ' Z" fill="#fef08a" />' +
+              '<text x="' + (185 + 112 * Math.cos(rad)).toFixed(1) + '" y="' + (135 + 112 * Math.sin(rad) + 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isSel ? '#fda4af' : '#cbd5e1') + '">' + p.id + '</text>' +
+            '</g>';
+        });
+        orbitGroup.innerHTML = html;
+        orbitGroup.querySelectorAll('[data-orbit-id]').forEach(function (el) {
+          el.addEventListener('click', function () { selectPhase(Number(el.getAttribute('data-orbit-id')), true); });
+        });
+      }
+
+      function selectPhase(id, fromUser) {
+        activeId = id;
+        var p = PHASES.find(function (x) { return x.id === id; }) || PHASES[0];
+        document.getElementById('phaseBadge').textContent = 'Vị trí ' + p.id + ' · ' + p.name;
+        document.getElementById('earthViewMoon').innerHTML = p.svg;
+        document.getElementById('earthViewName').textContent = p.name;
+        document.getElementById('earthViewDay').textContent = p.day;
+        document.getElementById('phaseExplain').innerHTML = p.desc;
+        btnWrap.querySelectorAll('button').forEach(function (b) {
+          var on = Number(b.getAttribute('data-btn-id')) === id;
+          b.className = on
+            ? 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-extrabold border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200'
+            : 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400';
+        });
+        renderOrbit();
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      PHASES.forEach(function (p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-btn-id', p.id);
+        b.textContent = p.short;
+        b.addEventListener('click', function () { selectPhase(p.id, true); });
+        btnWrap.appendChild(b);
+      });
+      selectPhase(1, false);
+
+      window.initLessonQuiz({
+        lessonId: 'tv-bai-53',
+        lessonLabel: 'Bài 53',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Vì sao vào ban đêm ta nhìn thấy Mặt Trăng sáng rực trên bầu trời?', opts: ['Mặt Trăng là một ngôi sao tự phát sáng', 'Mặt Trăng phản chiếu ánh sáng Mặt Trời', 'Mặt Trăng tự cháy giống Mặt Trời'], ans: 1, why: 'Mặt Trăng là vệ tinh không tự phát sáng; ta thấy nó nhờ ánh sáng Mặt Trời chiếu vào rồi phản chiếu xuống Trái Đất.' },
+          { type: 'core', q: 'Câu 2: Chu kì một Tuần Trăng (khoảng thời gian giữa hai lần Trăng tròn liên tiếp) là bao lâu?', opts: ['24 giờ', 'Khoảng 29,5 ngày (gần 4 tuần)', '365 ngày'], ans: 1, why: 'Một Tuần Trăng dài 29,5 ngày, tức khoảng 4 tuần lễ!' },
+          { type: 'trap', q: 'Câu 3: Nguyên nhân gây ra các hình dạng Trăng khuyết, Bán nguyệt, Trăng tròn hàng tháng là gì?', opts: ['Do bóng Trái Đất che mất một phần Mặt Trăng mỗi đêm', 'Do mây trên bầu trời che khuất', 'Do vị trí tương đối giữa Mặt Trời – Trái Đất – Mặt Trăng thay đổi nên góc nhìn từ Trái Đất thay đổi'], ans: 2, why: 'Bẫy cực hay ra thi! Bóng Trái Đất che Mặt Trăng là Nguyệt thực (rất hiếm), còn 8 pha hàng tháng là do góc nhìn thay đổi!' },
+          { type: 'trap', q: 'Câu 4: Ta chỉ luôn nhìn thấy một phía duy nhất của Mặt Trăng ("chú Cuội gốc cây đa") vì sao?', opts: ['Mặt Trăng không tự quay quanh trục', 'Thời gian Mặt Trăng tự quay 1 vòng quanh trục bằng đúng thời gian nó quay 1 vòng quanh Trái Đất', 'Mặt Trăng đứng yên cố định trên bầu trời'], ans: 1, why: 'Mặt Trăng tự quay 1 vòng và quay quanh Trái Đất 1 vòng cùng mất 27,32 ngày nên luôn hướng 1 mặt về phía ta.' },
+          { type: 'transfer', q: 'Câu 5: Tối nay Khải ngước lên trời thấy Mặt Trăng hình bán nguyệt sáng ĐÚNG NỬA BÊN PHẢI. Hôm nay khoảng mùng mấy Âm lịch?', opts: ['Khoảng mùng 7–8 Âm lịch (nửa đầu tháng)', 'Khoảng rằm 15–16 Âm lịch', 'Khoảng ngày 22–23 Âm lịch (nửa cuối tháng)'], ans: 0, why: 'Nửa đầu tháng Trăng sáng bên PHẢI và lớn dần: mùng 7–8 chính là pha Bán nguyệt đầu tháng!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

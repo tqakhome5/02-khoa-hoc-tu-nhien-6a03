@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 55: Ngân Hà — Thiên văn 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="thien-van">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#thien-van" class="khtn-back-link">← Môn Thiên văn</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 55: Ngân Hà</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-thien-van);">Thiên văn 6 · Chương X · SGK tr. 190–192 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Ngân Hà có hình xoắn ốc 4 cánh tay khổng lồ — vậy vì sao đứng ở Trái Đất ta lại chỉ thấy nó giống một "dòng sông bạc" dài vắt ngang trời đêm?</p>
+        </div>
+        <button type="button" onclick="startTTS('tv55', 'Tóm tắt Bài 55: Ngân Hà', 'Ngân Hà là tập hợp hàng trăm tỉ thiên thể liên kết bằng lực hấp dẫn, trong đó có Hệ Mặt Trời của chúng ta. Nhìn từ trên xuống, Ngân Hà có hình xoắn ốc với 4 vòng xoắn chính, đường kính khoảng 100 nghìn năm ánh sáng nhưng bề dày chỉ khoảng 300 năm ánh sáng. Hệ Mặt Trời vô cùng nhỏ bé, nằm gần rìa một vòng xoắn cách tâm 26 nghìn năm ánh sáng; nên đứng từ Trái Đất ta chỉ nhìn thấy một mẩu cánh tay xoắn như dòng sông bạc. Lưu ý năm ánh sáng là đơn vị đo khoảng cách, không phải đo thời gian.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 55:</strong> <strong>Hệ Mặt Trời chỉ là một hạt bụi nhỏ ở vùng rìa Ngân Hà xoắn ốc 4 cánh tay</strong> (cách tâm 26.000 năm ánh sáng) → nhìn từ bên trong mặt đĩa nên thấy một dải sáng dài như dòng sông!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + 2 GÓC NHÌN NGÂN HÀ (HÌNH 55.1 & 55.3 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Đổi góc nhìn Ngân Hà (Từ trên xuống ↔ Nhìn ngang ↔ Phóng to Hệ Mặt Trời)</h2>
+        <span id="viewBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">Góc nhìn từ trên xuống</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage is-space">
+          <svg id="galaxySvg" viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Mô phỏng cấu trúc xoắn ốc 4 cánh tay của Ngân Hà và vị trí Hệ Mặt Trời">
+            <!-- Góc nhìn 1: Từ trên xuống (Xoắn ốc 4 cánh tay) -->
+            <g id="viewTop">
+              <defs>
+                <radialGradient id="coreGlow55" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="45%" stop-color="#a78bfa" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#0b1220" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="120" r="96" fill="url(#coreGlow55)" opacity="0.55" />
+              <!-- 4 cánh tay xoắn ốc -->
+              <path d="M210 120 C240 85, 295 85, 316 135" fill="none" stroke="#c4b5fd" stroke-width="11" stroke-linecap="round" opacity="0.65" />
+              <path d="M210 120 C245 150, 245 200, 185 210" fill="none" stroke="#93c5fd" stroke-width="11" stroke-linecap="round" opacity="0.65" />
+              <path d="M210 120 C175 155, 120 150, 102 98" fill="none" stroke="#c4b5fd" stroke-width="11" stroke-linecap="round" opacity="0.65" />
+              <path d="M210 120 C175 88, 180 42, 242 32" fill="none" stroke="#93c5fd" stroke-width="11" stroke-linecap="round" opacity="0.65" />
+              <!-- Tâm Ngân Hà -->
+              <ellipse cx="210" cy="120" rx="22" ry="16" fill="#fef08a" />
+              <text x="210" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e1b4b">Tâm</text>
+              <!-- Vị trí Hệ Mặt Trời cách tâm 26.000 năm ánh sáng -->
+              <line x1="210" y1="120" x2="275" y2="165" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" />
+              <circle cx="275" cy="165" r="7" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+              <text x="336" y="162" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fda4af">☀️ Hệ Mặt Trời</text>
+              <text x="336" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde047">Cách tâm 26.000 n.á.s</text>
+              <!-- Thước đường kính 100.000 năm ánh sáng -->
+              <line x1="92" y1="228" x2="328" y2="228" stroke="#7dd3fc" stroke-width="2" />
+              <text x="210" y="244" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7dd3fc">Đường kính ≈ 100.000 năm ánh sáng (4 cánh tay xoắn ốc)</text>
+            </g>
+
+            <!-- Góc nhìn 2: Nhìn ngang hình đĩa mỏng -->
+            <g id="viewSide" style="display:none;">
+              <ellipse cx="210" cy="118" rx="176" ry="18" fill="#818cf8" opacity="0.55" />
+              <ellipse cx="210" cy="118" rx="165" ry="7" fill="#e0e7ff" opacity="0.85" />
+              <ellipse cx="210" cy="118" rx="34" ry="28" fill="#fef08a" opacity="0.9" />
+              <circle cx="304" cy="118" r="6" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+              <line x1="304" y1="118" x2="112" y2="118" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="304" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fda4af">📍 Trái Đất nhìn dọc đĩa</text>
+              <line x1="56" y1="92" x2="56" y2="144" stroke="#34d399" stroke-width="2" />
+              <text x="98" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#6ee7b7">Bề dày ~300 n.á.s</text>
+              <text x="210" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#e2e8f0">Nhìn dọc từ trong mặt đĩa → thấy 1 dải sáng mờ</text>
+              <text x="210" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#93c5fd">vắt ngang bầu trời đêm như "dòng sông bạc"!</text>
+            </g>
+
+            <!-- Góc nhìn 3: So sánh tỉ lệ Đồng xu vs Lục địa -->
+            <g id="viewScale" style="display:none;">
+              <rect x="24" y="24" width="372" height="148" rx="18" fill="#1e293b" stroke="#6366f1" stroke-width="2" />
+              <text x="210" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#c4b5fd">🗺️ Ngân Hà ≈ CẢ MỘT LỤC ĐỊA (100.000 năm ánh sáng)</text>
+              <circle cx="290" cy="115" r="7" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+              <text x="210" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">🪙 Hệ Mặt Trời chỉ nhỏ như 1 ĐỒNG XU trên lục địa ấy!</text>
+              <text x="210" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2e8f0">Mặt Trời bay 220.000 m/s vẫn mất 230 TRIỆU NĂM để đi 1 vòng!</text>
+              <text x="210" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">Vũ trụ còn hàng nghìn tỉ thiên hà khác ngoài Ngân Hà.</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Đổi góc nhìn Ngân Hà">
+            <button type="button" class="khtn-seg-btn is-active" data-gview="top">🌀 Nhìn từ trên</button>
+            <button type="button" class="khtn-seg-btn" data-gview="side">📏 Nhìn ngang đĩa</button>
+            <button type="button" class="khtn-seg-btn" data-gview="scale">🪙 Đồng xu vs Lục địa</button>
+          </div>
+
+          <div id="galaxyExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed space-y-2">
+            <p><strong>Nhìn từ trên xuống (Hình 55.1):</strong> Ngân Hà có hình xoắn ốc gồm <strong>4 vòng xoắn chính (4 cánh tay)</strong>, đường kính khoảng <strong>100.000 năm ánh sáng</strong>.</p>
+            <p>Hệ Mặt Trời nằm gần rìa một vòng xoắn, cách tâm Ngân Hà khoảng <strong>26.000 năm ánh sáng</strong>.</p>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-base">
+            <strong>🔭 Đài thiên văn Việt Nam (SGK tr. 192):</strong> Nước ta có 2 đài thiên văn hiện đại thuộc VNSC ở <strong>Hoà Lạc (Hà Nội)</strong> và <strong>Nha Trang (Khánh Hoà)</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 190–192)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">🌌 Bậc thang kích thước Vũ trụ</h3>
+          <p class="text-base font-bold">Trái Đất &lt; Hệ Mặt Trời &lt; Ngân Hà &lt; Vũ trụ</p>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Ngân Hà chứa <strong>hàng trăm tỉ thiên thể</strong> liên kết bằng lực hấp dẫn.</li>
+            <li>Đường kính ~<strong>100.000 năm ánh sáng</strong>; bề dày ~<strong>300 năm ánh sáng</strong>.</li>
+            <li>Ngoài Ngân Hà, vũ trụ còn <strong>hàng nghìn tỉ thiên hà</strong> khác.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">⚠️ Bẫy cực hay gặp: "Năm ánh sáng"</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Năm ánh sáng là đơn vị đo KHOẢNG CÁCH</strong> (KHÔNG phải đo thời gian!).</li>
+            <li>1 năm ánh sáng = quãng đường ánh sáng đi được trong 1 năm (với tốc độ ~300.000 km/s) ≈ <strong>95 nghìn tỉ km</strong>.</li>
+            <li>Ngân Hà cũng chuyển động (~600.000 m/s) và tự quay quanh lõi; từ Trái Đất đêm nào ta cũng thấy dải Ngân Hà trôi chậm như các vì sao do Trái Đất tự quay.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 55!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Đơn vị "năm ánh sáng" dùng trong câu "Ngân Hà rộng 100.000 năm ánh sáng" là đơn vị dùng để đo đại lượng nào?',
+        choices: ['Đo THỜI GIAN', 'Đo KHOẢNG CÁCH (chiều dài)', 'Đo TỐC ĐỘ ánh sáng'],
+        correctIndex: 1,
+        revealText: 'Cẩn thận bẫy chữ "năm"! 1 năm ánh sáng là QUÃNG ĐƯỜNG ánh sáng truyền đi trong 1 năm (~95 nghìn tỉ km) — nên là đơn vị đo KHOẢNG CÁCH!'
+      });
+
+      var VIEWS = {
+        top: { badge: 'Góc nhìn từ trên xuống', html: '<p><strong>Nhìn từ trên xuống (Hình 55.1):</strong> Ngân Hà có hình xoắn ốc gồm <strong>4 vòng xoắn chính (4 cánh tay)</strong>, đường kính khoảng <strong>100.000 năm ánh sáng</strong>.</p><p>Hệ Mặt Trời nằm gần rìa một vòng xoắn, cách tâm Ngân Hà khoảng <strong>26.000 năm ánh sáng</strong>.</p>' },
+        side: { badge: 'Góc nhìn ngang hình đĩa', html: '<p><strong>Nhìn ngang:</strong> Ngân Hà dẹt như chiếc đĩa lớn (bề dày ~300 năm ánh sáng so với đường kính 100.000 năm ánh sáng).</p><p>Vì Trái Đất nằm ngay trong mặt đĩa đó, khi nhìn dọc theo cánh tay xoắn ta chỉ thấy một dải sáng mờ giống <strong>"dòng sông bạc"</strong>!</p>' },
+        scale: { badge: 'Tỉ lệ Đồng xu vs Lục địa', html: '<p><strong>So sánh SGK tr. 191:</strong> Nếu thu nhỏ cả Hệ Mặt Trời bằng đúng <strong>1 đồng xu</strong>, thì Ngân Hà phải lớn bằng <strong>cả một lục địa</strong>!</p><p>Dù Mặt Trời lao đi với tốc độ 220.000 m/s quanh tâm Ngân Hà, vẫn mất <strong>230 triệu năm</strong> mới xong 1 vòng.</p>' }
+      };
+
+      var btns = document.querySelectorAll('[data-gview]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-gview');
+          document.getElementById('viewTop').style.display = (v === 'top') ? '' : 'none';
+          document.getElementById('viewSide').style.display = (v === 'side') ? '' : 'none';
+          document.getElementById('viewScale').style.display = (v === 'scale') ? '' : 'none';
+          document.getElementById('viewBadge').textContent = VIEWS[v].badge;
+          document.getElementById('galaxyExplain').innerHTML = VIEWS[v].html;
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'tv-bai-55',
+        lessonLabel: 'Bài 55',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Nhìn từ trên xuống vuông góc với mặt đĩa, Ngân Hà có hình dạng như thế nào?', opts: ['Hình cầu đặc không có cánh tay', 'Hình xoắn ốc với 4 vòng xoắn chính (4 cánh tay)', 'Hình vuông gồm 8 hành tinh'], ans: 1, why: 'Ngân Hà là thiên hà xoắn ốc có 4 vòng xoắn chính với đường kính khoảng 100.000 năm ánh sáng.' },
+          { type: 'core', q: 'Câu 2: Hệ Mặt Trời của chúng ta nằm ở vị trí nào trong Ngân Hà?', opts: ['Ở chính giữa tâm Ngân Hà', 'Ở gần rìa một vòng xoắn, cách tâm khoảng 26.000 năm ánh sáng', 'Nằm hoàn toàn bên ngoài Ngân Hà'], ans: 1, why: 'Hệ Mặt Trời chỉ là 1 chấm nhỏ ở rìa vòng xoắn, cách tâm Ngân Hà khoảng 26.000 năm ánh sáng.' },
+          { type: 'trap', q: 'Câu 3: "Năm ánh sáng" là đơn vị đo đại lượng nào trong thiên văn học?', opts: ['Đo thời gian tuổi của ngôi sao', 'Đo khoảng cách (chiều dài)', 'Đo khối lượng của hành tinh'], ans: 1, why: '1 năm ánh sáng là quãng đường ánh sáng đi được trong 1 năm (~95 nghìn tỉ km) nên là đơn vị đo khoảng cách!' },
+          { type: 'trap', q: 'Câu 4: Vì sao đứng trên Trái Đất ta chỉ thấy Ngân Hà như một dải sáng dài vắt ngang trời đêm chứ không thấy trọn hình xoắn ốc?', opts: ['Vì Hệ Mặt Trời nằm ngay bên trong vùng rìa của mặt đĩa Ngân Hà nên ta chỉ nhìn thấy một phần của vòng xoắn', 'Vì Ngân Hà thực chất là một đường thẳng', 'Vì Mặt Trăng che mất 3 cánh tay còn lại'], ans: 0, why: 'Giống đứng trong khu rừng không thể nhìn thấy hình dáng cả khu rừng từ trên cao — ta nằm bên trong đĩa Ngân Hà nên chỉ thấy 1 dải sáng cắt ngang bầu trời!' },
+          { type: 'transfer', q: 'Câu 5: Chọn thứ tự sắp xếp ĐÚNG từ NHỎ ĐẾN LỚN trong bậc thang vũ trụ:', opts: ['Ngân Hà → Hệ Mặt Trời → Trái Đất → Vũ trụ', 'Trái Đất → Hệ Mặt Trời → Ngân Hà → Vũ trụ', 'Trái Đất → Ngân Hà → Hệ Mặt Trời → Vũ trụ'], ans: 1, why: 'Trái Đất nằm trong Hệ Mặt Trời, Hệ Mặt Trời nhỏ như đồng xu trong Ngân Hà, và Vũ trụ chứa hàng nghìn tỉ thiên hà như Ngân Hà!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

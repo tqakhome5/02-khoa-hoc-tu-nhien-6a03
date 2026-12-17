@@ -218,6 +218,18 @@ window.SUBJECT_ATLAS_CONFIG = {
           ]
         },
         {
+          key: 'tv-c10',
+          title: 'Chương X: Trái Đất & Bầu trời',
+          href: 'thien-van-bai-52-mat-troi-thien-the.html',
+          keywords: 'chuong 10 trai dat bau troi mat troi mat trang he mat troi ngan ha',
+          children: [
+            { title: 'Bài 52: Mặt Trời & Thiên thể', href: 'thien-van-bai-52-mat-troi-thien-the.html', trackKey: 'tv:b52', kind: 'lab', lessonId: 'tv-bai-52', keywords: 'bai 52 mat troi moc dong lan tay trai dat quay tay sang dong thien the sao hanh tinh ve tinh sao choi' },
+            { title: 'Bài 53: Mặt Trăng (8 Pha)', href: 'thien-van-bai-53-mat-trang.html', trackKey: 'tv:b53', kind: 'lab', lessonId: 'tv-bai-53', keywords: 'bai 53 mat trang 8 pha tuan trang 29.5 ngay ban nguyet trang tron' },
+            { title: 'Bài 54: Hệ Mặt Trời (8 Hành tinh)', href: 'thien-van-bai-54-he-mat-troi.html', trackKey: 'tv:b54', kind: 'lab', lessonId: 'tv-bai-54', keywords: 'bai 54 he mat troi 8 hanh tinh thuy kim trai dat hoa moc tho thien vuong hai vuong au' },
+            { title: 'Bài 55: Ngân Hà', href: 'thien-van-bai-55-ngan-ha.html', trackKey: 'tv:b55', kind: 'lab', lessonId: 'tv-bai-55', keywords: 'bai 55 ngan ha xoan oc 4 canh tay nam anh sang 26000 100000' }
+          ]
+        },
+        {
           title: '🪐 Mô phỏng 3D Mặt Trăng (Tuần Trăng)',
           href: 'thien-van-chuyen-de-mat-trang-3d.html',
           trackKey: 'tv:3d',
@@ -293,10 +305,10 @@ window.SUBJECT_ATLAS_CONFIG = {
     { title: 'Bài 51: Tiết kiệm năng lượng', path: 'Chương IX · Vật lí (SGK tr. 176–178)', href: 'ly-tong-quan-on-thi.html#tu-luan', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 51 tiet kiem nang luong dien xanh' },
 
     /* Chương X — Thiên văn (Bài 52–55) */
-    { title: 'Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể', path: 'Chương X · Thiên văn (SGK tr. 179–182)', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', cat: 'thien-van', kind: 'lab', kindLabel: 'SGK C10', keywords: 'bai 52 mat troi moc dong lan tay trai dat tu quay tay sang dong thien the' },
-    { title: 'Bài 53: Mặt Trăng', path: 'Chương X · Thiên văn (SGK tr. 183–186)', href: 'thien-van-chuyen-de-mat-trang-3d.html', cat: 'thien-van', kind: 'lab', kindLabel: '3D + SGK', keywords: 'bai 53 mat trang 8 pha tuan trang 29.5 ngay nhat thuc nguyet thuc 3d' },
-    { title: 'Bài 54: Hệ Mặt Trời', path: 'Chương X · Thiên văn (SGK tr. 187–189)', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', cat: 'thien-van', kind: 'lab', kindLabel: 'SGK C10', keywords: 'bai 54 he mat troi 8 hanh tinh thuy kim trai dat hoa moc tho thien vuong hai vuong' },
-    { title: 'Bài 55: Ngân Hà', path: 'Chương X · Thiên văn (SGK tr. 190–192)', href: 'thien-van-tong-quan-on-thi.html#hinh-sgk', cat: 'thien-van', kind: 'lab', kindLabel: 'SGK C10', keywords: 'bai 55 ngan ha milky way xoan oc nam anh sang' }
+    { title: 'Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể', path: 'Chương X · Thiên văn (SGK tr. 179–182)', href: 'thien-van-bai-52-mat-troi-thien-the.html', cat: 'thien-van', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 52 mat troi moc dong lan tay trai dat tu quay tay sang dong thien the' },
+    { title: 'Bài 53: Mặt Trăng', path: 'Chương X · Thiên văn (SGK tr. 183–186)', href: 'thien-van-bai-53-mat-trang.html', cat: 'thien-van', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 53 mat trang 8 pha tuan trang 29.5 ngay nhat thuc nguyet thuc 3d' },
+    { title: 'Bài 54: Hệ Mặt Trời', path: 'Chương X · Thiên văn (SGK tr. 187–189)', href: 'thien-van-bai-54-he-mat-troi.html', cat: 'thien-van', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 54 he mat troi 8 hanh tinh thuy kim trai dat hoa moc tho thien vuong hai vuong' },
+    { title: 'Bài 55: Ngân Hà', path: 'Chương X · Thiên văn (SGK tr. 190–192)', href: 'thien-van-bai-55-ngan-ha.html', cat: 'thien-van', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 55 ngan ha milky way xoan oc nam anh sang' }
   ],
 
   /* Cầu nối liên môn tinh gọn */
@@ -307,7 +319,11 @@ window.SUBJECT_ATLAS_CONFIG = {
     'on-tap-hk1.html': { label: '🗺️ Xem Bản đồ tổng 4 phân môn KHTN 6', href: 'index.html#ban-do-tong' },
     'hoa-tong-quan-on-thi.html': { label: '🧪 Mở ngay Bài 9–17 (9 thí nghiệm ảo Hoá)', href: 'hoa-bai-09-su-da-dang-cua-chat.html' },
     'thien-van-chuyen-de-mat-trang-3d.html': { label: '🔗 Tổng quan Chương X & Đề 20 câu Thiên văn', href: 'thien-van-tong-quan-on-thi.html#ban-do' },
-    'thien-van-tong-quan-on-thi.html': { label: '🪐 Mở Mô phỏng 3D Mặt Trăng xoay 360°', href: 'thien-van-chuyen-de-mat-trang-3d.html' },
+    'thien-van-tong-quan-on-thi.html': { label: '🪐 Mở Bài 52–55 hoặc Mô phỏng 3D Mặt Trăng', href: 'thien-van-bai-52-mat-troi-thien-the.html' },
+    'thien-van-bai-52-mat-troi-thien-the.html': { label: '⭐ Mở Trung tâm Ôn thi 20 câu Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#thi-thu' },
+    'thien-van-bai-53-mat-trang.html': { label: '🪐 Mở Mô phỏng 3D Mặt Trăng xoay 360°', href: 'thien-van-chuyen-de-mat-trang-3d.html' },
+    'thien-van-bai-54-he-mat-troi.html': { label: '⭐ Mở Đấu Phản xạ 60s Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#phan-xa' },
+    'thien-van-bai-55-ngan-ha.html': { label: '⭐ Tổng ôn 20 câu Chương X Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#thi-thu' },
     'ly-tong-quan-on-thi.html': { label: '🔗 Liên kết HK1: Nhiệt kế & Lực đá bóng', href: 'on-tap-hk1.html#nguyen-ly' },
     'sinh-tong-quan-on-thi.html': { label: '🔬 Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1' },
     'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html': { label: '🔗 Tổng quan Sinh 6 & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk' }

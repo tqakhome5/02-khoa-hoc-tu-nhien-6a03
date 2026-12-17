@@ -15,6 +15,7 @@
 | 4 | Hạ tầng | Cấu hình Cây Tri Thức 4 tầng & Chỉ mục 55 Bài SGK | [assets/atlas-data.js](assets/atlas-data.js) | ✅ v3.2 | Data-Driven kiểu `sidebars.js`, 4 tầng đệ quy, đủ 55 bài SGK (`lessonsIndex`), `autoCollapsePages` 3D |
 | 5 | Hạ tầng | Động cơ Atlas v3.3 dùng chung 100% 5 môn 6A03 | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ v3.3 | Sidebar 1 khối liền mạch kéo giãn `256–390px` (`280px` mặc định, `localStorage` + `dblclick` reset), Cây 1 dòng + tooltip đầy đủ, trang chủ gọn 1 màn hình, Bottom Pager, Smart Search `Ctrl K` |
 | 6 | Hạ tầng | Module 3 Lớp Gây Hứng Thú dùng chung (`KHTNArcade`) | [assets/study-arcade.js](assets/study-arcade.js) | ✅ v3.2 | Cấp bậc 4 hạng · Phản xạ 60s Combo Streak 🔥 (Web Audio) · 🙈 Che ô Ma trận · Tự luận 2 chế độ (DS/Flashcard + TTS) |
+| 6b | Hạ tầng | Động cơ POE Dự đoán 1 chạm & Quiz 5 sao dùng chung | [assets/lesson-quiz.js](assets/lesson-quiz.js) | ✅ v3.3.3 | `initLessonPredict` (POE) + `initLessonQuiz` (5 sao: Hiểu lõi · Soi bẫy · Transfer Check) + `SubjectProgress` |
 | 7 | Hạ tầng | Quy tắc Fast-Path, 9 Luật Thép v3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ v3.2 | 6 quy tắc Fast-Path, chuẩn Atlas v3.2, bảo vệ bản quyền SGK & kho đề cương |
 | 8 | Hạ tầng | Skill thiết kế trực quan lớp 6 (9 Luật Thép v3.2) | [SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) | ✅ v3.2 | Chân dung Khải (11 tuổi · 6A03) + 9 Luật Thép v3.2 + Adaptive Dual-Axis + 3 Lớp Gây Hứng Thú |
 | 9 | **Tổng hợp HK1** | **🔑 Phòng Thí Nghiệm Ôn Tập Học Kì I (2026–2027)** | [on-tap-hk1.html](on-tap-hk1.html) | ✅ v3.2 | Atlas v3.2 (5 lá) · Split-Lab 5 Nguyên lý · Cấp bậc · Phản xạ 60s (24 câu) · Che ô · Đủ 3 dạng TN + 4 TL 2 chế độ · Thi 45p |
@@ -33,7 +34,11 @@
 | 22 | **Sinh học** | **🔬 Chuyên đề X-Ray: Giới Khởi sinh vs Giới Nguyên sinh** | [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | ✅ v3.2 | Atlas v3.2 (4 lá `onAtlasRoute`) · Split-Lab Kính hiển vi X-Ray · Ranh giới H.25.4 · Phân loại 6 loài · Quiz 5 sao |
 | 23 | **Thiên văn** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Thiên văn 6** | [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | ✅ v3.2 | Atlas v3.2 (6 lá) · Cấp bậc · Phản xạ 60s (20 câu) · 4 Mô phỏng SGK · Che ô · 8 TL 2 chế độ · Đề 20 câu |
 | 24 | **Thiên văn** | **🪐 Chuyên đề 3D: Mặt Trời – Trái Đất – Mặt Trăng** | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | ✅ v3.2 | Atlas v3.2 (`autoCollapsePages`) · Three.js 3D xoay 360° · Tra cứu pha Trăng · Quiz 5 sao (`16px`) |
-| 25 | **Kho Đề cương** | **📂 Kho Đề cương & Phiếu Ôn tập Đa đợt (Cục bộ)** | [11-on-tap-de-cuong/README.md](11-on-tap-de-cuong/README.md) | 🔒 Cục bộ | Cấu trúc `<nam-hoc>/<ky-thi>/{raw/, text/, TONG-HOP-*.md}` — chặn triệt để trong `.gitignore` |
+| 25 | **Thiên văn** | **Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể** (SGK tr. 179–182) | [thien-van-bai-52-mat-troi-thien-the.html](thien-van-bai-52-mat-troi-thien-the.html) | ✅ v3.3.3 | POE · Split-Lab kéo giờ 0h→24h Tây→Đông + soi 5 loại Thiên thể + Quiz 5 sao |
+| 26 | **Thiên văn** | **Bài 53: Mặt Trăng** (SGK tr. 183–186) | [thien-van-bai-53-mat-trang.html](thien-van-bai-53-mat-trang.html) | ✅ v3.3.3 | POE · Split-Lab chạm 8 vị trí quỹ đạo (H.53.2) + cầu nối 3D + Quiz 5 sao |
+| 27 | **Thiên văn** | **Bài 54: Hệ Mặt Trời** (SGK tr. 187–189) | [thien-van-bai-54-he-mat-troi.html](thien-van-bai-54-he-mat-troi.html) | ✅ v3.3.3 | POE · Split-Lab chạm 8 hành tinh (4 đá vs 4 khí, AU) + Quiz 5 sao |
+| 28 | **Thiên văn** | **Bài 55: Ngân Hà** (SGK tr. 190–192) | [thien-van-bai-55-ngan-ha.html](thien-van-bai-55-ngan-ha.html) | ✅ v3.3.3 | POE · Split-Lab đổi 3 góc nhìn Ngân Hà xoắn ốc 4 cánh tay ↔ đĩa + Quiz 5 sao |
+| 29 | **Kho Đề cương** | **📂 Kho Đề cương & Phiếu Ôn tập Đa đợt (Cục bộ)** | [11-on-tap-de-cuong/README.md](11-on-tap-de-cuong/README.md) | 🔒 Cục bộ | Cấu trúc `<nam-hoc>/<ky-thi>/{raw/, text/, TONG-HOP-*.md}` — chặn triệt để trong `.gitignore` |
 
 ### CODE MAP (Định vị mã nguồn cho tất cả 8 file HTML > 500 dòng)
 

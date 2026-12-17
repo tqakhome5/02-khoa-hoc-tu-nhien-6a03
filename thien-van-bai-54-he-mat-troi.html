@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 54: Hệ Mặt Trời — Thiên văn 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="thien-van">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#thien-van" class="khtn-back-link">← Môn Thiên văn</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 54: Hệ Mặt Trời</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-thien-van);">Thiên văn 6 · Chương X · SGK tr. 187–189 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Trái Đất đứng thứ mấy từ Mặt Trời đi ra? Hành tinh nào 1 năm dài tới 60.152 ngày Trái Đất?</p>
+        </div>
+        <button type="button" onclick="startTTS('tv54', 'Tóm tắt Bài 54: Hệ Mặt Trời', 'Hệ Mặt Trời hay Thái Dương hệ gồm Mặt Trời ở trung tâm và 8 hành tinh quay quanh theo thứ tự từ trong ra ngoài: 4 hành tinh vòng trong bằng đá và kim loại là Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh; sau Vành đai tiểu hành tinh là 4 hành tinh khí khổng lồ vòng ngoài: Mộc tinh, Thổ tinh, Thiên Vương tinh và Hải Vương tinh. Khoảng cách từ Trái Đất đến Mặt Trời gọi là 1 đơn vị thiên văn, kí hiệu 1 AU, xấp xỉ 150 triệu kilômét. Hành tinh càng xa Mặt Trời thì càng lạnh và thời gian quay một vòng quanh Mặt Trời càng dài.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 54:</strong> 8 hành tinh xếp theo trật tự <strong>4 vòng trong (đá, nóng) | Vành đai tiểu hành tinh | 4 vòng ngoài (khí khổng lồ, lạnh)</strong>; càng xa Mặt Trời chu kì quay quanh Mặt Trời càng dài!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + BẢN ĐỒ 8 HÀNH TINH TƯƠNG TÁC -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạm trực tiếp vào 8 hành tinh trong Hệ Mặt Trời (Hình 54.1 SGK)</h2>
+        <span id="planetBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">3. Trái Đất · 1 AU</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage is-space">
+          <svg viewBox="0 0 460 220" class="w-full h-auto" role="img" aria-label="Sơ đồ 8 hành tinh Hệ Mặt Trời từ trong ra ngoài">
+            <!-- Mặt Trời mép trái -->
+            <circle cx="-18" cy="110" r="56" fill="#f59e0b" />
+            <circle cx="-18" cy="110" r="46" fill="#fde047" />
+            <text x="16" y="198" font-size="11" font-weight="700" fill="#fde047">☀️ Mặt Trời</text>
+            <!-- Vành đai tiểu hành tinh ngăn 2 nhóm -->
+            <line x1="224" y1="22" x2="224" y2="196" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 5" />
+            <text x="224" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#94a3b8">Vành đai tiểu hành tinh</text>
+            <text x="132" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#fca5a5">4 vòng trong (Đá · Kim loại)</text>
+            <text x="342" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">4 vòng ngoài (Khí khổng lồ)</text>
+            <!-- 8 hành tinh click được -->
+            <g id="solarSvgNodes"></g>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div id="planetButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+          <div id="planetStats" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 space-y-2.5 text-base">
+            <div id="pTitle" class="font-extrabold text-lg" style="color: var(--sub-thien-van);">🌍 3. Trái Đất (Vòng trong · Hành tinh đá)</div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="text-sm khtn-muted">Cách Mặt Trời</div>
+                <div id="pAu" class="text-base font-extrabold khtn-nums">1 AU</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="text-sm khtn-muted">1 ngày tự quay</div>
+                <div id="pDay" class="text-base font-extrabold khtn-nums">1 ngày</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="text-sm khtn-muted">1 năm quay MT</div>
+                <div id="pYear" class="text-base font-extrabold khtn-nums">365,2 ngày</div>
+              </div>
+            </div>
+            <p id="pNote" class="text-base leading-relaxed">Khoảng cách từ Trái Đất tới Mặt Trời là chuẩn <strong>1 AU ≈ 150 triệu km</strong>. Đây là hành tinh duy nhất đã biết có sự sống phát triển rực rỡ!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 187–189)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">📏 Câu thần chú nhớ thứ tự 8 hành tinh</h3>
+          <p class="text-base"><strong>"Thuỷ – Kim – Trái – Hoả | Mộc – Thổ – Thiên – Hải"</strong></p>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Gần nhất:</strong> Thuỷ tinh (0,39 AU; năm chỉ 88 ngày).</li>
+            <li><strong>Xa nhất:</strong> Hải Vương tinh (30,07 AU; năm dài 60.152 ngày).</li>
+            <li><strong>1 AU (đơn vị thiên văn)</strong> ≈ khoảng cách Trái Đất → Mặt Trời ≈ <strong>150 triệu km</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">⚠️ 2 Bẫy thi &amp; An toàn quan sát</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Dân gian hay gọi "sao Hoả, sao Kim, sao Thổ" nhưng chúng là <strong>hành tinh</strong> (không tự phát sáng), <strong>không phải sao</strong>!</li>
+            <li>Trong 4 hành tinh vòng trong, <strong>Hoả tinh</strong> có 1 ngày (1,03 ngày) gần bằng 1 ngày của Trái Đất nhất.</li>
+            <li><strong>Tuyệt đối không nhìn trực tiếp Mặt Trời</strong> bằng mắt thường vì ánh sáng mạnh làm tổn thương mắt.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 54!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nếu Khải bay ra đứng trên Hải Vương tinh (xa Mặt Trời gấp 30 lần Trái Đất), Khải sẽ thấy Mặt Trời lớn hơn hay nhỏ hơn so với khi ở Hà Nội?',
+        choices: ['Lớn hơn nhiều', 'Nhỏ xíu như một ngôi sao rất sáng', 'To đúng bằng lúc ở Trái Đất'],
+        correctIndex: 1,
+        revealText: 'Hải Vương tinh xa tới 30,07 AU (gần 4,5 tỉ km), nên nhìn từ đó Mặt Trời nhỏ đi gấp 30 lần đường kính và rất lạnh!'
+      });
+
+      var PLANETS = [
+        { idx: 1, name: 'Thuỷ tinh', group: 'Vòng trong · Đá & Kim loại', au: '0,39 AU', day: '58,9 ngày', year: '88 ngày', x: 66, r: 9, color: '#94a3b8', note: 'Gần Mặt Trời nhất trong 8 hành tinh, chu kì quay quanh Mặt Trời ngắn nhất (chỉ 88 ngày).' },
+        { idx: 2, name: 'Kim tinh', group: 'Vòng trong · Đá & Kim loại', au: '0,72 AU', day: '244 ngày', year: '224,7 ngày', x: 104, r: 12, color: '#fbbf24', note: 'Tự quay cực chậm (1 ngày dài hơn cả 1 năm!). Hay được gọi nhầm là Sao Hôm / Sao Mai.' },
+        { idx: 3, name: 'Trái Đất', group: 'Vòng trong · Đá & Kim loại', au: '1 AU', day: '1 ngày', year: '365,2 ngày', x: 148, r: 13, color: '#38bdf8', note: 'Khoảng cách tới Mặt Trời là chuẩn 1 AU ≈ 150 triệu km. Hành tinh xanh nuôi dưỡng sự sống.' },
+        { idx: 4, name: 'Hoả tinh', group: 'Vòng trong · Đá & Kim loại', au: '1,52 AU', day: '1,03 ngày', year: '687 ngày', x: 192, r: 11, color: '#ef4444', note: 'Hành tinh Đỏ — có độ dài 1 ngày (1,03 ngày) gần giống Trái Đất nhất trong vòng trong!' },
+        { idx: 5, name: 'Mộc tinh', group: 'Vòng ngoài · Khí khổng lồ', au: '5,20 AU', day: '0,41 ngày', year: '4.343,5 ngày', x: 266, r: 22, color: '#fb923c', note: 'Hành tinh lớn nhất Hệ Mặt Trời, tự quay siêu nhanh (chỉ mất chưa tới 10 tiếng = 0,41 ngày).' },
+        { idx: 6, name: 'Thổ tinh', group: 'Vòng ngoài · Khí khổng lồ', au: '9,54 AU', day: '0,43 ngày', year: '10.767,5 ngày', x: 326, r: 18, color: '#fde047', ring: true, note: 'Nổi tiếng với hệ thống vành đai băng đá tuyệt đẹp bao quanh.' },
+        { idx: 7, name: 'Thiên Vương tinh', group: 'Vòng ngoài · Khí khổng lồ', au: '19,2 AU', day: '0,72 ngày', year: '30.587 ngày', x: 382, r: 14, color: '#67e8f9', note: 'Hành tinh khí lạnh màu xanh ngọc, cách Mặt Trời gấp hơn 19 lần Trái Đất.' },
+        { idx: 8, name: 'Hải Vương tinh', group: 'Vòng ngoài · Khí khổng lồ', au: '30,07 AU', day: '0,67 ngày', year: '60.152 ngày', x: 430, r: 14, color: '#60a5fa', note: 'Xa Mặt Trời nhất (hơn 30 AU), lạnh giá và mất tới 60.152 ngày (~165 năm) để quay 1 vòng!' }
+      ];
+
+      var svgNodes = document.getElementById('solarSvgNodes');
+      var btnWrap = document.getElementById('planetButtons');
+      var curIdx = 3;
+
+      function renderSvg() {
+        var html = '';
+        PLANETS.forEach(function (p) {
+          var sel = (p.idx === curIdx);
+          html += '<g class="cursor-pointer" data-pidx="' + p.idx + '">';
+          if (sel) html += '<circle cx="' + p.x + '" cy="110" r="' + (p.r + 7) + '" fill="none" stroke="#f43f5e" stroke-width="2.5" />';
+          if (p.ring) html += '<ellipse cx="' + p.x + '" cy="110" rx="28" ry="8" fill="none" stroke="#fcd34d" stroke-width="3" opacity="0.85" />';
+          html += '<circle cx="' + p.x + '" cy="110" r="' + p.r + '" fill="' + p.color + '" />';
+          html += '<text x="' + p.x + '" y="' + (p.idx % 2 === 0 ? 74 : 158) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (sel ? '#fda4af' : '#e2e8f0') + '">' + p.idx + '.' + p.name.split(' ')[0] + '</text>';
+          html += '</g>';
+        });
+        svgNodes.innerHTML = html;
+        svgNodes.querySelectorAll('[data-pidx]').forEach(function (g) {
+          g.addEventListener('click', function () { selectPlanet(Number(g.getAttribute('data-pidx')), true); });
+        });
+      }
+
+      function selectPlanet(idx, fromUser) {
+        curIdx = idx;
+        var p = PLANETS.find(function (x) { return x.idx === idx; }) || PLANETS[2];
+        document.getElementById('planetBadge').textContent = p.idx + '. ' + p.name + ' · ' + p.au;
+        document.getElementById('pTitle').textContent = '🪐 ' + p.idx + '. ' + p.name + ' (' + p.group + ')';
+        document.getElementById('pAu').textContent = p.au;
+        document.getElementById('pDay').textContent = p.day;
+        document.getElementById('pYear').textContent = p.year;
+        document.getElementById('pNote').textContent = p.note;
+        btnWrap.querySelectorAll('button').forEach(function (b) {
+          var on = Number(b.getAttribute('data-bidx')) === idx;
+          b.className = on
+            ? 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-extrabold border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200'
+            : 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400';
+        });
+        renderSvg();
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      PLANETS.forEach(function (p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-bidx', p.idx);
+        b.textContent = p.idx + '. ' + p.name.replace(' tinh', '');
+        b.addEventListener('click', function () { selectPlanet(p.idx, true); });
+        btnWrap.appendChild(b);
+      });
+      selectPlanet(3, false);
+
+      window.initLessonQuiz({
+        lessonId: 'tv-bai-54',
+        lessonLabel: 'Bài 54',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Thứ tự ĐÚNG của 4 hành tinh vòng trong từ gần Mặt Trời nhất ra ngoài là gì?', opts: ['Kim tinh – Thuỷ tinh – Trái Đất – Hoả tinh', 'Thuỷ tinh – Kim tinh – Trái Đất – Hoả tinh', 'Thuỷ tinh – Trái Đất – Kim tinh – Hoả tinh'], ans: 1, why: 'Câu thần chú chuẩn: Thuỷ – Kim – Trái – Hoả (vòng trong đá) | Mộc – Thổ – Thiên – Hải (vòng ngoài khí)!' },
+          { type: 'core', q: 'Câu 2: Đơn vị thiên văn (1 AU) bằng khoảng cách từ Mặt Trời đến hành tinh nào?', opts: ['Thuỷ tinh (~58 triệu km)', 'Trái Đất (~150 triệu km)', 'Hải Vương tinh (~4,5 tỉ km)'], ans: 1, why: '1 AU chính là khoảng cách từ Trái Đất đến Mặt Trời, xấp xỉ 150 triệu km.' },
+          { type: 'trap', q: 'Câu 3: Dân gian gọi "sao Hoả, sao Kim, sao Thổ" — gọi chúng là các NGÔI SAO có đúng về khoa học không?', opts: ['Sai, vì chúng là các HÀNH TINH không tự phát sáng', 'Đúng, vì chúng tỏa sáng rực trên bầu trời đêm', 'Chỉ sao Kim là ngôi sao, còn lại là hành tinh'], ans: 0, why: 'Chúng đều là hành tinh phản chiếu ánh sáng Mặt Trời; trong Hệ Mặt Trời chỉ có duy nhất Mặt Trời là ngôi Sao!' },
+          { type: 'trap', q: 'Câu 4: Trong 4 hành tinh vòng trong, hành tinh nào có độ dài 1 ngày tự quay gần bằng 1 ngày của Trái Đất nhất?', opts: ['Thuỷ tinh (58,9 ngày)', 'Kim tinh (244 ngày)', 'Hoả tinh (1,03 ngày)'], ans: 2, why: '1 ngày trên Hoả tinh dài 1,03 ngày Trái Đất (khoảng 24 giờ 37 phút) — gần giống Trái Đất nhất!' },
+          { type: 'transfer', q: 'Câu 5: Một hành tinh mới phát hiện nằm cách Mặt Trời 12 AU (giữa Thổ tinh và Thiên Vương tinh). Dự đoán nào sau đây hợp lí nhất?', opts: ['Năm của nó ngắn hơn 1 năm Trái Đất và bề mặt rất nóng', 'Năm của nó dài hơn Thổ tinh (trên 10.767 ngày) và nhiệt độ rất lạnh', 'Nó thuộc nhóm hành tinh vòng trong bằng đá'], ans: 1, why: 'Càng xa Mặt Trời quỹ đạo càng rộng và nhiệt độ càng thấp → chu kì quay quanh Mặt Trời lớn hơn Thổ tinh (9,54 AU) và rất lạnh!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

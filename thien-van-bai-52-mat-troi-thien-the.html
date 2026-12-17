@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể — Thiên văn 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="thien-van">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#thien-van" class="khtn-back-link">← Môn Thiên văn</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-thien-van);">Thiên văn 6 · Chương X · SGK tr. 179–182 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Ngồi ở Hà Nội ta thấy Mặt Trời mọc hướng Đông, lặn hướng Tây — có thật là Mặt Trời đang chạy vòng quanh Trái Đất không?</p>
+        </div>
+        <button type="button" onclick="startTTS('tv52', 'Tóm tắt Bài 52: Chuyển động nhìn thấy của Mặt Trời và Thiên thể', 'Chuyển động mọc ở hướng Đông, lặn ở hướng Tây của Mặt Trời chỉ là chuyển động nhìn thấy. Chuyển động thực là Trái Đất tự quay quanh trục từ Tây sang Đông hết 24 giờ một vòng, sinh ra ngày và đêm liên tiếp. Về thiên thể trong vũ trụ: chỉ có Sao như Mặt Trời mới tự phát sáng. Hành tinh như Trái Đất quay quanh sao, Vệ tinh như Mặt Trăng quay quanh hành tinh và Sao chổi đều không tự phát sáng mà phản chiếu ánh sáng Mặt Trời. Chòm sao là tập hợp các sao nối lại thành hình xác định như chòm Gấu Lớn Bắc Đẩu.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 52:</strong> <strong>Trái Đất tự quay từ Tây sang Đông (24h/vòng)</strong> nên ta nhìn thấy Mặt Trời mọc ở Đông, lặn ở Tây; trong vũ trụ chỉ <strong>Sao tự phát sáng</strong>, còn hành tinh và vệ tinh đều phản chiếu ánh sáng!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + MÔ PHỎNG SVG SPLIT-LAB -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Tự xoay Trái Đất xem Ngày – Đêm &amp; Hướng Mặt Trời (Hình 52.1–52.2)</h2>
+        <span id="timeBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">06:00 · Bình minh</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage is-space">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Mô phỏng Trái Đất tự quay từ Tây sang Đông trước ánh sáng Mặt Trời">
+            <defs>
+              <radialGradient id="sunGlow52" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="65%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Mặt Trời bên trái -->
+            <circle cx="48" cy="125" r="46" fill="url(#sunGlow52)" />
+            <circle cx="48" cy="125" r="24" fill="#fef08a" />
+            <text x="48" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">☀️ Mặt Trời</text>
+            <!-- Tia sáng song song -->
+            <g stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4" opacity="0.85">
+              <line x1="88" y1="80" x2="178" y2="80" />
+              <line x1="88" y1="125" x2="170" y2="125" />
+              <line x1="88" y1="170" x2="178" y2="170" />
+            </g>
+            <!-- Mũi tên chiều tự quay Tây -> Đông (ngược chiều kim đồng hồ nhìn từ Bắc Cực) -->
+            <path d="M235 34 A94 94 0 0 0 185 68" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+            <polygon points="182,72 192,66 184,60" fill="#38bdf8" />
+            <text x="275" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">Quay thực: Tây → Đông (24h)</text>
+
+            <!-- Quả Trái Đất nhìn từ cực Bắc -->
+            <circle cx="260" cy="125" r="66" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+            <!-- Nửa ban ngày (bên trái hướng về Mặt Trời) -->
+            <path d="M260 59 A66 66 0 0 0 260 191 Z" fill="#38bdf8" opacity="0.85" />
+            <!-- Nửa ban đêm -->
+            <path d="M260 59 A66 66 0 0 1 260 191 Z" fill="#0f172a" opacity="0.88" />
+            <circle cx="260" cy="125" r="5" fill="#f8fafc" />
+            <text x="226" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">NGÀY</text>
+            <text x="294" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#cbd5e1">ĐÊM</text>
+
+            <!-- Điểm quan sát (Khải ở Hà Nội) quay quanh tâm (260, 125) -->
+            <g id="observerPin">
+              <circle cx="260" cy="191" r="7" fill="#f43f5e" stroke="#ffffff" stroke-width="2" />
+              <text id="observerLabel" x="260" y="213" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fda4af">📍 Hà Nội (Khải)</text>
+            </g>
+
+            <!-- Nhãn góc nhìn bầu trời -->
+            <rect x="16" y="216" width="388" height="24" rx="8" fill="#1e293b" />
+            <text id="skyHud" x="210" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2e8f0">06:00 — Bạn đang quay vào vùng sáng: thấy Mặt Trời mọc hướng Đông!</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="hourSlider">Kéo giờ trong ngày (0h → 24h):</label>
+              <span id="hourValue" class="khtn-nums font-extrabold" style="color: var(--sub-thien-van);">06:00</span>
+            </div>
+            <input id="hourSlider" type="range" min="0" max="24" step="1" value="6" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>0h (Đêm)</span><span>6h (Đông)</span><span>12h (Trưa)</span><span>18h (Tây)</span><span>24h</span>
+            </div>
+          </div>
+
+          <div class="khtn-seg-bar" role="group" aria-label="Chọn mốc giờ nhanh">
+            <button type="button" class="khtn-seg-btn is-active" data-preset-hour="6">🌅 6h Sáng</button>
+            <button type="button" class="khtn-seg-btn" data-preset-hour="12">☀️ 12h Trưa</button>
+            <button type="button" class="khtn-seg-btn" data-preset-hour="18">🌇 18h Chiều</button>
+            <button type="button" class="khtn-seg-btn" data-preset-hour="0">🌙 0h Đêm</button>
+          </div>
+
+          <div id="simExplain" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Lúc <strong>06:00</strong>, Trái Đất quay từ Tây sang Đông đưa Hà Nội vừa bước vào nửa được Mặt Trời chiếu sáng → ta thấy Mặt Trời nhô lên ở <strong>hướng Đông</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- BỘ SOI 5 LOẠI THIÊN THỂ -->
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <h3 class="text-base font-extrabold">🔭 Soi nhanh 5 loại Thiên thể trong vũ trụ (chạm từng nút để phân biệt):</h3>
+        <div class="khtn-seg-bar" role="tablist" aria-label="Phân biệt thiên thể">
+          <button type="button" class="khtn-seg-btn is-active" data-body="sao">⭐ Sao</button>
+          <button type="button" class="khtn-seg-btn" data-body="hanhtinh">🌍 Hành tinh</button>
+          <button type="button" class="khtn-seg-btn" data-body="vetinh">🌕 Vệ tinh</button>
+          <button type="button" class="khtn-seg-btn" data-body="saochoi">☄️ Sao chổi</button>
+          <button type="button" class="khtn-seg-btn" data-body="chomsao">✨ Chòm sao</button>
+        </div>
+        <div id="bodyCard" class="rounded-2xl p-4 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-base leading-relaxed">
+          <strong>⭐ Sao (VD: Mặt Trời):</strong> Thiên thể <strong>duy nhất tự phát sáng</strong>. Nhớ bẫy thi: "Sao Hôm / Sao Mai" thực ra là Kim tinh (hành tinh), không phải sao!
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 179–182)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">🔄 Chuyển động thực vs Nhìn thấy</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Giống ngồi ghế quay thấy căn phòng xoay ngược lại: chuyển động Mặt Trời từ Đông → Tây chỉ là <strong>chuyển động nhìn thấy</strong>.</li>
+            <li><strong>Chuyển động thực:</strong> Trái Đất tự quay quanh trục từ <strong>Tây sang Đông</strong> hết <strong>24 giờ</strong> (1 ngày – đêm).</li>
+            <li>Mỗi thời điểm Mặt Trời chỉ chiếu sáng <strong>một nửa</strong> Trái Đất → sinh ra ngày và đêm liên tiếp.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-thien-van);">🌌 Bẫy thi phân biệt Thiên thể</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Thiên thể</strong> là vật thể <strong>tự nhiên</strong> trong vũ trụ → vệ tinh nhân tạo Sputnik (con người phóng lên) <strong>không phải thiên thể</strong>!</li>
+            <li>Chỉ <strong>Sao</strong> tự phát sáng; <strong>Hành tinh</strong> quay quanh sao, <strong>Vệ tinh</strong> quay quanh hành tinh đều phản chiếu ánh sáng.</li>
+            <li><strong>Chòm sao Gấu Lớn</strong> (Cái Gáo / Bắc Đẩu) gồm 7 ngôi sao sáng nối thành hình chiếc gáo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 52!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nếu Khải ngồi trên ghế xoay và tự quay sang bên TRÁI, Khải sẽ thấy chiếc bảng trước mặt dường như trôi sang bên nào?',
+        choices: ['Trôi sang bên TRÁI cùng chiều', 'Trôi sang bên PHẢI ngược chiều', 'Đứng yên không nhúc nhích'],
+        correctIndex: 1,
+        revealText: 'Vật xung quanh luôn có vẻ trôi NGƯỢC chiều quay của ta! Tương tự, Trái Đất tự quay từ Tây sang Đông nên ta thấy Mặt Trời đi ngược lại từ Đông sang Tây.'
+      });
+
+      var slider = document.getElementById('hourSlider');
+      var hourVal = document.getElementById('hourValue');
+      var badge = document.getElementById('timeBadge');
+      var pin = document.getElementById('observerPin');
+      var skyHud = document.getElementById('skyHud');
+      var explain = document.getElementById('simExplain');
+      var presets = document.querySelectorAll('[data-preset-hour]');
+
+      function updateHour(h, fromUser) {
+        var hour = Number(h) % 24;
+        var label = (hour < 10 ? '0' : '') + hour + ':00';
+        hourVal.textContent = label;
+        slider.value = h;
+
+        /* 12h ở bên trái (gần Mặt Trời nhất: góc 180°), quay ngược chiều kim đồng hồ (Tây -> Đông):
+           0h = 0° (phải), 6h = 90° (dưới), 12h = 180° (trái), 18h = 270° (trên) */
+        var rad = (hour / 24) * Math.PI * 2;
+        var cx = 260 + 66 * Math.cos(rad);
+        var cy = 125 + 66 * Math.sin(rad);
+        var lx = 260 + 96 * Math.cos(rad);
+        var ly = 125 + 88 * Math.sin(rad) + 4;
+        if (Math.abs(Math.cos(rad)) > 0.85) {
+          lx = cx + (Math.cos(rad) < 0 ? -12 : 12);
+          ly = cy - 16;
+        }
+        var circle = pin.querySelector('circle');
+        var text = pin.querySelector('text');
+        circle.setAttribute('cx', cx.toFixed(1));
+        circle.setAttribute('cy', cy.toFixed(1));
+        text.setAttribute('x', lx.toFixed(1));
+        text.setAttribute('y', Math.min(208, Math.max(48, ly)).toFixed(1));
+
+        var phase, hud, msg;
+        if (hour >= 5 && hour < 9) {
+          phase = '🌅 Bình minh';
+          hud = label + ' — Hà Nội đang quay vào nửa sáng: Mặt Trời mọc hướng Đông!';
+          msg = 'Lúc <strong>' + label + '</strong>, Trái Đất quay từ Tây sang Đông đưa Hà Nội vừa bước vào vùng ánh sáng → thấy Mặt Trời nhô lên ở <strong>hướng Đông</strong>.';
+        } else if (hour >= 9 && hour < 15) {
+          phase = '☀️ Giữa trưa';
+          hud = label + ' — Hà Nội đối diện trực tiếp Mặt Trời: ánh nắng gay gắt nhất!';
+          msg = 'Lúc <strong>' + label + '</strong>, Hà Nội ở giữa vùng ban ngày, đối diện Mặt Trời nên bóng cây ngắn nhất.';
+        } else if (hour >= 15 && hour < 20) {
+          phase = '🌇 Hoàng hôn';
+          hud = label + ' — Hà Nội quay dần vào vùng tối: Mặt Trời lặn hướng Tây!';
+          msg = 'Lúc <strong>' + label + '</strong>, Hà Nội sắp rời vùng sáng vào vùng tối → thấy Mặt Trời khuất dần ở <strong>hướng Tây</strong>.';
+        } else {
+          phase = '🌙 Ban đêm';
+          hud = label + ' — Hà Nội nằm ở nửa khuất ánh sáng Mặt Trời: đang là ban đêm!';
+          msg = 'Lúc <strong>' + label + '</strong>, Hà Nội quay sang phía sau Trái Đất nên không nhận ánh sáng Mặt Trời → ban đêm (còn bán cầu bên kia đang là ban ngày).';
+        }
+        badge.textContent = label + ' · ' + phase;
+        skyHud.textContent = hud;
+        explain.innerHTML = msg;
+
+        presets.forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-preset-hour')) === hour);
+        });
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      slider.addEventListener('input', function () { updateHour(slider.value, true); });
+      presets.forEach(function (b) {
+        b.addEventListener('click', function () { updateHour(b.getAttribute('data-preset-hour'), true); });
+      });
+      updateHour(6, false);
+
+      var BODIES = {
+        sao: '<strong>⭐ Sao (VD: Mặt Trời):</strong> Thiên thể <strong>tự phát sáng</strong>. Nhớ bẫy thi: "Sao Hôm / Sao Mai" thực ra là Kim tinh (hành tinh), không tự phát sáng!',
+        hanhtinh: '<strong>🌍 Hành tinh (VD: Trái Đất, Hoả tinh):</strong> Không tự phát sáng, <strong>quay quanh sao</strong> (Mặt Trời). Ta nhìn thấy hành tinh nhờ nó phản chiếu ánh sáng Mặt Trời.',
+        vetinh: '<strong>🌕 Vệ tinh tự nhiên (VD: Mặt Trăng):</strong> Không tự phát sáng, <strong>quay quanh hành tinh</strong> (Trái Đất) và phản chiếu ánh sáng Mặt Trời.',
+        saochoi: '<strong>☄️ Sao chổi:</strong> Tiểu hành tinh đặc biệt làm từ <strong>khí đóng băng và bụi vũ trụ</strong>, không có dạng hình cầu mà có đầu sáng và đuôi dài giống chiếc chổi (H.52.4).',
+        chomsao: '<strong>✨ Chòm sao (VD: Gấu Lớn / Cái Gáo / Bắc Đẩu — H.52.5):</strong> Tập hợp các ngôi sao mà đường nối tưởng tượng giữa chúng tạo thành hình học xác định.'
+      };
+      var bodyBtns = document.querySelectorAll('[data-body]');
+      var bodyCard = document.getElementById('bodyCard');
+      bodyBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-body');
+          bodyCard.innerHTML = BODIES[k] || '';
+          bodyBtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'tv-bai-52',
+        lessonLabel: 'Bài 52',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Nguyên nhân thực sự khiến ta thấy Mặt Trời mọc ở hướng Đông và lặn ở hướng Tây mỗi ngày là gì?', opts: ['Mặt Trời bay vòng quanh Trái Đất từ Đông sang Tây', 'Trái Đất tự quay quanh trục của nó từ Tây sang Đông hết 24 giờ', 'Trái Đất tự quay quanh trục từ Đông sang Tây hết 12 giờ'], ans: 1, why: 'Chuyển động thực là Trái Đất tự quay từ Tây sang Đông hết 24h nên ta nhìn thấy Mặt Trời đi ngược lại từ Đông sang Tây!' },
+          { type: 'core', q: 'Câu 2: Trong các thiên thể sau, thiên thể nào TỰ PHÁT SÁNG?', opts: ['Mặt Trăng', 'Trái Đất', 'Mặt Trời'], ans: 2, why: 'Mặt Trời là một ngôi Sao nên tự phát sáng; Trái Đất (hành tinh) và Mặt Trăng (vệ tinh) chỉ phản chiếu ánh sáng Mặt Trời.' },
+          { type: 'trap', q: 'Câu 3: Vệ tinh nhân tạo Sputnik (Liên Xô phóng năm 1957) bay quanh Trái Đất có phải là một thiên thể không?', opts: ['Không, vì thiên thể là vật thể TỰ NHIÊN trong vũ trụ, còn Sputnik do con người chế tạo', 'Có, vì bất cứ thứ gì bay ngoài không gian đều là thiên thể', 'Có, vì nó bay quanh Trái Đất giống Mặt Trăng'], ans: 0, why: 'Chuẩn bẫy SGK! Thiên thể chỉ gồm các vật thể TỰ NHIÊN tồn tại trong vũ trụ.' },
+          { type: 'trap', q: 'Câu 4: Hai ảnh vệ tinh chụp trọn hai nửa đối diện của Trái Đất (châu Mĩ và châu Á — Hình 52.3) phải chụp cách nhau ít nhất bao nhiêu giờ?', opts: ['6 giờ', '12 giờ', '24 giờ'], ans: 1, why: 'Trái Đất quay trọn 1 vòng hết 24 giờ → để quay đúng nửa vòng lộ ra bán cầu đối diện cần ít nhất 12 giờ!' },
+          { type: 'transfer', q: 'Câu 5: Khi ở Việt Nam đang là 12 giờ trưa nắng chói chang thì ở nửa bên kia Trái Đất (như nước Peru ở Nam Mĩ) đang là lúc nào?', opts: ['Cũng là 12 giờ trưa', 'Khoảng 0 giờ nửa đêm', '6 giờ sáng bình minh'], ans: 1, why: 'Mặt Trời chỉ chiếu sáng 1 nửa Trái Đất tại mỗi thời điểm, nên khi Việt Nam đang giữa trưa (12h) thì phía đối diện đang là nửa đêm (0h)!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
