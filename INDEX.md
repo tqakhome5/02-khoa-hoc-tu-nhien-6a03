@@ -9,11 +9,11 @@
 
 | STT | Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập & Bản đồ tổng Mindmap KHTN 6 | [index.html](index.html) | ✅ v3.2 | Atlas v3.2 + Thẻ `▶️ Học tiếp` + 4 Đảo + Cầu nối liên môn + Chữ `16px` + 0 thẻ chết |
-| 2 | Hạ tầng | Design System Warm Interactive Lab + Split-Lab + 3-Layer CSS | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ v3.2 | Thân đọc `16px` / sàn `≥ 14px`, Atlas v3.2 Shell, `.khtn-lab-split` (`61/39`), Quiet-Chrome Gamification |
+| 1 | Hạ tầng | Cổng Học Tập & Bản đồ tổng Mindmap KHTN 6 | [index.html](index.html) | ✅ v3.3 | Atlas v3.3 + Mindmap Stage chấm lưới chuẩn Light/Dark AA + Thẻ `▶️ Học tiếp` + 4 Đảo + Chữ `16px` |
+| 2 | Hạ tầng | Design System Warm Interactive Lab + Split-Lab + Monolithic Sidebar & Mindmap CSS | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ v3.3 | Sidebar 1 khối liền mạch (`#EAEFF4`/`#E2E8F0` Light; `#0A0F16`/`#070B11` Dark), Resizer Quiet Chrome, Cây 1 dòng + dây trục `1.5px` + nhánh ngang `8px`, `.khtn-mindmap-stage`, `.khtn-lab-split` |
 | 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS ≥14px + `SubjectProgress` v3.2) | [assets/common.js](assets/common.js) | ✅ v3.2 | `khtn6_theme`, TTS `< 170` ký tự, `SubjectProgress` (tương thích `KHTNProgress`), nhớ lá `✓`, `Học tiếp`, Kỉ lục Phản xạ |
 | 4 | Hạ tầng | Cấu hình Cây Tri Thức 4 tầng & Chỉ mục 55 Bài SGK | [assets/atlas-data.js](assets/atlas-data.js) | ✅ v3.2 | Data-Driven kiểu `sidebars.js`, 4 tầng đệ quy, đủ 55 bài SGK (`lessonsIndex`), `autoCollapsePages` 3D |
-| 5 | Hạ tầng | Động cơ Atlas v3.2 dùng chung 100% 5 môn 6A03 | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ v3.2 | Single-Tree dọc `100vh`, Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl K` đa từ |
+| 5 | Hạ tầng | Động cơ Atlas v3.3 dùng chung 100% 5 môn 6A03 | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ v3.3 | Sidebar 1 khối liền mạch kéo giãn `256–390px` (`280px` mặc định, `localStorage` + `dblclick` reset), Cây 1 dòng + tooltip đầy đủ, trang chủ gọn 1 màn hình, Bottom Pager, Smart Search `Ctrl K` |
 | 6 | Hạ tầng | Module 3 Lớp Gây Hứng Thú dùng chung (`KHTNArcade`) | [assets/study-arcade.js](assets/study-arcade.js) | ✅ v3.2 | Cấp bậc 4 hạng · Phản xạ 60s Combo Streak 🔥 (Web Audio) · 🙈 Che ô Ma trận · Tự luận 2 chế độ (DS/Flashcard + TTS) |
 | 7 | Hạ tầng | Quy tắc Fast-Path, 9 Luật Thép v3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ v3.2 | 6 quy tắc Fast-Path, chuẩn Atlas v3.2, bảo vệ bản quyền SGK & kho đề cương |
 | 8 | Hạ tầng | Skill thiết kế trực quan lớp 6 (9 Luật Thép v3.2) | [SKILL.md](.agents/skills/bai-giang-truc-quan/SKILL.md) | ✅ v3.2 | Chân dung Khải (11 tuổi · 6A03) + 9 Luật Thép v3.2 + Adaptive Dual-Axis + 3 Lớp Gây Hứng Thú |
