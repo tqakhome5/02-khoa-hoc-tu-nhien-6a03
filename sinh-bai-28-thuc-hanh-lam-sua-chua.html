@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 28: Thực hành làm sữa chua và quan sát vi khuẩn — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">🔬 PHÒNG THỰC HÀNH ẢO #3</div>
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 28: Thực hành làm sữa chua và quan sát vi khuẩn</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 97–98 · Virtual Lab Bench</p>
+          <p class="khtn-prose text-base khtn-muted">Tại sao đổ sữa chua giống vào nước đang sôi 100°C lại làm hỏng cả mẻ sữa chua? Tự tay chỉnh nhiệt độ ủ và soi trực khuẩn lactic ngay dưới kính hiển vi ảo!</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh28', 'Tóm tắt Bài 28: Thực hành làm sữa chua và quan sát vi khuẩn', 'Làm sữa chua là ứng dụng quá trình lên men lactic của vi khuẩn lactic. Khi pha sữa đặc với nước đun sôi, bắt buộc phải để nguội xuống khoảng 45 đến 50 độ C rồi mới trộn hộp sữa chua không đường làm giống, vì nước quá nóng sẽ giết chết vi khuẩn lactic, còn quá lạnh thì vi khuẩn không hoạt động. Sau khi ủ ấm trong thùng xốp khoảng 10 đến 12 giờ, sữa chuyển sang đông đặc mịn và có vị chua dịu; lúc này cần cho ngay vào tủ lạnh để ức chế vi khuẩn, tránh sữa chua bị quá chua. Khi làm tiêu bản soi kính hiển vi, pha loãng sữa chua không đường với nước cất rồi quan sát từ vật kính 10x lên 40x sẽ thấy trực khuẩn lactic hình que.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 28:</strong> Nhiệt độ vàng để <strong>vi khuẩn lactic</strong> lên men sữa chua là <strong>45–50°C</strong> (ủ 10–12 giờ) — nóng quá vi khuẩn chết, lạnh quá vi khuẩn ngủ đông; ủ xong phải <strong>cất tủ lạnh</strong> để không bị quá chua!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: PHÒNG THỰC HÀNH ẢO — TRẠM 1 Ủ SỮA CHUA & TRẠM 2 SOI KÍNH HIỂN VI -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🧪 Bước 1: Bàn thí nghiệm ảo Làm sữa chua &amp; Soi trực khuẩn lactic (SGK tr. 97–98)</h2>
+        <span id="yogBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Nhiệt độ ủ: 48°C (Chuẩn vàng!)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Bàn thí nghiệm ảo chỉnh nhiệt độ ủ sữa chua và thị trường kính hiển vi soi trực khuẩn lactic">
+            <!-- TRẠM 1: HŨ SỮA CHUA & NHIỆT KẾ -->
+            <g id="stationYogurt">
+              <!-- Thùng xốp ủ ấm -->
+              <rect x="24" y="54" width="232" height="156" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" />
+              <text x="140" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#475569" pointer-events="none">THÙNG XỐP Ủ 10–12 GIỜ</text>
+              <!-- Hũ sữa chua -->
+              <rect x="78" y="92" width="124" height="104" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <rect id="milkFill" x="82" y="114" width="116" height="78" rx="10" fill="#fef9c3" />
+              <!-- Vi khuẩn lactic bên trong hũ -->
+              <g id="bacGroup"></g>
+              <!-- Nhiệt kế bên phải -->
+              <rect x="292" y="34" width="24" height="148" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+              <rect id="thermBar" x="298" y="96" width="12" height="84" rx="6" fill="#10b981" />
+              <circle id="thermBulb" cx="304" cy="186" r="18" fill="#10b981" stroke="#475569" stroke-width="2" />
+              <text id="thermVal" x="358" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#047857" pointer-events="none">48°C</text>
+              <text id="yogState" x="140" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#047857" pointer-events="none">✅ Sữa đông đặc, sánh mịn, chua dịu!</text>
+            </g>
+
+            <!-- TRẠM 2: SOI TIÊU BẢN SỮA CHUA -->
+            <g id="stationScope" style="display:none;">
+              <circle cx="210" cy="118" r="96" fill="#f8fafc" stroke="#334155" stroke-width="8" />
+              <g id="scopeField"></g>
+              <text id="scopeCaption" x="210" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="#047857" pointer-events="none">Bước 1: Pha sữa chua không đường vào 10 mL nước cất</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn trạm thực hành">
+            <button type="button" class="khtn-seg-btn is-active" data-st="yogurt">🥛 Trạm 1: Ủ sữa chua</button>
+            <button type="button" class="khtn-seg-btn" data-st="scope">🔬 Trạm 2: Soi vi khuẩn</button>
+          </div>
+
+          <!-- Điều khiển Trạm 1 -->
+          <div id="ctrlYogurt" class="space-y-3">
+            <label for="tempRange" class="block text-base font-bold">🌡️ Kéo chỉnh nhiệt độ nước pha men cái: <span id="tempOut" class="khtn-nums" style="color: var(--sub-sinh);">48°C</span></label>
+            <input id="tempRange" type="range" min="10" max="95" step="1" value="48" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>10°C (Quá lạnh)</span>
+              <span>45–50°C (Chuẩn!)</span>
+              <span>95°C (Nước sôi!)</span>
+            </div>
+            <div id="yogInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+              <strong>✅ Chuẩn vàng 45–50°C:</strong> Vi khuẩn <em>Lactobacillus</em> sinh sản cực nhanh, lên men đường trong sữa thành <strong>axit lactic</strong> làm protein đông tụ sánh mịn!
+            </div>
+          </div>
+
+          <!-- Điều khiển Trạm 2 -->
+          <div id="ctrlScope" class="hidden space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="khtn-seg-btn is-active" data-sstep="1">1. Pha 10 mL nước</button>
+              <button type="button" class="khtn-seg-btn" data-sstep="2">2. Làm tiêu bản</button>
+              <button type="button" class="khtn-seg-btn" data-sstep="3">3. Soi vật kính 10×</button>
+              <button type="button" class="khtn-seg-btn" data-sstep="4">4. Soi vật kính 40×</button>
+            </div>
+            <div id="scopeInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+              <strong>Bước 1:</strong> Lấy 1 thìa nhỏ <strong>sữa chua KHÔNG ĐƯỜNG</strong> (loãng, ít tạp chất) khuấy đều với 10 mL nước cất để vi khuẩn tách rời nhau!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Quy trình thực hành &amp; Lưu ý thi kiểm tra (SGK tr. 97–98)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🥛 Công thức làm sữa chua chuẩn SGK</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Pha <strong>380 g sữa đặc</strong> + 1 lít nước đun sôi, khuấy đều rồi <strong>để nguội còn ~50°C</strong>.</li>
+            <li>Trộn 1 hộp sữa chua không đường (men giống), rót vào cốc và <strong>ủ ấm 10–12 giờ</strong>.</li>
+            <li>Ủ xong cho ngay vào <strong>ngăn mát tủ lạnh</strong> để giữ vị chua dịu, không bị tách nước.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🔬 Soi vi khuẩn &amp; Nhuộm Gram</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Luôn quan sát ở <strong>vật kính 10× trước</strong> rồi mới chuyển lên <strong>40×</strong> (thấy các tế bào hình que — trực khuẩn).</li>
+            <li>Mở rộng SGK: Phương pháp <strong>nhuộm Gram</strong> phân biệt vi khuẩn <strong>Gram dương</strong> (xanh tím) và <strong>Gram âm</strong> (đỏ hồng).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 28!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nếu vừa pha sữa đặc với nước sôi 90°C mà đổ ngay hộp sữa chua giống vào để ủ, điều gì xảy ra sau 12 giờ?',
+        choices: ['Sữa chua chín siêu nhanh và đặc gấp đôi', 'Sữa vẫn lỏng, không đông và không chua vì nước quá nóng đã giết chết vi khuẩn lactic!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn luôn! Vi khuẩn lactic là sinh vật sống — nước nóng trên 65–70°C sẽ tiêu diệt chúng ngay lập tức nên không còn ai lên men sữa nữa!'
+      });
+
+      var range = document.getElementById('tempRange');
+      var tempOut = document.getElementById('tempOut');
+      var badge = document.getElementById('yogBadge');
+      var thermBar = document.getElementById('thermBar');
+      var thermBulb = document.getElementById('thermBulb');
+      var thermVal = document.getElementById('thermVal');
+      var milkFill = document.getElementById('milkFill');
+      var yogState = document.getElementById('yogState');
+      var yogInfo = document.getElementById('yogInfo');
+      var bacGroup = document.getElementById('bacGroup');
+
+      function updateTemp(t) {
+        tempOut.textContent = t + '°C';
+        thermVal.textContent = t + '°C';
+        var h = Math.round(((t - 10) / 85) * 126) + 18;
+        thermBar.setAttribute('y', String(180 - h));
+        thermBar.setAttribute('height', String(h));
+
+        var col, stateTxt, infoHtml, rods = '';
+        if (t < 35) {
+          col = '#0284c7';
+          milkFill.setAttribute('fill', '#e0f2fe');
+          stateTxt = '❄️ Quá lạnh! Vi khuẩn ngủ đông, sữa vẫn lỏng...';
+          badge.textContent = 'Nhiệt độ ủ: ' + t + '°C (Quá lạnh)';
+          infoHtml = '<strong>❄️ Nhiệt độ thấp (' + t + '°C):</strong> Vi khuẩn lactic còn sống nhưng bị ức chế sinh sản cực chậm → sau 12 giờ sữa hầu như không đông đặc!';
+          rods = '<rect x="115" y="145" width="14" height="5" rx="2.5" fill="#0284c7" opacity="0.55" /><rect x="155" y="158" width="14" height="5" rx="2.5" fill="#0284c7" opacity="0.55" />';
+        } else if (t <= 55) {
+          col = '#10b981';
+          milkFill.setAttribute('fill', '#fef9c3');
+          stateTxt = '✅ Sữa đông đặc, sánh mịn, vị chua dịu chuẩn 10!';
+          badge.textContent = 'Nhiệt độ ủ: ' + t + '°C (Chuẩn vàng!)';
+          infoHtml = '<strong>✅ Chuẩn vàng (' + t + '°C):</strong> Môi trường lí tưởng! Vi khuẩn lactic nhân lên hàng tỉ tế bào, lên men sữa thành sữa chua sánh mịn thơm ngon!';
+          var pts = [[96,128],[124,134],[152,126],[172,138],[102,154],[134,152],[166,158],[114,174],[148,172],[176,176]];
+          pts.forEach(function (p, i) {
+            rods += '<rect x="' + p[0] + '" y="' + p[1] + '" width="16" height="6" rx="3" fill="#059669" transform="rotate(' + ((i * 27) % 180) + ' ' + (p[0] + 8) + ' ' + (p[1] + 3) + ')" />';
+          });
+        } else {
+          col = '#e11d48';
+          milkFill.setAttribute('fill', '#ffe4e6');
+          stateTxt = '🔥 Quá nóng! Vi khuẩn lactic đã CHẾT — hỏng mẻ sữa!';
+          badge.textContent = 'Nhiệt độ ủ: ' + t + '°C (Quá nóng!)';
+          infoHtml = '<strong>🔥 Nhiệt độ quá cao (' + t + '°C):</strong> Nước quá nóng làm biến tính protein và giết chết toàn bộ vi khuẩn lactic giống → không lên men được!';
+          rods = '<text x="140" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#be123c" pointer-events="none">✕ ✕ ✕ (Vi khuẩn chết)</text>';
+        }
+        thermBar.setAttribute('fill', col);
+        thermBulb.setAttribute('fill', col);
+        thermVal.setAttribute('fill', col);
+        yogState.setAttribute('fill', col);
+        yogState.textContent = stateTxt;
+        yogInfo.innerHTML = infoHtml;
+        bacGroup.innerHTML = rods;
+      }
+
+      range.addEventListener('input', function () {
+        updateTemp(parseInt(range.value, 10));
+        if (predictor && !predictor.isRevealed()) predictor.reveal();
+      });
+      updateTemp(48);
+
+      var SCOPE_STEPS = {
+        1: {
+          cap: 'Bước 1: Pha loãng sữa chua không đường với 10 mL nước cất',
+          info: '<strong>Bước 1:</strong> Dùng sữa chua <strong>không đường</strong> khuấy đều trong 10 mL nước cất để giảm độ đặc, giúp ánh sáng đi qua tiêu bản dễ dàng.',
+          svg: '<rect x="166" y="72" width="88" height="96" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" /><rect x="170" y="108" width="80" height="56" rx="6" fill="#fef9c3" /><text x="210" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">10 mL nước cất</text>'
+        },
+        2: {
+          cap: 'Bước 2: Nhỏ 1 giọt lên lam kính và đậy nhẹ lamen (tránh bọt khí)',
+          info: '<strong>Bước 2:</strong> Dùng ống hút nhỏ đúng 1 giọt dịch sữa chua lên giữa lam kính, đặt nghiêng lamen 45° rồi hạ từ từ để tránh bọt khí.',
+          svg: '<rect x="128" y="102" width="164" height="32" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2" /><ellipse cx="210" cy="118" rx="24" ry="11" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" /><rect x="184" y="96" width="52" height="44" rx="2" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.5" />'
+        },
+        3: {
+          cap: 'Bước 3 (Vật kính 10×): Thấy các đám chấm nhỏ li ti phân bố đều',
+          info: '<strong>Bước 3 (Vật kính 10×):</strong> Luôn lấy nét ở độ phóng đại nhỏ 10× trước để định vị vùng có mẫu rõ nhất, tránh va vỡ lam kính.',
+          svg: '<circle cx="170" cy="95" r="3" fill="#059669" /><circle cx="195" cy="122" r="3" fill="#059669" /><circle cx="235" cy="100" r="3" fill="#059669" /><circle cx="218" cy="146" r="3" fill="#059669" /><circle cx="165" cy="142" r="3" fill="#059669" /><circle cx="248" cy="134" r="3" fill="#059669" /><circle cx="205" cy="85" r="3" fill="#059669" />'
+        },
+        4: {
+          cap: 'Bước 4 (Vật kính 40×): Rõ nét các Trực khuẩn lactic hình que xếp chuỗi!',
+          info: '<strong>Bước 4 (Vật kính 40×):</strong> Xoay mâm kính sang 40× và chỉnh nhẹ ốc vi cấp — hiện rõ hàng loạt <strong>trực khuẩn lactic hình que</strong> nhỏ nối nhau!',
+          svg: '<rect x="148" y="88" width="28" height="9" rx="4.5" fill="#059669" transform="rotate(20 162 92)" /><rect x="180" y="100" width="28" height="9" rx="4.5" fill="#059669" transform="rotate(22 194 104)" /><rect x="218" y="86" width="28" height="9" rx="4.5" fill="#047857" transform="rotate(-30 232 90)" /><rect x="160" y="138" width="28" height="9" rx="4.5" fill="#059669" transform="rotate(-15 174 142)" /><rect x="196" y="134" width="28" height="9" rx="4.5" fill="#047857" transform="rotate(35 210 138)" /><rect x="232" y="124" width="28" height="9" rx="4.5" fill="#059669" transform="rotate(10 246 128)" />'
+        }
+      };
+
+      function renderScope(step) {
+        var d = SCOPE_STEPS[step];
+        document.getElementById('scopeField').innerHTML = d.svg;
+        document.getElementById('scopeCaption').textContent = d.cap;
+        document.getElementById('scopeInfo').innerHTML = d.info;
+        badge.textContent = 'Trạm 2 · Soi tiêu bản (Bước ' + step + '/4)';
+      }
+
+      document.querySelectorAll('[data-st]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var st = b.getAttribute('data-st');
+          document.querySelectorAll('[data-st]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('stationYogurt').style.display = st === 'yogurt' ? '' : 'none';
+          document.getElementById('stationScope').style.display = st === 'scope' ? '' : 'none';
+          document.getElementById('ctrlYogurt').classList.toggle('hidden', st !== 'yogurt');
+          document.getElementById('ctrlScope').classList.toggle('hidden', st !== 'scope');
+          if (st === 'scope') renderScope(1); else updateTemp(parseInt(range.value, 10));
+        });
+      });
+
+      document.querySelectorAll('[data-sstep]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-sstep]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          renderScope(parseInt(b.getAttribute('data-sstep'), 10));
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-28',
+        lessonTitle: 'Bài 28: Thực hành làm sữa chua & quan sát vi khuẩn',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Loại vi khuẩn chính giúp biến đổi sữa ngọt thành sữa chua đặc mịn là:',
+            opts: ['Phẩy khuẩn tả', 'Trực khuẩn lactic', 'Tụ cầu vàng', 'Virus cúm'],
+            ans: 1,
+            why: 'Trực khuẩn lactic (hình que) lên men đường trong sữa thành axit lactic giúp sữa đông tụ và có vị chua dịu.'
+          },
+          {
+            type: 'core',
+            q: 'Khi quan sát tiêu bản vi khuẩn trong sữa chua bằng kính hiển vi quang học, trình tự đúng là:',
+            opts: ['Soi thẳng vật kính 40× ngay lập tức', 'Pha loãng sữa chua không đường bằng nước cất → soi vật kính 10× trước → chuyển sang 40×', 'Không cần đậy lamen', 'Đun sôi mẫu sữa chua trước khi soi'],
+            ans: 1,
+            why: 'Pha loãng giúp ánh sáng xuyên qua rõ nét, và luôn tìm vùng mẫu ở vật kính nhỏ 10× trước khi tăng lên 40×.'
+          },
+          {
+            type: 'trap',
+            q: 'Tại sao sau khi pha sữa đặc với nước sôi, ta PHẢI để nguội xuống khoảng 45–50°C mới cho sữa chua làm giống vào?',
+            opts: [
+              'Để cốc thuỷ tinh không bị vỡ',
+              'Vì nhiệt độ quá cao sẽ giết chết vi khuẩn lactic trong sữa chua giống',
+              'Vì nước sôi làm mất vị ngọt của sữa',
+              'Để tiết kiệm thời gian ủ'
+            ],
+            ans: 1,
+            why: 'Nhiệt độ quá cao giết chết vi khuẩn lactic nên quá trình lên men không diễn ra được!'
+          },
+          {
+            type: 'trap',
+            q: 'Sau khi ủ 10–12 giờ thấy sữa đã đông đặc và chua vừa miệng, vì sao cần cất ngay vào tủ lạnh?',
+            opts: [
+              'Để vi khuẩn lactic tiếp tục sinh sản mạnh hơn nữa',
+              'Để nhiệt độ thấp ức chế hoạt động của vi khuẩn lactic, giúp sữa chua không bị quá chua và tách nước',
+              'Để sữa chua biến thành phô mai',
+              'Để giết sạch vi khuẩn có lợi'
+            ],
+            ans: 1,
+            why: 'Nếu tiếp tục để ngoài nhiệt độ ấm, vi khuẩn lactic lên men tiếp tạo quá nhiều axit khiến sữa chua bị gắt và tách nước!'
+          },
+          {
+            type: 'transfer',
+            q: 'Nhóm bạn Khải làm muối dưa cải ở nhà cũng nhờ vi khuẩn lactic lên men tự nhiên. Theo nguyên lý Bài 28, vào mùa đông lạnh 14°C so với mùa hè ấm 35°C thì dưa cải sẽ chua như thế nào?',
+            opts: [
+              'Mùa đông lạnh dưa nhanh chua hơn mùa hè',
+              'Mùa đông lạnh dưa lâu chua hơn vì nhiệt độ thấp làm vi khuẩn lactic hoạt động chậm hơn',
+              'Nhiệt độ không ảnh hưởng tới tốc độ chua của dưa',
+              'Mùa hè vi khuẩn lactic chết hết nên dưa không chua'
+            ],
+            ans: 1,
+            why: 'Cùng nguyên lý lên men lactic: nhiệt độ ấm (35–45°C) giúp vi khuẩn hoạt động nhanh nên mùa hè dưa mau chua, mùa đông lạnh phải pha nước hơi ấm để ủ!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

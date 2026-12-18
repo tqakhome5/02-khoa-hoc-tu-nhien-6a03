@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 36: Động vật — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 36: Động vật</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 125–132 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Tới 95% loài động vật trên Trái Đất KHÔNG có xương sống! San hô là cây hay động vật, và vì sao Cá heo, Cá voi bơi dưới biển mà lại thuộc lớp Thú?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh36', 'Tóm tắt Bài 36: Động vật', 'Thế giới động vật có hơn 1,5 triệu loài, là sinh vật đa bào nhân thực, dị dưỡng, không có thành tế bào và hầu hết có khả năng di chuyển. Động vật chia thành 2 nhóm lớn: Nhóm không xương sống chiếm khoảng 95 phần trăm gồm 6 ngành chính là Ruột khoang như thuỷ tức, sứa, san hô; Giun dẹp như sán lá gan, sán dây; Giun tròn như giun đũa, giun kim; Giun đốt như giun đất, rươi; Thân mềm như trai, ốc, mực, bạch tuộc; và Chân khớp như tôm, nhện, châu chấu. Nhóm có xương sống chiếm 5 phần trăm gồm 5 lớp chính: Cá gồm cá sụn và cá xương thở bằng mang; Lưỡng cư như ếch nhái da trần ẩm; Bò sát như cá sấu, rùa, rắn có vảy sừng; Chim có lông vũ và cánh; và Động vật có vú tức lớp Thú có lông mao, đẻ con và nuôi con bằng sữa mẹ, bao gồm cả cá voi và cá heo.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 36:</strong> Giới Động vật chia 2 nhánh lớn: <strong>Không xương sống (95% — 6 ngành từ Ruột khoang → Chân khớp)</strong> và <strong>Có xương sống (5% — 5 lớp: Cá → Lưỡng cư → Bò sát → Chim → Thú)</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: BẢN ĐỒ PHÂN LOẠI 6 NGÀNH KHÔNG XƯƠNG SỐNG & 5 LỚP CÓ XƯƠNG SỐNG -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Bấm khám phá 6 Ngành Không xương sống &amp; 5 Lớp Có xương sống</h2>
+        <span id="aniBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Không xương sống (95%)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Sơ đồ tương tác 6 ngành động vật không xương sống và 5 lớp động vật có xương sống">
+            <!-- View 1: 6 Ngành Không xương sống -->
+            <g id="invView">
+              <g class="cursor-pointer" data-ani="ruotkhoang">
+                <rect x="14" y="18" width="124" height="98" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                <text x="76" y="54" text-anchor="middle" font-size="22" pointer-events="none">🪼</text>
+                <text x="76" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">1. Ruột khoang</text>
+                <text x="76" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7" pointer-events="none">Toả tròn · Tua cuốn</text>
+              </g>
+              <g class="cursor-pointer" data-ani="giundep">
+                <rect x="148" y="18" width="124" height="98" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <text x="210" y="54" text-anchor="middle" font-size="22" pointer-events="none">🍃</text>
+                <text x="210" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">2. Giun dẹp</text>
+                <text x="210" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" pointer-events="none">Dẹp · Sán lá, sán dây</text>
+              </g>
+              <g class="cursor-pointer" data-ani="giuntron">
+                <rect x="282" y="18" width="124" height="98" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+                <text x="344" y="54" text-anchor="middle" font-size="22" pointer-events="none">〰️</text>
+                <text x="344" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412" pointer-events="none">3. Giun tròn</text>
+                <text x="344" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c" pointer-events="none">Trụ thon · Giun đũa</text>
+              </g>
+              <g class="cursor-pointer" data-ani="giundot">
+                <rect x="14" y="132" width="124" height="98" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="2" />
+                <text x="76" y="168" text-anchor="middle" font-size="22" pointer-events="none">🪱</text>
+                <text x="76" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d" pointer-events="none">4. Giun đốt</text>
+                <text x="76" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#be185d" pointer-events="none">Phân đốt · Giun đất</text>
+              </g>
+              <g class="cursor-pointer" data-ani="thanmem">
+                <rect x="148" y="132" width="124" height="98" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+                <text x="210" y="168" text-anchor="middle" font-size="22" pointer-events="none">🐙</text>
+                <text x="210" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6" pointer-events="none">5. Thân mềm</text>
+                <text x="210" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9" pointer-events="none">Ốc · Trai · Bạch tuộc</text>
+              </g>
+              <g class="cursor-pointer" data-ani="chankhop">
+                <rect x="282" y="132" width="124" height="98" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                <text x="344" y="168" text-anchor="middle" font-size="22" pointer-events="none">🦐</text>
+                <text x="344" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">6. Chân khớp</text>
+                <text x="344" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#047857" pointer-events="none">Chân phân đốt · Tôm</text>
+              </g>
+            </g>
+
+            <!-- View 2: 5 Lớp Có xương sống -->
+            <g id="vertView" style="display:none;">
+              <g class="cursor-pointer" data-ani="ca">
+                <rect x="14" y="20" width="124" height="98" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                <text x="76" y="54" text-anchor="middle" font-size="22" pointer-events="none">🐟</text>
+                <text x="76" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">1. Các lớp Cá</text>
+                <text x="76" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7" pointer-events="none">Mang · Vây · Cá sụn/xương</text>
+              </g>
+              <g class="cursor-pointer" data-ani="luongcu">
+                <rect x="148" y="20" width="124" height="98" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+                <text x="210" y="54" text-anchor="middle" font-size="22" pointer-events="none">🐸</text>
+                <text x="210" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534" pointer-events="none">2. Lớp Lưỡng cư</text>
+                <text x="210" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d" pointer-events="none">Da trần ẩm · Phổi</text>
+              </g>
+              <g class="cursor-pointer" data-ani="bosat">
+                <rect x="282" y="20" width="124" height="98" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <text x="344" y="54" text-anchor="middle" font-size="22" pointer-events="none">🐊</text>
+                <text x="344" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">3. Lớp Bò sát</text>
+                <text x="344" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" pointer-events="none">Vảy sừng khô · Phổi</text>
+              </g>
+              <g class="cursor-pointer" data-ani="chim">
+                <rect x="64" y="132" width="138" height="98" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+                <text x="133" y="166" text-anchor="middle" font-size="22" pointer-events="none">🕊️</text>
+                <text x="133" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af" pointer-events="none">4. Lớp Chim</text>
+                <text x="133" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb" pointer-events="none">Lông vũ · Cánh · Túi khí</text>
+              </g>
+              <g class="cursor-pointer" data-ani="thu">
+                <rect x="218" y="132" width="138" height="98" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+                <text x="287" y="166" text-anchor="middle" font-size="22" pointer-events="none">🐬</text>
+                <text x="287" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c" pointer-events="none">5. Lớp Thú (Có vú)</text>
+                <text x="287" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48" pointer-events="none">Lông mao · Nuôi sữa</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn nhóm động vật">
+            <button type="button" class="khtn-seg-btn is-active" data-amode="inv">🦐 Không xương sống (95%)</button>
+            <button type="button" class="khtn-seg-btn" data-amode="vert">🦁 Có xương sống (5%)</button>
+          </div>
+
+          <div id="aniInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🦐 6 Ngành Không xương sống:</strong> Chạm vào từng ô bên trái để nhớ đúng từ khoá nhận diện nhanh và đại diện chuẩn SGK (từ Ruột khoang đến Chân khớp)!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: 3 Sự thật "hack não" &amp; Vai trò — Tác hại (SGK tr. 130–132)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🤯 2 Bẫy phân loại hay ra đề nhất</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>San hô là ĐỘNG VẬT</strong> (ngành Ruột khoang, bắt mồi bằng tua cuốn), KHÔNG phải thực vật!</li>
+            <li><strong>Cá voi &amp; Cá heo là LỚP THÚ</strong> (hô hấp bằng phổi, đẻ con và nuôi con bằng sữa mẹ — không phải lớp Cá!).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">⚠️ Chuỗi thức ăn &amp; Cảnh báo thịt "lợn gạo"</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Chuỗi thức ăn (H.36.14):</strong> Rau → Chuột → Rắn → Diều hâu; ong/dơi thụ phấn &amp; phát tán hạt; giun đất làm tơi đất.</li>
+            <li><strong>Tác hại:</strong> Ốc bươu vàng phá lúa, muỗi truyền bệnh; tuyệt đối không ăn thịt <strong>"lợn gạo"</strong> (nhiễm ấu trùng sán dây lợn!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 36!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Cá heo và Cá voi đều sống dưới biển và tên có chữ "Cá" — chúng thuộc lớp nào trong ngành Động vật có xương sống?',
+        choices: ['Lớp Cá xương', 'Lớp Động vật có vú (Thú) vì hô hấp bằng phổi, đẻ con và nuôi con bằng sữa mẹ!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn điểm 10! Cá voi và cá heo phải trồi lên mặt nước thở bằng phổi, đẻ con và cho con bú sữa — 100% là lớp Thú!'
+      });
+
+      var ANI = {
+        ruotkhoang: '<strong>1. Ngành Ruột khoang:</strong> Đối xứng toả tròn, quanh miệng có tua cuốn bắt mồi. Đại diện: <strong>thuỷ tức, sứa, hải quỳ, san hô</strong>!',
+        giundep: '<strong>2. Ngành Giun dẹp:</strong> Cơ thể dẹp, đối xứng hai bên, đa số sống kí sinh. Đại diện: <strong>sán lá gan, sán dây</strong>.',
+        giuntron: '<strong>3. Ngành Giun tròn:</strong> Cơ thể hình trụ thuôn hai đầu, nhiều loài kí sinh. Đại diện: <strong>giun đũa, giun kim</strong>.',
+        giundot: '<strong>4. Ngành Giun đốt:</strong> Cơ thể dài phân đốt rõ rệt, sống nơi đất ẩm hoặc nước. Đại diện: <strong>giun đất, rươi</strong>.',
+        thanmem: '<strong>5. Ngành Thân mềm:</strong> Cơ thể mềm, thường có vỏ đá vôi bảo vệ (hoặc tiêu giảm). Đại diện: <strong>trai, ốc, hàu biển, mực, bạch tuộc</strong>.',
+        chankhop: '<strong>6. Ngành Chân khớp (Đông loài nhất!):</strong> Phần phụ (chân) phân đốt nối nhau bằng khớp động. Đại diện: <strong>tôm, cua, nhện, rết, châu chấu, chuồn chuồn</strong>.',
+        ca: '<strong>1. Các lớp Cá:</strong> Sống dưới nước, hô hấp bằng <strong>mang</strong>, bơi bằng vây. Gồm <strong>Cá sụn</strong> (cá nhám, cá đuối) và <strong>Cá xương</strong> (cá chép, cá mè).',
+        luongcu: '<strong>2. Lớp Lưỡng cư:</strong> Ấu trùng (nòng nọc) sống nước thở bằng mang; trưởng thành sống nơi ẩm ướt, <strong>da trần ẩm</strong> hô hấp bằng <strong>da và phổi</strong> (ếch, cóc, cá cóc Tam Đảo).',
+        bosat: '<strong>3. Lớp Bò sát:</strong> Thích nghi ở cạn, da khô có <strong>vảy sừng</strong>, thở bằng phổi (rùa, thằn lằn, rắn, cá sấu).',
+        chim: '<strong>4. Lớp Chim:</strong> Cơ thể phủ <strong>lông vũ</strong>, chi trước biến thành cánh, phổi có <strong>túi khí</strong> thích nghi bay lượn (bồ câu, cánh cụt, đà điểu).',
+        thu: '<strong>5. Lớp Động vật có vú (Thú):</strong> Tổ chức cao nhất! Phủ <strong>lông mao</strong>, thở phổi, <strong>đẻ con và nuôi con bằng sữa mẹ</strong> (thỏ, bò, voi, lợn, dơi, cá heo, cá voi).'
+      };
+
+      document.querySelectorAll('[data-amode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-amode');
+          document.querySelectorAll('[data-amode]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('invView').style.display = m === 'inv' ? '' : 'none';
+          document.getElementById('vertView').style.display = m === 'vert' ? '' : 'none';
+          document.getElementById('aniBadge').textContent = m === 'inv' ? 'Không xương sống (95%)' : 'Có xương sống (5%)';
+          document.getElementById('aniInfo').innerHTML = m === 'inv'
+            ? '<strong>🦐 6 Ngành Không xương sống:</strong> Chạm từng ô để nhớ từ khoá nhận diện nhanh!'
+            : '<strong>🦁 5 Lớp Có xương sống:</strong> Chạm từng lớp để phân biệt lớp da phủ, cơ quan hô hấp và đại diện!';
+        });
+      });
+
+      document.querySelectorAll('[data-ani]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          document.getElementById('aniInfo').innerHTML = ANI[el.getAttribute('data-ani')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-36',
+        lessonTitle: 'Bài 36: Động vật',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Cặp ghép ĐÚNG giữa loài động vật không xương sống (H.36.7) và ngành tương ứng là:',
+            opts: [
+              'Sứa — Chân khớp; Châu chấu — Ruột khoang',
+              'Sứa — Ruột khoang; Châu chấu — Chân khớp; Hàu biển — Thân mềm; Rươi — Giun đốt',
+              'Hàu biển — Giun dẹp; Rươi — Thân mềm',
+              'Cả bốn loài đều thuộc ngành Chân khớp'
+            ],
+            ans: 1,
+            why: 'Sứa (Ruột khoang), Châu chấu (Chân khớp), Hàu biển (Thân mềm có vỏ cứng), Rươi (Giun đốt).'
+          },
+          {
+            type: 'core',
+            q: 'Đặc điểm lớp phủ cơ thể phân biệt Lưỡng cư, Bò sát, Chim và Thú lần lượt là:',
+            opts: [
+              'Da trần ẩm — Vảy sừng khô — Lông vũ — Lông mao',
+              'Vảy sừng — Lông mao — Da trần — Lông vũ',
+              'Lông vũ — Da trần — Vảy sừng — Lông mao',
+              'Tất cả đều có vảy sừng'
+            ],
+            ans: 0,
+            why: 'Mẹo nhớ cực nhanh 4 lớp có xương sống trên cạn: Ếch (da trần ẩm) → Cá sấu (vảy sừng) → Chim (lông vũ) → Thú (lông mao)!'
+          },
+          {
+            type: 'trap',
+            q: 'Nếu nuôi ếch đồng trong môi trường khô ráo, thiếu ẩm hoàn toàn, ếch có sống lâu được không? Vì sao?',
+            opts: [
+              'Sống khoẻ vì ếch có vảy sừng giữ nước',
+              'KHÔNG! Vì ếch hô hấp chủ yếu qua lớp da trần ẩm ướt — khi da bị khô, ếch không trao đổi khí được và sẽ chết!'
+            ],
+            ans: 1,
+            why: 'Đây là câu hỏi SGK tr. 129: Phổi lưỡng cư còn đơn giản nên hô hấp qua da ẩm đóng vai trò sống còn!'
+          },
+          {
+            type: 'trap',
+            q: 'San hô dưới đáy biển và Chim cánh cụt ở Nam Cực lần lượt thuộc nhóm nào?',
+            opts: [
+              'San hô là Thực vật; Chim cánh cụt là Lớp Cá',
+              'San hô là Động vật (ngành Ruột khoang); Chim cánh cụt thuộc Lớp Chim (có lông vũ, cánh biến đổi để bơi)'
+            ],
+            ans: 1,
+            why: 'San hô không quang hợp mà bắt mồi bằng tua cuốn (Ruột khoang); Chim cánh cụt có bộ lông vũ đặc trưng của lớp Chim!'
+          },
+          {
+            type: 'transfer',
+            q: 'Dơi bay được trong đêm tối còn Cá sấu bơi giỏi dưới sông — Khải hãy xếp đúng lớp cho hai loài này!',
+            opts: [
+              'Dơi thuộc lớp Chim; Cá sấu thuộc lớp Lưỡng cư',
+              'Dơi thuộc lớp Thú (phủ lông mao, đẻ con nuôi sữa); Cá sấu thuộc lớp Bò sát (da có vảy sừng dày, thở bằng phổi)'
+            ],
+            ans: 1,
+            why: 'Đừng nhìn môi trường sống để đoán lớp! Luôn bám sát đặc điểm sinh học cốt lõi: Dơi nuôi con bằng sữa → Thú; Cá sấu có vảy sừng → Bò sát!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

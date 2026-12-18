@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 33: Thực hành quan sát các loại nấm — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">🔬 PHÒNG THỰC HÀNH ẢO #5</div>
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 33: Thực hành quan sát các loại nấm</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 112–114 · Virtual Lab Bench</p>
+          <p class="khtn-prose text-base khtn-muted">Bổ dọc một cây nấm đảm ta thấy đúng 7 bộ phận gì từ đỉnh xuống gốc? Và dưới kính hiển vi, mảng mốc xanh trên lát bánh mì thực chất trông ra sao?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh33', 'Tóm tắt Bài 33: Thực hành quan sát các loại nấm', 'Trong bài thực hành quan sát các loại nấm, ta thực hiện hai nội dung chính và nhớ đeo khẩu trang, găng tay, rửa tay sạch trước và sau thí nghiệm. Nội dung một là quan sát nấm mốc trên bánh mì hoặc quả cam bằng kính lúp và làm tiêu bản soi dưới kính hiển vi theo 4 bước: dùng panh gắp mốc đặt lên lam kính, nhỏ 1 đến 2 giọt nước cất, dùng kim tách mỏng đám mốc, đậy lamen và soi ở vật kính 10x rồi 40x để thấy hệ sợi nấm và túi bào tử. Nội dung hai là bổ dọc một cây nấm đảm để nhận diện 7 bộ phận từ trên xuống dưới gồm vảy nấm, mũ nấm, phiến nấm dưới mũ, cổ nấm, cuống nấm, bao gốc và sợi nấm.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 33:</strong> Một cây <strong>nấm đảm</strong> điển hình có đủ <strong>7 bộ phận</strong> từ trên xuống: <strong>Vảy nấm → Mũ nấm → Phiến nấm → Cổ nấm → Cuống nấm → Bao gốc → Sợi nấm</strong>; làm tiêu bản mốc phải <strong>tách mỏng sợi bằng kim</strong> và nhớ <strong>đeo khẩu trang, rửa tay</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: PHÒNG THỰC HÀNH ẢO — GIẢI PHẪU NẤM ĐẢM (H.33.4) & SOI NẤM MỐC (H.33.2) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🧪 Bước 1: Giải phẫu dọc Nấm đảm (7 bộ phận) &amp; Soi Nấm mốc (Hình 33.2 &amp; 33.4)</h2>
+        <span id="m33Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Trạm 1 · Giải phẫu Nấm đảm</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 260" class="w-full h-auto" role="img" aria-label="Sơ đồ giải phẫu 7 bộ phận cây nấm đảm và 4 bước soi nấm mốc dưới kính hiển vi">
+            <!-- TRẠM 1: 7 BỘ PHẬN NẤM ĐẢM (H.33.4) -->
+            <g id="mushDissect">
+              <!-- Sợi nấm dưới đất -->
+              <path d="M196 226 Q164 238 128 242 M205 226 Q188 246 168 252 M215 226 Q236 244 256 250 M224 226 Q262 238 294 242" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" class="cursor-pointer" data-mp="soinam" />
+              <!-- Bao gốc -->
+              <path d="M180 198 Q174 228 210 230 Q246 228 240 198 L226 206 L194 206 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" class="cursor-pointer" data-mp="baogoc" />
+              <!-- Cuống nấm -->
+              <rect x="192" y="106" width="36" height="104" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2.5" class="cursor-pointer" data-mp="cuong" />
+              <!-- Cổ nấm -->
+              <path d="M184 134 Q210 148 236 134 L230 148 Q210 158 190 148 Z" fill="#fde68a" stroke="#b45309" stroke-width="2" class="cursor-pointer" data-mp="co" />
+              <!-- Phiến nấm dưới mũ -->
+              <ellipse cx="210" cy="108" rx="86" ry="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" class="cursor-pointer" data-mp="phien" />
+              <g stroke="#c2410c" stroke-width="1.2" pointer-events="none">
+                <line x1="150" y1="108" x2="192" y2="108" /><line x1="164" y1="98" x2="195" y2="106" />
+                <line x1="270" y1="108" x2="228" y2="108" /><line x1="256" y1="98" x2="225" y2="106" />
+                <line x1="168" y1="118" x2="195" y2="112" /><line x1="252" y1="118" x2="225" y2="112" />
+              </g>
+              <!-- Mũ nấm -->
+              <path d="M116 106 Q126 26 210 26 Q294 26 304 106 Q210 88 116 106 Z" fill="#ea580c" stroke="#9a3412" stroke-width="2.5" class="cursor-pointer" data-mp="mu" />
+              <!-- Vảy nấm trên mũ -->
+              <g fill="#ffedd5" stroke="#9a3412" stroke-width="1.2" class="cursor-pointer" data-mp="vay">
+                <ellipse cx="176" cy="56" rx="11" ry="6" />
+                <ellipse cx="222" cy="48" rx="13" ry="6" />
+                <ellipse cx="256" cy="68" rx="10" ry="5" />
+                <ellipse cx="152" cy="78" rx="9" ry="5" />
+              </g>
+
+              <!-- Nhãn chỉ dẫn hai bên -->
+              <text x="58" y="56" font-size="11.5" font-weight="800" fill="#9a3412" pointer-events="none">1. Vảy nấm →</text>
+              <text x="48" y="84" font-size="11.5" font-weight="800" fill="#c2410c" pointer-events="none">2. Mũ nấm →</text>
+              <text x="34" y="114" font-size="11.5" font-weight="800" fill="#b45309" pointer-events="none">3. Phiến nấm →</text>
+              <text x="274" y="146" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">← 4. Cổ nấm</text>
+              <text x="274" y="176" font-size="11.5" font-weight="800" fill="#854d0e" pointer-events="none">← 5. Cuống nấm</text>
+              <text x="274" y="212" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">← 6. Bao gốc</text>
+              <text x="294" y="246" font-size="11.5" font-weight="800" fill="#475569" pointer-events="none">← 7. Sợi nấm</text>
+            </g>
+
+            <!-- TRẠM 2: SOI NẤM MỐC BÁNH MÌ (H.33.2) -->
+            <g id="moldScope" style="display:none;">
+              <circle cx="210" cy="120" r="96" fill="#f8fafc" stroke="#334155" stroke-width="8" />
+              <g id="moldStage"></g>
+              <text id="moldCap" x="210" y="242" text-anchor="middle" font-size="12" font-weight="800" fill="#047857" pointer-events="none">Bước 4 (40×): Sợi nấm trong suốt + Túi bào tử tròn sẫm màu!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn trạm thực hành nấm">
+            <button type="button" class="khtn-seg-btn is-active" data-m33="dissect">🍄 Trạm 1: 7 bộ phận Nấm đảm</button>
+            <button type="button" class="khtn-seg-btn" data-m33="mold">🔬 Trạm 2: Soi nấm mốc</button>
+          </div>
+
+          <div id="moldStepBtns" class="hidden grid grid-cols-2 gap-2">
+            <button type="button" class="khtn-seg-btn" data-mstep="1">1. Panh gắp mốc</button>
+            <button type="button" class="khtn-seg-btn" data-mstep="2">2. Nhỏ nước cất</button>
+            <button type="button" class="khtn-seg-btn" data-mstep="3">3. Kim tách mỏng</button>
+            <button type="button" class="khtn-seg-btn is-active" data-mstep="4">4. Soi 10× → 40×</button>
+          </div>
+
+          <div id="m33Info" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🍄 Giải phẫu dọc Nấm đảm (H.33.4):</strong> Chạm trực tiếp vào từng bộ phận trên cây nấm bên trái (Vảy, Mũ, Phiến, Cổ, Cuống, Bao gốc, Sợi nấm) để kiểm tra bảng thu hoạch!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chú ý bảng thu hoạch &amp; An toàn phòng thực hành (SGK tr. 112–114)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">📋 Không phải nấm nào cũng đủ cả 7 phần!</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Nấm sò (SGK tr. 114):</strong> Có Mũ nấm, Phiến nấm, Cuống nấm, Sợi nấm — KHÔNG có vảy nấm, cổ nấm hay bao gốc.</li>
+            <li><strong>Mộc nhĩ:</strong> Dạng tai nấm màu nâu tím, mặt mịn hình vành tai bám trên thân gỗ mục.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">🧤 Quy tắc an toàn khi soi nấm mốc</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Đeo <strong>khẩu trang, găng tay</strong> (tránh hít bào tử nấm mốc bay vào phổi hoặc kích ứng da).</li>
+            <li>Cẩn thận khi dùng <strong>dao mổ, kim mũi mác</strong>; rửa tay xà phòng sạch trước và sau buổi thực hành!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 33!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi làm tiêu bản quan sát đám nấm mốc trên bánh mì dưới kính hiển vi, tại sao Bước 3 phải dùng kim mũi mác tách nhẹ đám mốc ra thành mảnh thật mỏng?',
+        choices: ['Để giết chết sợi nấm', 'Để ánh sáng xuyên qua được từng sợi nấm riêng rẽ, không bị chồng chéo đen kịt!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn xác! Đám mốc mọc chằng chịt rất dày — nếu không tách mỏng, ánh sáng kính hiển vi không xuyên qua nổi và bạn chỉ thấy một mảng tối om!'
+      });
+
+      var MP = {
+        vay: '<strong>1. Vảy nấm:</strong> Các mảnh màng nhỏ bám trên mặt trên của mũ nấm (có ở một số loài nấm đảm).',
+        mu: '<strong>2. Mũ nấm:</strong> Phần tán rộng phía trên cùng bảo vệ các phiến nấm bên dưới.',
+        phien: '<strong>3. Phiến nấm:</strong> Các phiến mảnh xếp hình nan quạt ngay dưới mũ nấm — <strong>nơi chứa cơ quan tạo bào tử đảm</strong> để sinh sản!',
+        co: '<strong>4. Cổ nấm:</strong> Vòng màng bao quanh phần trên cuống nấm (còn sót lại khi mũ nấm xòe rộng).',
+        cuong: '<strong>5. Cuống nấm:</strong> Trụ thẳng nâng đỡ mũ nấm vươn cao giúp phát tán bào tử theo gió.',
+        baogoc: '<strong>6. Bao gốc:</strong> Lớp màng hình chén bao bọc phần đáy của cuống nấm (thấy rõ ở nấm rơm, nhiều loài nấm độc).',
+        soinam: '<strong>7. Sợi nấm:</strong> Hệ sợi mảnh mọc lan dưới đất hoặc giá thể để hấp thụ nước và chất hữu cơ nuôi cây nấm!'
+      };
+
+      var MOLD_STEPS = {
+        1: { cap: 'Bước 1: Dùng panh gắp 1 đám mốc nhỏ đặt lên lam kính', info: '<strong>Bước 1:</strong> Dùng panh (KHÔNG dùng tay trần!) gắp 1 đám mốc nhỏ từ bánh mì hoặc vỏ cam đặt lên giữa lam kính.', svg: '<rect x="136" y="106" width="148" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2" /><circle cx="210" cy="120" r="14" fill="#475569" />' },
+        2: { cap: 'Bước 2: Nhỏ 1–2 giọt nước cất lên đám mốc', info: '<strong>Bước 2:</strong> Nhỏ 1–2 giọt nước cất để làm ẩm và giúp các sợi nấm dễ tơi ra khi tách.', svg: '<rect x="136" y="106" width="148" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2" /><ellipse cx="210" cy="120" rx="28" ry="14" fill="#bae6fd" /><circle cx="210" cy="120" r="13" fill="#475569" />' },
+        3: { cap: 'Bước 3: Dùng kim mũi mác nhẹ nhàng tách mỏng đám mốc', info: '<strong>Bước 3:</strong> Dùng hai kim mũi mác xé tơi đám mốc thành lớp thật mỏng để ánh sáng kính hiển vi xuyên qua rõ ràng!', svg: '<rect x="136" y="106" width="148" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2" /><path d="M184 120 Q210 108 236 122 M192 128 Q214 114 232 116" fill="none" stroke="#334155" stroke-width="2" /><line x1="158" y1="84" x2="196" y2="114" stroke="#0f172a" stroke-width="3" /><line x1="262" y1="84" x2="224" y2="114" stroke="#0f172a" stroke-width="3" />' },
+        4: { cap: 'Bước 4 (40×): Sợi nấm trong suốt + Túi bào tử tròn sẫm màu!', info: '<strong>Bước 4 (Vật kính 10× → 40×):</strong> Đậy lamen, thấm nước thừa và soi — hiện rõ các <strong>sợi nấm phân nhánh trong suốt</strong> mang những <strong>túi bào tử hình cầu sẫm màu</strong> trên đỉnh!', svg: '<path d="M138 176 Q178 148 210 160 T282 172" fill="none" stroke="#64748b" stroke-width="4" /><line x1="176" y1="158" x2="168" y2="96" stroke="#64748b" stroke-width="3.5" /><circle cx="168" cy="86" r="14" fill="#1e293b" /><line x1="214" y1="160" x2="216" y2="82" stroke="#64748b" stroke-width="3.5" /><circle cx="216" cy="70" r="16" fill="#0f172a" /><line x1="252" y1="166" x2="262" y2="104" stroke="#64748b" stroke-width="3.5" /><circle cx="262" cy="94" r="13" fill="#334155" />' }
+      };
+
+      var info = document.getElementById('m33Info');
+      var badge = document.getElementById('m33Badge');
+
+      function showMold(s) {
+        var d = MOLD_STEPS[s];
+        document.getElementById('moldStage').innerHTML = d.svg;
+        document.getElementById('moldCap').textContent = d.cap;
+        info.innerHTML = d.info;
+        badge.textContent = 'Trạm 2 · Soi nấm mốc (Bước ' + s + '/4)';
+      }
+
+      document.querySelectorAll('[data-m33]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-m33');
+          document.querySelectorAll('[data-m33]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('mushDissect').style.display = m === 'dissect' ? '' : 'none';
+          document.getElementById('moldScope').style.display = m === 'mold' ? '' : 'none';
+          document.getElementById('moldStepBtns').classList.toggle('hidden', m !== 'mold');
+          if (m === 'mold') showMold(4);
+          else {
+            badge.textContent = 'Trạm 1 · Giải phẫu Nấm đảm';
+            info.innerHTML = '<strong>🍄 Giải phẫu dọc Nấm đảm (H.33.4):</strong> Chạm trực tiếp vào 1 trong 7 bộ phận trên cây nấm để xem chức năng!';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-mp]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = MP[el.getAttribute('data-mp')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-mstep]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-mstep]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          showMold(parseInt(b.getAttribute('data-mstep'), 10));
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-33',
+        lessonTitle: 'Bài 33: Thực hành quan sát các loại nấm',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Bộ phận nào nằm ngay dưới mặt mũ nấm đảm, xếp thành từng phiến mảnh hình nan quạt để sinh ra bào tử?',
+            opts: ['Bao gốc', 'Phiến nấm', 'Vảy nấm', 'Cổ nấm'],
+            ans: 1,
+            why: 'Phiến nấm xếp tia dưới mặt mũ nấm là nơi mang các đảm sinh ra hàng triệu bào tử nấm!'
+          },
+          {
+            type: 'core',
+            q: 'Thứ tự 4 bước làm tiêu bản soi nấm mốc dưới kính hiển vi chuẩn SGK tr. 113 là:',
+            opts: [
+              'Gắp mốc lên lam kính → nhỏ 1–2 giọt nước cất → dùng kim tách mỏng đám mốc → đậy lamen, thấm nước và soi 10× rồi 40×',
+              'Đậy lamen trước → nhỏ nước → gắp mốc sau',
+              'Dùng tay bóp nát mốc → soi thẳng 40× không cần nước',
+              'Nướng khô đám mốc → soi bằng kính lúp'
+            ],
+            ans: 0,
+            why: 'Đủ 4 bước: panh gắp mẫu → nhỏ nước cất → kim tách tơi mỏng → đậy lamen, thấm nước thừa và soi 10× → 40×.'
+          },
+          {
+            type: 'trap',
+            q: 'Theo bảng mẫu SGK tr. 114, cây Nấm sò có đầy đủ cả 7 bộ phận (vảy nấm, cổ nấm, bao gốc...) đúng hay sai?',
+            opts: [
+              'Đúng, mọi nấm đảm đều đủ 7 bộ phận giống hệt nhau',
+              'Sai — Nấm sò chỉ có Mũ nấm, Phiến nấm, Cuống nấm và Sợi nấm (không có vảy nấm, cổ nấm hay bao gốc)'
+            ],
+            ans: 1,
+            why: 'Hình 33.4 vẽ mô hình đầy đủ nhất của nấm đảm; thực tế mỗi loài nấm (nấm sò, nấm rơm, mộc nhĩ, linh chi) chỉ có một số bộ phận đặc trưng!'
+          },
+          {
+            type: 'trap',
+            q: 'Vì sao khi thực hành quan sát mẫu bánh mì mốc và cam mốc, SGK khuyến nghị đeo khẩu trang, găng tay và rửa tay sạch sau buổi học?',
+            opts: [
+              'Để không làm rơi vụn bánh mì',
+              'Vì bào tử nấm mốc rất nhẹ dễ bay vào đường hô hấp gây dị ứng, và nấm mốc có thể tiết độc tố gây hại da/sức khoẻ',
+              'Để giữ ấm tay',
+              'Để nhìn rõ hơn qua kính lúp'
+            ],
+            ans: 1,
+            why: 'An toàn sinh học phòng thí nghiệm cực kỳ quan trọng: không hít trực tiếp bào tử mốc và không chạm tay trần lên mẫu mốc!'
+          },
+          {
+            type: 'transfer',
+            q: 'Nếu đặt một chiếc mũ nấm hương tươi úp mặt phiến nấm xuống tờ giấy trắng qua đêm, sáng hôm sau Khải sẽ thấy dấu vân hình nan quạt bằng bột mịn in trên giấy. Lớp bột mịn đó chính là gì?',
+            opts: [
+              'Bụi đất bám trên mũ nấm',
+              'Hàng triệu bào tử nấm rơi xuống từ các phiến nấm dưới mặt mũ!',
+              'Hạt giống có phôi như hạt đậu',
+              'Chất diệp lục quang hợp'
+            ],
+            ans: 1,
+            why: 'Kĩ thuật "in dấu bào tử" (spore print) là cách các nhà nấm học nhận diện loài nấm thông qua màu sắc bào tử rơi ra từ phiến nấm!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

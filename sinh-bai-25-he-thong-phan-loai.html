@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 25: Hệ thống phân loại sinh vật — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 25: Hệ thống phân loại sinh vật</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 84–88 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Trái Đất có hàng triệu loài sinh vật! Làm sao các nhà khoa học trên toàn thế giới sắp xếp gọn gàng và gọi tên thống nhất mà không nhầm lẫn?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh25', 'Tóm tắt Bài 25: Hệ thống phân loại sinh vật', 'Để dễ nhận ra và nghiên cứu hàng triệu sinh vật, các nhà khoa học sắp xếp chúng vào 7 bậc phân loại từ lớn đến nhỏ: Giới, Ngành, Lớp, Bộ, Họ, Chi hoặc Giống, và Loài. Loài là bậc phân loại cơ bản nhất. Mỗi loài có một tên khoa học tiếng Latinh gồm 2 phần viết in nghiêng: tên Chi viết hoa chữ cái đầu, cộng tên Loài viết thường, ví dụ sư tử là Panthera leo. Thế giới sống được chia thành 5 giới: Khởi sinh, Nguyên sinh, Nấm, Thực vật và Động vật.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 25:</strong> Nhớ mẹo 7 bậc từ Lớn → Nhỏ: <strong>Giới – Ngành – Lớp – Bộ – Họ – Chi/Giống – Loài</strong>; tên khoa học luôn <strong>2 từ in nghiêng (Chi hoa + loài thường)</strong>; thế giới sống chia làm <strong>5 Giới</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THÁP 7 BẬC PHÂN LOẠI & BẢN ĐỒ 5 GIỚI TƯƠNG TÁC (H.25.2 & H.25.4) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Khám phá Tháp 7 bậc phân loại &amp; 5 Giới sinh vật (Hình 25.2 &amp; 25.4)</h2>
+        <span id="taxBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Tháp 7 bậc · Sư tử</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 260" class="w-full h-auto" role="img" aria-label="Tháp 7 bậc phân loại sinh vật và sơ đồ 5 giới sinh vật chuẩn SGK">
+            <!-- Chế độ Tháp 7 bậc -->
+            <g id="pyramidView">
+              <rect x="20" y="14" width="380" height="28" rx="8" fill="#10b981" fill-opacity="0.22" stroke="#059669" stroke-width="2" class="cursor-pointer" data-tier="0" />
+              <text id="t0" x="210" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" pointer-events="none">1. GIỚI: Động vật (Animalia)</text>
+
+              <rect x="44" y="47" width="332" height="28" rx="8" fill="#10b981" fill-opacity="0.28" stroke="#059669" stroke-width="2" class="cursor-pointer" data-tier="1" />
+              <text id="t1" x="210" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" pointer-events="none">2. NGÀNH: Dây sống</text>
+
+              <rect x="68" y="80" width="284" height="28" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#059669" stroke-width="2" class="cursor-pointer" data-tier="2" />
+              <text id="t2" x="210" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" pointer-events="none">3. LỚP: Thú (Động vật có vú)</text>
+
+              <rect x="92" y="113" width="236" height="28" rx="8" fill="#10b981" fill-opacity="0.42" stroke="#059669" stroke-width="2" class="cursor-pointer" data-tier="3" />
+              <text id="t3" x="210" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#064e3b" pointer-events="none">4. BỘ: Ăn thịt</text>
+
+              <rect x="116" y="146" width="188" height="28" rx="8" fill="#059669" fill-opacity="0.55" stroke="#047857" stroke-width="2" class="cursor-pointer" data-tier="4" />
+              <text id="t4" x="210" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">5. HỌ: Mèo (Felidae)</text>
+
+              <rect x="140" y="179" width="140" height="28" rx="8" fill="#047857" fill-opacity="0.78" stroke="#065f46" stroke-width="2" class="cursor-pointer" data-tier="5" />
+              <text id="t5" x="210" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">6. GIỐNG: Báo</text>
+
+              <rect x="158" y="212" width="104" height="30" rx="8" fill="#b45309" stroke="#78350f" stroke-width="2.5" class="cursor-pointer" data-tier="6" />
+              <text id="t6" x="210" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">7. LOÀI: Sư tử</text>
+            </g>
+
+            <!-- Chế độ 5 Giới sinh vật (H.25.4) -->
+            <g id="kingdomView" style="display:none;">
+              <rect x="128" y="198" width="164" height="44" rx="12" fill="#f59e0b" stroke="#b45309" stroke-width="2" class="cursor-pointer" data-king="khoisinh" />
+              <text x="210" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">1. KHỞI SINH (Monera)</text>
+              <text x="210" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef3c7" pointer-events="none">Nhân sơ · Đơn bào (Vi khuẩn)</text>
+
+              <line x1="210" y1="198" x2="210" y2="164" stroke="#64748b" stroke-width="2.5" />
+              <rect x="122" y="120" width="176" height="44" rx="12" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" class="cursor-pointer" data-king="nguyensinh" />
+              <text x="210" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">2. NGUYÊN SINH (Protista)</text>
+              <text x="210" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e0f2fe" pointer-events="none">Nhân thực · Trùng roi, Tảo lục</text>
+
+              <line x1="154" y1="120" x2="72" y2="74" stroke="#64748b" stroke-width="2.5" />
+              <line x1="210" y1="120" x2="210" y2="74" stroke="#64748b" stroke-width="2.5" />
+              <line x1="266" y1="120" x2="348" y2="74" stroke="#64748b" stroke-width="2.5" />
+
+              <rect x="14" y="24" width="116" height="50" rx="12" fill="#16a34a" stroke="#15803d" stroke-width="2" class="cursor-pointer" data-king="thucvat" />
+              <text x="72" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">4. THỰC VẬT</text>
+              <text x="72" y="63" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dcfce7" pointer-events="none">Đa bào · Quang hợp</text>
+
+              <rect x="152" y="24" width="116" height="50" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2" class="cursor-pointer" data-king="nam" />
+              <text x="210" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">3. NẤM (Fungi)</text>
+              <text x="210" y="63" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ede9fe" pointer-events="none">Nhân thực · Dị dưỡng</text>
+
+              <rect x="290" y="24" width="116" height="50" rx="12" fill="#e11d48" stroke="#be123c" stroke-width="2" class="cursor-pointer" data-king="dongvat" />
+              <text x="348" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">5. ĐỘNG VẬT</text>
+              <text x="348" y="63" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffe4e6" pointer-events="none">Đa bào · Di chuyển</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn chế độ xem phân loại">
+            <button type="button" class="khtn-seg-btn is-active" data-mode="lion">🦁 Sư tử</button>
+            <button type="button" class="khtn-seg-btn" data-mode="lily">🌸 Hoa li</button>
+            <button type="button" class="khtn-seg-btn" data-mode="kingdom">🌍 5 Giới</button>
+          </div>
+
+          <div id="taxInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🦁 Sư tử (<em>Panthera leo</em>) — H.25.2b:</strong> Bấm vào từng tầng từ <strong>Giới</strong> (rộng nhất) xuống <strong>Loài</strong> (cơ bản nhất) để thấy càng xuống dưới số loài càng ít nhưng mức độ giống nhau càng cao!
+          </div>
+
+          <div class="rounded-xl p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-base">
+            <strong>🔬 Đào sâu cặp hay nhầm nhất:</strong> <a href="sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html" class="underline font-bold" style="color: var(--sub-sinh);">Mở Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt 3 quy tắc vàng phân loại (SGK tr. 84–88)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🏷️ Cách gọi tên khoa học (Linnaeus)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Luôn viết <strong>in nghiêng</strong> bằng tiếng Latinh gồm <strong>2 từ</strong>.</li>
+            <li>Từ 1: <strong>Tên Chi/Giống</strong> (viết hoa chữ cái đầu). Từ 2: <strong>Tên loài</strong> (viết thường).</li>
+            <li>Ví dụ SGK: Ong mật <em>Apis cerana</em> · Sư tử <em>Panthera leo</em> · Hoa li <em>Lilium longiflorum</em>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🌍 Điểm khác biệt cốt lõi của 5 Giới</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Chỉ duy nhất <strong>Giới Khởi sinh</strong> (Vi khuẩn) là tế bào <strong>nhân sơ</strong>!</li>
+            <li>4 giới còn lại (Nguyên sinh, Nấm, Thực vật, Động vật) đều là tế bào <strong>nhân thực</strong>.</li>
+            <li><strong>Nấm</strong> không có lục lạp (dị dưỡng), khác hẳn <strong>Thực vật</strong> (tự dưỡng quang hợp).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 25!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong 5 giới sinh vật trên Trái Đất, giới nào là giới DUY NHẤT có cấu tạo tế bào nhân sơ (chưa có màng nhân)?',
+        choices: ['Giới Nguyên sinh', 'Giới Khởi sinh (Vi khuẩn)', 'Giới Nấm'],
+        correctIndex: 1,
+        revealText: 'Chính xác! Chỉ có Giới Khởi sinh (Vi khuẩn) là tế bào nhân sơ; cả 4 giới Nguyên sinh, Nấm, Thực vật và Động vật đều là tế bào nhân thực.'
+      });
+
+      var LION = [
+        '1. GIỚI: Động vật (Animalia)', '2. NGÀNH: Dây sống', '3. LỚP: Thú (Động vật có vú)',
+        '4. BỘ: Ăn thịt', '5. HỌ: Mèo (Felidae)', '6. GIỐNG: Báo (Panthera)', '7. LOÀI: Sư tử'
+      ];
+      var LILY = [
+        '1. GIỚI: Thực vật (Plantae)', '2. NGÀNH: Hạt kín', '3. LỚP: Một lá mầm',
+        '4. BỘ: Hành', '5. HỌ: Bách hợp', '6. CHI: Hoa li (Lilium)', '7. LOÀI: Hoa li trắng'
+      ];
+      var TIER_TIPS = [
+        '<strong>Giới (Kingdom):</strong> Bậc phân loại LỚN NHẤT — gom rất nhiều loài có đặc điểm chung rộng nhất.',
+        '<strong>Ngành (Phylum):</strong> Nhỏ hơn Giới (ví dụ Ngành Dây sống ở động vật, Ngành Hạt kín ở thực vật).',
+        '<strong>Lớp (Class):</strong> Nhỏ hơn Ngành (ví dụ Lớp Thú nuôi con bằng sữa mẹ).',
+        '<strong>Bộ (Order):</strong> Nhỏ hơn Lớp (ví dụ Bộ Ăn thịt gồm hổ, sư tử, chó sói, gấu).',
+        '<strong>Họ (Family):</strong> Nhỏ hơn Bộ (ví dụ Họ Mèo gồm mèo nhà, báo, hổ, sư tử).',
+        '<strong>Chi / Giống (Genus):</strong> Thực vật gọi là <strong>Chi</strong>, Động vật gọi là <strong>Giống</strong> — đứng đầu tên khoa học và viết hoa chữ cái đầu!',
+        '<strong>Loài (Species):</strong> Bậc phân loại <strong>CƠ BẢN NHẤT</strong> — các cá thể cùng loài giống nhau nhất và có thể sinh sản tạo thế hệ mới.'
+      ];
+      var KING_TIPS = {
+        khoisinh: '<strong>1. Giới Khởi sinh (Monera):</strong> Đơn bào, <strong>nhân sơ</strong> (duy nhất!), kích thước hiển vi. Đại diện: vi khuẩn E. coli, vi khuẩn lam.',
+        nguyensinh: '<strong>2. Giới Nguyên sinh (Protista):</strong> Tế bào <strong>nhân thực</strong>, đa số đơn bào (trùng roi, trùng giày, tảo lục đơn bào).',
+        nam: '<strong>3. Giới Nấm (Fungi):</strong> Nhân thực, đơn bào (nấm men) hoặc đa bào (nấm rơm, nấm mốc), <strong>dị dưỡng</strong> (KHÔNG quang hợp).',
+        thucvat: '<strong>4. Giới Thực vật (Plantae):</strong> Đa bào nhân thực, có thành tế bào và lục lạp <strong>tự dưỡng quang hợp</strong> (rêu, dương xỉ, thông, lúa).',
+        dongvat: '<strong>5. Giới Động vật (Animalia):</strong> Đa bào nhân thực, dị dưỡng, không có thành tế bào, có khả năng di chuyển (cá, chim, thú, con người).'
+      };
+
+      var mode = 'lion';
+      var pyr = document.getElementById('pyramidView');
+      var kvw = document.getElementById('kingdomView');
+      var info = document.getElementById('taxInfo');
+      var badge = document.getElementById('taxBadge');
+
+      document.querySelectorAll('[data-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mode = btn.getAttribute('data-mode');
+          document.querySelectorAll('[data-mode]').forEach(function (x) { x.classList.toggle('is-active', x === btn); });
+          if (mode === 'kingdom') {
+            pyr.style.display = 'none';
+            kvw.style.display = '';
+            badge.textContent = 'Sơ đồ 5 Giới sinh vật (H.25.4)';
+            info.innerHTML = '<strong>🌍 5 Giới sinh vật:</strong> Chạm vào từng ô Giới trên cây tiến hoá để xem đặc điểm nhân sơ/nhân thực và đại diện!';
+          } else {
+            pyr.style.display = '';
+            kvw.style.display = 'none';
+            var arr = mode === 'lion' ? LION : LILY;
+            arr.forEach(function (txt, idx) { document.getElementById('t' + idx).textContent = txt; });
+            badge.textContent = mode === 'lion' ? 'Tháp 7 bậc · Sư tử' : 'Tháp 7 bậc · Hoa li';
+            info.innerHTML = mode === 'lion'
+              ? '<strong>🦁 Sư tử (<em>Panthera leo</em>):</strong> Chạm từng tầng để hiểu ý nghĩa của 7 bậc phân loại từ Giới đến Loài!'
+              : '<strong>🌸 Hoa li (<em>Lilium longiflorum</em>):</strong> Ở thực vật, bậc thứ 6 gọi là <strong>Chi</strong> (thay vì Giống ở động vật)!';
+          }
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-tier]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var idx = parseInt(el.getAttribute('data-tier'), 10);
+          info.innerHTML = TIER_TIPS[idx];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-king]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = KING_TIPS[el.getAttribute('data-king')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-25',
+        lessonTitle: 'Bài 25: Hệ thống phân loại sinh vật',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Thứ tự đúng của 7 bậc phân loại sinh vật từ LỚN đến NHỎ là:',
+            opts: [
+              'Loài → Chi/Giống → Họ → Bộ → Lớp → Ngành → Giới',
+              'Giới → Ngành → Lớp → Bộ → Họ → Chi/Giống → Loài',
+              'Giới → Lớp → Ngành → Bộ → Họ → Chi/Giống → Loài',
+              'Giới → Ngành → Bộ → Lớp → Họ → Loài → Chi/Giống'
+            ],
+            ans: 1,
+            why: 'Mẹo nhớ cực dễ: Giới – Ngành – Lớp – Bộ – Họ – Chi/Giống – Loài (từ rộng nhất xuống cơ bản nhất).'
+          },
+          {
+            type: 'core',
+            q: 'Trong hệ thống phân loại sinh vật, bậc phân loại cơ bản nhất là:',
+            opts: ['Giới', 'Họ', 'Chi / Giống', 'Loài'],
+            ans: 3,
+            why: 'Loài là bậc phân loại cơ bản nhất (nhỏ nhất trong 7 bậc chính).'
+          },
+          {
+            type: 'trap',
+            q: 'Cách viết TÊN KHOA HỌC nào sau đây đúng quy ước quốc tế cho loài sư tử?',
+            opts: ['Panthera Leo', 'panthera leo', 'Panthera leo (in nghiêng)', 'PANTHERA LEO'],
+            ans: 2,
+            why: 'Tên khoa học gồm 2 từ tiếng Latinh viết in nghiêng: từ đầu (tên Chi/Giống) viết hoa chữ cái đầu, từ sau (tên loài) viết thường.'
+          },
+          {
+            type: 'trap',
+            q: 'Nhiều bạn tưởng Nấm rơm mọc từ đất nên xếp vào Giới Thực vật — điều này SAI vì sao?',
+            opts: [
+              'Vì nấm là tế bào nhân sơ',
+              'Vì nấm không có lục lạp, không tự quang hợp mà sống dị dưỡng, thuộc Giới Nấm riêng biệt',
+              'Vì nấm biết di chuyển',
+              'Vì nấm chỉ có 1 tế bào'
+            ],
+            ans: 1,
+            why: 'Nấm là sinh vật nhân thực dị dưỡng (không có lục lạp quang hợp) nên được tách riêng thành Giới Nấm (Fungi).'
+          },
+          {
+            type: 'transfer',
+            q: 'Tên khoa học của Hổ là Panthera tigris và Sư tử là Panthera leo. Nhìn vào hai cái tên này, Khải suy ra được ngay điều gì?',
+            opts: [
+              'Hổ và Sư tử thuộc cùng một Loài',
+              'Hổ và Sư tử có cùng tên Giống (Panthera) nhưng khác Loài (tigris và leo)',
+              'Hổ và Sư tử khác Giới sinh vật',
+              'Không có quan hệ họ hàng gì với nhau'
+            ],
+            ans: 1,
+            why: 'Từ đầu tiên giống nhau (Panthera) chứng tỏ Hổ và Sư tử cùng Giống Báo (họ hàng rất gần), còn từ thứ hai khác nhau chứng tỏ chúng là 2 loài khác nhau!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

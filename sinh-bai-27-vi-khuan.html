@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 27: Vi khuẩn — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 27: Vi khuẩn</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 93–96 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Nghe tới "vi khuẩn" là nghĩ ngay tới bệnh tật? Sự thật bất ngờ: phần lớn vi khuẩn lại là "đồng đội thầm lặng" giúp làm sữa chua, muối dưa và làm giàu đất!</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh27', 'Tóm tắt Bài 27: Vi khuẩn', 'Vi khuẩn là sinh vật đơn bào nhân sơ, kích thước siêu nhỏ chỉ thấy qua kính hiển vi, có nhiều hình dạng như hình que trực khuẩn, hình xoắn, hình dấu phẩy và hình cầu tụ cầu hay liên cầu. Cấu tạo vi khuẩn gồm thành tế bào, màng tế bào, tế bào chất và vùng nhân chưa có màng nhân; một số loài có thêm lông và roi để di chuyển. Đa số vi khuẩn có ích trong tự nhiên và đời sống như phân giải xác sinh vật, cố định đạm, làm sữa chua, muối dưa, hỗ trợ tiêu hoá. Một số vi khuẩn gây bệnh như tả, lao phổi, tụ cầu vàng và có thể điều trị bằng thuốc kháng sinh theo đúng chỉ định bác sĩ.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 27:</strong> Vi khuẩn là <strong>đơn bào nhân sơ</strong> (vùng nhân CHƯA có màng nhân); <strong>đa số CÓ ÍCH</strong> (phân giải xác, cố định đạm, làm sữa chua); chỉ một số ít gây bệnh và phải dùng <strong>kháng sinh đúng chỉ định</strong> để tránh vi khuẩn kháng thuốc!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: GIẢI PHẪU VI KHUẨN & 5 HÌNH DẠNG CHUẨN SGK (H.27.1 & H.27.2) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Soi cấu tạo tế bào &amp; 5 hình dạng Vi khuẩn (Hình 27.1 &amp; 27.2)</h2>
+        <span id="bacBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Cấu tạo Vi khuẩn (H.27.2)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 245" class="w-full h-auto" role="img" aria-label="Mô hình giải phẫu vi khuẩn và 5 hình dạng vi khuẩn phổ biến">
+            <!-- View 1: Cấu tạo vi khuẩn H.27.2 -->
+            <g id="bacAnatomy">
+              <!-- Lông quanh tế bào -->
+              <g stroke="#b45309" stroke-width="2" class="cursor-pointer" data-part="long">
+                <line x1="100" y1="62" x2="90" y2="42" /><line x1="145" y1="54" x2="145" y2="34" />
+                <line x1="195" y1="54" x2="198" y2="34" /><line x1="245" y1="60" x2="255" y2="40" />
+                <line x1="100" y1="172" x2="90" y2="192" /><line x1="155" y1="178" x2="155" y2="198" />
+                <line x1="215" y1="178" x2="220" y2="198" />
+              </g>
+              <!-- Roi dài -->
+              <path d="M276 116 Q314 84 344 118 T404 108" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" class="cursor-pointer" data-part="roi" />
+              <!-- Thành tế bào -->
+              <rect x="64" y="56" width="214" height="120" rx="60" fill="#d97706" stroke="#92400e" stroke-width="3" class="cursor-pointer" data-part="thanh" />
+              <!-- Màng tế bào -->
+              <rect x="76" y="68" width="190" height="96" rx="48" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" class="cursor-pointer" data-part="mang" />
+              <!-- Tế bào chất -->
+              <rect x="84" y="76" width="174" height="80" rx="40" fill="#fde68a" class="cursor-pointer" data-part="tbc" />
+              <!-- Vùng nhân -->
+              <path d="M124 116 Q142 84 166 116 T212 108 Q204 142 158 134 T124 116 Z" fill="none" stroke="#7c3aed" stroke-width="6" stroke-linecap="round" class="cursor-pointer" data-part="vungnhan" />
+              <text x="171" y="121" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6" pointer-events="none">Vùng nhân</text>
+              <text x="350" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e" pointer-events="none">Roi bơi</text>
+              <text x="210" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#047857" pointer-events="none">👆 Chạm: Thành TB · Màng TB · Tế bào chất · Vùng nhân · Lông · Roi</text>
+            </g>
+
+            <!-- View 2: 5 Hình dạng vi khuẩn H.27.1 -->
+            <g id="bacShapes" style="display:none;">
+              <g class="cursor-pointer" data-shape="truc">
+                <rect x="20" y="24" width="118" height="88" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                <rect x="44" y="50" width="70" height="22" rx="11" fill="#10b981" stroke="#047857" stroke-width="2" />
+                <text x="79" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">Trực khuẩn (que)</text>
+              </g>
+              <g class="cursor-pointer" data-shape="xoan">
+                <rect x="150" y="24" width="120" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+                <path d="M174 62 Q188 42 200 62 T226 62 T248 62" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+                <text x="210" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af" pointer-events="none">Xoắn khuẩn</text>
+              </g>
+              <g class="cursor-pointer" data-shape="phay">
+                <rect x="282" y="24" width="118" height="88" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <path d="M322 50 Q352 46 350 72" fill="none" stroke="#d97706" stroke-width="9" stroke-linecap="round" />
+                <text x="341" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">Phẩy khuẩn (Tả)</text>
+              </g>
+              <g class="cursor-pointer" data-shape="liencau">
+                <rect x="52" y="128" width="146" height="88" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+                <circle cx="88" cy="162" r="10" fill="#8b5cf6" /><circle cx="109" cy="162" r="10" fill="#8b5cf6" />
+                <circle cx="130" cy="162" r="10" fill="#8b5cf6" /><circle cx="151" cy="162" r="10" fill="#8b5cf6" />
+                <text x="125" y="202" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6" pointer-events="none">Liên cầu khuẩn (chuỗi)</text>
+              </g>
+              <g class="cursor-pointer" data-shape="tucau">
+                <rect x="218" y="128" width="146" height="88" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+                <circle cx="282" cy="154" r="9" fill="#f43f5e" /><circle cx="300" cy="154" r="9" fill="#f43f5e" />
+                <circle cx="272" cy="169" r="9" fill="#f43f5e" /><circle cx="291" cy="169" r="9" fill="#f43f5e" /><circle cx="309" cy="169" r="9" fill="#f43f5e" />
+                <text x="291" y="202" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239" pointer-events="none">Tụ cầu khuẩn (chùm)</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chuyển chế độ xem Vi khuẩn">
+            <button type="button" class="khtn-seg-btn is-active" data-bmode="anatomy">🧬 Cấu tạo (H.27.2)</button>
+            <button type="button" class="khtn-seg-btn" data-bmode="shapes">🦠 5 Hình dạng (H.27.1)</button>
+          </div>
+
+          <div id="bacInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🧬 Tế bào Vi khuẩn (Nhân sơ):</strong> Chạm trực tiếp vào từng bộ phận trên mô hình để khám phá cấu tạo đơn giản nhưng cực kì "thiện chiến" của vi khuẩn!
+          </div>
+
+          <div class="rounded-xl p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-base">
+            <strong>🧪 Muốn tự tay lên men vi khuẩn?</strong> <a href="sinh-bai-28-thuc-hanh-lam-sua-chua.html" class="underline font-bold" style="color: var(--sub-sinh);">Vào Bài 28: Phòng Thực hành Ảo Làm sữa chua →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Hai mặt của Vi khuẩn — Đồng đội vs Kẻ gây bệnh (SGK tr. 94–96)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🌱 Lợi ích khổng lồ (Đa số!)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Trong tự nhiên:</strong> Phân giải xác động thực vật thành chất mùn; vi khuẩn nốt sần rễ đậu <strong>cố định đạm</strong> cho đất.</li>
+            <li><strong>Đời sống &amp; cơ thể:</strong> Làm sữa chua, muối dưa cà, nước mắm; lợi khuẩn đường ruột hỗ trợ tiêu hoá.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">⚠️ Tác hại &amp; Phòng bệnh</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Làm ôi thiu thức ăn; gây bệnh: <strong>tả</strong> (phẩy khuẩn), <strong>lao phổi</strong>, <strong>tụ cầu vàng</strong> ngoài da.</li>
+            <li>Phòng bệnh: ăn chín uống sôi, rửa tay xà phòng, vệ sinh môi trường; chỉ dùng <strong>kháng sinh đúng đơn bác sĩ</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 27!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nếu toàn bộ vi khuẩn trên Trái Đất bỗng nhiên biến mất hoàn toàn, điều gì sẽ xảy ra?',
+        choices: ['Con người hết sạch bệnh và Trái Đất tốt đẹp hơn hẳn', 'Xác sinh vật không phân huỷ được, đất nghèo dinh dưỡng, mất sữa chua/lợi khuẩn tiêu hoá — sự sống lâm nguy!'],
+        correctIndex: 1,
+        revealText: 'Chính xác! Đa số vi khuẩn là "đội vệ sinh và nhà máy phân bón" không thể thiếu của Trái Đất và hệ tiêu hoá con người!'
+      });
+
+      var PART_DESC = {
+        thanh: '<strong>🧱 Thành tế bào:</strong> Bao bọc bên ngoài cùng, bảo vệ và giữ hình dạng cố định cho vi khuẩn.',
+        mang: '<strong>🚪 Màng tế bào:</strong> Nằm sát bên trong thành tế bào, kiểm soát sự trao đổi chất ra vào.',
+        tbc: '<strong>⚡ Tế bào chất:</strong> Nơi diễn ra các hoạt động sống (chỉ chứa ribosome, chưa có bào quan có màng).',
+        vungnhan: '<strong>🧬 Vùng nhân (CHƯA có màng nhân):</strong> Đặc điểm nhận diện tế bào nhân sơ! Chứa vật chất di truyền điều khiển tế bào.',
+        long: '<strong>🌿 Lông:</strong> Giúp vi khuẩn bám chặt vào bề mặt vật chủ hoặc tế bào khác.',
+        roi: '<strong>🏊 Roi bơi:</strong> Xoay như chân vịt giúp vi khuẩn di chuyển linh hoạt trong môi trường lỏng.'
+      };
+      var SHAPE_DESC = {
+        truc: '<strong>Trực khuẩn (hình que):</strong> Ví dụ trực khuẩn lactic lên men làm sữa chua, trực khuẩn đường ruột E. coli.',
+        xoan: '<strong>Xoắn khuẩn (hình xoắn lò xo):</strong> Di chuyển xoáy rất linh hoạt trong môi trường chất lỏng.',
+        phay: '<strong>Phẩy khuẩn (hình dấu phẩy):</strong> Đại diện nổi tiếng là phẩy khuẩn tả (Vibrio cholerae) gây tiêu chảy cấp.',
+        liencau: '<strong>Liên cầu khuẩn (hình cầu xếp chuỗi):</strong> Nhiều tế bào hình cầu nối thành chuỗi dài như chuỗi hạt.',
+        tucau: '<strong>Tụ cầu khuẩn (hình cầu tụ chùm):</strong> Xếp thành chùm nho; tụ cầu vàng có thể gây mụn nhọt, nhiễm trùng da.'
+      };
+
+      var an = document.getElementById('bacAnatomy');
+      var sh = document.getElementById('bacShapes');
+      var info = document.getElementById('bacInfo');
+      var badge = document.getElementById('bacBadge');
+
+      document.querySelectorAll('[data-bmode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-bmode');
+          document.querySelectorAll('[data-bmode]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          an.style.display = m === 'anatomy' ? '' : 'none';
+          sh.style.display = m === 'shapes' ? '' : 'none';
+          badge.textContent = m === 'anatomy' ? 'Cấu tạo Vi khuẩn (H.27.2)' : '5 Hình dạng Vi khuẩn (H.27.1)';
+          info.innerHTML = m === 'anatomy'
+            ? '<strong>🧬 Cấu tạo Vi khuẩn:</strong> Chạm Thành tế bào, Màng, Tế bào chất, Vùng nhân, Lông hoặc Roi để xem chức năng!'
+            : '<strong>🦠 5 Hình dạng Vi khuẩn:</strong> Chạm vào từng hình dạng để biết tên gọi và đại diện quen thuộc!';
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-part]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = PART_DESC[el.getAttribute('data-part')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+      document.querySelectorAll('[data-shape]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = SHAPE_DESC[el.getAttribute('data-shape')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-27',
+        lessonTitle: 'Bài 27: Vi khuẩn',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Đặc điểm cấu tạo nào chứng tỏ Vi khuẩn thuộc nhóm sinh vật nhân sơ?',
+            opts: ['Có thành tế bào', 'Chưa có màng nhân bao bọc vật chất di truyền (chỉ có vùng nhân)', 'Có roi bơi', 'Có kích thước lớn'],
+            ans: 1,
+            why: 'Vi khuẩn là sinh vật đơn bào nhân sơ vì vật chất di truyền nằm ở vùng nhân chưa có màng nhân.'
+          },
+          {
+            type: 'core',
+            q: 'Vai trò nào sau đây là lợi ích quan trọng của vi khuẩn trong tự nhiên (H.27.3)?',
+            opts: ['Gây bệnh lao phổi', 'Làm ôi thiu thức ăn', 'Phân giải xác động thực vật và cố định đạm giúp đất màu mỡ', 'Gây bệnh tả'],
+            ans: 2,
+            why: 'Vi khuẩn phân giải xác sinh vật thành chất dinh dưỡng trả lại cho đất và cố định đạm ở rễ cây họ Đậu.'
+          },
+          {
+            type: 'trap',
+            q: 'Bệnh nào sau đây do VI KHUẨN gây ra (không phải do virus)?',
+            opts: ['Bệnh cúm mùa', 'Bệnh tả (phẩy khuẩn tả) và bệnh lao phổi', 'Bệnh sốt xuất huyết Dengue', 'Bệnh thuỷ đậu'],
+            ans: 1,
+            why: 'Tả, lao phổi, tụ cầu vàng da là bệnh do vi khuẩn; còn cúm, sốt xuất huyết, thuỷ đậu là bệnh do virus!'
+          },
+          {
+            type: 'trap',
+            q: 'Tại sao ta KHÔNG được tự ý mua thuốc kháng sinh uống bừa bãi hoặc bỏ dở liều khi vừa thấy đỡ?',
+            opts: [
+              'Vì kháng sinh làm thức ăn bị chua',
+              'Vì dễ tạo ra các chủng vi khuẩn kháng thuốc kháng sinh, lần sau chữa bệnh cực kỳ khó khăn',
+              'Vì kháng sinh chỉ diệt được nấm',
+              'Vì uống nhiều sẽ biến thành virus'
+            ],
+            ans: 1,
+            why: 'Lạm dụng hoặc uống dở dang kháng sinh giúp các vi khuẩn sống sót thích nghi và sinh ra chủng vi khuẩn kháng thuốc cực kỳ nguy hiểm!'
+          },
+          {
+            type: 'transfer',
+            q: 'Mẹ Khải cất thức ăn thừa vào ngăn mát tủ lạnh ngay sau bữa ăn. Việc làm này hạn chế thức ăn bị ôi thiu bằng cách nào?',
+            opts: [
+              'Nhiệt độ thấp trong tủ lạnh tiêu diệt ngay 100% vi khuẩn',
+              'Nhiệt độ thấp ức chế sự sinh trưởng và sinh sản của vi khuẩn phân huỷ thức ăn',
+              'Tủ lạnh biến vi khuẩn có hại thành vi khuẩn sữa chua',
+              'Tủ lạnh làm bốc hơi toàn bộ nước trong thức ăn'
+            ],
+            ans: 1,
+            why: 'Nhiệt độ thấp trong tủ lạnh không diệt sạch vi khuẩn nhưng làm chúng "ngủ đông", sinh sản cực chậm nên thức ăn lâu ôi thiu hơn!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

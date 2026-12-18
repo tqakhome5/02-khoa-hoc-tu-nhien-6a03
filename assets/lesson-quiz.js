@@ -97,6 +97,9 @@
           revealed = true;
           render();
         }
+      },
+      isRevealed: function () {
+        return revealed;
       }
     };
   }

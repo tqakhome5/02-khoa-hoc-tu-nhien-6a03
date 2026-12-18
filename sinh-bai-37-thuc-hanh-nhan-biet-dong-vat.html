@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 37: Thực hành quan sát và nhận biết động vật ngoài thiên nhiên — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">🔬 PHÒNG THỰC HÀNH ẢO #7</div>
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 37: Thực hành nhận biết động vật ngoài thiên nhiên</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 133–134 · Virtual Field Bench</p>
+          <p class="khtn-prose text-base khtn-muted">Đi thực địa công viên, bờ hồ với ống nhòm và kính lúp — Khải có tìm ra con sâu xanh và bọ que đang "tàng hình" ngay trên cành cây không?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh37', 'Tóm tắt Bài 37: Thực hành quan sát và nhận biết một số nhóm động vật ngoài thiên nhiên', 'Khi quan sát động vật ngoài thiên nhiên ở các môi trường đa dạng như tán cây, ven hồ và dưới nước, ta chọn dụng cụ phù hợp: mắt thường cho loài gần và lớn, kính lúp cho loài kích thước nhỏ, và ống nhòm cho loài ở xa như chim trên tán cao. Ta ghi chép ngay tại chỗ 3 nội dung chính: tên loài và môi trường sống, đặc điểm hình dạng màu sắc, và cơ quan cùng cách thức di chuyển như chân, cánh hay vây. Nhiều loài như sâu xanh giống màu lá và bọ que giống cành cây khô có khả năng nguỵ trang giúp ẩn mình khỏi kẻ thù hoặc dễ dàng rình bắt mồi.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 37:</strong> Quan sát thực địa đúng dụng cụ (<strong>Kính lúp = loài nhỏ · Ống nhòm = loài xa · Mắt thường = loài gần</strong>), ghi đủ <strong>Môi trường – Đặc điểm – Di chuyển</strong> và nhận ra nghệ thuật <strong>nguỵ trang</strong> sinh tồn!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: TRẠM THỰC ĐỊA ẢO 3 MÔI TRƯỜNG & SOI NGUỴ TRANG (H.37.1 & H.37.2) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🔭 Bước 1: Soi thực địa 3 môi trường &amp; Bật tia phát hiện Nguỵ trang (H.37.1 &amp; 37.2)</h2>
+        <span id="f37Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Khu vực: 🌳 Tán cây</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Bản đồ thực địa quan sát động vật ở tán cây, ven hồ, dưới nước và tìm loài nguỵ trang">
+            <!-- Khu 1: Ở tán cây (có Sâu xanh & Bọ que nguỵ trang H.37.2) -->
+            <g id="habTree">
+              <rect x="0" y="0" width="420" height="250" fill="#f0fdf4" />
+              <!-- Cành cây & tán lá -->
+              <path d="M20 184 Q160 156 390 120" fill="none" stroke="#78350f" stroke-width="14" stroke-linecap="round" />
+              <ellipse cx="145" cy="94" rx="74" ry="38" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+              <ellipse cx="290" cy="86" rx="68" ry="34" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+              <!-- Nhện giăng tơ -->
+              <g class="cursor-pointer" data-obs="nhen">
+                <circle cx="348" cy="176" r="24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="348" cy="176" r="10" fill="#1e293b" />
+                <text x="348" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" pointer-events="none">🕷️ Nhện</text>
+              </g>
+              <!-- Sâu xanh nguỵ trang trên lá -->
+              <g id="camoSau" class="cursor-pointer" data-obs="sau">
+                <path d="M116 96 Q138 82 164 96" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" />
+                <circle id="ringSau" cx="140" cy="92" r="28" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 3" style="display:none;" />
+              </g>
+              <!-- Bọ que nguỵ trang trên cành khô -->
+              <g id="camoBoque" class="cursor-pointer" data-obs="boque">
+                <line x1="210" y1="154" x2="274" y2="140" stroke="#92400e" stroke-width="7" stroke-linecap="round" />
+                <line x1="226" y1="150" x2="220" y2="168" stroke="#92400e" stroke-width="2" />
+                <line x1="252" y1="145" x2="258" y2="164" stroke="#92400e" stroke-width="2" />
+                <circle id="ringBoque" cx="242" cy="148" r="32" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 3" style="display:none;" />
+              </g>
+              <text x="210" y="238" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">👆 Chạm Nhện, hoặc bật "Kính soi Nguỵ trang" tìm Sâu xanh &amp; Bọ que!</text>
+            </g>
+
+            <!-- Khu 2: Ở ven hồ -->
+            <g id="habShore" style="display:none;">
+              <rect x="0" y="0" width="420" height="145" fill="#e0f2fe" />
+              <rect x="0" y="145" width="420" height="105" fill="#bbf7d0" />
+              <g class="cursor-pointer" data-obs="co">
+                <rect x="34" y="64" width="110" height="108" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#0284c7" stroke-width="2" />
+                <text x="89" y="114" text-anchor="middle" font-size="30" pointer-events="none">🦢</text>
+                <text x="89" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">Cò trắng (Ống nhòm)</text>
+              </g>
+              <g class="cursor-pointer" data-obs="chuon">
+                <rect x="156" y="64" width="110" height="108" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#059669" stroke-width="2" />
+                <text x="211" y="114" text-anchor="middle" font-size="30" pointer-events="none">🦟</text>
+                <text x="211" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">Chuồn chuồn</text>
+              </g>
+              <g class="cursor-pointer" data-obs="ech">
+                <rect x="278" y="64" width="110" height="108" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#16a34a" stroke-width="2" />
+                <text x="333" y="114" text-anchor="middle" font-size="30" pointer-events="none">🐸</text>
+                <text x="333" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534" pointer-events="none">Ếch ven bờ</text>
+              </g>
+              <text x="210" y="232" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">👆 Chạm từng loài ven hồ để xem dụng cụ soi &amp; cách di chuyển!</text>
+            </g>
+
+            <!-- Khu 3: Ở dưới nước -->
+            <g id="habWater" style="display:none;">
+              <rect x="0" y="0" width="420" height="250" fill="#bae6fd" />
+              <g class="cursor-pointer" data-obs="ca">
+                <rect x="34" y="64" width="110" height="108" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#0284c7" stroke-width="2" />
+                <text x="89" y="114" text-anchor="middle" font-size="30" pointer-events="none">🐟</text>
+                <text x="89" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">Cá (Bơi bằng vây)</text>
+              </g>
+              <g class="cursor-pointer" data-obs="tom">
+                <rect x="156" y="64" width="110" height="108" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#d97706" stroke-width="2" />
+                <text x="211" y="114" text-anchor="middle" font-size="30" pointer-events="none">🦐</text>
+                <text x="211" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">Tôm (Chân đốt)</text>
+              </g>
+              <g class="cursor-pointer" data-obs="vit">
+                <rect x="278" y="64" width="110" height="108" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#059669" stroke-width="2" />
+                <text x="333" y="114" text-anchor="middle" font-size="30" pointer-events="none">🦆</text>
+                <text x="333" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">Vịt (Màng bơi)</text>
+              </g>
+              <text x="210" y="232" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">👆 Chạm từng loài dưới nước để điền Phiếu thu hoạch!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn khu vực quan sát">
+            <button type="button" class="khtn-seg-btn is-active" data-hab="tree">🌳 Tán cây</button>
+            <button type="button" class="khtn-seg-btn" data-hab="shore">🌾 Ven hồ</button>
+            <button type="button" class="khtn-seg-btn" data-hab="water">🌊 Dưới nước</button>
+          </div>
+
+          <button id="camoToggle" type="button" class="w-full px-4 py-3 min-h-[48px] rounded-xl text-base font-bold border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200">
+            🔍 Bật Kính soi Nguỵ trang (tìm Sâu xanh &amp; Bọ que!)
+          </button>
+
+          <div id="f37Info" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🌳 Khu vực Tán cây (H.37.1 &amp; 37.2):</strong> Có tới 2 bậc thầy nguỵ trang đang trốn ngay trên tán lá và cành khô! Bấm nút soi hoặc chạm vào chúng để ghi sổ thực địa.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Quy tắc chọn dụng cụ &amp; Ý nghĩa của Nguỵ trang (SGK tr. 133–134)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🎒 3 Cách quan sát thực địa chuẩn xác</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Kính lúp:</strong> Quan sát loài có kích thước nhỏ (kiến, nhện nhỏ, sâu, bọ).</li>
+            <li><strong>Ống nhòm:</strong> Quan sát loài ở xa, dễ bay chạy (cò, chim bói cá trên cành cao).</li>
+            <li><strong>Mắt thường + Ghi chép tại chỗ:</strong> Ghi ngay tên loài, môi trường, màu sắc, cơ quan di chuyển (chân/cánh/vây).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🦎 Nguỵ trang có ích gì cho động vật?</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Sâu xanh</strong> trùng màu lá cây, <strong>Bọ que</strong> giống hệt cành cây khô (H.37.2).</li>
+            <li>Lợi ích kép: vừa <strong>lẩn trốn kẻ thù</strong> (chim ăn sâu), vừa giúp động vật săn mồi <strong>rình bắt mồi</strong> dễ dàng hơn!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 37!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Muốn quan sát đàn chim bói cá đang đậu trên cành cây cao bên kia bờ hồ mà không làm chúng bay mất, Khải nên dùng dụng cụ nào?',
+        choices: ['Kính lúp cầm tay', 'Ống nhòm (kết hợp máy ảnh chụp từ xa)', 'Kính hiển vi quang học'],
+        correctIndex: 1,
+        revealText: 'Chuẩn xác! Kính lúp dùng cho vật nhỏ ở gần, còn Ống nhòm chuyên trị động vật ở xa trên tán cao hay bên kia mặt hồ!'
+      });
+
+      var OBS = {
+        nhen: '<strong>🕷️ Nhện (Tán cây · Chân khớp):</strong> 8 chân phân đốt, giăng tơ bắt côn trùng — <strong>có ích cho cây</strong> vì diệt sâu bọ hại lá!',
+        sau: '<strong>🐛 Sâu bướm xanh (Tán cây · Chân khớp):</strong> Màu xanh trùng màu lá cây để nguỵ trang tránh chim ăn sâu; <strong>có hại cho cây</strong> vì ăn lá non!',
+        boque: '<strong>🌿 Bọ que (Tán cây · Chân khớp):</strong> Cơ thể dài mảnh nâu sẫm giống hệt cành cây khô (H.37.2) — bậc thầy nguỵ trang siêu đỉnh!',
+        co: '<strong>🦢 Cò trắng (Ven hồ · Lớp Chim):</strong> Chân cao, mỏ dài bắt cá ven nước; quan sát từ xa bằng <strong>ống nhòm</strong> để không làm cò bay đi.',
+        chuon: '<strong>🦟 Chuồn chuồn (Ven hồ · Chân khớp):</strong> 4 cánh mỏng bay nhanh, 6 chân; <strong>có ích</strong> vì ăn muỗi và côn trùng hại!',
+        ech: '<strong>🐸 Ếch đồng (Ven hồ · Lớp Lưỡng cư):</strong> Da trần ẩm đốm xanh nâu trùng màu cỏ bùn, chân sau dài khoẻ để nhảy và có màng bơi.',
+        ca: '<strong>🐟 Cá (Dưới nước · Lớp Cá):</strong> Thân hình thoi, di chuyển bằng <strong>vây</strong>, hô hấp bằng mang.',
+        tom: '<strong>🦐 Tôm (Dưới nước · Chân khớp):</strong> Mẫu ví dụ số 1 bảng thu hoạch SGK tr. 134 — chân phân đốt, bơi và bò dưới nước!',
+        vit: '<strong>🦆 Vịt (Mặt nước · Lớp Chim):</strong> Lông không thấm nước, chân có <strong>màng bơi</strong> giúp đạp nước dễ dàng.'
+      };
+
+      var camoOn = false;
+      var camoBtn = document.getElementById('camoToggle');
+
+      document.querySelectorAll('[data-hab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var h = b.getAttribute('data-hab');
+          document.querySelectorAll('[data-hab]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('habTree').style.display = h === 'tree' ? '' : 'none';
+          document.getElementById('habShore').style.display = h === 'shore' ? '' : 'none';
+          document.getElementById('habWater').style.display = h === 'water' ? '' : 'none';
+          camoBtn.classList.toggle('hidden', h !== 'tree');
+          document.getElementById('f37Badge').textContent = h === 'tree' ? 'Khu vực: 🌳 Tán cây' : (h === 'shore' ? 'Khu vực: 🌾 Ven hồ' : 'Khu vực: 🌊 Dưới nước');
+          document.getElementById('f37Info').innerHTML = h === 'tree'
+            ? '<strong>🌳 Tán cây:</strong> Bật Kính soi Nguỵ trang hoặc chạm trực tiếp vào Nhện, Sâu xanh, Bọ que!'
+            : (h === 'shore' ? '<strong>🌾 Ven hồ:</strong> Chạm Cò trắng, Chuồn chuồn hoặc Ếch để xem đặc điểm và dụng cụ quan sát!' : '<strong>🌊 Dưới nước:</strong> Chạm Cá, Tôm hoặc Vịt để xem cơ quan di chuyển dưới nước!');
+        });
+      });
+
+      camoBtn.addEventListener('click', function () {
+        camoOn = !camoOn;
+        document.getElementById('ringSau').style.display = camoOn ? '' : 'none';
+        document.getElementById('ringBoque').style.display = camoOn ? '' : 'none';
+        camoBtn.textContent = camoOn ? '✅ Đã khoanh đỏ Sâu xanh & Bọ que! (Chạm vào để xem)' : '🔍 Bật Kính soi Nguỵ trang (tìm Sâu xanh & Bọ que!)';
+        if (camoOn) {
+          document.getElementById('f37Info').innerHTML = '<strong>🎯 Phát hiện 2 bậc thầy nguỵ trang (H.37.2):</strong> Con <strong>Sâu xanh</strong> ẩn mình trên lá xanh và con <strong>Bọ que</strong> giả làm cành khô! Chạm vào vòng đỏ để xem chi tiết.';
+        }
+        if (predictor && !predictor.isRevealed()) predictor.reveal();
+      });
+
+      document.querySelectorAll('[data-obs]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          document.getElementById('f37Info').innerHTML = OBS[el.getAttribute('data-obs')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-37',
+        lessonTitle: 'Bài 37: Thực hành nhận biết động vật ngoài thiên nhiên',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Để quan sát rõ cấu tạo chân và râu của một con kiến nhỏ hoặc bọ rùa trên lá cây ngoài vườn, ta dùng dụng cụ nào hợp lí nhất?',
+            opts: ['Ống nhòm', 'Kính lúp', 'Kính hiển vi điện tử', 'Nhiệt kế'],
+            ans: 1,
+            why: 'Kính lúp cầm tay gọn nhẹ, dùng để quan sát động vật kích thước nhỏ ngay ngoài thiên nhiên!'
+          },
+          {
+            type: 'core',
+            q: 'Khả năng nguỵ trang giống màu lá của sâu xanh hoặc giống cành cây khô của bọ que (H.37.2) đem lại lợi ích gì?',
+            opts: [
+              'Giúp chúng tự quang hợp như cây xanh',
+              'Giúp lẩn trốn khỏi kẻ thù và/hoặc rình bắt mồi hiệu quả hơn',
+              'Giúp chúng bơi nhanh hơn dưới nước',
+              'Chỉ để làm đẹp'
+            ],
+            ans: 1,
+            why: 'Màu sắc và hình dạng trùng với môi trường giúp động vật tăng cơ hội sống sót trước kẻ thù hoặc săn mồi bất ngờ.'
+          },
+          {
+            type: 'trap',
+            q: 'Trong khu vườn công viên có sâu ăn lá, bọ rùa, nhện giăng tơ và ốc sên. Cặp loài nào CÓ ÍCH cho cây trồng?',
+            opts: [
+              'Sâu ăn lá và Ốc sên',
+              'Bọ rùa (ăn rệp hại cây) và Nhện (giăng tơ bắt côn trùng hại lá)',
+              'Tất cả đều có hại cho cây',
+              'Chỉ có ốc sên có ích'
+            ],
+            ans: 1,
+            why: 'Sâu ăn lá và ốc sên gặm phá lá non; còn bọ rùa, nhện, chuồn chuồn là thiên địch diệt sâu bọ cực có ích cho cây!'
+          },
+          {
+            type: 'trap',
+            q: 'Khi đi thực hành quan sát động vật ngoài công viên, vì sao ta PHẢI ghi chép thông tin vào vở ngay tại chỗ thay vì đợi về nhà mới nhớ lại?',
+            opts: [
+              'Để vở trông đầy chữ hơn',
+              'Để số liệu về tên loài, môi trường sống, đặc điểm và cách di chuyển trung thực, chính xác, không bị quên hay nhầm lẫn'
+            ],
+            ans: 1,
+            why: 'Ghi chép thực địa ngay tại chỗ là tác phong khoa học bắt buộc giúp bài thu hoạch chính xác tuyệt đối!'
+          },
+          {
+            type: 'transfer',
+            q: 'Ngoài thiên nhiên, con Tắc kè hoa có thể đổi màu da theo màu thân cây hoặc lá xung quanh. Hiện tượng này giống cơ chế thích nghi nào Khải vừa học ở Bài 37?',
+            opts: [
+              'Hô hấp qua da như ếch',
+              'Nguỵ trang bằng màu sắc trùng với môi trường để trốn kẻ thù và rình bắt côn trùng',
+              'Sống cộng sinh như địa y',
+              'Sinh sản bằng bào tử'
+            ],
+            ans: 1,
+            why: 'Đổi màu theo môi trường là đỉnh cao của nguỵ trang giúp tắc kè hoa vừa an toàn vừa săn mồi hiệu quả!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

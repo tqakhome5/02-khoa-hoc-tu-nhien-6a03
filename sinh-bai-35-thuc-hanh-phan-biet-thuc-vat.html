@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 35: Thực hành quan sát và phân biệt một số nhóm thực vật — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">🔬 PHÒNG THỰC HÀNH ẢO #6</div>
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 35: Thực hành phân biệt các nhóm thực vật</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 123–124 · Virtual Lab Bench</p>
+          <p class="khtn-prose text-base khtn-muted">Cầm trên tay 4 mẫu vật: Rêu tường, Dương xỉ, Cành thông và Quả bí ngô — dùng kính lúp và dao bổ dọc tìm đúng dấu hiệu nhận dạng của cả 4 ngành Thực vật!</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh35', 'Tóm tắt Bài 35: Thực hành quan sát và phân biệt một số nhóm thực vật', 'Trong bài thực hành này, ta quan sát 4 mẫu đại diện cho 4 ngành thực vật. Thứ nhất là rêu tường: dùng kính lúp thấy rễ giả, thân không phân nhánh, túi bào tử ở ngọn, cắt lát mỏng thân soi kính hiển vi thấy không có mạch dẫn. Thứ hai là dương xỉ: đã có rễ thật và mạch dẫn, dấu hiệu nhận biết cực rõ là lá non cuộn tròn như lò xo và mặt dưới lá già có nhiều chấm nâu là các ổ bào tử. Thứ ba là cây thông thuộc Hạt trần: thân gỗ, lá hình kim mọc chùm, nón đực nhỏ màu vàng mọc thành cụm còn nón cái lớn mọc riêng lẻ, hạt nằm lộ bên ngoài. Thứ tư là cây bí ngô thuộc Hạt kín: có đủ rễ, thân, lá, hoa đực và hoa cái màu vàng, khi bổ đôi quả bí thấy các hạt nằm kín bên trong quả.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 35:</strong> 4 "dấu vân tay" nhận nhanh 4 ngành thực vật: <strong>Rêu</strong> (không mạch, rễ giả, túi bào tử đỉnh) · <strong>Dương xỉ</strong> (lá non cuộn tròn + ổ bào tử mặt dưới lá) · <strong>Thông/Hạt trần</strong> (lá kim + nón đực/cái, hạt lộ) · <strong>Bí ngô/Hạt kín</strong> (hoa + quả bọc kín hạt)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: BÀN SOI 4 MẪU THỰC VẬT CHUẨN SGK (H.35.1, H.35.2, H.35.3) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🧪 Bước 1: Bàn thực hành soi 4 mẫu vật Thực vật (SGK tr. 123–124)</h2>
+        <span id="p35Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Mẫu 1 · Rêu tường (Ngành Rêu)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="4 mẫu vật thực hành quan sát rêu tường, dương xỉ, cành thông và quả bí ngô bổ dọc">
+            <!-- Mẫu 1: Rêu tường -->
+            <g id="spReu">
+              <rect x="24" y="24" width="210" height="196" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+              <line x1="128" y1="74" x2="128" y2="180" stroke="#15803d" stroke-width="4" />
+              <ellipse cx="128" cy="64" rx="10" ry="14" fill="#b45309" stroke="#78350f" stroke-width="2" />
+              <path d="M128 122 L106 112 M128 134 L150 124 M128 148 L104 140 M128 160 L152 152" stroke="#22c55e" stroke-width="5" stroke-linecap="round" />
+              <path d="M128 180 L114 202 M128 180 L128 206 M128 180 L142 202" stroke="#92400e" stroke-width="2" />
+              <text x="128" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e" pointer-events="none">Túi bào tử (ở ngọn)</text>
+              <text x="128" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f" pointer-events="none">Rễ giả · Thân không phân nhánh</text>
+
+              <!-- Kính hiển vi lát cắt ngang thân rêu -->
+              <circle cx="326" cy="118" r="68" fill="#ffffff" stroke="#334155" stroke-width="6" />
+              <circle cx="326" cy="118" r="42" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+              <text x="326" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534" pointer-events="none">Lát cắt 40×</text>
+              <text x="326" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c" pointer-events="none">KHÔNG mạch dẫn!</text>
+            </g>
+
+            <!-- Mẫu 2: Dương xỉ (H.35.1) -->
+            <g id="spDuongxi" style="display:none;">
+              <rect x="18" y="24" width="184" height="196" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <path d="M108 186 Q106 124 114 96 Q126 70 104 68 Q88 68 92 84 Q96 94 106 88" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" />
+              <text x="110" y="206" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">Lá non cuộn tròn lò xo</text>
+
+              <rect x="218" y="24" width="184" height="196" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2" />
+              <ellipse cx="310" cy="112" rx="56" ry="30" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+              <circle cx="282" cy="102" r="5" fill="#78350f" /><circle cx="304" cy="98" r="5" fill="#78350f" /><circle cx="328" cy="102" r="5" fill="#78350f" />
+              <circle cx="284" cy="122" r="5" fill="#78350f" /><circle cx="308" cy="124" r="5" fill="#78350f" /><circle cx="332" cy="120" r="5" fill="#78350f" />
+              <text x="310" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e" pointer-events="none">Mặt dưới lá già:</text>
+              <text x="310" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f" pointer-events="none">Các Ổ BÀO TỬ nâu sẫm!</text>
+            </g>
+
+            <!-- Mẫu 3: Cành Thông (H.35.2) -->
+            <g id="spThong" style="display:none;">
+              <path d="M36 162 Q170 144 374 114" fill="none" stroke="#78350f" stroke-width="10" stroke-linecap="round" />
+              <!-- Lá hình kim -->
+              <g stroke="#15803d" stroke-width="2.5">
+                <line x1="112" y1="152" x2="72" y2="86" /><line x1="112" y1="152" x2="96" y2="78" /><line x1="112" y1="152" x2="126" y2="80" />
+                <line x1="210" y1="138" x2="180" y2="72" /><line x1="210" y1="138" x2="210" y2="66" /><line x1="210" y1="138" x2="240" y2="74" />
+              </g>
+              <!-- Nón cái lớn mọc riêng -->
+              <ellipse cx="152" cy="184" rx="28" ry="38" fill="#92400e" stroke="#451a03" stroke-width="2.5" />
+              <text x="152" y="240" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f" pointer-events="none">Nón cái (lớn, mọc riêng rẽ)</text>
+              <!-- Nón đực nhỏ vàng mọc cụm -->
+              <ellipse cx="322" cy="108" rx="11" ry="18" fill="#eab308" stroke="#a16207" stroke-width="1.5" />
+              <ellipse cx="342" cy="102" rx="11" ry="18" fill="#facc15" stroke="#a16207" stroke-width="1.5" />
+              <ellipse cx="362" cy="112" rx="11" ry="18" fill="#eab308" stroke="#a16207" stroke-width="1.5" />
+              <text x="336" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e" pointer-events="none">Nón đực (nhỏ, vàng, mọc cụm)</text>
+              <text x="320" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c" pointer-events="none">Hạt nằm LỘ trên lá noãn hở!</text>
+            </g>
+
+            <!-- Mẫu 4: Bí ngô bổ đôi (H.35.3) -->
+            <g id="spBingo" style="display:none;">
+              <!-- Hoa vàng -->
+              <g transform="translate(96,120)">
+                <circle cx="0" cy="-24" r="18" fill="#facc15" /><circle cx="22" cy="-6" r="18" fill="#facc15" />
+                <circle cx="14" cy="20" r="18" fill="#facc15" /><circle cx="-14" cy="20" r="18" fill="#facc15" />
+                <circle cx="-22" cy="-6" r="18" fill="#facc15" /><circle cx="0" cy="0" r="12" fill="#ea580c" />
+                <text x="0" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#a16207" pointer-events="none">Có HOA (đực &amp; cái)</text>
+              </g>
+              <!-- Quả bí ngô bổ dọc lộ hạt bên trong -->
+              <g transform="translate(292,122)">
+                <ellipse cx="0" cy="0" rx="82" ry="66" fill="#ea580c" stroke="#9a3412" stroke-width="3" />
+                <ellipse cx="0" cy="0" rx="64" ry="50" fill="#fed7aa" />
+                <ellipse cx="0" cy="0" rx="38" ry="32" fill="#ffedd5" stroke="#fb923c" stroke-width="2" />
+                <ellipse cx="-12" cy="-8" rx="7" ry="12" fill="#ffffff" stroke="#b45309" stroke-width="1.5" />
+                <ellipse cx="10" cy="-10" rx="7" ry="12" fill="#ffffff" stroke="#b45309" stroke-width="1.5" />
+                <ellipse cx="-8" cy="12" rx="7" ry="12" fill="#ffffff" stroke="#b45309" stroke-width="1.5" />
+                <ellipse cx="12" cy="10" rx="7" ry="12" fill="#ffffff" stroke="#b45309" stroke-width="1.5" />
+                <text x="0" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412" pointer-events="none">Quả bổ đôi: HẠT NẰM KÍN bên trong!</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="khtn-seg-btn is-active" data-sp="reu">1. Rêu tường</button>
+            <button type="button" class="khtn-seg-btn" data-sp="duongxi">2. Dương xỉ</button>
+            <button type="button" class="khtn-seg-btn" data-sp="thong">3. Cành thông</button>
+            <button type="button" class="khtn-seg-btn" data-sp="bingo">4. Bí ngô</button>
+          </div>
+
+          <div id="p35Info" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Mẫu 1 — Rêu tường (Ngành Rêu):</strong> Thân nhỏ không phân nhánh, có rễ giả, túi bào tử ở ngọn; cắt lát ngang thân soi kính hiển vi 40× xác nhận <strong>CHƯA có mạch dẫn</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Bảng thu hoạch mẫu chuẩn SGK tr. 124</h2>
+      <div class="khtn-surface p-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-base">
+          <thead>
+            <tr class="border-b-2 border-slate-200 dark:border-slate-700">
+              <th class="py-2 pr-3 font-extrabold">Mẫu vật</th>
+              <th class="py-2 pr-3 font-extrabold">Ngành</th>
+              <th class="py-2 font-extrabold">Lí do nhận biết (Dấu hiệu hình thái)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            <tr><td class="py-2 pr-3 font-bold">Rêu tường</td><td class="py-2 pr-3">Ngành Rêu</td><td class="py-2">Cơ thể nhỏ, rễ giả, thân không mạch dẫn, túi bào tử ở ngọn.</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Dương xỉ / Cỏ bợ</td><td class="py-2 pr-3">Ngành Dương xỉ</td><td class="py-2">Có rễ thật &amp; mạch dẫn, lá non cuộn tròn, ổ bào tử dưới mặt lá già.</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Cây thông</td><td class="py-2 pr-3">Ngành Hạt trần</td><td class="py-2">Thân gỗ, lá kim, có nón đực (mọc cụm) &amp; nón cái (mọc riêng), hạt lộ.</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Cây bí ngô</td><td class="py-2 pr-3">Ngành Hạt kín</td><td class="py-2">Đủ rễ-thân-lá-hoa-quả; bổ đôi quả thấy hạt nằm kín bên trong!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 35!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trên một cành thông (H.35.2), làm sao nhìn bằng mắt thường để phân biệt Nón đực và Nón cái?',
+        choices: ['Nón đực to hơn và mọc lẻ loi', 'Nón đực nhỏ, màu vàng, mọc thành cụm; còn Nón cái lớn hơn và mọc riêng rẽ!'],
+        correctIndex: 1,
+        revealText: 'Chính xác tuyệt đối! Nhớ mẹo: Nón đực nhỏ-vàng-đi theo cụm; Nón cái to-nâu/xanh-đứng riêng rẽ!'
+      });
+
+      var SP_DATA = {
+        reu: { id: 'spReu', badge: 'Mẫu 1 · Rêu tường (Ngành Rêu)', html: '<strong>Mẫu 1 — Rêu tường (Ngành Rêu):</strong> Thân nhỏ không phân nhánh, rễ giả, túi bào tử ở ngọn; cắt lát ngang thân soi kính hiển vi 40× thấy <strong>CHƯA có mạch dẫn</strong>!' },
+        duongxi: { id: 'spDuongxi', badge: 'Mẫu 2 · Dương xỉ (Ngành Dương xỉ)', html: '<strong>Mẫu 2 — Dương xỉ (H.35.1):</strong> Đã có rễ thật và mạch dẫn; nhận diện ngay nhờ <strong>lá non cuộn tròn như lò xo</strong> và các <strong>ổ bào tử nâu sẫm</strong> dưới mặt lá già!' },
+        thong: { id: 'spThong', badge: 'Mẫu 3 · Cành thông (Ngành Hạt trần)', html: '<strong>Mẫu 3 — Cây thông (H.35.2):</strong> Thân gỗ, lá hình kim mọc chùm; <strong>nón đực nhỏ vàng mọc cụm</strong>, <strong>nón cái lớn mọc riêng</strong>; hạt nằm lộ trên lá noãn hở!' },
+        bingo: { id: 'spBingo', badge: 'Mẫu 4 · Bí ngô (Ngành Hạt kín)', html: '<strong>Mẫu 4 — Cây bí ngô (H.35.3):</strong> Có đủ hoa đực, hoa cái màu vàng; khi bổ đôi quả bí ngô thấy toàn bộ <strong>hạt nằm kín bên trong quả</strong>!' }
+      };
+
+      document.querySelectorAll('[data-sp]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-sp');
+          document.querySelectorAll('[data-sp]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          Object.keys(SP_DATA).forEach(function (key) {
+            document.getElementById(SP_DATA[key].id).style.display = key === k ? '' : 'none';
+          });
+          document.getElementById('p35Badge').textContent = SP_DATA[k].badge;
+          document.getElementById('p35Info').innerHTML = SP_DATA[k].html;
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-35',
+        lessonTitle: 'Bài 35: Thực hành phân biệt các nhóm thực vật',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Khi quan sát mặt dưới lá già của cây dương xỉ (H.35.1), các chấm nhỏ màu nâu sẫm xếp đều là bộ phận nào?',
+            opts: ['Hạt giống dương xỉ', 'Các ổ bào tử (cơ quan sinh sản của dương xỉ)', 'Nốt sâu cắn lá', 'Hoa nhỏ của dương xỉ'],
+            ans: 1,
+            why: 'Mặt dưới lá già dương xỉ mang các ổ bào tử màu nâu sẫm; khi chín, túi bào tử mở ra phát tán bào tử!'
+          },
+          {
+            type: 'core',
+            q: 'Mục đích dùng dao lam cắt lát thật mỏng ngang thân cây rêu rồi soi kính hiển vi 40× trong Bài 35 là để kiểm tra điều gì?',
+            opts: ['Đếm số hạt trong thân rêu', 'Kiểm tra xem thân cây rêu đã có hệ thống mạch dẫn hay chưa', 'Xem rêu có màu xanh không', 'Tìm hoa của rêu'],
+            ans: 1,
+            why: 'Soi lát cắt ngang thân rêu giúp quan sát trực tiếp cấu tạo bên trong và khẳng định thân rêu chưa có mạch dẫn.'
+          },
+          {
+            type: 'trap',
+            q: 'Nhiều bạn gọi nón thông là "quả thông" nên xếp cây thông vào ngành Hạt kín — giải thích vì sao cách hiểu đó SAI?',
+            opts: [
+              'Vì thông là cây dương xỉ',
+              'Vì thông chưa có hoa và quả thật sự; "nón thông" chỉ là cơ quan sinh sản hở, hạt nằm lộ bên ngoài nên thuộc ngành Hạt trần!'
+            ],
+            ans: 1,
+            why: 'Chỉ có Thực vật Hạt kín mới có hoa và quả thật sự bọc kín hạt; nón thông không phải là quả!'
+          },
+          {
+            type: 'trap',
+            q: 'Điểm giống nhau giữa cây Rêu tường và cây Dương xỉ là gì?',
+            opts: ['Cả hai đều có mạch dẫn', 'Cả hai đều sinh sản bằng bào tử (chưa có hạt, hoa, quả)', 'Cả hai đều chỉ có rễ giả', 'Cả hai đều có thân gỗ lớn'],
+            ans: 1,
+            why: 'Cả Rêu và Dương xỉ đều sinh sản bằng bào tử, khác nhau ở chỗ Dương xỉ đã có rễ thật và mạch dẫn còn Rêu thì chưa!'
+          },
+          {
+            type: 'transfer',
+            q: 'Trong chuyến dã ngoại công viên, Khải nhặt được một nhánh cây mọc dưới tán ẩm có lá non xoắn tròn như đầu đàn vĩ cầm. Khải kết luận ngay cây này thuộc ngành nào?',
+            opts: ['Ngành Rêu', 'Ngành Dương xỉ', 'Ngành Hạt trần', 'Ngành Hạt kín'],
+            ans: 1,
+            why: 'Lá non cuộn tròn ở đầu là dấu hiệu hình thái nhận diện cực kì đặc trưng của ngành Dương xỉ!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 139–143 · Dự án thực địa</p>
+          <p class="khtn-prose text-base khtn-muted">Trở thành nhà thám hiểm sinh học nhí! Cần mang đủ bộ 12 dụng cụ nào, làm sao "khoá vợt" bắt bướm không bay mất và thiết kế tấm Nhãn dán mẫu 5 × 8 cm chuẩn SGK?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh39', 'Tóm tắt Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên', 'Để tìm hiểu sinh vật ngoài thiên nhiên an toàn và hiệu quả, nhóm học sinh cần chuẩn bị 12 dụng cụ gồm bút, sổ ghi chép, nhãn dán mẫu 5 nhân 8 xăng ti mét bọc túi nilon, kính lúp, ống nhòm, máy ảnh, lọ đựng mẫu, vợt bắt bướm, vợt thuỷ sinh, panh kẹp, tài liệu ảnh và khoá phân loại. Khi thu mẫu côn trùng bay nhảy như bướm, chuồn chuồn phải dùng vợt bắt bướm kèm động tác xoay cổ tay khoá miệng vợt; với sinh vật có nọc độc hoặc đốt cắn như ong bắt buộc dùng panh kẹp từ bên ngoài vợt; với sinh vật nước dùng vợt thuỷ sinh. Sau chuyến đi, nhóm tổng hợp phiếu học tập thực vật, động vật và làm tập san hoặc bộ sưu tập ảnh để báo cáo.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 39:</strong> Chọn đúng dụng cụ thực địa (<strong>Vợt bướm + khoá vợt · Vợt thuỷ sinh · Panh kẹp cho loài có độc · Ống nhòm · Kính lúp</strong>) và dán đủ <strong>Nhãn mẫu 5 × 8 cm</strong> (5 thông tin bắt buộc) bọc nilon chống ướt!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: TỦ ĐỒ NHÀ THÁM HIỂM & MÁY TẠO NHÃN MẪU 5x8 CM CHUẨN SGK -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎒 Bước 1: Chọn dụng cụ thực địa &amp; Thiết kế Nhãn mẫu 5 × 8 cm (SGK tr. 139–143)</h2>
+        <span id="e39Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Tình huống 1 · Thu mẫu côn trùng</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Minh hoạ dụng cụ thực địa bắt thả mẫu và mẫu nhãn dán 5 nhân 8 xăng ti mét chuẩn SGK">
+            <!-- View 1: 4 Tình huống chọn dụng cụ -->
+            <g id="kitView">
+              <rect x="20" y="20" width="380" height="208" rx="16" fill="#f0fdf4" stroke="#059669" stroke-width="2" />
+              <text id="kitIcon" x="210" y="96" text-anchor="middle" font-size="48" pointer-events="none">🦋</text>
+              <text id="kitTitle" x="210" y="142" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46" pointer-events="none">Vợt bắt bướm + Động tác KHOÁ VỢT (H.39.4)</text>
+              <text id="kitSub" x="210" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" pointer-events="none">Vung vợt chụp nhanh → Xoay cổ tay gập miệng vợt giữ côn trùng!</text>
+              <text id="kitSafe" x="210" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309" pointer-events="none">⚠️ Quan sát xong nhớ thả nhẹ nhàng về tự nhiên!</text>
+            </g>
+
+            <!-- View 2: Thẻ Nhãn dán mẫu 5 cm x 8 cm (SGK tr. 140) -->
+            <g id="labelView" style="display:none;">
+              <rect x="44" y="24" width="332" height="202" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <!-- Lỗ đục buộc dây góc trên trái -->
+              <circle cx="68" cy="48" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+              <path d="M62 42 Q34 14 22 30" fill="none" stroke="#d97706" stroke-width="3" />
+              <text x="220" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#047857" pointer-events="none">NHÃN DÁN MẪU (5 cm × 8 cm · Bọc nilon)</text>
+              <line x1="62" y1="66" x2="358" y2="66" stroke="#cbd5e1" stroke-width="1.5" />
+              <text id="lbName" x="64" y="94" font-size="12.5" font-weight="700" fill="#0f172a" pointer-events="none">1. Tên loài: Cây dương xỉ</text>
+              <text id="lbLoc" x="64" y="122" font-size="12.5" font-weight="700" fill="#0f172a" pointer-events="none">2. Địa điểm thu thập: Vườn trường Ngôi Sao Hoàng Mai</text>
+              <text id="lbHab" x="64" y="150" font-size="12.5" font-weight="700" fill="#0f172a" pointer-events="none">3. Môi trường sống: Chân tường ẩm mát dưới tán cây</text>
+              <text id="lbDate" x="64" y="178" font-size="12.5" font-weight="700" fill="#0f172a" pointer-events="none">4. Ngày lấy mẫu: 18/12/2026</text>
+              <text id="lbStu" x="64" y="206" font-size="12.5" font-weight="700" fill="#047857" pointer-events="none">5. Học sinh lấy mẫu: Khải — Lớp 6A03</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn hoạt động thực địa">
+            <button type="button" class="khtn-seg-btn is-active" data-m39="kit">🎒 4 Tình huống dụng cụ</button>
+            <button type="button" class="khtn-seg-btn" data-m39="label">🏷️ Thẻ Nhãn mẫu 5×8 cm</button>
+          </div>
+
+          <div id="kitBtns" class="grid grid-cols-2 gap-2">
+            <button type="button" class="khtn-seg-btn is-active" data-k="buom">🦋 Bướm / Cào cào</button>
+            <button type="button" class="khtn-seg-btn" data-k="ong">🐝 Ong (có độc!)</button>
+            <button type="button" class="khtn-seg-btn" data-k="ca">🐟 Cá / Tôm ao</button>
+            <button type="button" class="khtn-seg-btn" data-k="chim">🦅 Chim trên cao</button>
+          </div>
+
+          <div id="labelBtns" class="hidden grid grid-cols-2 gap-2">
+            <button type="button" class="khtn-seg-btn is-active" data-lb="dx">🌿 Mẫu Dương xỉ</button>
+            <button type="button" class="khtn-seg-btn" data-lb="hoa">🌸 Mẫu Hoa súng</button>
+          </div>
+
+          <div id="e39Info" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🦋 Bắt côn trùng bay nhảy (H.39.4):</strong> Dùng <strong>vợt bắt bướm</strong> chụp nhanh rồi xoay cổ tay <strong>gập miệng vợt (khoá vợt)</strong> để bướm, châu chấu nằm gọn trong đáy túi lưới không bay thoát!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Sản phẩm thu hoạch &amp; Nguyên tắc vàng thực địa (SGK tr. 140–143)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">📒 3 Sản phẩm báo cáo nhóm</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Phiếu học tập số 1 (Thực vật):</strong> 5–10 loài (rễ, thân, cơ quan sinh sản, ngành, vai trò).</li>
+            <li><strong>Phiếu học tập số 2 (Động vật):</strong> 5–10 loài (môi trường, hình thái, ngành/lớp, vai trò).</li>
+            <li><strong>Tập san / Bộ sưu tập ảnh:</strong> Chụp ảnh sinh vật, dán trang trí và thuyết trình trước lớp!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">🛡️ An toàn &amp; Đạo đức bảo vệ thiên nhiên</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Không dùng tay trần bắt sinh vật có nọc độc/đốt cắn (ong, rết, sâu róm) — bắt buộc dùng <strong>panh kẹp</strong>!</li>
+            <li>Mặc trang phục gọn gàng, đi theo nhóm đúng hướng dẫn giáo viên; <strong>không bẻ cành phá tổ</strong>, ưu tiên <strong>chụp ảnh</strong> thay vì thu mẫu sống!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 39!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi cần đưa một con ong từ trong túi vợt sang lọ đựng mẫu quan sát, thao tác AN TOÀN chuẩn SGK tr. 143 là gì?',
+        choices: ['Thò tay trần vào vợt túm cánh ong cho nhanh', 'Dùng panh kẹp chặt cơ thể ong từ BÊN NGOÀI vợt, đưa lọ vào trong vợt thả ong vào rồi đậy nhanh nắp lọ!'],
+        correctIndex: 1,
+        revealText: 'Chính xác tuyệt đối! Với mọi sinh vật có thể đốt, cắn hoặc tiết độc tố, bắt buộc dùng panh kẹp và tuyệt đối không chạm tay trần!'
+      });
+
+      var KITS = {
+        buom: {
+          badge: 'Tình huống 1 · Thu mẫu côn trùng bay nhảy',
+          icon: '🦋',
+          title: 'Vợt bắt bướm + Động tác KHOÁ VỢT (H.39.4)',
+          sub: 'Vung vợt chụp nhanh → Xoay cổ tay gập miệng vợt giữ côn trùng!',
+          safe: '⚠️ Quan sát xong nhớ thả nhẹ nhàng về tự nhiên!',
+          info: '<strong>🦋 Bắt bướm, châu chấu, chuồn chuồn (H.39.4):</strong> Sau khi vung vợt chụp được côn trùng, phải xoay cổ tay gập miệng vợt (<strong>khoá vợt</strong>) để chúng không bay ra ngoài!'
+        },
+        ong: {
+          badge: 'Tình huống 2 · Sinh vật có khả năng đốt/độc',
+          icon: '🐝',
+          title: 'Dùng PANH KẸP từ bên ngoài vợt → Lọ mẫu',
+          sub: 'Tuyệt đối KHÔNG dùng tay trần chạm vào ong, rết hay sâu róm!',
+          safe: '🛡️ An toàn thực địa là ưu tiên số 1!',
+          info: '<strong>🐝 Sinh vật đốt/cắn/có độc (SGK tr. 143):</strong> Dùng <strong>panh kẹp</strong> kẹp nhẹ từ bên ngoài túi vợt, đưa lọ đựng mẫu vào trong vợt thả vào rồi đậy nhanh miệng lọ.'
+        },
+        ca: {
+          badge: 'Tình huống 3 · Động vật sống dưới nước',
+          icon: '🐟',
+          title: 'Vợt thuỷ sinh + Khay nước quan sát (H.39.3)',
+          sub: 'Vợt nhẹ cá, tôm, nòng nọc rồi chuyển ngay sang khay chứa nước!',
+          safe: '💧 Giữ mẫu trong khay nước để không bị ngạt, sau đó thả lại hồ!',
+          info: '<strong>🐟 Động vật dưới nước:</strong> Dùng <strong>vợt thuỷ sinh</strong> vớt lên rồi chuyển ngay vào khay có sẵn nước để quan sát hình thái, vây và chân đốt trước khi thả về ao hồ.'
+        },
+        chim: {
+          badge: 'Tình huống 4 · Chim & Thú ở xa trên tán cao',
+          icon: '🔭',
+          title: 'Ống nhòm + Máy ảnh chụp từ xa (H.39.3)',
+          sub: 'Giữ im lặng, quan sát qua ống nhòm & chụp ảnh làm Tập san!',
+          safe: '📸 Chụp ảnh vừa rõ nét vừa bảo vệ nguyên vẹn môi trường sống!',
+          info: '<strong>🦅 Sinh vật bay lượn / ở xa:</strong> Dùng <strong>ống nhòm</strong> và <strong>máy ảnh</strong> để ghi nhận đặc điểm hình thái và môi trường sống mà không làm chúng hoảng sợ.'
+        }
+      };
+
+      var LABELS = {
+        dx: { n: '1. Tên loài: Cây dương xỉ (Ngành Dương xỉ)', l: '2. Địa điểm thu thập: Vườn trường Ngôi Sao Hoàng Mai', h: '3. Môi trường sống: Chân tường ẩm mát dưới tán cây', d: '4. Ngày lấy mẫu: 18/12/2026', s: '5. Học sinh lấy mẫu: Khải — Lớp 6A03' },
+        hoa: { n: '1. Tên loài: Cây hoa súng (Ngành Hạt kín)', l: '2. Địa điểm thu thập: Hồ công viên Yên Sở', h: '3. Môi trường sống: Dưới nước ngọt, lá nổi mặt hồ', d: '4. Ngày lấy mẫu: 18/12/2026', s: '5. Học sinh lấy mẫu: Khải — Lớp 6A03' }
+      };
+
+      function showKit(k) {
+        var d = KITS[k];
+        document.getElementById('e39Badge').textContent = d.badge;
+        document.getElementById('kitIcon').textContent = d.icon;
+        document.getElementById('kitTitle').textContent = d.title;
+        document.getElementById('kitSub').textContent = d.sub;
+        document.getElementById('kitSafe').textContent = d.safe;
+        document.getElementById('e39Info').innerHTML = d.info;
+      }
+
+      document.querySelectorAll('[data-m39]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-m39');
+          document.querySelectorAll('[data-m39]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('kitView').style.display = m === 'kit' ? '' : 'none';
+          document.getElementById('labelView').style.display = m === 'label' ? '' : 'none';
+          document.getElementById('kitBtns').classList.toggle('hidden', m !== 'kit');
+          document.getElementById('labelBtns').classList.toggle('hidden', m !== 'label');
+          if (m === 'label') {
+            document.getElementById('e39Badge').textContent = 'Thẻ Nhãn mẫu 5 cm × 8 cm';
+            document.getElementById('e39Info').innerHTML = '<strong>🏷️ Nhãn dán mẫu chuẩn SGK tr. 140:</strong> Giấy trắng <strong>5 cm × 8 cm</strong>, đục lỗ buộc dây, bọc túi nylon chống ướt và ghi đủ <strong>5 mục</strong>: Tên loài, Địa điểm, Môi trường sống, Ngày lấy mẫu, Học sinh lấy mẫu!';
+          } else {
+            showKit('buom');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-k]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-k]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          showKit(b.getAttribute('data-k'));
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-lb]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-lb]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          var d = LABELS[b.getAttribute('data-lb')];
+          document.getElementById('lbName').textContent = d.n;
+          document.getElementById('lbLoc').textContent = d.l;
+          document.getElementById('lbHab').textContent = d.h;
+          document.getElementById('lbDate').textContent = d.d;
+          document.getElementById('lbStu').textContent = d.s;
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-39',
+        lessonTitle: 'Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Theo SGK tr. 140, một chiếc Nhãn dán mẫu thực địa chuẩn có kích thước và 5 thông tin bắt buộc nào?',
+            opts: [
+              'Kích thước 5 cm × 8 cm, bọc túi nylon chống ướt; ghi Tên loài, Địa điểm thu thập, Môi trường sống, Ngày lấy mẫu, Học sinh lấy mẫu',
+              'Chỉ cần ghi tên học sinh trên giấy nháp',
+              'Kích thước 50 cm × 80 cm',
+              'Chỉ ghi giá tiền của cây'
+            ],
+            ans: 0,
+            why: 'Nhãn 5 cm × 8 cm bọc nilon ghi đủ 5 trường thông tin khoa học giúp không bao giờ lẫn lộn mẫu vật giữa các nhóm!'
+          },
+          {
+            type: 'core',
+            q: 'Mục đích của động tác "khoá vợt" (xoay cổ tay gập miệng vợt) ngay sau khi vung vợt chụp được bướm hoặc chuồn chuồn (H.39.4) là gì?',
+            opts: ['Để làm gãy cánh bướm', 'Ngăn không cho côn trùng bay thoát ngược ra khỏi miệng vợt', 'Để bắt thêm cá dưới nước', 'Để cất vợt vào ba lô'],
+            ans: 1,
+            why: 'Xoay cổ tay gập miệng vợt giữ côn trùng nằm yên an toàn ở đáy túi lưới!'
+          },
+          {
+            type: 'trap',
+            q: 'Khi đi thực địa tìm hiểu sinh vật ở vườn quốc gia, cách nào dưới đây vừa hoàn thành xuất sắc bài thu hoạch vừa thân thiện nhất với đa dạng sinh học?',
+            opts: [
+              'Nhổ thật nhiều cây quý và bắt hết chim bướm mang về nhà',
+              'Ưu tiên quan sát bằng mắt thường, kính lúp, ống nhòm và chụp ảnh làm Tập san; chỉ thu mẫu thật khi được phép và thả nhẹ động vật sau khi quan sát!'
+            ],
+            ans: 1,
+            why: 'Chụp ảnh làm bộ sưu tập / tập san vừa lưu giữ bằng chứng trực quan đẹp mắt vừa không làm tổn hại tới sinh vật ngoài thiên nhiên!'
+          },
+          {
+            type: 'trap',
+            q: 'Dụng cụ nào giúp ta phân loại nhanh các nhóm thực vật và động vật vừa quan sát được ngay ngoài thiên nhiên?',
+            opts: ['Tài liệu ảnh nhận diện nhanh và Khoá lưỡng phân (khoá phân loại)', 'Cân đồng hồ và nhiệt kế thuỷ ngân', 'Lực kế lò xo', 'Đèn cồn phòng thí nghiệm'],
+            ans: 0,
+            why: 'SGK tr. 139 liệt kê rõ 2 công cụ nhận diện cực đắc lực: Tài liệu ảnh nhận diện nhanh và Khoá phân loại (khoá lưỡng phân)!'
+          },
+          {
+            type: 'transfer',
+            q: 'Trong chuyến đi công viên, nhóm Khải thấy một loài cây thân cỏ có lá đơn nổi trên mặt hồ, hoa màu hồng trắng và quả chứa hạt bên trong. Để điền Phiếu học tập số 1, nhóm xếp cây này vào ngành nào?',
+            opts: ['Ngành Rêu', 'Ngành Dương xỉ', 'Ngành Hạt trần', 'Ngành Hạt kín (vì đã có đủ hoa và quả chứa hạt!)'],
+            ans: 3,
+            why: 'Vận dụng tổng hợp toàn Chương VII: Cứ thấy có HOA và QUẢ chứa hạt bên trong là chốt chắc 100% Ngành Hạt kín!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

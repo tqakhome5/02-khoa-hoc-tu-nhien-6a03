@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 38: Đa dạng sinh học — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 38: Đa dạng sinh học</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 135–138 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Tất cả các loài trên Trái Đất được nối với nhau như một mạng lưới domino khổng lồ — chỉ cần một loài như Cú mèo hay Thực vật biến mất, toàn bộ hệ sinh thái sẽ đảo lộn ra sao?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh38', 'Tóm tắt Bài 38: Đa dạng sinh học', 'Đa dạng sinh học biểu thị rõ nét nhất ở số lượng loài sinh vật. Trong tự nhiên, đa dạng sinh học giúp duy trì sự ổn định của lưới thức ăn và hệ sinh thái, điều hoà khí hậu, chống xói mòn lũ quét và phân huỷ chất thải làm sạch môi trường. Đối với con người, đa dạng sinh học cung cấp nguồn nước, lương thực thực phẩm, cảnh quan du lịch và lá chắn giảm nhẹ thiên tai như rừng ngập mặn. Suy giảm đa dạng sinh học do cả tự nhiên như núi lửa, cháy rừng lẫn tác động con người như chặt phá rừng, săn bắt động vật hoang dã, lạm dụng thuốc trừ sâu, dẫn tới hạn hán, lũ lụt, sạt lở đất và thiếu lương thực. Để bảo vệ đa dạng sinh học, cần trồng và bảo vệ rừng, xây dựng vườn quốc gia khu bảo tồn, nghiêm cấm săn bắt buôn bán động thực vật quý hiếm.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 38:</strong> <strong>Đa dạng sinh học</strong> (biểu thị rõ nhất ở <strong>số lượng loài</strong>) là mạng lưới bảo hiểm sự sống của Trái Đất — <strong>bảo vệ đa dạng sinh học chính là bảo vệ chính cuộc sống con người</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: MÔ PHỎNG HIỆU ỨNG DOMINO LƯỚI THỨC ĂN CHUẨN SGK (H.38.3) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thử nghiệm Domino trên Lưới thức ăn chuẩn SGK (Hình 38.3)</h2>
+        <span id="ecoBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">⚖️ Hệ sinh thái Cân bằng</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Mô phỏng hiệu ứng domino trên lưới thức ăn Hình 38.3 SGK khi cú mèo hoặc thực vật biến mất">
+            <!-- Các mũi tên dinh dưỡng H.38.3 -->
+            <g stroke="#64748b" stroke-width="2" fill="none">
+              <path d="M210 198 L72 152" /><path d="M210 198 L210 152" /><path d="M210 198 L348 152" />
+              <path d="M72 122 L106 86" /><path d="M72 122 L176 44" />
+              <path d="M210 122 L120 86" /><path d="M210 122 L210 86" />
+              <path d="M348 122 L226 86" /><path d="M348 122 L308 86" /><path d="M348 122 L374 86" />
+              <path d="M114 58 L194 42" /><path d="M210 58 L210 42" /><path d="M374 58 L374 42" />
+            </g>
+
+            <!-- Tầng đỉnh: Sư tử & Đại bàng -->
+            <rect id="e-sutu" x="150" y="14" width="120" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="210" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">🦁 Sư tử</text>
+
+            <rect id="e-daibang" x="326" y="14" width="84" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="368" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e" pointer-events="none">🦅 Đại bàng</text>
+
+            <!-- Tầng trung gian: Chó rừng, Mèo rừng, Cú mèo, Rắn -->
+            <rect id="e-cho" x="64" y="58" width="96" height="28" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+            <text x="112" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412" pointer-events="none">🐺 Chó rừng</text>
+
+            <rect id="e-meo" x="168" y="58" width="88" height="28" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+            <text x="212" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412" pointer-events="none">🐱 Mèo rừng</text>
+
+            <rect id="e-cu" x="264" y="58" width="82" height="28" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+            <text x="305" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6" pointer-events="none">🦉 Cú mèo</text>
+
+            <rect id="e-ran" x="352" y="58" width="58" height="28" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+            <text x="381" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412" pointer-events="none">🐍 Rắn</text>
+
+            <!-- Tầng ăn cỏ: Dê, Thỏ, Chuột -->
+            <rect id="e-de" x="30" y="122" width="84" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="72" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">🐐 Dê</text>
+
+            <rect id="e-tho" x="168" y="122" width="84" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="210" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">🐇 Thỏ</text>
+
+            <rect id="e-chuot" x="306" y="122" width="88" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text id="lblChuot" x="350" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">🐁 Chuột</text>
+
+            <!-- Nền tảng: Thực vật -->
+            <rect id="e-tv" x="116" y="198" width="188" height="36" rx="10" fill="#16a34a" stroke="#14532d" stroke-width="2.5" />
+            <text id="lblTv" x="210" y="221" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" pointer-events="none">🌿 THỰC VẬT (Nền tảng)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" class="khtn-seg-btn is-active text-left whitespace-normal" data-sc="bal">⚖️ 1. Hệ sinh thái Cân bằng</button>
+            <button type="button" class="khtn-seg-btn text-left whitespace-normal" data-sc="noowl">🦉 2. Mất Cú mèo (SGK ?1)</button>
+            <button type="button" class="khtn-seg-btn text-left whitespace-normal" data-sc="noplant">🔥 3. Mất Thực vật (SGK ?2)</button>
+          </div>
+
+          <div id="ecoInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>⚖️ Lưới thức ăn cân bằng (H.38.3):</strong> Số lượng các loài luôn khống chế và hỗ trợ nhau hài hoà. Bấm thử 2 kịch bản bên trên để thấy hiệu ứng domino lập tức xảy ra!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Nguyên nhân suy giảm · Hậu quả · 3 Biện pháp bảo vệ (SGK tr. 137–138)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">⚠️ Nguyên nhân &amp; Hậu quả (H.38.7–38.8)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Nguyên nhân:</strong> Tự nhiên (núi lửa, cháy rừng) &amp; Con người (phá rừng, săn bắt trái phép, phun thuốc trừ sâu bừa bãi).</li>
+            <li><strong>Hậu quả:</strong> Khan hiếm lương thực, tuyệt chủng loài, gia tăng <strong>hạn hán, lũ lụt, sạt lở đất</strong>!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🛡️ 3 Biện pháp bảo vệ cốt lõi (H.38.9)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Trồng &amp; bảo vệ rừng</strong> (đặc biệt rừng phòng hộ, rừng ngập mặn chắn sóng).</li>
+            <li>Xây dựng hệ thống <strong>vườn quốc gia, khu bảo tồn thiên nhiên</strong>.</li>
+            <li><strong>Nghiêm cấm</strong> săn bắt, khai thác, mua bán động thực vật quý hiếm; tuyên truyền Luật Đa dạng sinh học!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 38!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong lưới thức ăn Hình 38.3 (Thực vật → Dê, Thỏ, Chuột → Mèo rừng, Cú mèo, Rắn → Sư tử, Đại bàng), điều gì xảy ra nếu toàn bộ THỰC VẬT bị phá sạch?',
+        choices: ['Chỉ có dê, thỏ, chuột bị ảnh hưởng còn sư tử vẫn sống bình thường', 'Toàn bộ lưới thức ăn sụp đổ dây chuyền vì thực vật là nguồn thức ăn gốc nuôi mọi loài phía trên!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn không cần chỉnh! Mất Thực vật → Dê, Thỏ, Chuột chết đói → Chó rừng, Mèo rừng, Rắn, Cú mèo, Sư tử và Đại bàng đều sụp đổ theo!'
+      });
+
+      var allIds = ['e-sutu', 'e-daibang', 'e-cho', 'e-meo', 'e-cu', 'e-ran', 'e-de', 'e-tho', 'e-chuot', 'e-tv'];
+
+      function setScenario(sc) {
+        allIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          el.setAttribute('opacity', '1');
+          el.setAttribute('stroke-width', '2');
+        });
+        document.getElementById('lblChuot').textContent = '🐁 Chuột';
+        document.getElementById('lblTv').textContent = '🌿 THỰC VẬT (Nền tảng)';
+        document.getElementById('e-tv').setAttribute('fill', '#16a34a');
+
+        if (sc === 'bal') {
+          document.getElementById('ecoBadge').textContent = '⚖️ Hệ sinh thái Cân bằng';
+          document.getElementById('ecoInfo').innerHTML = '<strong>⚖️ Trạng thái cân bằng:</strong> Các mắt xích kiểm soát nhau hài hoà — không loài nào bùng nổ quá mức hay bị tuyệt diệt!';
+        } else if (sc === 'noowl') {
+          document.getElementById('e-cu').setAttribute('opacity', '0.25');
+          document.getElementById('e-chuot').setAttribute('stroke', '#dc2626');
+          document.getElementById('e-chuot').setAttribute('stroke-width', '4');
+          document.getElementById('lblChuot').textContent = '🐁 Chuột TĂNG MẠNH!';
+          document.getElementById('ecoBadge').textContent = '⚠️ Mất Cú mèo → Chuột bùng nổ!';
+          document.getElementById('ecoInfo').innerHTML = '<strong>🦉 Khi Cú mèo biến mất (SGK ?1):</strong> Thiếu thiên địch săn chuột nên <strong>Chuột sinh sôi bùng nổ</strong> → ăn phá mạnh Thực vật (làm giảm thức ăn của Dê, Thỏ), đồng thời Rắn và Mèo rừng tạm tăng theo!';
+        } else {
+          allIds.forEach(function (id) { document.getElementById(id).setAttribute('opacity', '0.28'); });
+          document.getElementById('e-tv').setAttribute('fill', '#dc2626');
+          document.getElementById('e-tv').setAttribute('opacity', '0.9');
+          document.getElementById('lblTv').textContent = '🔥 MẤT SẠCH THỰC VẬT!';
+          document.getElementById('ecoBadge').textContent = '☠️ Toàn hệ sinh thái sụp đổ!';
+          document.getElementById('ecoInfo').innerHTML = '<strong>🔥 Khi Thực vật biến mất (SGK ?2):</strong> Mắt xích gốc bị chặt đứt → Dê, Thỏ, Chuột thiếu thức ăn chết dần → Chó rừng, Mèo rừng, Rắn, Cú mèo, Sư tử và Đại bàng đều suy giảm nghiêm trọng hoặc tuyệt chủng!';
+        }
+      }
+
+      document.querySelectorAll('[data-sc]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-sc]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          setScenario(b.getAttribute('data-sc'));
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-38',
+        lessonTitle: 'Bài 38: Đa dạng sinh học',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Đa dạng sinh học biểu thị rõ nét nhất ở yếu tố nào sau đây?',
+            opts: ['Kích thước của một loài cây', 'Số lượng loài sinh vật phong phú trong tự nhiên', 'Nhiệt độ của bầu khí quyển', 'Số lượng toà nhà trong thành phố'],
+            ans: 1,
+            why: 'SGK tr. 135 khẳng định: Đa dạng sinh học biểu thị rõ nét nhất ở số lượng loài sinh vật!'
+          },
+          {
+            type: 'core',
+            q: 'Biện pháp nào sau đây góp phần TRỰC TIẾP bảo vệ đa dạng sinh học?',
+            opts: [
+              'Đốt rừng làm nương rẫy',
+              'Trồng rừng, xây dựng vườn quốc gia / khu bảo tồn và nghiêm cấm săn bắt, buôn bán động thực vật quý hiếm',
+              'Phun thật nhiều thuốc trừ sâu hoá học',
+              'Săn bắt động vật hoang dã làm đồ trang trí'
+            ],
+            ans: 1,
+            why: 'Trồng rừng, lập khu bảo tồn và nghiêm cấm săn bắt mua bán loài quý hiếm là 3 trụ cột bảo vệ đa dạng sinh học (H.38.9).'
+          },
+          {
+            type: 'trap',
+            q: 'Nguyên nhân gây suy giảm đa dạng sinh học chỉ hoàn toàn do con người gây ra — nhận định này đúng hay sai?',
+            opts: [
+              'Đúng, tự nhiên không bao giờ gây suy giảm',
+              'Sai — gồm CẢ nguyên nhân tự nhiên (núi lửa phun trào, cháy rừng tự nhiên...) LẪN tác động của con người (phá rừng, săn bắt, ô nhiễm)'
+            ],
+            ans: 1,
+            why: 'Hình 38.7 chỉ rõ cả hai nhóm nguyên nhân: yếu tố tự nhiên (núi lửa, cháy rừng) và hoạt động của con người!'
+          },
+          {
+            type: 'trap',
+            q: 'Vì sao trồng rừng ngập mặn ven biển (H.38.6) giúp con người thích ứng tốt hơn với biến đổi khí hậu?',
+            opts: [
+              'Vì rừng ngập mặn làm tăng sóng thần',
+              'Vì hệ rễ cây dày đặc chắn sóng gió bão, chống xói lở bờ biển, điều hoà khí hậu và tạo nơi sinh sản cho tôm cá'
+            ],
+            ans: 1,
+            why: 'Rừng phòng hộ ven biển là bức tường xanh tự nhiên chống bão, giữ đất bồi và nuôi dưỡng đa dạng sinh học thuỷ sinh!'
+          },
+          {
+            type: 'transfer',
+            q: 'Là học sinh lớp 6A03, hành động thiết thực nào ngay hôm nay của Khải góp phần bảo vệ đa dạng sinh học?',
+            opts: [
+              'Mua chim hoang dã nhốt lồng chơi',
+              'Tiết kiệm giấy (giảm chặt cây), tham gia trồng chăm sóc cây xanh, không dùng sản phẩm từ động vật hoang dã và tuyên truyền mọi người cùng bảo vệ thiên nhiên',
+              'Xả rác nhựa ra bờ hồ cho cá ăn',
+              'Chờ đến khi lớn lên mới cần quan tâm'
+            ],
+            ans: 1,
+            why: 'Mỗi thói quen nhỏ như tiết kiệm giấy, giảm rác nhựa, trồng cây và nói KHÔNG với sản phẩm động vật hoang dã đều bảo vệ trực tiếp đa dạng sinh học!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

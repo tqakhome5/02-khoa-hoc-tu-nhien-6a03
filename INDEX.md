@@ -44,6 +44,7 @@
 | 22 | **Sinh học** | **🔬 Chuyên đề X-Ray: Giới Khởi sinh vs Giới Nguyên sinh** | [sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html](sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html) | ✅ v3.2 | Atlas v3.2 (4 lá `onAtlasRoute`) · Split-Lab Kính hiển vi X-Ray · Ranh giới H.25.4 · Phân loại 6 loài · Quiz 5 sao |
 | 22a | **Sinh học** | **Bài 18–21: Chương V — Tế bào** (4 bài, gồm TH Ảo B21) | `sinh-bai-18`..`21.html` | ✅ v3.3.3 | Thang kích thước H.18.2 · Nhân sơ/Nhân thực/TV/ĐV · Nhân đôi 2ⁿ · Phòng TH Ảo vảy hành & trứng cá |
 | 22b | **Sinh học** | **Bài 22–24: Chương VI — Từ tế bào đến cơ thể** (3 bài, gồm TH Ảo B24) | `sinh-bai-22`..`24.html` | ✅ v3.3.3 | Phân loại Đơn/Đa bào · Thang 5 cấp độ H.23.2 · Phòng TH Ảo soi nước ao & 3 hệ cơ quan người |
+| 22c | **Sinh học** | **Bài 25–39: Chương VII — Đa dạng thế giới sống** (15 bài, gồm 5 Phòng TH Ảo B28, 31, 33, 35, 37) | `sinh-bai-25`..`39.html` | ✅ v3.3.3 | Tháp 7 bậc & 5 Giới · Khoá lưỡng phân H.26.2 · Vi khuẩn · Ủ sữa chua 45–50°C · Virus & Vắc-xin · Nguyên sinh · Bẫy sợi bông · Nấm & bánh mì · Giải phẫu Nấm đảm 7 phần · 4 ngành Thực vật & đồi rừng · 4 mẫu TH · 6 ngành KXS & 5 lớp CXS · Nguỵ trang thực địa · Domino lưới thức ăn H.38.3 · Khoá vợt & Nhãn 5×8 cm |
 | 23 | **Thiên văn** | **⭐ Trung tâm Tổng quan & Ôn thi 10 điểm Thiên văn 6** | [thien-van-tong-quan-on-thi.html](thien-van-tong-quan-on-thi.html) | ✅ v3.2 | Atlas v3.2 (6 lá) · Cấp bậc · Phản xạ 60s (20 câu) · 4 Mô phỏng SGK · Che ô · 8 TL 2 chế độ · Đề 20 câu |
 | 24 | **Thiên văn** | **🪐 Chuyên đề 3D: Mặt Trời – Trái Đất – Mặt Trăng** | [thien-van-chuyen-de-mat-trang-3d.html](thien-van-chuyen-de-mat-trang-3d.html) | ✅ v3.2 | Atlas v3.2 (`autoCollapsePages`) · Three.js 3D xoay 360° · Tra cứu pha Trăng · Quiz 5 sao (`16px`) |
 | 25 | **Thiên văn** | **Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể** (SGK tr. 179–182) | [thien-van-bai-52-mat-troi-thien-the.html](thien-van-bai-52-mat-troi-thien-the.html) | ✅ v3.3.3 | POE · Split-Lab kéo giờ 0h→24h Tây→Đông + soi 5 loại Thiên thể + Quiz 5 sao |
@@ -56,9 +57,9 @@
 
 | File HTML | Khu vực / Section | Khoảng dòng (`StartLine–EndLine`) | Ghi chú nhanh |
 | :--- | :--- | :---: | :--- |
-| [index.html](index.html) | Masthead, Thẻ Học tiếp & Bản đồ Mindmap SVG (Desktop + Mobile) | `50–247` | Tiến độ sống `SubjectProgress` + thẻ `▶️ Học tiếp` + 4 Đảo |
-| [index.html](index.html) | 4 Panel phân môn (Hoá · Vật lí · Sinh · Thiên văn) | `248–618` | Không thẻ chết, link trực tiếp vào lá Atlas v3.2 |
-| [index.html](index.html) | Script: Chọn phân môn & Đồng bộ tiến độ sống | `621–697` | `selectSubject()`, `renderHomeProgress()`, `getLastVisited()` |
+| [index.html](index.html) | Masthead, Thẻ Học tiếp & Bản đồ Mindmap SVG (Desktop + Mobile) | `50–247` | Tiến độ sống `SubjectProgress` + thẻ `▶️ Học tiếp` + 4 Đảo (55/55 bài) |
+| [index.html](index.html) | 4 Panel phân môn (Hoá · Vật lí · Sinh · Thiên văn — 55/55 bài) | `248–765` | Không thẻ chết, link trực tiếp vào đủ 10 Chương · 55/55 bài & 2 Chuyên đề |
+| [index.html](index.html) | Script: Chọn phân môn & Đồng bộ tiến độ sống | `768–905` | `selectSubject()`, `renderHomeProgress()`, `getLastVisited()` |
 | [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Masthead + Rank Bar, Bản đồ SVG, Phản xạ 60s, Bẫy che ô, Tự luận, Đề 20 câu | `36–275` | Atlas v3.2 5 lá (`ban-do`, `phan-xa`, `on-nhanh`, `tu-luan`, `thi-thu`) |
 | [hoa-tong-quan-on-thi.html](hoa-tong-quan-on-thi.html) | Script: `onAtlasRoute`, Mind Map, Arcade 3 Lớp & Đề 20 câu | `278–573` | `initHoaArcade()`, `EXAM_BANK`, `gradeExam()`, `retryWrongOnly()` |
 | [ly-tong-quan-on-thi.html](ly-tong-quan-on-thi.html) | Masthead + Rank Bar, Bản đồ, Phản xạ 60s & 4 Mô phỏng Split-Lab | `36–317` | Lò xo · Đèn LED 100 J · 4 Nhiệt kế · 3 Mặt đường Ma sát |

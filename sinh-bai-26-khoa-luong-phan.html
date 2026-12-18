@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 26: Khoá lưỡng phân — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 26: Khoá lưỡng phân</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 89–92 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Giống trò chơi đoán nhân vật bằng các câu hỏi Có / Không — làm sao chỉ cần vài bước chia đôi là nhận diện chính xác từng loài sinh vật?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh26', 'Tóm tắt Bài 26: Khoá lưỡng phân', 'Khoá lưỡng phân là cách phân loại sinh vật dựa trên một đôi đặc điểm đối lập nhau để phân chia chúng thành hai nhóm ở mỗi bước, ví dụ có chân hay không có chân, có cánh hay không có cánh. Cứ tiếp tục chọn đặc điểm đối lập để chia đôi từng nhóm cho đến khi mỗi nhóm chỉ còn lại đúng một sinh vật duy nhất. Khoá lưỡng phân giúp ta dễ dàng nhận biết nhanh vị trí phân loại của sinh vật ngoài thiên nhiên.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 26:</strong> <strong>"Lưỡng phân" = Chia đôi làm 2!</strong> Ở mỗi bước, ta luôn chọn đúng <strong>1 cặp đặc điểm đối lập nhau</strong> (Có ↔ Không) để tách nhóm thành 2 nhánh cho tới khi mỗi nhánh chỉ còn <strong>1 loài duy nhất</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: MÁY MÔ PHỎNG KHOÁ LƯỠNG PHÂN 6 LOÀI CHUẨN SGK (H.26.1 & H.26.2) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạy Khoá lưỡng phân tương tác 6 động vật SGK (Hình 26.1 &amp; 26.2)</h2>
+        <span id="keyBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Bước 1 · Chọn đặc điểm</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 260" class="w-full h-auto" role="img" aria-label="Sơ đồ cây khoá lưỡng phân phân loại 6 loài động vật chuẩn SGK">
+            <!-- Đường nối nhánh -->
+            <path id="e-root-no" d="M210 38 L95 76" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            <path id="e-root-yes" d="M210 38 L305 76" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+
+            <path id="e-no-ca" d="M95 106 L52 152" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            <path id="e-no-luon" d="M95 106 L138 152" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+
+            <path id="e-yes-wing" d="M305 106 L236 152" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            <path id="e-yes-nowing" d="M305 106 L362 152" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+
+            <path id="e-w-nhang" d="M236 182 L194 220" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            <path id="e-w-chuon" d="M236 182 L278 220" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+
+            <path id="e-nw-nhen" d="M362 182 L328 220" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            <path id="e-nw-cua" d="M362 182 L392 220" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+
+            <!-- Nút gốc -->
+            <rect id="n-root" x="122" y="10" width="176" height="28" rx="8" fill="#047857" />
+            <text x="210" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" pointer-events="none">6 LOÀI ĐỘNG VẬT</text>
+
+            <!-- Tầng 1 -->
+            <rect id="n-no" x="24" y="76" width="142" height="30" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <text x="95" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">KHÔNG có chân</text>
+
+            <rect id="n-yes" x="234" y="76" width="142" height="30" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <text x="305" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" pointer-events="none">CÓ chân</text>
+
+            <!-- Tầng 2 -->
+            <rect id="n-ca" x="10" y="152" width="84" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="52" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e" pointer-events="none">Có vây</text>
+            <text x="52" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f" pointer-events="none">🐟 Cá rô</text>
+
+            <rect id="n-luon" x="100" y="152" width="76" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="138" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e" pointer-events="none">Không vây</text>
+            <text x="138" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f" pointer-events="none">🐍 Lươn</text>
+
+            <rect id="n-wing" x="184" y="152" width="104" height="30" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <text x="236" y="171" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" pointer-events="none">CÓ cánh</text>
+
+            <rect id="n-nowing" x="304" y="152" width="110" height="30" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <text x="359" y="171" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" pointer-events="none">KHÔNG cánh</text>
+
+            <!-- Tầng 3 -->
+            <rect id="n-nhang" x="148" y="218" width="90" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+            <text x="193" y="232" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534" pointer-events="none">2 cánh</text>
+            <text x="193" y="246" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d" pointer-events="none">🪰 Nhặng xanh</text>
+
+            <rect id="n-chuon" x="242" y="218" width="76" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+            <text x="280" y="232" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534" pointer-events="none">4 cánh</text>
+            <text x="280" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#14532d" pointer-events="none">🦟 Chuồn²</text>
+
+            <rect id="n-nhen" x="322" y="218" width="44" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="344" y="232" text-anchor="middle" font-size="9" font-weight="800" fill="#5b21b6" pointer-events="none">8 chân</text>
+            <text x="344" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#4c1d95" pointer-events="none">🕷️ Nhện</text>
+
+            <rect id="n-cua" x="370" y="218" width="44" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="392" y="232" text-anchor="middle" font-size="9" font-weight="800" fill="#5b21b6" pointer-events="none">10 chân</text>
+            <text x="392" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#4c1d95" pointer-events="none">🦀 Cua</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div id="stepPrompt" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🔍 Câu hỏi Bước 1:</strong> Con vật Khải đang quan sát <strong>CÓ CHÂN</strong> hay <strong>KHÔNG CÓ CHÂN</strong>?
+          </div>
+
+          <div id="choiceBtns" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <button id="keyReset" type="button" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Thử tra loài khác từ đầu</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: 3 bước tự lập một Khoá lưỡng phân chuẩn điểm 10 (SGK tr. 90–91)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🛠️ Quy trình 3 bước</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Bước 1:</strong> Quan sát đặc điểm đặc trưng của từng sinh vật (chân, cánh, vây, lông, môi trường sống...).</li>
+            <li><strong>Bước 2:</strong> Chọn <strong>1 đôi đặc điểm đối lập rõ rệt</strong> để chia nhóm lớn thành 2 nhóm nhỏ.</li>
+            <li><strong>Bước 3:</strong> Tiếp tục chia đôi từng nhánh cho tới khi mỗi nhánh chỉ còn đúng <strong>1 sinh vật</strong>!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">⚠️ 2 Lưu ý hay mất điểm tự luận</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Mỗi nhánh chia <strong>chỉ được chia làm 2</strong> (tuyệt đối không tách 3 nhánh cùng một lúc!).</li>
+            <li>Cùng một tập hợp loài có thể lập <strong>nhiều khoá lưỡng phân khác nhau</strong> miễn là mỗi bước chia đôi rõ ràng, không mơ hồ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 26!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong một bước của khoá lưỡng phân, từ một nhóm sinh vật ta được phép chia thành tối đa mấy nhánh?',
+        choices: ['Tối đa 2 nhánh dựa trên 1 đôi đặc điểm đối lập', 'Chia làm 3–4 nhánh cho nhanh', 'Bao nhiêu nhánh cũng được'],
+        correctIndex: 0,
+        revealText: 'Chuẩn không cần chỉnh! "Lưỡng phân" nghĩa là luôn chia đôi thành 2 nhánh đối lập ở mỗi bước!'
+      });
+
+      var NODES = {
+        root: {
+          badge: 'Bước 1 · Chọn đặc điểm',
+          prompt: '<strong>🔍 Bước 1:</strong> Con vật Khải đang tra <strong>KHÔNG có chân</strong> hay <strong>CÓ chân</strong>?',
+          choices: [
+            { label: '🚫 Không có chân (2 loài)', next: 'no', edge: 'e-root-no', node: 'n-no' },
+            { label: '🦵 Có chân (4 loài)', next: 'yes', edge: 'e-root-yes', node: 'n-yes' }
+          ]
+        },
+        no: {
+          badge: 'Bước 2 · Nhóm Không chân',
+          prompt: '<strong>🔍 Bước 2 (Nhóm không chân):</strong> Con vật <strong>CÓ VÂY</strong> hay <strong>KHÔNG CÓ VÂY</strong>?',
+          choices: [
+            { label: '🐟 Có vây', next: 'ca', edge: 'e-no-ca', node: 'n-ca' },
+            { label: '🐍 Không có vây', next: 'luon', edge: 'e-no-luon', node: 'n-luon' }
+          ]
+        },
+        yes: {
+          badge: 'Bước 2 · Nhóm Có chân',
+          prompt: '<strong>🔍 Bước 2 (Nhóm có chân):</strong> Con vật <strong>CÓ CÁNH</strong> hay <strong>KHÔNG CÓ CÁNH</strong>?',
+          choices: [
+            { label: '🪽 Có cánh (2 loài)', next: 'wing', edge: 'e-yes-wing', node: 'n-wing' },
+            { label: '🚫 Không có cánh (2 loài)', next: 'nowing', edge: 'e-yes-nowing', node: 'n-nowing' }
+          ]
+        },
+        wing: {
+          badge: 'Bước 3 · Nhóm Có cánh',
+          prompt: '<strong>🔍 Bước 3 (Nhóm có cánh):</strong> Con vật có <strong>2 CÁNH</strong> hay <strong>4 CÁNH</strong>?',
+          choices: [
+            { label: '🪰 2 cánh', next: 'nhang', edge: 'e-w-nhang', node: 'n-nhang' },
+            { label: '🦟 4 cánh', next: 'chuon', edge: 'e-w-chuon', node: 'n-chuon' }
+          ]
+        },
+        nowing: {
+          badge: 'Bước 3 · Nhóm Không cánh',
+          prompt: '<strong>🔍 Bước 3 (Nhóm không cánh):</strong> Con vật có <strong>8 CHÂN</strong> hay <strong>10 CHÂN</strong>?',
+          choices: [
+            { label: '🕷️ 8 chân', next: 'nhen', edge: 'e-nw-nhen', node: 'n-nhen' },
+            { label: '🦀 10 chân', next: 'cua', edge: 'e-nw-cua', node: 'n-cua' }
+          ]
+        },
+        ca: { badge: '✅ Đã tìm ra: Cá rô!', result: '<strong>🐟 KẾT QUẢ: CÁ RÔ!</strong> Lộ trình: Không có chân → Có vây → Cá rô.' },
+        luon: { badge: '✅ Đã tìm ra: Lươn!', result: '<strong>🐍 KẾT QUẢ: LƯƠN!</strong> Lộ trình: Không có chân → Không có vây → Lươn.' },
+        nhang: { badge: '✅ Đã tìm ra: Nhặng xanh!', result: '<strong>🪰 KẾT QUẢ: NHẶNG XANH!</strong> Lộ trình: Có chân → Có cánh → 2 cánh → Nhặng xanh.' },
+        chuon: { badge: '✅ Đã tìm ra: Chuồn chuồn!', result: '<strong>🦟 KẾT QUẢ: CHUỒN CHUỒN!</strong> Lộ trình: Có chân → Có cánh → 4 cánh → Chuồn chuồn.' },
+        nhen: { badge: '✅ Đã tìm ra: Nhện nhà!', result: '<strong>🕷️ KẾT QUẢ: NHỆN NHÀ!</strong> Lộ trình: Có chân → Không có cánh → 8 chân → Nhện nhà.' },
+        cua: { badge: '✅ Đã tìm ra: Cua đồng!', result: '<strong>🦀 KẾT QUẢ: CUA ĐỒNG!</strong> Lộ trình: Có chân → Không có cánh → 10 chân → Cua đồng.' }
+      };
+
+      var activeEdges = [];
+      var activeNodes = [];
+
+      function resetHighlights() {
+        activeEdges.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) { el.setAttribute('stroke', '#94a3b8'); el.setAttribute('stroke-width', '2.5'); }
+        });
+        activeNodes.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute('stroke-width', '1.5');
+        });
+        activeEdges = [];
+        activeNodes = [];
+      }
+
+      function renderNode(key) {
+        var data = NODES[key];
+        document.getElementById('keyBadge').textContent = data.badge;
+        var box = document.getElementById('stepPrompt');
+        var btns = document.getElementById('choiceBtns');
+        btns.innerHTML = '';
+        if (data.result) {
+          box.innerHTML = data.result;
+          return;
+        }
+        box.innerHTML = data.prompt;
+        data.choices.forEach(function (ch) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-4 py-3 min-h-[48px] rounded-xl text-base font-bold text-left border-2 border-emerald-600/40 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50';
+          b.textContent = ch.label;
+          b.addEventListener('click', function () {
+            var e = document.getElementById(ch.edge);
+            var n = document.getElementById(ch.node);
+            if (e) { e.setAttribute('stroke', '#059669'); e.setAttribute('stroke-width', '4'); activeEdges.push(ch.edge); }
+            if (n) { n.setAttribute('stroke', '#059669'); n.setAttribute('stroke-width', '3.5'); activeNodes.push(ch.node); }
+            renderNode(ch.next);
+            if (predictor && !predictor.isRevealed()) predictor.reveal();
+          });
+          btns.appendChild(b);
+        });
+      }
+
+      document.getElementById('keyReset').addEventListener('click', function () {
+        resetHighlights();
+        renderNode('root');
+      });
+      renderNode('root');
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-26',
+        lessonTitle: 'Bài 26: Khoá lưỡng phân',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Nguyên tắc cốt lõi để xây dựng khoá lưỡng phân là gì?',
+            opts: [
+              'Sắp xếp sinh vật theo thứ tự bảng chữ cái A, B, C',
+              'Dựa trên một đôi đặc điểm đối lập nhau để phân chia nhóm sinh vật thành 2 nhánh ở mỗi bước',
+              'Xếp sinh vật theo cân nặng từ nhẹ đến nặng',
+              'Chia ngay nhóm lớn thành 5 nhóm nhỏ cùng lúc'
+            ],
+            ans: 1,
+            why: 'Khoá lưỡng phân luôn chọn 1 cặp đặc điểm đối lập (Có ↔ Không) để chia đôi ở mỗi bước.'
+          },
+          {
+            type: 'core',
+            q: 'Theo khoá lưỡng phân Hình 26.2 SGK, đặc điểm nào giúp phân biệt Nhện nhà và Cua đồng?',
+            opts: ['Có cánh hay không có cánh', 'Có vây hay không có vây', 'Có 8 chân (nhện) hay có 10 chân (cua)', 'Biết bay hay biết bơi'],
+            ans: 2,
+            why: 'Nhện và Cua đều có chân và không có cánh; ở bước cuối chúng tách nhau nhờ số chân: Nhện 8 chân, Cua 10 chân.'
+          },
+          {
+            type: 'trap',
+            q: 'Đặc điểm nào sau đây KHÔNG phù hợp để chọn làm tiêu chí đối lập trong khoá lưỡng phân?',
+            opts: ['Có lông vũ / Không có lông vũ', 'Dễ thương / Không dễ thương', 'Sống dưới nước / Sống trên cạn', 'Có hạt / Không có hạt'],
+            ans: 1,
+            why: '"Dễ thương" là cảm nhận chủ quan mỗi người, không phải đặc điểm sinh học khách quan để phân loại!'
+          },
+          {
+            type: 'trap',
+            q: 'Khi lập khoá lưỡng phân cho cùng 5 loài (chim bói cá, bọ ngựa, cá mập, khỉ, rùa cạn), chỉ có DUY NHẤT một sơ đồ đúng — nhận định này đúng hay sai?',
+            opts: [
+              'Đúng, ai lập khác SGK đều sai',
+              'Sai — có thể lập nhiều khoá lưỡng phân khác nhau miễn mỗi bước chia đôi rõ ràng thành 2 đặc điểm đối lập đến tận từng loài'
+            ],
+            ans: 1,
+            why: 'Bạn có thể bắt đầu bằng Có chân/Không chân hoặc Có cánh/Không cánh — miễn mỗi bước chia đôi logic và tách riêng được từng loài đều đúng!'
+          },
+          {
+            type: 'transfer',
+            q: 'Khải muốn tách nhanh 4 vật dụng học tập: Thước kẻ nhựa, Bút chì gỗ, Cục tẩy cao su, Kéo sắt bằng khoá lưỡng phân. Cặp tiêu chí Bước 1 nào tách chuẩn 2–2 nhất?',
+            opts: [
+              'Dài / Ngắn',
+              'Có thể viết vẽ (Bút chì, Kéo) / Không viết vẽ',
+              'Có bộ phận kim loại sắc cắt giấy / Không có bộ phận cắt giấy (hoặc Làm từ chất dẻo-cao su / Không)',
+              'Đắt tiền / Rẻ tiền'
+            ],
+            ans: 2,
+            why: 'Tiêu chí khách quan dựa trên vật liệu hoặc cấu tạo rõ ràng (ví dụ: Có đầu chì viết được / Không; hoặc Làm từ nhựa-cao su / Gỗ-kim loại) giúp chia đôi dứt khoát không gây tranh cãi!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

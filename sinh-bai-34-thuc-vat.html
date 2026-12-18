@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 34: Thực vật — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 34: Thực vật</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 115–122 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Từ thảm rêu cao 1 cm đến cây bao báp đồ sộ — làm sao 4 bậc thang tiến hoá tách rạch ròi Rêu, Dương xỉ, Hạt trần, Hạt kín và vì sao rừng làm giảm dòng chảy lũ tới 35 lần?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh34', 'Tóm tắt Bài 34: Thực vật', 'Giới Thực vật rất đa dạng với gần 400 nghìn loài trên thế giới và khoảng 12 nghìn loài ở Việt Nam, chia thành 4 ngành chính theo nấc thang tiến hoá. Ngành Rêu chưa có mạch dẫn, mới có rễ giả, sinh sản bằng bào tử. Ngành Dương xỉ đã có rễ thật và mạch dẫn, sinh sản bằng bào tử, lá non cuộn tròn. Ngành Hạt trần như thông, vạn tuế có mạch dẫn và sinh sản bằng hạt lộ trên nón, chưa có hoa quả. Ngành Hạt kín có số loài lớn nhất với hơn 10 nghìn loài ở Việt Nam, đã có hoa và quả bọc kín hạt. Thực vật giữ vai trò điều hoà khí hậu, cân bằng khí oxygen và carbon dioxide, giữ đất chống lũ quét xói mòn, cung cấp thức ăn, nơi ở cho động vật và gỗ, lương thực, dược liệu cho con người.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 34:</strong> Thang tiến hoá 4 ngành Thực vật thêm dần từng "nâng cấp": <strong>Rêu</strong> (không mạch, rễ giả) → <strong>Dương xỉ</strong> (+ mạch dẫn, rễ thật) → <strong>Hạt trần</strong> (+ hạt lộ trên nón) → <strong>Hạt kín</strong> (+ hoa &amp; quả bọc kín hạt, đông loài nhất)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THANG TIẾN HOÁ 4 NGÀNH THỰC VẬT & MÔ PHỎNG ĐỒI RỪNG VS ĐỒI TRỌC (H.34.9) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thang tiến hoá 4 ngành Thực vật &amp; Thí nghiệm Đồi rừng vs Đồi trọc (H.34.9)</h2>
+        <span id="plBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">4 Ngành Thực vật</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Thang tiến hoá 4 ngành thực vật và mô phỏng lượng dòng chảy nước mưa trên đồi rừng so với đồi trọc">
+            <!-- View 1: 4 Bậc thang tiến hoá Thực vật -->
+            <g id="plantLadder">
+              <g class="cursor-pointer" data-pl="reu">
+                <rect x="16" y="162" width="90" height="68" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+                <text x="61" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="#166534" pointer-events="none">1. RÊU</text>
+                <text x="61" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d" pointer-events="none">Không mạch</text>
+                <text x="61" y="218" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d" pointer-events="none">VN: 481 loài</text>
+              </g>
+              <g class="cursor-pointer" data-pl="duongxi">
+                <rect x="115" y="120" width="92" height="110" rx="12" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+                <text x="161" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d" pointer-events="none">2. DƯƠNG XỈ</text>
+                <text x="161" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#047857" pointer-events="none">+ Mạch dẫn</text>
+                <text x="161" y="184" text-anchor="middle" font-size="10" font-weight="800" fill="#047857" pointer-events="none">+ Rễ thật</text>
+                <text x="161" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#166534" pointer-events="none">VN: 691 loài</text>
+              </g>
+              <g class="cursor-pointer" data-pl="hattran">
+                <rect x="216" y="76" width="92" height="154" rx="12" fill="#6ee7b7" stroke="#047857" stroke-width="2" />
+                <text x="262" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#064e3b" pointer-events="none">3. HẠT TRẦN</text>
+                <text x="262" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46" pointer-events="none">+ Có HẠT</text>
+                <text x="262" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46" pointer-events="none">(lộ trên nón)</text>
+                <text x="262" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46" pointer-events="none">Chưa hoa quả</text>
+                <text x="262" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#064e3b" pointer-events="none">VN: 69 loài</text>
+              </g>
+              <g class="cursor-pointer" data-pl="hatkin">
+                <rect x="317" y="24" width="90" height="206" rx="12" fill="#059669" stroke="#064e3b" stroke-width="2.5" />
+                <text x="362" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" pointer-events="none">4. HẠT KÍN</text>
+                <text x="362" y="78" text-anchor="middle" font-size="10" font-weight="800" fill="#d1fae5" pointer-events="none">+ HOA &amp; QUẢ</text>
+                <text x="362" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#d1fae5" pointer-events="none">Hạt giấu trong</text>
+                <text x="362" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a" pointer-events="none">👑 ĐÔNG NHẤT!</text>
+                <text x="362" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" pointer-events="none">VN: 10 300</text>
+              </g>
+            </g>
+
+            <!-- View 2: Thí nghiệm Đồi rừng vs Đồi trọc (H.34.9) -->
+            <g id="forestSim" style="display:none;">
+              <!-- Mưa rơi -->
+              <g stroke="#0284c7" stroke-width="2" stroke-dasharray="6 5">
+                <line x1="70" y1="16" x2="60" y2="74" /><line x1="130" y1="16" x2="120" y2="74" />
+                <line x1="190" y1="16" x2="180" y2="74" /><line x1="250" y1="16" x2="240" y2="74" />
+                <line x1="310" y1="16" x2="300" y2="74" />
+              </g>
+              <!-- Sườn đồi -->
+              <polygon points="20,90 20,210 400,210 400,174" fill="#a16207" fill-opacity="0.35" stroke="#78350f" stroke-width="2" />
+              <!-- Cây rừng theo độ che phủ -->
+              <g id="treeLayer"></g>
+              <!-- Dòng nước chảy tràn -->
+              <path id="runoffWave" d="M24 94 L396 178" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+              <text id="runoffReadout" x="210" y="236" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857" pointer-events="none">Rừng phủ 100% → Lượng chảy chỉ 0,6 m³/giây (Đất an toàn!)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn mô phỏng Thực vật">
+            <button type="button" class="khtn-seg-btn is-active" data-plm="ladder">🌿 4 Ngành tiến hoá</button>
+            <button type="button" class="khtn-seg-btn" data-plm="forest">🌧️ Đồi rừng vs Đồi trọc</button>
+          </div>
+
+          <div id="forestCtrl" class="hidden space-y-3">
+            <label for="forestRange" class="block text-base font-bold">🌲 Độ che phủ rừng trên sườn đồi: <span id="forestOut" class="khtn-nums" style="color: var(--sub-sinh);">100%</span></label>
+            <input id="forestRange" type="range" min="0" max="100" step="25" value="100" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>0% (Đồi trọc: 21 m³/s)</span>
+              <span>100% (Rừng: 0,6 m³/s)</span>
+            </div>
+          </div>
+
+          <div id="plInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🌿 Thang tiến hoá 4 ngành Thực vật:</strong> Chạm vào từng cột <strong>Rêu → Dương xỉ → Hạt trần → Hạt kín</strong> để thấy sự tiến hoá về mạch dẫn, cơ quan sinh sản và ví dụ đại diện SGK!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Phân loại nhanh đại diện &amp; Cây có hại cần tránh (SGK tr. 119–123)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🗂️ Nhớ đại diện hay ra đề</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Rêu:</strong> Rêu tường (rễ giả, túi bào tử). <strong>Dương xỉ:</strong> Dương xỉ, cỏ bợ, lông culi, <strong>bèo ong</strong>!</li>
+            <li><strong>Hạt trần:</strong> Thông, pơmu, hoàng đàn, <strong>vạn tuế</strong>, bách tán (nón đực/cái).</li>
+            <li><strong>Hạt kín:</strong> Lúa, ngô, đậu tương, cam, bưởi, hoa hồng, cau, bèo tấm (đủ hoa và quả).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">☠️ 3 Loài cây gây hại SGK cảnh báo (H.34.13)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Cây trúc đào:</strong> Hoa hồng đẹp nhưng toàn thân chứa chất độc nguy hiểm tính mạng!</li>
+            <li><strong>Cây cà độc dược:</strong> Nhựa gây kích ứng, dị ứng da. <strong>Cây thuốc phiện (anh túc):</strong> Chứa chất gây nghiện!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 34!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong số liệu Hình 34.9 SGK, khi trời mưa xuống, lượng dòng chảy nước mưa tràn trên Đồi trọc (21 m³/s) gấp khoảng bao nhiêu lần so với Đồi có rừng che phủ (0,6 m³/s)?',
+        choices: ['Gấp 2 lần', 'Gấp tới 35 lần — dễ gây lũ quét, xói mòn và sạt lở đất cực kỳ nguy hiểm!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn xác! 21 : 0,6 = 35 lần! Tán cây rừng cản sức nước mưa và hệ rễ giữ chặt đất giúp nước thấm từ từ xuống mạch nước ngầm.'
+      });
+
+      var PL_DESC = {
+        reu: '<strong>1. Ngành Rêu (Không có mạch dẫn):</strong> Xuất hiện sớm nhất trên cạn, cao 1–2 cm, chỉ có <strong>rễ giả</strong>, sống nơi ẩm ướt thiếu nắng gắt, sinh sản bằng <strong>bào tử</strong> (H.34.3).',
+        duongxi: '<strong>2. Ngành Dương xỉ (Có mạch · Không hạt):</strong> Đã có <strong>rễ thật, thân, lá và mạch dẫn</strong>; lá non cuộn tròn ở đầu; sinh sản bằng <strong>bào tử</strong>. Đại diện: dương xỉ, cỏ bợ, lông culi, bèo ong.',
+        hattran: '<strong>3. Ngành Hạt trần (Có mạch · Có hạt):</strong> Cây gỗ lớn, cơ quan sinh sản là <strong>nón</strong>, hạt nằm lộ trên lá noãn hở (CHƯA có hoa và quả!). Đại diện: thông, pơmu, hoàng đàn, vạn tuế, bách tán.',
+        hatkin: '<strong>4. Ngành Hạt kín (Hoàn thiện nhất · 10 300 loài ở VN):</strong> Có <strong>hoa và quả chứa hạt bên trong</strong>, cơ quan sinh dưỡng cực phong phú (thân củ khoai tây, thân rễ gừng...).'
+      };
+
+      var info = document.getElementById('plInfo');
+      var badge = document.getElementById('plBadge');
+      var fRange = document.getElementById('forestRange');
+
+      function updateForest(pct) {
+        document.getElementById('forestOut').textContent = pct + '%';
+        var flow = (21 - (pct / 100) * 20.4).toFixed(1).replace('.', ',');
+        var trees = '';
+        var count = Math.round(pct / 25) * 2;
+        for (var i = 0; i < count; i++) {
+          var tx = 52 + i * 44;
+          var ty = 94 + i * 10;
+          trees += '<rect x="' + (tx - 3) + '" y="' + (ty - 14) + '" width="6" height="18" fill="#78350f" /><circle cx="' + tx + '" cy="' + (ty - 24) + '" r="16" fill="#15803d" />';
+        }
+        document.getElementById('treeLayer').innerHTML = trees;
+        var wave = document.getElementById('runoffWave');
+        wave.setAttribute('stroke-width', String(Math.max(3, 18 - pct * 0.14)));
+        wave.setAttribute('stroke', pct <= 25 ? '#dc2626' : (pct <= 50 ? '#d97706' : '#0284c7'));
+        var ro = document.getElementById('runoffReadout');
+        ro.textContent = 'Độ che phủ ' + pct + '% → Lượng chảy tràn: ' + flow + ' m³/giây' + (pct === 0 ? ' (⚠️ Lũ quét & xói mòn!)' : (pct === 100 ? ' (✅ Đất giữ nước tốt!)' : ''));
+        ro.setAttribute('fill', pct <= 25 ? '#be123c' : '#047857');
+        badge.textContent = 'Lượng chảy: ' + flow + ' m³/s';
+        info.innerHTML = pct <= 25
+          ? '<strong>⚠️ Đồi trọc (' + pct + '% rừng):</strong> Không có tán cây cản mưa và rễ giữ đất, dòng chảy tràn lên tới <strong>' + flow + ' m³/giây</strong> — cuốn trôi đất màu, gây lũ quét và sạt lở!'
+          : '<strong>🌲 Có rừng che phủ (' + pct + '%):</strong> Tán lá giảm tốc hạt mưa và rễ giúp nước thấm sâu xuống lòng đất — dòng chảy bề mặt giảm mạnh chỉ còn <strong>' + flow + ' m³/giây</strong>!';
+      }
+
+      document.querySelectorAll('[data-plm]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-plm');
+          document.querySelectorAll('[data-plm]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('plantLadder').style.display = m === 'ladder' ? '' : 'none';
+          document.getElementById('forestSim').style.display = m === 'forest' ? '' : 'none';
+          document.getElementById('forestCtrl').classList.toggle('hidden', m !== 'forest');
+          if (m === 'forest') updateForest(parseInt(fRange.value, 10));
+          else {
+            badge.textContent = '4 Ngành Thực vật';
+            info.innerHTML = '<strong>🌿 Thang tiến hoá 4 ngành Thực vật:</strong> Chạm vào từng cột để xem đặc điểm nổi bật và đại diện!';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-pl]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = PL_DESC[el.getAttribute('data-pl')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      fRange.addEventListener('input', function () {
+        updateForest(parseInt(fRange.value, 10));
+        if (predictor && !predictor.isRevealed()) predictor.reveal();
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-34',
+        lessonTitle: 'Bài 34: Thực vật',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Ngành thực vật nào KHÔNG có mạch dẫn và mới chỉ có rễ giả?',
+            opts: ['Ngành Rêu', 'Ngành Dương xỉ', 'Ngành Hạt trần', 'Ngành Hạt kín'],
+            ans: 0,
+            why: 'Rêu thuộc nhóm thực vật không có mạch, cơ thể nhỏ cao 1–2 cm, có rễ giả, ưa ẩm.'
+          },
+          {
+            type: 'core',
+            q: 'Đặc điểm quan trọng nhất giúp phân biệt Thực vật Hạt kín với Thực vật Hạt trần là:',
+            opts: [
+              'Hạt kín sống dưới nước còn Hạt trần sống trên cạn',
+              'Hạt kín đã có hoa và quả chứa hạt nằm kín bên trong, còn Hạt trần chưa có hoa quả (hạt lộ trên nón)',
+              'Hạt trần chưa có mạch dẫn',
+              'Hạt kín sinh sản bằng bào tử'
+            ],
+            ans: 1,
+            why: 'Cả hai đều có mạch dẫn và sinh sản bằng hạt, nhưng chỉ Hạt kín mới có hoa và quả bọc kín bảo vệ hạt!'
+          },
+          {
+            type: 'trap',
+            q: 'Bèo ong và Cây vạn tuế lần lượt thuộc hai ngành thực vật nào (cẩn thận bẫy đề SGK tr. 119!)?',
+            opts: [
+              'Đều thuộc Ngành Hạt kín',
+              'Bèo ong thuộc Ngành Dương xỉ; Cây vạn tuế thuộc Ngành Hạt trần',
+              'Bèo ong thuộc Ngành Rêu; Vạn tuế thuộc Ngành Dương xỉ',
+              'Bèo ong thuộc Ngành Hạt trần; Vạn tuế thuộc Ngành Hạt kín'
+            ],
+            ans: 1,
+            why: 'Đây là cặp bẫy kinh điển của SGK tr. 118–119: Bèo ong sinh sản bằng bào tử thuộc Dương xỉ (còn bèo tấm mới là Hạt kín!), và Vạn tuế sinh sản bằng nón thuộc Hạt trần!'
+          },
+          {
+            type: 'trap',
+            q: 'Vì sao Rêu KHÔNG thể sống ở nơi nắng gắt khô hạn kéo dài như sa mạc?',
+            opts: [
+              'Vì rêu không có lá',
+              'Vì rêu chưa có rễ thật và chưa có mạch dẫn nước, nên phải sống ở nơi ẩm ướt để thấm nước trực tiếp qua bề mặt cơ thể',
+              'Vì rêu bị chim ăn hết',
+              'Vì rêu chỉ mọc trên gỗ mục'
+            ],
+            ans: 1,
+            why: 'Không có rễ thật hút nước sâu và không có mạch dẫn vận chuyển nước nên rêu bắt buộc sống ở môi trường ẩm ướt!'
+          },
+          {
+            type: 'transfer',
+            q: 'Củ khoai tây và củ gừng mà Khải thấy trong bếp nhà mình thực chất là biến dạng của cơ quan nào ở thực vật hạt kín (Hình 34.7)?',
+            opts: [
+              'Biến dạng của hoa',
+              'Biến dạng của thân (thân củ khoai tây, thân rễ gừng) để dự trữ chất dinh dưỡng',
+              'Biến dạng của bào tử',
+              'Là một loại nấm mọc dưới đất'
+            ],
+            ans: 1,
+            why: 'Khoai tây là thân củ (có mắt mang chồi) và gừng/nghệ là thân rễ — minh chứng sự đa dạng cơ quan sinh dưỡng của ngành Hạt kín!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

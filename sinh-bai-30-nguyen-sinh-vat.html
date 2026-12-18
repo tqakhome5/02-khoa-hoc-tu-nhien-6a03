@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 30: Nguyên sinh vật — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 30: Nguyên sinh vật</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 102–105 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Bên trong một giọt nước ao nhỏ xíu lại ẩn chứa cả một "vương quốc" sinh vật biết bơi bằng roi, lông bơi hay tự biến hình — nhưng khác hẳn vi khuẩn ở điểm nào?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh30', 'Tóm tắt Bài 30: Nguyên sinh vật', 'Đa số nguyên sinh vật là cơ thể đơn bào nhân thực có kích thước hiển vi, một số ít là đa bào như rong biển. Các đại diện nổi bật gồm trùng roi xanh di chuyển bằng roi bơi, trùng giày di chuyển bằng lông bơi, trùng biến hình di chuyển và bắt mồi bằng chân giả, tảo lục đơn bào và tảo silic có lục lạp quang hợp. Nguyên sinh vật có vai trò cung cấp oxygen, làm thức ăn cho động vật thuỷ sinh, làm thực phẩm như rong nho, thạch rau câu và tảo xoắn Spirulina. Tuy nhiên một số loài gây bệnh nguy hiểm như trùng sốt rét lây qua muỗi Anophen và amip lị lây qua đường tiêu hoá gây bệnh kiết lị.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 30:</strong> Nguyên sinh vật đa số là <strong>đơn bào NHÂN THỰC</strong> (khác vi khuẩn nhân sơ!), di chuyển cực đa dạng (<strong>roi · lông · chân giả</strong>); nhớ rõ 2 bệnh hay thi: <strong>Sốt rét (muỗi Anophen)</strong> và <strong>Kiết lị (amip lị qua ăn uống)</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ 6 NGUYÊN SINH VẬT (H.30.1) & 2 CON ĐƯỜNG GÂY BỆNH (H.30.3) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Soi 6 đại diện Nguyên sinh vật &amp; Chu trình Sốt rét (Hình 30.1 &amp; 30.3)</h2>
+        <span id="proBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">6 Đại diện (H.30.1)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="6 đại diện nguyên sinh vật chuẩn SGK và sơ đồ lây truyền bệnh sốt rét và kiết lị">
+            <!-- View 1: 6 Đại diện H.30.1 -->
+            <g id="proGallery">
+              <g class="cursor-pointer" data-pro="roi">
+                <rect x="14" y="16" width="124" height="100" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                <ellipse cx="76" cy="60" rx="28" ry="12" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                <path d="M104 60 Q118 46 126 62" fill="none" stroke="#15803d" stroke-width="2.5" />
+                <circle cx="92" cy="57" r="3" fill="#dc2626" />
+                <text x="76" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" pointer-events="none">Trùng roi (Roi bơi)</text>
+              </g>
+              <g class="cursor-pointer" data-pro="giay">
+                <rect x="148" y="16" width="124" height="100" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+                <ellipse cx="210" cy="60" rx="30" ry="15" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="3 3" />
+                <circle cx="210" cy="60" r="6" fill="#1e40af" />
+                <text x="210" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af" pointer-events="none">Trùng giày (Lông bơi)</text>
+              </g>
+              <g class="cursor-pointer" data-pro="bienhinh">
+                <rect x="282" y="16" width="124" height="100" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+                <path d="M318 62 Q314 40 338 46 Q356 34 366 56 Q384 64 364 76 Q350 86 332 76 Q312 80 318 62 Z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2" />
+                <circle cx="344" cy="60" r="6" fill="#5b21b6" />
+                <text x="344" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6" pointer-events="none">Trùng biến hình</text>
+              </g>
+
+              <g class="cursor-pointer" data-pro="taoluc">
+                <rect x="14" y="130" width="124" height="100" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+                <circle cx="76" cy="172" r="22" fill="#4ade80" stroke="#15803d" stroke-width="2.5" />
+                <path d="M62 172 A14 14 0 0 0 90 172" fill="#16a34a" />
+                <text x="76" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#166534" pointer-events="none">Tảo lục đơn bào</text>
+              </g>
+              <g class="cursor-pointer" data-pro="taosilic">
+                <rect x="148" y="130" width="124" height="100" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <circle cx="210" cy="172" r="22" fill="#fde68a" stroke="#b45309" stroke-width="2.5" />
+                <circle cx="210" cy="172" r="12" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2" />
+                <text x="210" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" pointer-events="none">Tảo silic (đĩa tròn)</text>
+              </g>
+              <g class="cursor-pointer" data-pro="sotret">
+                <rect x="282" y="130" width="124" height="100" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+                <circle cx="344" cy="172" r="22" fill="#fda4af" stroke="#be123c" stroke-width="2" />
+                <path d="M332 172 Q344 156 356 172" fill="none" stroke="#881337" stroke-width="4" stroke-linecap="round" />
+                <text x="344" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239" pointer-events="none">Trùng sốt rét</text>
+              </g>
+            </g>
+
+            <!-- View 2: So sánh 2 bệnh Sốt rét & Kiết lị (H.30.3) -->
+            <g id="proDisease" style="display:none;">
+              <rect x="14" y="18" width="190" height="214" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+              <text x="109" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c" pointer-events="none">🦟 BỆNH SỐT RÉT</text>
+              <rect x="32" y="58" width="154" height="32" rx="8" fill="#ffffff" stroke="#fda4af" />
+              <text x="109" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#881337" pointer-events="none">1. Muỗi Anophen đốt</text>
+              <text x="109" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48" pointer-events="none">↓</text>
+              <rect x="32" y="114" width="154" height="34" rx="8" fill="#ffffff" stroke="#fda4af" />
+              <text x="109" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#881337" pointer-events="none">2. Vào gan → Phá hồng cầu</text>
+              <text x="109" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48" pointer-events="none">↓</text>
+              <rect x="32" y="172" width="154" height="44" rx="8" fill="#ffe4e6" />
+              <text x="109" y="191" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239" pointer-events="none">Rét run, sốt, đổ mồ hôi</text>
+              <text x="109" y="207" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" pointer-events="none">🛡️ Mắc màn · Diệt muỗi</text>
+
+              <rect x="216" y="18" width="190" height="214" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <text x="311" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e" pointer-events="none">🍽️ BỆNH KIẾT LỊ</text>
+              <rect x="234" y="58" width="154" height="32" rx="8" fill="#ffffff" stroke="#fcd34d" />
+              <text x="311" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f" pointer-events="none">1. Ăn phải bào xác Amip lị</text>
+              <text x="311" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706" pointer-events="none">↓</text>
+              <rect x="234" y="114" width="154" height="34" rx="8" fill="#ffffff" stroke="#fcd34d" />
+              <text x="311" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f" pointer-events="none">2. Kí sinh ruột, ăn hồng cầu</text>
+              <text x="311" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706" pointer-events="none">↓</text>
+              <rect x="234" y="172" width="154" height="44" rx="8" fill="#fde68a" />
+              <text x="311" y="191" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78350f" pointer-events="none">Đau bụng, phân nhầy máu</text>
+              <text x="311" y="207" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" pointer-events="none">🛡️ Ăn chín · Rửa tay sạch</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn góc nhìn Nguyên sinh vật">
+            <button type="button" class="khtn-seg-btn is-active" data-pmode="gallery">🔬 6 Đại diện (H.30.1)</button>
+            <button type="button" class="khtn-seg-btn" data-pmode="disease">🦟 Sốt rét vs Kiết lị</button>
+          </div>
+
+          <div id="proInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🔬 Bộ sưu tập 6 Nguyên sinh vật chuẩn SGK (H.30.1):</strong> Chạm vào từng ô hình bên trái để xem cơ quan di chuyển, môi trường sống và đặc điểm nổi bật!
+          </div>
+
+          <div class="rounded-xl p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-base">
+            <strong>⚖️ Phân biệt rõ với Vi khuẩn:</strong> <a href="sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html" class="underline font-bold" style="color: var(--sub-sinh);">Mở Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Lợi ích &amp; Hiện tượng "Thuỷ triều đỏ" (SGK tr. 103–105)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🌊 Lợi ích của Nguyên sinh vật</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Trong tự nhiên:</strong> Tảo quang hợp cung cấp oxygen và làm thức ăn cho sinh vật thuỷ sinh.</li>
+            <li><strong>Cho con người:</strong> Tảo xoắn <em>Spirulina</em>, rong biển, rong nho, chất tạo <strong>thạch rau câu</strong>, xử lí nước thải.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">🌊 Em có biết: Tảo nở hoa &amp; Thuỷ triều đỏ</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Nước thải giàu dinh dưỡng làm tảo sinh trưởng bùng nổ đổi màu cả vùng nước thành xanh/đỏ/vàng.</li>
+            <li>Ở biển gọi là <strong>"thuỷ triều đỏ"</strong> — tiết chất độc làm chết cá tôm và gây ngộ độc nếu ăn trai, sò nhiễm độc!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 30!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trùng roi xanh và Vi khuẩn đều chỉ có 1 tế bào (đơn bào), nhưng vì sao Trùng roi xếp vào Giới Nguyên sinh còn Vi khuẩn xếp vào Giới Khởi sinh?',
+        choices: ['Vì trùng roi có màu xanh còn vi khuẩn không có màu', 'Vì trùng roi là tế bào NHÂN THỰC (đã có màng nhân), còn vi khuẩn là tế bào NHÂN SƠ!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn xác! Điểm ranh giới cốt lõi giữa Khởi sinh và Nguyên sinh chính là: Nhân sơ (chưa có màng nhân) vs Nhân thực (đã có màng nhân hoàn chỉnh)!'
+      });
+
+      var PRO_DESC = {
+        roi: '<strong>Trùng roi xanh:</strong> Hình thoi xanh lục (có lục lạp!), sống ở bề mặt ao hồ, di chuyển bằng <strong>roi bơi</strong>.',
+        giay: '<strong>Trùng giày:</strong> Hình chiếc giày, sống ở nước cống rãnh / nước đục, di chuyển bằng <strong>lông bơi</strong> quanh cơ thể.',
+        bienhinh: '<strong>Trùng biến hình:</strong> KHÔNG có hình dạng cố định — tạo <strong>chân giả</strong> để di chuyển và ôm bắt mồi!',
+        taoluc: '<strong>Tảo lục đơn bào:</strong> Hình cầu xanh lục, có lục lạp quang hợp, sống ở ao hồ, mương rãnh, đất ẩm.',
+        taosilic: '<strong>Tảo silic:</strong> Hình đĩa tròn hoa văn đối xứng tâm cực đẹp, có lục lạp quang hợp, sống trôi nổi hoặc bám dưới nước.',
+        sotret: '<strong>Trùng sốt rét (<em>Plasmodium</em>):</strong> Hình sợi nhỏ, kí sinh trong tuyến nước bọt <strong>muỗi Anophen</strong> và phá huỷ <strong>hồng cầu</strong> trong máu người!'
+      };
+
+      var gal = document.getElementById('proGallery');
+      var dis = document.getElementById('proDisease');
+      var info = document.getElementById('proInfo');
+      var badge = document.getElementById('proBadge');
+
+      document.querySelectorAll('[data-pmode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-pmode');
+          document.querySelectorAll('[data-pmode]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          gal.style.display = m === 'gallery' ? '' : 'none';
+          dis.style.display = m === 'disease' ? '' : 'none';
+          badge.textContent = m === 'gallery' ? '6 Đại diện (H.30.1)' : '2 Bệnh hay thi (H.30.3)';
+          info.innerHTML = m === 'gallery'
+            ? '<strong>🔬 6 Nguyên sinh vật:</strong> Chạm vào từng ô để nhớ cơ quan di chuyển của Trùng roi, Trùng giày, Trùng biến hình!'
+            : '<strong>🦟 Sốt rét vs Kiết lị:</strong> Sốt rét lây qua <strong>đường máu (muỗi Anophen)</strong>; Kiết lị lây qua <strong>đường tiêu hoá (bào xác amip lị)</strong>!';
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-pro]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = PRO_DESC[el.getAttribute('data-pro')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-30',
+        lessonTitle: 'Bài 30: Nguyên sinh vật',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Cặp ghép ĐÚNG giữa nguyên sinh vật và cơ quan di chuyển của chúng là:',
+            opts: [
+              'Trùng roi — lông bơi; Trùng giày — chân giả',
+              'Trùng roi — roi bơi; Trùng giày — lông bơi; Trùng biến hình — chân giả',
+              'Trùng biến hình — roi bơi; Trùng giày — roi bơi',
+              'Cả ba loài đều không di chuyển được'
+            ],
+            ans: 1,
+            why: 'Tên gọi đã gợi ý sẵn: Trùng roi (roi bơi), Trùng biến hình (chân giả), Trùng giày (lông bơi)!'
+          },
+          {
+            type: 'core',
+            q: 'Tác nhân và vật trung gian truyền bệnh sốt rét ở người là:',
+            opts: [
+              'Amip lị truyền qua ruồi nhà',
+              'Trùng sốt rét Plasmodium truyền qua muỗi Anophen',
+              'Virus Dengue truyền qua muỗi vằn',
+              'Phẩy khuẩn tả truyền qua nước uống'
+            ],
+            ans: 1,
+            why: 'Trùng sốt rét Plasmodium kí sinh trong tuyến nước bọt muỗi Anophen, truyền qua đường máu và phá vỡ hồng cầu người.'
+          },
+          {
+            type: 'trap',
+            q: 'Nhận định "Tất cả nguyên sinh vật đều là sinh vật đơn bào không nhìn thấy bằng mắt thường" đúng hay sai?',
+            opts: [
+              'Đúng hoàn toàn',
+              'Sai — đa số là đơn bào hiển vi, nhưng vẫn có một số nguyên sinh vật ĐA BÀO thấy bằng mắt thường (như rong biển/tảo đa bào)'
+            ],
+            ans: 1,
+            why: 'SGK tr. 102 ghi rõ: Đa số là đơn bào nhân thực hiển vi, nhưng một số nguyên sinh vật có cấu tạo đa bào nhân thực quan sát được bằng mắt thường!'
+          },
+          {
+            type: 'trap',
+            q: 'Biện pháp nào sau đây phòng tránh hiệu quả bệnh KIẾT LỊ (do amip lị Entamoeba)?',
+            opts: [
+              'Mắc màn khi ngủ để tránh muỗi đốt',
+              'Ăn chín uống sôi, rửa sạch rau sống, rửa tay xà phòng trước khi ăn và đậy kín thức ăn tránh ruồi nhặng',
+              'Chỉ cần uống thuốc kháng sinh mỗi ngày',
+              'Phơi nắng ngoài trời'
+            ],
+            ans: 1,
+            why: 'Amip lị tạo bào xác lây qua đường ăn uống (thức ăn, nước nhiễm bào xác) → vệ sinh ăn uống và rửa tay sạch là lá chắn quyết định!'
+          },
+          {
+            type: 'transfer',
+            q: 'Một hồ công viên bị xả nhiều nước thải sinh hoạt giàu phân đạm bỗng chuyển màu xanh đặc quánh và cá chết hàng loạt. Hiện tượng này liên quan đến kiến thức nào trong Bài 30?',
+            opts: [
+              'Hiện tượng "tảo nở hoa" — tảo phát triển bùng nổ quá mức gây thiếu oxygen và tiết độc tố hại cá tôm',
+              'Cá bị cảm lạnh',
+              'Nước hồ có nhiều vi khuẩn lactic làm sữa chua',
+              'Trùng sốt rét phá huỷ lá cây'
+            ],
+            ans: 0,
+            why: 'Nước thải giàu dinh dưỡng kích thích tảo nở hoa (hoặc thuỷ triều đỏ ở biển) làm biến đổi màu nước và gây chết sinh vật thuỷ sinh!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

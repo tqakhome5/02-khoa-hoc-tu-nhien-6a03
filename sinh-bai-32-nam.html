@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 32: Nấm — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 32: Nấm</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 108–111 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Sinh vật lớn nhất Trái Đất không phải cá voi xanh hay cây cổ thụ mà là một... hệ sợi nấm mật rộng tới 9,1 km² dưới lòng đất! Và vì sao bánh mì để ngoài nhanh mốc hơn để tủ lạnh?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh32', 'Tóm tắt Bài 32: Nấm', 'Nấm là sinh vật nhân thực, có cấu tạo đơn bào như nấm men hoặc đa bào như nấm rơm, nấm mốc, sống dị dưỡng và ưa nơi nóng ẩm giàu chất hữu cơ. Dựa vào cơ quan sinh bào tử, nấm có 3 nhóm tiêu biểu: nấm túi như nấm men và mốc đen bánh mì; nấm đảm như nấm rơm, nấm hương, linh chi; và nấm tiếp hợp gây ôi thiu thực phẩm. Nấm giúp phân giải xác sinh vật, làm thực phẩm, dược liệu quý như linh chi, đông trùng hạ thảo và lên men bánh mì. Tuy nhiên một số nấm gây bệnh ngoài da như hắc lào, lang ben, làm mốc thực phẩm sinh độc tố hoặc là nấm độc có màu sắc sặc sỡ tuyệt đối không được ăn.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 32:</strong> Nấm là <strong>nhân thực · dị dưỡng</strong> (KHÔNG phải thực vật!), ưa <strong>nóng ẩm &amp; giàu chất hữu cơ</strong> → bảo quản thức ăn phải <strong>khô thoáng hoặc để lạnh</strong>; cảnh giác <strong>nấm độc màu sặc sỡ</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THÍ NGHIỆM BÁNH MÌ ẨM (TỦ LẠNH VS NHIỆT ĐỘ PHÒNG) & 3 NHÓM NẤM -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thí nghiệm Nấm mốc trên bánh mì &amp; Khám phá 3 nhóm Nấm (SGK tr. 108–111)</h2>
+        <span id="fungiBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Ngày 0 · Bắt đầu thí nghiệm</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 245" class="w-full h-auto" role="img" aria-label="Thí nghiệm so sánh tốc độ mọc nấm mốc trên bánh mì ẩm ở nhiệt độ phòng và ngăn mát tủ lạnh">
+            <!-- View 1: Thí nghiệm bánh mì (Em có thể tr.111) -->
+            <g id="breadLab">
+              <!-- Đĩa 1: Nhiệt độ phòng (28-30 độ C) -->
+              <rect x="16" y="20" width="186" height="196" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+              <text x="109" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c" pointer-events="none">☀️ NHIỆT ĐỘ PHÒNG (28°C)</text>
+              <path d="M58 92 Q58 64 109 64 Q160 64 160 92 L156 176 Q156 186 144 186 L74 186 Q62 186 62 176 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+              <g id="moldWarm"></g>
+              <text id="lblWarm" x="109" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412" pointer-events="none">Bánh mì ẩm — Chưa có mốc</text>
+
+              <!-- Đĩa 2: Ngăn mát tủ lạnh (4 độ C) -->
+              <rect x="218" y="20" width="186" height="196" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <text x="311" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8" pointer-events="none">❄️ NGĂN MÁT TỦ LẠNH (4°C)</text>
+              <path d="M260 92 Q260 64 311 64 Q362 64 362 92 L358 176 Q358 186 346 186 L276 186 Q264 186 264 176 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+              <g id="moldCold"></g>
+              <text id="lblCold" x="311" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af" pointer-events="none">Bánh mì ẩm — Sạch sẽ</text>
+            </g>
+
+            <!-- View 2: 3 Nhóm nấm & Nấm độc -->
+            <g id="fungiGroups" style="display:none;">
+              <g class="cursor-pointer" data-fg="tui">
+                <rect x="14" y="20" width="124" height="202" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <ellipse cx="64" cy="96" rx="16" ry="22" fill="#f59e0b" />
+                <ellipse cx="90" cy="88" rx="11" ry="15" fill="#fbbf24" />
+                <text x="76" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e" pointer-events="none">1. Nấm túi</text>
+                <text x="76" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309" pointer-events="none">Nấm men (đơn bào)</text>
+                <text x="76" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309" pointer-events="none">Mốc đen bánh mì</text>
+              </g>
+              <g class="cursor-pointer" data-fg="dam">
+                <rect x="148" y="20" width="124" height="202" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                <path d="M174 102 Q210 52 246 102 Z" fill="#10b981" stroke="#047857" stroke-width="2" />
+                <rect x="200" y="102" width="20" height="34" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2" />
+                <text x="210" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" pointer-events="none">2. Nấm đảm</text>
+                <text x="210" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669" pointer-events="none">Nấm rơm · Hương</text>
+                <text x="210" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669" pointer-events="none">Sò · Linh chi</text>
+              </g>
+              <g class="cursor-pointer" data-fg="doc">
+                <rect x="282" y="20" width="124" height="202" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+                <path d="M308 102 Q344 50 380 102 Z" fill="#e11d48" stroke="#9f1239" stroke-width="2" />
+                <circle cx="332" cy="84" r="5" fill="#ffffff" /><circle cx="354" cy="76" r="6" fill="#ffffff" /><circle cx="364" cy="92" r="4" fill="#ffffff" />
+                <rect x="334" y="102" width="20" height="34" rx="4" fill="#ffe4e6" stroke="#9f1239" stroke-width="2" />
+                <text x="344" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c" pointer-events="none">☠️ Nấm độc!</text>
+                <text x="344" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239" pointer-events="none">Màu sặc sỡ</text>
+                <text x="344" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239" pointer-events="none">Mọc hoang dại</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chuyển chế độ khám phá Nấm">
+            <button type="button" class="khtn-seg-btn is-active" data-fmode="lab">🍞 Thí nghiệm Bánh mì</button>
+            <button type="button" class="khtn-seg-btn" data-fmode="groups">🍄 3 Nhóm &amp; Nấm độc</button>
+          </div>
+
+          <div id="fungiLabCtrl" class="space-y-3">
+            <label for="daySlider" class="block text-base font-bold">⏱️ Kéo xem sau mấy ngày ủ ẩm: <span id="dayOut" class="khtn-nums" style="color: var(--sub-sinh);">Ngày 0</span></label>
+            <input id="daySlider" type="range" min="0" max="3" step="1" value="0" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>Ngày 0</span><span>Ngày 1</span><span>Ngày 2</span><span>Ngày 3</span>
+            </div>
+          </div>
+
+          <div id="fungiInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🍞 Thí nghiệm SGK tr. 111:</strong> Kéo thanh thời gian từ <strong>Ngày 0 → Ngày 3</strong> để so sánh hai lát bánh mì cùng chấm ẩm — một lát để ngoài nhiệt độ phòng và một lát cất tủ lạnh!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Lợi ích · Bệnh do nấm · Địa y cộng sinh (SGK tr. 109–111)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🍄 Vai trò lớn &amp; Địa y tiên phong</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Phân giải xác sinh vật; làm thực phẩm (nấm rơm, kim châm, mộc nhĩ), dược liệu (<strong>linh chi, đông trùng hạ thảo</strong>), lên men bánh mì (<strong>nấm men</strong>), làm tương.</li>
+            <li><strong>Địa y (H.32.6):</strong> Cộng sinh giữa <strong>Nấm</strong> (hút nước + muối khoáng) và <strong>Tảo</strong> (quang hợp) — sinh vật tiên phong mở đường trên đá khô cằn!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">⚠️ Bệnh do nấm &amp; Nguyên tắc an toàn</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Bệnh ngoài da ở người: <strong>hắc lào</strong> (mảng tròn viền đỏ có vảy), <strong>lang ben, nấm lưỡi</strong> — chữa bằng <strong>thuốc kháng nấm</strong> chuyên dụng.</li>
+            <li>Tuyệt đối không ăn <strong>lạc mốc / bánh mốc</strong> (độc tố gây ung thư) và <strong>nấm dại màu sặc sỡ</strong>, cắt có dịch trắng như sữa!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 32!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Hai lát bánh mì cùng được chấm ẩm và bọc kín: lát A để ở nhiệt độ phòng 28°C, lát B cất trong ngăn mát tủ lạnh 4°C. Sau 3 ngày, lát nào lên mốc dày đặc?',
+        choices: ['Lát B trong tủ lạnh lên mốc nhiều hơn', 'Lát A để ở nhiệt độ phòng 28°C lên mốc dày đặc vì nấm ưa môi trường nóng ẩm!'],
+        correctIndex: 1,
+        revealText: 'Chính xác! Nấm phát triển cực mạnh ở nơi nóng ẩm và giàu chất hữu cơ — nhiệt độ thấp của tủ lạnh ức chế nấm mốc sinh trưởng!'
+      });
+
+      var slider = document.getElementById('daySlider');
+      var dayOut = document.getElementById('dayOut');
+      var badge = document.getElementById('fungiBadge');
+      var moldWarm = document.getElementById('moldWarm');
+      var moldCold = document.getElementById('moldCold');
+      var lblWarm = document.getElementById('lblWarm');
+      var lblCold = document.getElementById('lblCold');
+      var info = document.getElementById('fungiInfo');
+
+      var DAYS = [
+        { warm: '', cold: '', lw: 'Bánh mì ẩm — Chưa có mốc', lc: 'Bánh mì ẩm — Sạch sẽ', txt: '<strong>Ngày 0:</strong> Cả 2 lát bánh mì đều mới tinh, đã chấm đủ ẩm và bọc kín để bắt đầu theo dõi.' },
+        { warm: '<circle cx="96" cy="112" r="8" fill="#64748b" opacity="0.6" /><circle cx="128" cy="144" r="6" fill="#475569" opacity="0.55" />', cold: '', lw: 'Xuất hiện đốm mốc nhỏ li ti', lc: 'Vẫn sạch, chưa thấy mốc', txt: '<strong>Ngày 1:</strong> Ở nhiệt độ phòng 28°C + ẩm ướt, bào tử nấm mốc bắt đầu nảy mầm thành chấm xám xanh.' },
+        { warm: '<circle cx="94" cy="112" r="18" fill="#475569" opacity="0.75" /><circle cx="128" cy="142" r="15" fill="#166534" opacity="0.7" /><circle cx="88" cy="156" r="11" fill="#334155" opacity="0.7" />', cold: '', lw: 'Mảng mốc xanh đen lan rộng!', lc: 'Vẫn sạch nhờ nhiệt độ thấp', txt: '<strong>Ngày 2:</strong> Sợi nấm mốc phát triển cực nhanh ở môi trường nóng ẩm! Đĩa trong tủ lạnh 4°C hầu như không biến đổi.' },
+        { warm: '<circle cx="94" cy="112" r="26" fill="#1e293b" opacity="0.85" /><circle cx="128" cy="140" r="22" fill="#14532d" opacity="0.82" /><circle cx="88" cy="156" r="19" fill="#334155" opacity="0.82" /><circle cx="126" cy="96" r="16" fill="#475569" opacity="0.75" />', cold: '<circle cx="312" cy="134" r="3.5" fill="#94a3b8" opacity="0.4" />', lw: '☠️ Mốc dày đặc, sinh độc tố!', lc: '✅ Vẫn gần như nguyên vẹn!', txt: '<strong>Ngày 3 — Chốt nguyên lý:</strong> Muốn bảo quản thực phẩm &amp; quần áo không mốc, phải giữ <strong>khô thoáng, phơi nắng hoặc cất lạnh</strong>!' }
+      ];
+
+      function updateDay(d) {
+        dayOut.textContent = 'Ngày ' + d;
+        badge.textContent = 'Thí nghiệm Bánh mì · Ngày ' + d;
+        var st = DAYS[d];
+        moldWarm.innerHTML = st.warm;
+        moldCold.innerHTML = st.cold;
+        lblWarm.textContent = st.lw;
+        lblCold.textContent = st.lc;
+        info.innerHTML = st.txt;
+      }
+
+      slider.addEventListener('input', function () {
+        updateDay(parseInt(slider.value, 10));
+        if (predictor && !predictor.isRevealed()) predictor.reveal();
+      });
+
+      var FG_DESC = {
+        tui: '<strong>1. Nấm túi:</strong> Sinh sản bằng bào tử túi — gồm <strong>nấm men rượu/bánh mì</strong> (đơn bào) và <strong>nấm mốc đen bánh mì</strong>.',
+        dam: '<strong>2. Nấm đảm:</strong> Sinh sản bằng bào tử đảm — các nấm quen thuộc như <strong>nấm rơm, nấm hương, nấm sò, nấm linh chi</strong>.',
+        doc: '<strong>☠️ Cảnh báo Nấm độc (H.32.4):</strong> Nấm có màu sắc sặc sỡ (đỏ chấm trắng), mùi hấp dẫn, cắt có dịch trắng như sữa hoặc mọc hoang dại thường có độc tính cao — TUYỆT ĐỐI không hái ăn!'
+      };
+
+      document.querySelectorAll('[data-fmode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-fmode');
+          document.querySelectorAll('[data-fmode]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          document.getElementById('breadLab').style.display = m === 'lab' ? '' : 'none';
+          document.getElementById('fungiGroups').style.display = m === 'groups' ? '' : 'none';
+          document.getElementById('fungiLabCtrl').classList.toggle('hidden', m !== 'lab');
+          if (m === 'lab') updateDay(parseInt(slider.value, 10));
+          else {
+            badge.textContent = 'Phân nhóm Nấm & Nấm độc';
+            info.innerHTML = '<strong>🍄 3 Nhóm nấm &amp; Nấm độc:</strong> Chạm vào từng ô hình bên trái (nhớ thêm <strong>Nấm tiếp hợp</strong> làm ôi thiu bánh mì, trái cây)!';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-fg]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = FG_DESC[el.getAttribute('data-fg')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-32',
+        lessonTitle: 'Bài 32: Nấm',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Đặc điểm chung của tất cả các loài thuộc Giới Nấm là gì?',
+            opts: [
+              'Tế bào nhân sơ, tự dưỡng quang hợp',
+              'Tế bào nhân thực, đơn bào hoặc đa bào, sống dị dưỡng',
+              'Chỉ gồm các sinh vật đa bào có lục lạp',
+              'Chưa có cấu tạo tế bào'
+            ],
+            ans: 1,
+            why: 'Nấm là sinh vật nhân thực, gồm cả đơn bào (nấm men) lẫn đa bào (nấm rơm, mốc), không có lục lạp nên sống dị dưỡng.'
+          },
+          {
+            type: 'core',
+            q: 'Nhóm nấm nào sau đây thuộc NẤM ĐẢM?',
+            opts: ['Nấm men rượu', 'Nấm rơm, nấm hương, nấm sò, nấm linh chi', 'Mốc đen bánh mì', 'Vi khuẩn lactic'],
+            ans: 1,
+            why: 'Nấm rơm, nấm hương, nấm sò, nấm linh chi sinh sản bằng bào tử đảm (Nấm đảm).'
+          },
+          {
+            type: 'trap',
+            q: 'Khi thấy lạc (đậu phộng) hoặc bánh mì bị mốc một góc, có nên cắt bỏ góc mốc rồi ăn phần còn lại không?',
+            opts: [
+              'Nên ăn để đỡ lãng phí',
+              'KHÔNG! Sợi nấm mốc và độc tố đã lan sâu vào bên trong thực phẩm — ăn vào gây hại sức khoẻ và tăng nguy cơ ung thư!'
+            ],
+            ans: 1,
+            why: 'Phần mốc nhìn thấy chỉ là bề mặt — hệ sợi nấm và độc tố nấm mốc (như aflatoxin trong lạc mốc) đã thấm sâu bên trong!'
+          },
+          {
+            type: 'trap',
+            q: 'Địa y bám trên vỏ cây và bề mặt đá thực chất là gì?',
+            opts: [
+              'Một loài rêu nhỏ',
+              'Dạng sống cộng sinh đặc biệt giữa Nấm (hút nước, muối khoáng) và Tảo (quang hợp tạo chất hữu cơ)',
+              'Một loại vi khuẩn màu vàng',
+              'Lớp đất sét khô'
+            ],
+            ans: 1,
+            why: 'Địa y là liên minh cộng sinh hai bên cùng có lợi giữa Nấm và Tảo, mở đường trên đá khô cằn!'
+          },
+          {
+            type: 'transfer',
+            q: 'Vào mùa nồm ẩm miền Bắc, quần áo để trong tủ kín dễ xuất hiện mùi hôi và đốm mốc đen. Dựa vào Bài 32, cách phòng tránh ĐÚNG nhất là gì?',
+            opts: [
+              'Phun thêm nước vào tủ quần áo',
+              'Giặt sạch, phơi khô kiệt hoặc sấy khô, đặt gói hút ẩm/bật máy hút ẩm để triệt tiêu độ ẩm mà nấm mốc ưa thích',
+              'Đắp thêm chăn dày lên quần áo ẩm',
+              'Tắt hết quạt và đóng kín mọi cửa sổ khi trời nắng khô'
+            ],
+            ans: 1,
+            why: 'Nấm mốc chỉ phát triển mạnh khi có độ ẩm cao — cắt nguồn ẩm (sấy khô, hút ẩm, phơi nắng) sẽ ngăn nấm mốc hiệu quả!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

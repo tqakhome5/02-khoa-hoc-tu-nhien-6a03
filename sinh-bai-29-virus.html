@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 29: Virus — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 29: Virus</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VII · SGK tr. 99–102 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Siêu nhỏ đến mức kính hiển vi quang học cũng "bó tay", chưa hề có cấu tạo tế bào — tại sao bị cảm cúm do virus lại KHÔNG được uống thuốc kháng sinh?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh29', 'Tóm tắt Bài 29: Virus', 'Virus có kích thước siêu nhỏ, chỉ quan sát được dưới kính hiển vi điện tử và chưa có cấu tạo tế bào. Cấu tạo đơn giản của virus chỉ gồm vỏ protein bọc lấy lõi vật chất di truyền, một số virus có thêm vỏ ngoài và gai glycoprotein. Virus có 3 dạng hình cơ bản: dạng xoắn như virus cúm, Ebola; dạng khối như HIV, bại liệt; và dạng hỗn hợp như thể thực khuẩn T4. Virus sống kí sinh bắt buộc trong tế bào vật chủ, gây nhiều bệnh như cúm, sốt xuất huyết, thuỷ đậu, viêm gan B, nhưng cũng được con người ứng dụng làm vắc xin, thuốc trừ sâu sinh học và chuyển gen. Cách phòng bệnh do virus hiệu quả nhất là tiêm vắc xin và giữ vệ sinh phòng dịch.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 29:</strong> Virus <strong>CHƯA có cấu tạo tế bào</strong> (chỉ có <strong>Vỏ protein + Lõi vật chất di truyền</strong>), sống kí sinh bắt buộc → <strong>KHÁNG SINH vô tác dụng với Virus</strong>; lá chắn mạnh nhất là <strong>tiêm Vắc-xin</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: GIẢI PHẪU VIRUS, 3 DẠNG HÌNH & ĐẤU TRƯỜNG KHÁNG SINH VS VẮC-XIN -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Soi cấu tạo Virus &amp; Thử nghiệm Kháng sinh vs Vắc-xin (Hình 29.1 &amp; 29.2)</h2>
+        <span id="virBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Cấu tạo Virus (H.29.2)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 250" class="w-full h-auto" role="img" aria-label="Mô hình cấu tạo virus, 3 dạng hình virus và mô phỏng tác động của kháng sinh với vắc-xin">
+            <!-- View 1: Cấu tạo Virus (H.29.2) -->
+            <g id="virStruct">
+              <!-- Gai glycoprotein -->
+              <g stroke="#e11d48" stroke-width="5" stroke-linecap="round" class="cursor-pointer" data-vpart="gai">
+                <line x1="210" y1="32" x2="210" y2="16" /><circle cx="210" cy="14" r="6" fill="#e11d48" />
+                <line x1="274" y1="54" x2="288" y2="42" /><circle cx="290" cy="40" r="6" fill="#e11d48" />
+                <line x1="296" y1="118" x2="314" y2="118" /><circle cx="316" cy="118" r="6" fill="#e11d48" />
+                <line x1="274" y1="182" x2="288" y2="194" /><circle cx="290" cy="196" r="6" fill="#e11d48" />
+                <line x1="210" y1="204" x2="210" y2="218" /><circle cx="210" cy="220" r="6" fill="#e11d48" />
+                <line x1="146" y1="182" x2="132" y2="194" /><circle cx="130" cy="196" r="6" fill="#e11d48" />
+                <line x1="124" y1="118" x2="106" y2="118" /><circle cx="104" cy="118" r="6" fill="#e11d48" />
+                <line x1="146" y1="54" x2="132" y2="42" /><circle cx="130" cy="40" r="6" fill="#e11d48" />
+              </g>
+              <!-- Vỏ ngoài -->
+              <circle cx="210" cy="118" r="84" fill="#fecdd3" stroke="#e11d48" stroke-width="3.5" class="cursor-pointer" data-vpart="vongoai" />
+              <!-- Vỏ protein (capsid) -->
+              <polygon points="210,56 264,87 264,149 210,180 156,149 156,87" fill="#a78bfa" stroke="#5b21b6" stroke-width="3.5" class="cursor-pointer" data-vpart="capsid" />
+              <!-- Lõi vật chất di truyền -->
+              <path d="M180 106 Q196 86 210 106 T240 106 Q226 138 210 128 T180 132" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" class="cursor-pointer" data-vpart="loi" />
+              <text x="210" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" pointer-events="none">Lõi DNA / RNA</text>
+              <text x="210" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857" pointer-events="none">👆 Chạm: Gai · Vỏ ngoài · Vỏ protein · Lõi vật chất di truyền</text>
+            </g>
+
+            <!-- View 2: 3 Dạng hình Virus (H.29.1) -->
+            <g id="virShapes" style="display:none;">
+              <g class="cursor-pointer" data-vsh="xoan">
+                <rect x="16" y="34" width="122" height="176" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+                <path d="M46 116 Q60 72 78 116 T108 116" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" />
+                <text x="77" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af" pointer-events="none">1. Dạng xoắn</text>
+                <text x="77" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b82f6" pointer-events="none">Cúm · Ebola</text>
+              </g>
+              <g class="cursor-pointer" data-vsh="khoi">
+                <rect x="149" y="34" width="122" height="176" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+                <polygon points="210,66 248,88 248,132 210,154 172,132 172,88" fill="#8b5cf6" stroke="#5b21b6" stroke-width="2.5" />
+                <text x="210" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6" pointer-events="none">2. Dạng khối</text>
+                <text x="210" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed" pointer-events="none">HIV · Bại liệt</text>
+              </g>
+              <g class="cursor-pointer" data-vsh="honhop">
+                <rect x="282" y="34" width="122" height="176" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                <polygon points="343,54 366,68 366,94 343,108 320,94 320,68" fill="#10b981" stroke="#047857" stroke-width="2" />
+                <rect x="338" y="108" width="10" height="30" fill="#047857" />
+                <path d="M338 138 L314 156 M348 138 L372 156 M343 138 L328 158 M343 138 L358 158" stroke="#047857" stroke-width="2.5" />
+                <text x="343" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" pointer-events="none">3. Hỗn hợp</text>
+                <text x="343" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669" pointer-events="none">Thể thực khuẩn</text>
+              </g>
+            </g>
+
+            <!-- View 3: Đấu trường Kháng sinh vs Vắc-xin -->
+            <g id="virArena" style="display:none;">
+              <rect x="24" y="26" width="174" height="190" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+              <text x="111" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c" pointer-events="none">💊 THUỐC KHÁNG SINH</text>
+              <text x="111" y="96" text-anchor="middle" font-size="32" pointer-events="none">❌</text>
+              <text x="111" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239" pointer-events="none">VÔ TÁC DỤNG với Virus!</text>
+              <text x="111" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c" pointer-events="none">Vì Virus CHƯA có tế bào</text>
+              <text x="111" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c" pointer-events="none">(Kháng sinh chỉ diệt Vi khuẩn)</text>
+
+              <rect x="222" y="26" width="174" height="190" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+              <text x="309" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46" pointer-events="none">💉 TIÊM VẮC-XIN</text>
+              <text x="309" y="96" text-anchor="middle" font-size="32" pointer-events="none">🛡️</text>
+              <text x="309" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#047857" pointer-events="none">LÁ CHẮN SỐ 1!</text>
+              <text x="309" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46" pointer-events="none">Tập dượt hệ miễn dịch</text>
+              <text x="309" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46" pointer-events="none">tạo kháng thể chặn Virus!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn góc nhìn Virus">
+            <button type="button" class="khtn-seg-btn is-active" data-vmode="struct">🧬 Cấu tạo</button>
+            <button type="button" class="khtn-seg-btn" data-vmode="shapes">🔷 3 Dạng hình</button>
+            <button type="button" class="khtn-seg-btn" data-vmode="arena">💉 Kháng sinh vs Vắc-xin</button>
+          </div>
+
+          <div id="virInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🧬 Cấu tạo siêu tối giản của Virus (H.29.2):</strong> Không có màng tế bào, không tế bào chất, không nhân! Chạm vào từng phần trên hình để xem nhiệm vụ của nó.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Ứng dụng hay &amp; Bệnh do Virus cần thuộc (SGK tr. 100–102)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🚀 Ứng dụng của Virus trong đời sống</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Sản xuất <strong>vắc-xin</strong> phòng bệnh (cúm, viêm gan B, bại liệt...).</li>
+            <li>Chế tạo <strong>thuốc trừ sâu sinh học</strong> an toàn cho nông nghiệp.</li>
+            <li>Làm "xe chở gen" chuyển gen có ích (ví dụ tạo giống <strong>gạo vàng</strong> giàu vitamin A).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-400">⚠️ Bệnh do Virus &amp; Cách phòng tránh</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Ở người:</strong> Cúm, thuỷ đậu, quai bị, viêm gan B, sốt xuất huyết Dengue.</li>
+            <li><strong>Ở vật nuôi &amp; cây trồng:</strong> Tai xanh ở lợn, lở mồm long móng, khảm lá đậu.</li>
+            <li><strong>Phòng bệnh:</strong> Tiêm vắc-xin đầy đủ, đeo khẩu trang, diệt muỗi, rửa tay sạch!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 29!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Một bạn bị cảm cúm do virus cúm gây ra. Bạn ấy có nên tự uống thuốc kháng sinh cho nhanh khỏi không?',
+        choices: ['Nên uống kháng sinh thật sớm', 'KHÔNG! Kháng sinh chỉ diệt vi khuẩn, hoàn toàn vô tác dụng với virus!'],
+        correctIndex: 1,
+        revealText: 'Chuẩn điểm 10! Virus chưa có cấu tạo tế bào nên thuốc kháng sinh không tác động lên chúng được — uống bừa chỉ hại lợi khuẩn và gây kháng thuốc!'
+      });
+
+      var VPART = {
+        capsid: '<strong>🛡️ Vỏ protein (Capsid):</strong> Mọi virus đều có! Bao bọc và bảo vệ lõi vật chất di truyền bên trong.',
+        loi: '<strong>🧬 Lõi vật chất di truyền (DNA hoặc RNA):</strong> Mọi virus đều có! Mang "mã lệnh" chiếm quyền điều khiển tế bào vật chủ để nhân bản thêm hàng nghìn virus mới.',
+        vongoai: '<strong>🫧 Vỏ ngoài (chỉ có ở một số virus như Cúm, HIV):</strong> Lớp màng bọc thêm bên ngoài vỏ protein.',
+        gai: '<strong>🔑 Gai glycoprotein:</strong> Hoạt động như "chìa khoá giả" giúp virus bám dính và đột nhập vào đúng loại tế bào vật chủ!'
+      };
+      var VSHAPE = {
+        xoan: '<strong>1. Virus dạng xoắn:</strong> Ví dụ virus cúm, virus Ebola, virus khảm thuốc lá.',
+        khoi: '<strong>2. Virus dạng khối đa diện:</strong> Ví dụ virus HIV, virus bại liệt, virus gây bệnh dại/viêm kết mạc.',
+        honhop: '<strong>3. Virus dạng hỗn hợp (đầu khối + đuôi xoắn):</strong> Điển hình là <strong>thể thực khuẩn T4</strong> (kí sinh vi khuẩn) trông hệt tàu đổ bộ Mặt Trăng!'
+      };
+
+      var st = document.getElementById('virStruct');
+      var sh = document.getElementById('virShapes');
+      var ar = document.getElementById('virArena');
+      var info = document.getElementById('virInfo');
+      var badge = document.getElementById('virBadge');
+
+      document.querySelectorAll('[data-vmode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-vmode');
+          document.querySelectorAll('[data-vmode]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          st.style.display = m === 'struct' ? '' : 'none';
+          sh.style.display = m === 'shapes' ? '' : 'none';
+          ar.style.display = m === 'arena' ? '' : 'none';
+          if (m === 'struct') {
+            badge.textContent = 'Cấu tạo Virus (H.29.2)';
+            info.innerHTML = '<strong>🧬 Cấu tạo Virus:</strong> Chạm vào Vỏ protein, Lõi DNA/RNA, Vỏ ngoài hoặc Gai để xem chức năng!';
+          } else if (m === 'shapes') {
+            badge.textContent = '3 Dạng hình Virus (H.29.1)';
+            info.innerHTML = '<strong>🔷 3 Dạng hình cơ bản:</strong> Chạm vào từng khung để nhớ ví dụ đại diện của dạng Xoắn, Khối và Hỗn hợp!';
+          } else {
+            badge.textContent = 'Kháng sinh ❌ vs Vắc-xin 🛡️';
+            info.innerHTML = '<strong>💉 Quy tắc y khoa vàng:</strong> Phòng bệnh virus hiệu quả nhất bằng <strong>tiêm Vắc-xin</strong>, KHÔNG dùng thuốc kháng sinh!';
+          }
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-vpart]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = VPART[el.getAttribute('data-vpart')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+      document.querySelectorAll('[data-vsh]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          info.innerHTML = VSHAPE[el.getAttribute('data-vsh')];
+          if (predictor && !predictor.isRevealed()) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-29',
+        lessonTitle: 'Bài 29: Virus',
+        containerId: 'quizContainer',
+        scoreId: 'starScore',
+        finishId: 'quizFinish',
+        resetId: 'quizResetBtn',
+        progressApi: window.SubjectProgress,
+        questions: [
+          {
+            type: 'core',
+            q: 'Mọi loại virus đều có 2 thành phần cấu tạo cơ bản nào sau đây?',
+            opts: ['Màng tế bào và nhân tế bào', 'Vỏ protein và lõi vật chất di truyền', 'Thành tế bào và lục lạp', 'Tế bào chất và không bào'],
+            ans: 1,
+            why: 'Virus chưa có cấu tạo tế bào — mọi virus đều chỉ gồm lớp vỏ protein bọc lấy lõi vật chất di truyền (DNA hoặc RNA).'
+          },
+          {
+            type: 'core',
+            q: 'Vì sao không thể quan sát virus bằng kính hiển vi quang học thông thường ở phòng thực hành trường học?',
+            opts: ['Vì virus trong suốt hoàn toàn', 'Vì virus có kích thước siêu nhỏ (nhỏ hơn vi khuẩn rất nhiều), chỉ quan sát được dưới kính hiển vi điện tử', 'Vì virus bay quá nhanh', 'Vì virus không nằm trên lam kính'],
+            ans: 1,
+            why: 'Virus nhỏ hơn vi khuẩn hàng chục đến hàng trăm lần nên vượt quá giới hạn phóng đại của kính hiển vi quang học.'
+          },
+          {
+            type: 'trap',
+            q: 'Điểm khác biệt LỚN NHẤT giữa Virus và Vi khuẩn là gì?',
+            opts: [
+              'Vi khuẩn có lợi còn virus 100% có hại',
+              'Vi khuẩn đã có cấu tạo tế bào (nhân sơ), còn Virus CHƯA có cấu tạo tế bào',
+              'Virus lớn hơn vi khuẩn',
+              'Virus sống tự do ngoài đất cát còn vi khuẩn chỉ kí sinh'
+            ],
+            ans: 1,
+            why: 'Vi khuẩn là sinh vật đơn bào nhân sơ (có đủ thành, màng, tế bào chất, vùng nhân); còn Virus chưa có cấu tạo tế bào và chỉ sống kí sinh bắt buộc.'
+          },
+          {
+            type: 'trap',
+            q: 'Nhóm bệnh nào sau đây 100% đều do VIRUS gây ra?',
+            opts: [
+              'Cúm, sốt xuất huyết Dengue, thuỷ đậu, viêm gan B',
+              'Cúm, tả, lao phổi',
+              'Lao phổi, tụ cầu vàng, sốt xuất huyết',
+              'Tả, kiết lị, quai bị'
+            ],
+            ans: 0,
+            why: 'Cúm, sốt xuất huyết, thuỷ đậu, viêm gan B, quai bị đều do virus; còn tả và lao phổi do vi khuẩn.'
+          },
+          {
+            type: 'transfer',
+            q: 'Trong nông nghiệp hiện đại, người ta phun chế phẩm chứa virus chuyên kí sinh sâu róm lên ruộng rau thay cho thuốc trừ sâu hoá học. Cách này an toàn cho người và cây trồng vì sao?',
+            opts: [
+              'Vì virus biến thành phân bón cho rau',
+              'Vì mỗi loại virus có tính đặc hiệu vật chủ cao — chỉ tấn công đúng loài sâu hại, không gây hại cho người và sinh vật có ích',
+              'Vì virus chỉ sống được 1 giây ngoài trời',
+              'Vì thuốc hoá học không diệt được sâu'
+            ],
+            ans: 1,
+            why: 'Ứng dụng tính kí sinh chuyên biệt của virus giúp chế tạo thuốc trừ sâu sinh học cực kỳ thân thiện với môi trường!'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
