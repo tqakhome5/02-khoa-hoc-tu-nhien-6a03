@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 47: Một số dạng năng lượng — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 47: Một số dạng năng lượng</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương IX · SGK tr. 165–167 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Một chiếc đồng hồ treo đứng yên trên tường hay que diêm chưa quẹt có chứa năng lượng không? Cùng chạm khám phá 7 trạm năng lượng ngay nào!</p>
+        </div>
+        <button type="button" onclick="startTTS('ly47', 'Tóm tắt Bài 47: Một số dạng năng lượng', 'Dựa vào nguồn phát ra, có 7 dạng năng lượng thường gặp. Động năng do vật chuyển động như ô tô chạy, quả bóng lăn. Thế năng hấp dẫn do vật ở trên cao so với mặt đất kể cả khi đứng yên như nước hồ thuỷ điện, đồng hồ treo tường. Hoá năng dự trữ trong thức ăn, pin, xăng dầu, que diêm, pháo hoa. Điện năng do dòng điện tạo ra từ pin, máy phát điện. Quang năng phát ra từ nguồn sáng như Mặt Trời, đèn, đom đóm. Năng lượng âm lan truyền từ vật rung động như loa, trống. Nhiệt năng toả ra từ nguồn nhiệt như Mặt Trời, bếp gas, đèn sợi đốt.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 47:</strong> Nhìn vào <strong>nguồn phát &amp; biểu hiện</strong> để gọi tên đúng <strong>7 dạng năng lượng</strong>: <strong>Động</strong> (chạy) · <strong>Thế</strong> (ở cao) · <strong>Hoá</strong> (thức ăn/pin/diêm) · <strong>Điện</strong> · <strong>Quang</strong> (sáng) · <strong>Âm</strong> (rung) · <strong>Nhiệt</strong> (nóng)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: BẢN ĐỒ 7 TRẠM NĂNG LƯỢNG CHẠM TRỰC TIẾP TRÊN SVG (BẢNG 47.1) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạm trực tiếp 7 trạm năng lượng quanh ta (Bảng 47.1 SGK)</h2>
+        <span id="e47Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">1 / 7 · Động năng</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 245" class="w-full h-auto" role="img" aria-label="Bản đồ 7 dạng năng lượng thường gặp trong đời sống tương tác">
+            <!-- Bầu trời & Đồi & Đập nước -->
+            <rect x="0" y="0" width="420" height="245" rx="12" fill="#e0f2fe" />
+            <path d="M0 170 Q110 135 220 170 T420 165 L420 245 L0 245 Z" fill="#86efac" />
+
+            <!-- 1. Quang + Nhiệt (Mặt Trời) -->
+            <g class="cursor-pointer" data-e="quang">
+              <circle cx="58" cy="48" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="3" />
+              <text x="58" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">☀️ Quang năng</text>
+            </g>
+            <!-- 2. Thế năng hấp dẫn (Đập nước trên cao) -->
+            <g class="cursor-pointer" data-e="the">
+              <rect x="135" y="42" width="76" height="44" rx="8" fill="#0284c7" stroke="#0369a1" stroke-width="2" />
+              <text x="173" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">🏔️ Đập cao</text>
+              <text x="173" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Thế năng</text>
+            </g>
+            <!-- 3. Động năng (Ô tô chạy) -->
+            <g class="cursor-pointer" data-e="dong">
+              <rect x="268" y="136" width="84" height="28" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2" />
+              <circle cx="286" cy="166" r="8" fill="#0f172a" /><circle cx="334" cy="166" r="8" fill="#0f172a" />
+              <text x="310" y="190" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">🚗 Động năng</text>
+            </g>
+            <!-- 4. Hoá năng (Pin & Thức ăn/Diêm) -->
+            <g class="cursor-pointer" data-e="hoa">
+              <rect x="26" y="142" width="64" height="36" rx="8" fill="#16a34a" stroke="#166534" stroke-width="2" />
+              <text x="58" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">🔋 Pin/Diêm</text>
+              <text x="58" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Hoá năng</text>
+            </g>
+            <!-- 5. Điện năng (Tivi / Máy tính) -->
+            <g class="cursor-pointer" data-e="dien">
+              <rect x="122" y="140" width="66" height="40" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" />
+              <text x="155" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">⚡ Máy tính</text>
+              <text x="155" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Điện năng</text>
+            </g>
+            <!-- 6. Năng lượng âm (Loa) -->
+            <g class="cursor-pointer" data-e="am">
+              <rect x="264" y="42" width="64" height="44" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2" />
+              <text x="296" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">🔊 Loa</text>
+              <text x="296" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">NL Âm</text>
+            </g>
+            <!-- 7. Nhiệt năng (Bếp gas đun ấm) -->
+            <g class="cursor-pointer" data-e="nhiet">
+              <rect x="348" y="42" width="58" height="44" rx="10" fill="#ea580c" stroke="#9a3412" stroke-width="2" />
+              <text x="377" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">🔥 Bếp</text>
+              <text x="377" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Nhiệt năng</text>
+            </g>
+            <text x="210" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">👆 Bấm vào từng trạm trên bức tranh để soi nguồn phát &amp; ví dụ!</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div id="eBtns" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div id="eCard" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed space-y-1.5">
+            <div class="font-extrabold text-lg" style="color: var(--sub-ly);">🚗 1. Động năng</div>
+            <p><strong>Nguồn phát:</strong> Do sự <strong>chuyển động</strong> của vật. Ví dụ: ô tô đang chạy, cánh quạt quay, quả bóng lăn, gió thổi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh 2 bẫy phân loại cực hay gặp (SGK tr. 166–167)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🏔️ Đứng yên vẫn có Thế năng hấp dẫn!</h3>
+          <p class="text-base">Đồng hồ treo trên tường, lọ hoa đặt trên bàn, nước trong hồ thuỷ điện tuy <strong>đứng yên</strong> nhưng ở <strong>cao hơn mặt đất</strong> nên đều dự trữ <strong>thế năng hấp dẫn</strong>!</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🎆 Một hiện tượng có thể phát nhiều dạng năng lượng</h3>
+          <p class="text-base">Pháo hoa nổ (đầu bài) giải phóng hoá năng thành <strong>quang năng</strong> (sáng rực), <strong>năng lượng âm</strong> (tiếng nổ), <strong>nhiệt năng</strong> (nóng) và <strong>động năng</strong> (tia pháo bay)!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 47!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Một quyển sách nằm yên trên tầng cao nhất của giá sách cao 2 m so với sàn nhà. Quyển sách đó đang dự trữ dạng năng lượng nào?',
+        choices: ['Không có năng lượng vì đang đứng yên', 'Thế năng hấp dẫn (do ở trên cao so với mặt đất)', 'Điện năng'],
+        correctIndex: 1,
+        revealText: 'Mọi vật ở cao hơn mặt đất (ngay cả khi đứng yên!) đều dự trữ Thế năng hấp dẫn — thả tay ra nó sẽ rơi ngay xuống sàn!'
+      });
+
+      var FORMS = [
+        { k: 'dong', n: '1. Động năng', icon: '🚗', title: '🚗 1. Động năng', body: '<strong>Nguồn phát:</strong> Do sự <strong>chuyển động</strong> của vật. Ví dụ: ô tô chạy, cánh quạt quay, quả bóng lăn, dòng gió thổi.' },
+        { k: 'the', n: '2. Thế năng', icon: '🏔️', title: '🏔️ 2. Thế năng hấp dẫn', body: '<strong>Nguồn phát:</strong> Do vật ở <strong>trên cao so với mặt đất</strong> (kể cả khi đứng yên). Ví dụ: nước hồ thuỷ điện, cánh diều bay, đồng hồ treo tường.' },
+        { k: 'hoa', n: '3. Hoá năng', icon: '🔋', title: '🔋 3. Năng lượng hoá học (Hoá năng)', body: '<strong>Nguồn phát:</strong> Lưu trữ trong hoá chất, giải phóng khi có phản ứng hoá học. Ví dụ: thức ăn, pin, que diêm, pháo hoa, xăng dầu.' },
+        { k: 'dien', n: '4. Điện năng', icon: '⚡', title: '⚡ 4. Năng lượng điện (Điện năng)', body: '<strong>Nguồn phát:</strong> Do dòng điện cung cấp (pin, acquy, máy phát điện, pin mặt trời, sét). Rất dễ vận chuyển và chuyển hoá!' },
+        { k: 'quang', n: '5. Quang năng', icon: '☀️', title: '☀️ 5. Năng lượng ánh sáng (Quang năng)', body: '<strong>Nguồn phát:</strong> Từ các nguồn sáng tự nhiên hoặc nhân tạo (Mặt Trời, bóng đèn, ngọn lửa, đom đóm, sứa phát sáng).' },
+        { k: 'am', n: '6. NL Âm', icon: '🔊', title: '🔊 6. Năng lượng âm', body: '<strong>Nguồn phát:</strong> Lan truyền từ các nguồn phát âm khi rung động (màng loa, mặt trống, dây đàn, chuông, tiếng nói).' },
+        { k: 'nhiet', n: '7. Nhiệt năng', icon: '🔥', title: '🔥 7. Năng lượng nhiệt (Nhiệt năng)', body: '<strong>Nguồn phát:</strong> Toả ra từ nguồn nhiệt như Mặt Trời, bếp gas, bóng đèn sợi đốt, nhiên liệu đang cháy.' }
+      ];
+
+      var wrap = document.getElementById('eBtns');
+      function selectE(k, fromUser) {
+        var f = FORMS.find(function (x) { return x.k === k; }) || FORMS[0];
+        document.getElementById('e47Badge').textContent = f.n;
+        document.getElementById('eCard').innerHTML = '<div class="font-extrabold text-lg" style="color: var(--sub-ly);">' + f.title + '</div><p>' + f.body + '</p>';
+        wrap.querySelectorAll('button').forEach(function (b) {
+          var on = b.getAttribute('data-ek') === k;
+          b.className = on
+            ? 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-extrabold border-2 border-amber-600 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
+            : 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400';
+        });
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      FORMS.forEach(function (f) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-ek', f.k);
+        b.textContent = f.icon + ' ' + f.n.split('. ')[1];
+        b.addEventListener('click', function () { selectE(f.k, true); });
+        wrap.appendChild(b);
+      });
+      document.querySelectorAll('[data-e]').forEach(function (g) {
+        g.addEventListener('click', function () { selectE(g.getAttribute('data-e'), true); });
+      });
+      selectE('dong', false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-47',
+        lessonLabel: 'Bài 47',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Một vật đang chuyển động (ô tô chạy, quả bóng lăn, gió thổi) luôn có dạng năng lượng nào?', opts: ['Động năng', 'Hoá năng', 'Điện năng'], ans: 0, why: 'Mọi vật chuyển động đều có Động năng!' },
+          { type: 'core', q: 'Câu 2: Năng lượng dự trữ trong que diêm, pin, thức ăn và pháo hoa là dạng năng lượng nào?', opts: ['Thế năng hấp dẫn', 'Năng lượng hoá học (Hoá năng)', 'Năng lượng âm'], ans: 1, why: 'Thức ăn, pin, nhiên liệu, que diêm đều lưu trữ Hoá năng.' },
+          { type: 'trap', q: 'Câu 3: Khi áp nhẹ bàn tay vào màng loa ti vi đang mở nhạc thấy rung nhẹ, ta đang nhận biết dạng năng lượng nào?', opts: ['Năng lượng âm', 'Thế năng hấp dẫn', 'Hoá năng'], ans: 0, why: 'Sự rung động của màng loa hay mặt nước trong cốc cạnh loa là biểu hiện của Năng lượng âm!' },
+          { type: 'trap', q: 'Câu 4: Khi Khải ngồi đọc sách dưới ánh nắng ở sân trường (SGK tr.167), dạng năng lượng chính giúp mắt nhìn rõ trang sách là gì?', opts: ['Nhiệt năng', 'Quang năng (năng lượng ánh sáng)', 'Điện năng'], ans: 1, why: 'Đọc sách cần ánh sáng → năng lượng ánh sáng (quang năng) từ Mặt Trời!' },
+          { type: 'transfer', q: 'Câu 5: Khi một em bé trượt từ đỉnh cầu trượt xuống mặt đất (SGK tr.167), có sự tham gia của hai dạng năng lượng chính nào?', opts: ['Thế năng hấp dẫn (ở đỉnh cao) và Động năng (khi trượt xuống)', 'Điện năng và Quang năng', 'Hoá năng và Quang năng'], ans: 0, why: 'Ở đỉnh cầu trượt có thế năng hấp dẫn, khi trượt xuống chuyển hoá thành động năng!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

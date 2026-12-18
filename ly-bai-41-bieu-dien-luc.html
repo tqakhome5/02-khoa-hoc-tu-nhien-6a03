@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 41: Biểu diễn lực — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 41: Biểu diễn lực</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương VIII · SGK tr. 147–150 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Không nhìn thấy lực — nhưng chỉ cần vẽ ĐÚNG 1 mũi tên là đọc ra trọn 4 bí mật của lực! Thử tự lắp ráp mũi tên lực ngay bên dưới nhé.</p>
+        </div>
+        <button type="button" onclick="startTTS('ly41', 'Tóm tắt Bài 41: Biểu diễn lực', 'Đơn vị đo lực là niutơn, kí hiệu N; dụng cụ đo lực là lực kế lò xo. Mỗi lực có 4 đặc trưng: điểm đặt tại vật chịu lực, phương, chiều và độ lớn. Để biểu diễn lực ta vẽ một mũi tên có gốc tại điểm đặt trên vật, phương và chiều trùng phương chiều của lực, độ dài tỉ lệ với độ lớn theo một tỉ xích cho trước. Ví dụ với tỉ xích 1 xentimét ứng với 10 niutơn thì lực 30 niutơn được vẽ bằng mũi tên dài 3 xentimét chia 3 đoạn bằng nhau.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 41:</strong> <strong>1 mũi tên lực chứa đủ 4 yếu tố:</strong> <strong>Gốc</strong> (điểm đặt trên vật chịu lực) · <strong>Phương</strong> · <strong>Chiều</strong> · <strong>Độ dài</strong> (độ lớn theo tỉ xích, đơn vị <strong>N</strong>)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: XƯỞNG LẮP RÁP MŨI TÊN LỰC SVG -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Xưởng vẽ mũi tên lực theo tỉ xích 1 đoạn = 10 N (H.41.6)</h2>
+        <span id="vecBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">F = 30 N · Ngang · Trái → Phải</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 245" class="w-full h-auto" role="img" aria-label="Xưởng vẽ mũi tên biểu diễn lực theo điểm đặt, phương, chiều và tỉ xích 10 N">
+            <!-- Tỉ xích góc trên trái -->
+            <line x1="24" y1="26" x2="54" y2="26" stroke="#e11d48" stroke-width="3.5" />
+            <line x1="24" y1="20" x2="24" y2="32" stroke="#e11d48" stroke-width="2" />
+            <line x1="54" y1="20" x2="54" y2="32" stroke="#e11d48" stroke-width="2" />
+            <text x="64" y="30" font-size="12" font-weight="800" fill="#be123c">Tỉ xích: 1 đoạn = 10 N</text>
+
+            <!-- Vật chịu lực (Khối hộp ở tâm 200, 125) -->
+            <rect x="174" y="102" width="52" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+            <text x="200" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Vật A</text>
+            <!-- Điểm đặt -->
+            <circle cx="200" cy="125" r="5" fill="#e11d48" />
+            <!-- Mũi tên lực động -->
+            <g id="forceArrow"></g>
+            <text id="vecHud" x="200" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Gốc tại Vật A · Phương ngang · Trái → Phải · Dài 3 đoạn (30 N)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="text-sm font-bold khtn-muted">Chọn Phương &amp; Chiều của lực:</div>
+            <div class="khtn-seg-bar">
+              <button type="button" class="khtn-seg-btn is-active" data-dir="right">→ Phải</button>
+              <button type="button" class="khtn-seg-btn" data-dir="left">← Trái</button>
+              <button type="button" class="khtn-seg-btn" data-dir="up">↑ Lên trên</button>
+              <button type="button" class="khtn-seg-btn" data-dir="down">↓ Xuống dưới</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="magSlider">Chỉnh độ lớn lực F (10 N → 50 N):</label>
+              <span id="magVal" class="khtn-nums font-extrabold" style="color: var(--sub-ly);">30 N (3 đoạn)</span>
+            </div>
+            <input id="magSlider" type="range" min="10" max="50" step="10" value="30" class="khtn-range" />
+          </div>
+
+          <div id="vecExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Giống Hình 41.6 SGK:</strong> Lực <strong>30 N</strong> theo phương nằm ngang từ trái sang phải, với tỉ xích 1 đoạn = 10 N thì mũi tên dài đúng <strong>30 : 10 = 3 đoạn</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 147–150)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">📏 Đơn vị lực &amp; Cách dùng Lực kế</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Đơn vị lực: <strong>niutơn (N)</strong> · Dụng cụ đo: <strong>lực kế</strong> (H.41.3).</li>
+            <li>Cách đo: ước lượng → chọn lực kế → <strong>chỉnh về vạch 0</strong> → giữ lực kế <strong>dọc theo phương của lực cần đo</strong> → đọc kết quả.</li>
+            <li>Kéo co cân bằng (H.41.2a): 2 lực <strong>cùng phương, ngược chiều, cùng độ lớn</strong>!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚠️ Phân biệt Phương vs Chiều (Dễ nhầm!)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Phương:</strong> đường thẳng giá của lực (<em>nằm ngang</em>, <em>thẳng đứng</em>, hay <em>xiên</em>).</li>
+            <li><strong>Chiều:</strong> hướng mũi tên trên phương đó (<em>trái → phải</em> hay <em>phải → trái</em>; <em>trên → dưới</em> hay <em>dưới → trên</em>).</li>
+            <li>Lực kéo cá (H.41.5a): phương <strong>thẳng đứng</strong>, chiều <strong>từ dưới lên trên</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 41!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Muốn biểu diễn một lực đẩy có độ lớn 40 N theo tỉ xích 1 cm ứng với 10 N, ta cần vẽ mũi tên dài bao nhiêu xentimét?',
+        choices: ['2 cm', '4 cm (chia làm 4 đoạn bằng nhau)', '40 cm'],
+        correctIndex: 1,
+        revealText: 'Số đoạn = 40 N : 10 N = 4 đoạn → vẽ mũi tên dài 4 cm và chia vạch 4 đoạn đều nhau!'
+      });
+
+      var dir = 'right', mag = 30;
+      var arrowG = document.getElementById('forceArrow');
+      var slider = document.getElementById('magSlider');
+
+      function drawArrow(fromUser) {
+        var segs = mag / 10;
+        var step = (dir === 'up' || dir === 'down') ? 18 : 28;
+        var len = segs * step;
+        var x1 = 200, y1 = 125, x2 = x1, y2 = y1, dx = 0, dy = 0;
+        var labelDir = '';
+        if (dir === 'right') { dx = 1; x2 = x1 + len; labelDir = 'Phương ngang · Trái → Phải'; }
+        else if (dir === 'left') { dx = -1; x2 = x1 - len; labelDir = 'Phương ngang · Phải → Trái'; }
+        else if (dir === 'up') { dy = -1; y2 = y1 - len; labelDir = 'Phương thẳng đứng · Dưới → Trên'; }
+        else { dy = 1; y2 = y1 + len; labelDir = 'Phương thẳng đứng · Trên → Dưới'; }
+
+        var html = '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#e11d48" stroke-width="4" />';
+        for (var i = 1; i < segs; i++) {
+          var tx = x1 + dx * i * step;
+          var ty = y1 + dy * i * step;
+          if (dx !== 0) html += '<line x1="' + tx + '" y1="' + (ty - 5) + '" x2="' + tx + '" y2="' + (ty + 5) + '" stroke="#e11d48" stroke-width="2" />';
+          else html += '<line x1="' + (tx - 5) + '" y1="' + ty + '" x2="' + (tx + 5) + '" y2="' + ty + '" stroke="#e11d48" stroke-width="2" />';
+        }
+        var head = '';
+        if (dir === 'right') head = (x2 + 10) + ',' + y2 + ' ' + (x2 - 2) + ',' + (y2 - 7) + ' ' + (x2 - 2) + ',' + (y2 + 7);
+        else if (dir === 'left') head = (x2 - 10) + ',' + y2 + ' ' + (x2 + 2) + ',' + (y2 - 7) + ' ' + (x2 + 2) + ',' + (y2 + 7);
+        else if (dir === 'up') head = x2 + ',' + (y2 - 10) + ' ' + (x2 - 7) + ',' + (y2 + 2) + ' ' + (x2 + 7) + ',' + (y2 + 2);
+        else head = x2 + ',' + (y2 + 10) + ' ' + (x2 - 7) + ',' + (y2 - 2) + ' ' + (x2 + 7) + ',' + (y2 - 2);
+        html += '<polygon points="' + head + '" fill="#e11d48" />';
+        html += '<text x="' + (x2 + dx * 20 + (dy !== 0 ? 30 : 0)) + '" y="' + (y2 + dy * 16 + (dx !== 0 ? -12 : 4)) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">F = ' + mag + ' N</text>';
+        arrowG.innerHTML = html;
+
+        document.getElementById('magVal').textContent = mag + ' N (' + segs + ' đoạn)';
+        document.getElementById('vecBadge').textContent = 'F = ' + mag + ' N · ' + labelDir;
+        document.getElementById('vecHud').textContent = 'Gốc tại Vật A · ' + labelDir + ' · Dài ' + segs + ' đoạn (' + mag + ' N)';
+        document.getElementById('vecExplain').innerHTML = '<strong>Đọc đủ 4 yếu tố:</strong> Điểm đặt tại Vật A; ' + labelDir + '; độ lớn <strong>' + mag + ' N</strong> (vẽ đúng <strong>' + segs + ' đoạn</strong> theo tỉ xích 10 N)!';
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      document.querySelectorAll('[data-dir]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          dir = b.getAttribute('data-dir');
+          document.querySelectorAll('[data-dir]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          drawArrow(true);
+        });
+      });
+      slider.addEventListener('input', function () { mag = Number(slider.value); drawArrow(true); });
+      drawArrow(false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-41',
+        lessonLabel: 'Bài 41',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Đơn vị đo lực và dụng cụ đo lực trong Vật lí là gì?', opts: ['Kilôgam (kg) và Cân đồng hồ', 'Niutơn (N) và Lực kế', 'Mét (m) và Thước thẳng'], ans: 1, why: 'Lực đo bằng lực kế và có đơn vị là niutơn (kí hiệu N, theo tên nhà bác học Isaac Newton).' },
+          { type: 'core', q: 'Câu 2: Gốc của mũi tên biểu diễn lực phải đặt ở đâu?', opts: ['Tại vật chịu lực tác dụng', 'Ở bất kì chỗ nào trên tờ giấy', 'Ở đầu người tác dụng lực'], ans: 0, why: 'Gốc mũi tên biểu diễn điểm đặt — luôn đặt tại vật chịu lực tác dụng!' },
+          { type: 'trap', q: 'Câu 3: Trong trò chơi kéo co (H.41.2a), hai đội kéo ngang về hai phía ngược nhau khiến dây đứng yên. Nhận xét nào ĐÚNG?', opts: ['Hai lực khác phương, cùng chiều', 'Hai lực cùng phương nằm ngang, ngược chiều và cùng độ lớn', 'Hai lực cùng phương, cùng chiều'], ans: 1, why: 'Cùng nằm trên 1 đường ngang (cùng phương), kéo về 2 bên ngược nhau (ngược chiều) và bằng nhau nên dây đứng yên!' },
+          { type: 'trap', q: 'Câu 4: Khi kéo 1 khối gỗ trượt trên mặt bàn nằm ngang để đo lực kéo bằng lực kế lò xo (H.41.4a), ta phải cầm lực kế thế nào?', opts: ['Cầm lực kế thẳng đứng hướng lên trời', 'Cầm lực kế nằm ngang dọc theo phương của lực kéo cần đo', 'Cầm chéo góc 45 độ'], ans: 1, why: 'Luôn giữ lực kế dọc theo đúng phương của lực cần đo và đã chỉnh vạch 0 trước đó!' },
+          { type: 'transfer', q: 'Câu 5: Với tỉ xích 1 cm ứng với 5 N, một mũi tên thẳng đứng hướng xuống dưới dài 4 cm biểu diễn lực có độ lớn bằng bao nhiêu?', opts: ['9 N', '20 N', '1,25 N'], ans: 1, why: 'Mỗi 1 cm ứng với 5 N → dài 4 cm tương ứng độ lớn lực F = 4 × 5 = 20 N!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

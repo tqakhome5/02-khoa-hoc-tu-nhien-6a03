@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 40: Lực là gì? — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 40: Lực là gì?</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương VIII · SGK tr. 144–146 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Ta không thể nhìn thấy lực bằng mắt thường — nhưng dựa vào dấu hiệu nào để biết có lực đang tác dụng lên quả bóng hay xe lăn?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly40', 'Tóm tắt Bài 40: Lực là gì', 'Tác dụng đẩy hoặc kéo của vật này lên vật khác gọi là lực. Lực tác dụng lên vật có thể gây ra hai kết quả, thậm chí cùng lúc: một là làm thay đổi chuyển động như nhanh dần, chậm dần, dừng lại, đổi hướng; hai là làm biến dạng vật như nén lò xo, kéo dãn dây cao su. Dựa vào sự chạm nhau, ta chia thành lực tiếp xúc như vợt đánh bóng, gió đẩy buồm, lò xo đẩy xe; và lực không tiếp xúc như nam châm hút kẹp sắt từ xa hay lực hút của Trái Đất làm quả bóng rơi.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 40:</strong> <strong>Lực = tác dụng đẩy hoặc kéo</strong> gây ra <strong>đổi chuyển động</strong> và/hoặc <strong>biến dạng vật</strong>; chạm nhau là <strong>lực tiếp xúc</strong>, tác dụng từ xa là <strong>lực không tiếp xúc</strong>!
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thử 4 thí nghiệm phân biệt Lực tiếp xúc &amp; Không tiếp xúc (H.40.2–40.5)</h2>
+        <span id="f40Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Lực tiếp xúc · Đổi chuyển động + Biến dạng</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 220" class="w-full h-auto" role="img" aria-label="4 thí nghiệm minh hoạ tác dụng của lực, lực tiếp xúc và lực không tiếp xúc">
+            <!-- 1: Vợt đánh bóng tennis (vừa đổi hướng vừa biến dạng - Tiếp xúc) -->
+            <g id="f40-1">
+              <ellipse cx="148" cy="110" rx="20" ry="52" fill="none" stroke="#0f172a" stroke-width="5" />
+              <line x1="148" y1="162" x2="148" y2="205" stroke="#475569" stroke-width="8" stroke-linecap="round" />
+              <ellipse cx="184" cy="110" rx="18" ry="24" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5" />
+              <path d="M210 110 L272 110" stroke="#e11d48" stroke-width="4" />
+              <polygon points="278,110 264,102 264,118" fill="#e11d48" />
+              <text x="200" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Vợt tennis đập vào quả bóng (H. đầu bài d)</text>
+              <text x="200" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Vừa làm bóng MÉO (biến dạng) vừa BẬT NGƯỢC (đổi hướng)!</text>
+            </g>
+            <!-- 2: Lò xo lá tròn đẩy xe A (H.40.4 - Tiếp xúc) -->
+            <g id="f40-2" style="display:none;">
+              <line x1="24" y1="162" x2="376" y2="162" stroke="#64748b" stroke-width="3" />
+              <rect x="40" y="96" width="14" height="66" fill="#475569" />
+              <ellipse cx="102" cy="134" rx="48" ry="22" fill="none" stroke="#0284c7" stroke-width="4" />
+              <rect x="220" y="122" width="76" height="28" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+              <circle cx="238" cy="154" r="8" fill="#0f172a" /><circle cx="278" cy="154" r="8" fill="#0f172a" />
+              <text x="258" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Xe A</text>
+              <line x1="152" y1="134" x2="216" y2="134" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="184" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">Chưa chạm!</text>
+              <text x="200" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Thí nghiệm H.40.4: Lò xo bung ra nhưng KHÔNG chạm xe A</text>
+              <text x="200" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Xe A đứng yên → Lực lò xo là LỰC TIẾP XÚC!</text>
+            </g>
+            <!-- 3: Hai xe nam châm hút nhau từ xa (H.40.5 - Không tiếp xúc) -->
+            <g id="f40-3" style="display:none;">
+              <line x1="24" y1="162" x2="376" y2="162" stroke="#64748b" stroke-width="3" />
+              <rect x="64" y="126" width="84" height="24" rx="5" fill="#fb923c" />
+              <rect x="74" y="106" width="32" height="18" fill="#2563eb" /><rect x="106" y="106" width="32" height="18" fill="#ef4444" />
+              <text x="90" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">S</text><text x="122" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">N</text>
+              <circle cx="82" cy="154" r="8" fill="#0f172a" /><circle cx="130" cy="154" r="8" fill="#0f172a" />
+              <rect x="234" y="126" width="84" height="24" rx="5" fill="#38bdf8" />
+              <rect x="244" y="106" width="32" height="18" fill="#2563eb" /><rect x="276" y="106" width="32" height="18" fill="#ef4444" />
+              <text x="260" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">S</text><text x="292" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">N</text>
+              <circle cx="252" cy="154" r="8" fill="#0f172a" /><circle cx="300" cy="154" r="8" fill="#0f172a" />
+              <path d="M156 115 L226 115" stroke="#16a34a" stroke-width="3" stroke-dasharray="5 3" />
+              <polygon points="154,115 164,109 164,121" fill="#16a34a" /><polygon points="228,115 218,109 218,121" fill="#16a34a" />
+              <text x="200" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Thí nghiệm H.40.5: Đưa xe nam châm B lại gần xe A</text>
+              <text x="200" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Chưa chạm mà xe A đã chạy lại → LỰC KHÔNG TIẾP XÚC!</text>
+            </g>
+            <!-- 4: Quả bóng rơi tự do (H. đầu bài b - Không tiếp xúc) -->
+            <g id="f40-4" style="display:none;">
+              <circle cx="200" cy="74" r="22" fill="#f97316" stroke="#c2410c" stroke-width="2.5" />
+              <line x1="200" y1="100" x2="200" y2="156" stroke="#e11d48" stroke-width="4" />
+              <polygon points="200,164 192,150 208,150" fill="#e11d48" />
+              <rect x="44" y="172" width="312" height="14" rx="4" fill="#65a30d" />
+              <text x="200" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Thả tay: Trái Đất hút quả bóng rơi xuống (H. đầu bài b)</text>
+              <text x="200" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Mặt đất chưa chạm bóng vẫn kéo rơi → LỰC KHÔNG TIẾP XÚC!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn 4 thí nghiệm lực">
+            <button type="button" class="khtn-seg-btn is-active" data-f40="1">🎾 Vợt đánh bóng</button>
+            <button type="button" class="khtn-seg-btn" data-f40="2">🌀 Lò xo H.40.4</button>
+            <button type="button" class="khtn-seg-btn" data-f40="3">🧲 Nam châm H.40.5</button>
+            <button type="button" class="khtn-seg-btn" data-f40="4">🏀 Bóng rơi</button>
+          </div>
+
+          <div id="f40Text" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Vợt đánh bóng tennis:</strong> Mặt vợt chạm vào bóng (<strong>lực tiếp xúc</strong>) và gây ra <strong>cả 2 tác dụng cùng lúc</strong>: làm bóng bị móp (biến dạng) và bật ngược lại (đổi hướng chuyển động)!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 144–146)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚽ 5 Biểu hiện đổi chuyển động (H.40.2)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Đá bóng đang đứng yên → <strong>bắt đầu chuyển động</strong>.</li>
+            <li>Đá nối theo chiều bóng lăn → <strong>chuyển động nhanh dần</strong>.</li>
+            <li>Cỏ sân cản bóng → <strong>chậm dần</strong>; thủ môn bắt dính → <strong>dừng lại</strong>; hậu vệ phá sang trái → <strong>đổi hướng</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🤝 Tiếp xúc vs Không tiếp xúc</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Lực tiếp xúc:</strong> tay đẩy xe, gió đẩy cánh buồm, lò xo đẩy xe A, vợt đập bóng.</li>
+            <li><strong>Lực không tiếp xúc:</strong> nam châm hút kẹp sắt từ xa, lực hút của Trái Đất làm quả bóng rơi.</li>
+            <li>Một lực có thể gây ra <strong>đồng thời</strong> biến đổi chuyển động và biến dạng vật!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 40!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong Hình 40.1 (đầu bài), lực của gió thổi vào cánh buồm làm thuyền chạy là lực tiếp xúc hay lực không tiếp xúc?',
+        choices: ['Lực KHÔNG tiếp xúc vì ta không nhìn thấy gió', 'Lực TIẾP XÚC vì không khí (gió) chạm trực tiếp vào mặt cánh buồm', 'Không phải là lực'],
+        correctIndex: 1,
+        revealText: 'Bẫy cực hay! Gió chính là luồng không khí chuyển động đập trực tiếp vào bề mặt cánh buồm → đó là LỰC TIẾP XÚC!'
+      });
+
+      var DATA = {
+        1: { badge: 'Lực tiếp xúc · Đổi chuyển động + Biến dạng', html: '<strong>Vợt đánh bóng tennis:</strong> Mặt vợt chạm vào bóng (<strong>lực tiếp xúc</strong>) và gây ra <strong>cả 2 tác dụng cùng lúc</strong>: làm bóng biến dạng và bật ngược đổi hướng!' },
+        2: { badge: 'Lực tiếp xúc (H.40.4)', html: '<strong>Thí nghiệm H.40.4:</strong> Lò xo bung ra chỉ tới điểm B chưa chạm vào xe A nên xe đứng yên. Muốn đẩy được xe, xe phải nằm trong khoảng OB để lò xo <strong>chạm vào</strong>!' },
+        3: { badge: 'Lực không tiếp xúc (H.40.5)', html: '<strong>Thí nghiệm H.40.5:</strong> Đẩy xe nam châm B lại gần, chưa cần chạm vào xe A thì lực từ (<strong>lực không tiếp xúc</strong>) đã kéo xe A chuyển động!' },
+        4: { badge: 'Lực không tiếp xúc (Lực hút Trái Đất)', html: '<strong>Thả rơi quả bóng:</strong> Dù mặt đất không hề chạm tay vào quả bóng ở trên cao, Trái Đất vẫn kéo quả bóng rơi xuống nhanh dần!' }
+      };
+
+      var btns = document.querySelectorAll('[data-f40]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-f40');
+          ['1', '2', '3', '4'].forEach(function (id) { document.getElementById('f40-' + id).style.display = (id === k) ? '' : 'none'; });
+          document.getElementById('f40Badge').textContent = DATA[k].badge;
+          document.getElementById('f40Text').innerHTML = DATA[k].html;
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-40',
+        lessonLabel: 'Bài 40',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Khi vật A đẩy hoặc kéo vật B, ta nói điều gì?', opts: ['Vật A tác dụng lực lên vật B', 'Vật A nặng hơn vật B', 'Vật A đứng yên'], ans: 0, why: 'Tác dụng đẩy hoặc kéo của vật này lên vật khác gọi là lực.' },
+          { type: 'core', q: 'Câu 2: Trong trận bóng đá, thủ môn lao ra bắt dính quả bóng đang bay vào khung thành — lực của thủ môn đã làm bóng thay đổi thế nào?', opts: ['Bắt đầu chuyển động', 'Dừng lại', 'Chuyển động nhanh dần'], ans: 1, why: 'Bóng đang bay bị thủ môn bắt dính là tác dụng làm vật dừng lại (H.40.2d).' },
+          { type: 'trap', q: 'Câu 3: Cặp lực nào sau đây ĐỀU là lực KHÔNG tiếp xúc?', opts: ['Lực gió thổi căng buồm và lực tay kéo dây cao su', 'Lực nam châm hút kẹp sắt từ xa và lực hút của Trái Đất lên quả táo', 'Lực chân sút bóng và lực vợt đập bóng'], ans: 1, why: 'Lực từ của nam châm và lực hấp dẫn của Trái Đất đều tác dụng từ xa mà không cần tiếp xúc!' },
+          { type: 'trap', q: 'Câu 4: Trường hợp nào lực gây ra ĐỒNG THỜI cả biến dạng và thay đổi chuyển động?', opts: ['Lò xo nằm yên trên bàn', 'Vợt tennis đập mạnh làm quả bóng vừa móp lại vừa bật ngược ra xa', 'Cái bàn đặt yên trên sàn nhà'], ans: 1, why: 'Quả bóng vừa bị nén biến dạng vừa bật ngược đổi hướng chuyển động ngay lúc va chạm vợt!' },
+          { type: 'transfer', q: 'Câu 5: Khi Khải dùng tay bóp nhẹ vỏ chai nhựa rỗng, vỏ chai bị lõm vào — lực của tay đã gây ra tác dụng nào là chính?', opts: ['Làm biến dạng vỏ chai', 'Làm chai bay lên trời', 'Lực không tiếp xúc'], ans: 0, why: 'Vỏ chai đổi hình dạng (bị lõm vào) chính là tác dụng làm biến dạng vật của lực tiếp xúc!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

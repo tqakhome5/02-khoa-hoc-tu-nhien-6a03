@@ -157,27 +157,47 @@ window.SUBJECT_ATLAS_CONFIG = {
           ]
         },
         {
-          key: 'ly-c1a',
-          title: 'Chương I-A: Mở đầu & Kính soi',
+          key: 'ly-c1',
+          title: 'Chương I: Mở đầu về KHTN',
           href: 'ly-bai-01-gioi-thieu-khtn.html',
-          keywords: 'chuong 1 mo dau khtn an toan phong thuc hanh kinh lup kinh hien vi',
+          keywords: 'chuong 1 mo dau khtn an toan phong thuc hanh kinh lup kinh hien vi do luong chieu dai khoi luong thoi gian nhiet do',
           children: [
             { title: 'Bài 1: Giới thiệu về KHTN', href: 'ly-bai-01-gioi-thieu-khtn.html', trackKey: 'ly:b1', kind: 'lab', lessonId: 'ly-bai-01', keywords: 'bai 1 khoa hoc tu nhien vat song khong song 5 linh vuc' },
             { title: 'Bài 2: An toàn phòng thực hành', href: 'ly-bai-02-an-toan-phong-thuc-hanh.html', trackKey: 'ly:b2', kind: 'lab', lessonId: 'ly-bai-02', keywords: 'bai 2 an toan bien bao cam canh bao nguy hiem phong thuc hanh' },
             { title: 'Bài 3: Sử dụng kính lúp', href: 'ly-bai-03-su-dung-kinh-lup.html', trackKey: 'ly:b3', kind: 'lab', lessonId: 'ly-bai-03', keywords: 'bai 3 kinh lup 3 den 20 lan gan la' },
-            { title: 'Bài 4: Kính hiển vi quang học', href: 'ly-bai-04-su-dung-kinh-hien-vi.html', trackKey: 'ly:b4', kind: 'lab', lessonId: 'ly-bai-04', keywords: 'bai 4 kinh hien vi 40 den 3000 lan thi kinh vat kinh oc to oc nho' }
-          ]
-        },
-        {
-          key: 'ly-c1b',
-          title: 'Chương I-B: Đo lường (B5–8)',
-          href: 'ly-bai-05-do-chieu-dai.html',
-          keywords: 'chuong 1 do luong chieu dai khoi luong thoi gian nhiet do',
-          children: [
+            { title: 'Bài 4: Kính hiển vi quang học', href: 'ly-bai-04-su-dung-kinh-hien-vi.html', trackKey: 'ly:b4', kind: 'lab', lessonId: 'ly-bai-04', keywords: 'bai 4 kinh hien vi 40 den 3000 lan thi kinh vat kinh oc to oc nho' },
             { title: 'Bài 5: Đo chiều dài', href: 'ly-bai-05-do-chieu-dai.html', trackKey: 'ly:b5', kind: 'lab', lessonId: 'ly-bai-05', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn the tich binh chia do' },
             { title: 'Bài 6: Đo khối lượng', href: 'ly-bai-06-do-khoi-luong.html', trackKey: 'ly:b6', kind: 'lab', lessonId: 'ly-bai-06', keywords: 'bai 6 do khoi luong can dong ho can dien tu tare kg' },
             { title: 'Bài 7: Đo thời gian', href: 'ly-bai-07-do-thoi-gian.html', trackKey: 'ly:b7', kind: 'lab', lessonId: 'ly-bai-07', keywords: 'bai 7 do thoi gian dong ho bam giay giay s' },
             { title: 'Bài 8: Đo nhiệt độ', href: 'ly-bai-08-do-nhiet-do.html', trackKey: 'ly:b8', kind: 'lab', lessonId: 'ly-bai-08', keywords: 'bai 8 do nhiet do nhiet ke y te cho that 35 42 do c do f' }
+          ]
+        },
+        {
+          key: 'ly-c8',
+          title: 'Chương VIII: Lực trong đời sống',
+          href: 'ly-bai-40-luc-la-gi.html',
+          keywords: 'chuong 8 luc trong doi song bieu dien lo xo trong luong hap dan ma sat luc can nuoc',
+          children: [
+            { title: 'Bài 40: Lực là gì?', href: 'ly-bai-40-luc-la-gi.html', trackKey: 'ly:b40', kind: 'lab', lessonId: 'ly-bai-40', keywords: 'bai 40 luc la gi day keo bien dang tiep xuc khong tiep xuc' },
+            { title: 'Bài 41: Biểu diễn lực', href: 'ly-bai-41-bieu-dien-luc.html', trackKey: 'ly:b41', kind: 'lab', lessonId: 'ly-bai-41', keywords: 'bai 41 bieu dien luc mui ten diem dat phuong chieu do lon ti xich newton' },
+            { title: 'Bài 42: Biến dạng của lò xo', href: 'ly-bai-42-bien-dang-lo-xo.html', trackKey: 'ly:b42', kind: 'lab', lessonId: 'ly-bai-42', keywords: 'bai 42 bien dang lo xo do dan delta l dan hoi luc ke' },
+            { title: 'Bài 43: Trọng lượng, lực hấp dẫn', href: 'ly-bai-43-trong-luong-luc-hap-dan.html', trackKey: 'ly:b43', kind: 'lab', lessonId: 'ly-bai-43', keywords: 'bai 43 trong luong luc hap dan p 10m mat trang hoa tinh niu ton' },
+            { title: 'Bài 44: Lực ma sát', href: 'ly-bai-44-luc-ma-sat.html', trackKey: 'ly:b44', kind: 'lab', lessonId: 'ly-bai-44', keywords: 'bai 44 luc ma sat nghi truot o bi an toan giao thong' },
+            { title: 'Bài 45: Lực cản của nước', href: 'ly-bai-45-luc-can-cua-nuoc.html', trackKey: 'ly:b45', kind: 'lab', lessonId: 'ly-bai-45', keywords: 'bai 45 luc can cua nuoc khi dong hoc ca map tau ngam' }
+          ]
+        },
+        {
+          key: 'ly-c9',
+          title: 'Chương IX: Năng lượng',
+          href: 'ly-bai-46-nang-luong-va-truyen-nang-luong.html',
+          keywords: 'chuong 9 nang luong chuyen hoa bao toan hao phi tai tao tiet kiem',
+          children: [
+            { title: 'Bài 46: Năng lượng & Truyền NL', href: 'ly-bai-46-nang-luong-va-truyen-nang-luong.html', trackKey: 'ly:b46', kind: 'lab', lessonId: 'ly-bai-46', keywords: 'bai 46 nang luong truyen nang luong jun joule nhien lieu' },
+            { title: 'Bài 47: Một số dạng năng lượng', href: 'ly-bai-47-mot-so-dang-nang-luong.html', trackKey: 'ly:b47', kind: 'lab', lessonId: 'ly-bai-47', keywords: 'bai 47 7 dang nang luong dong the hoa dien quang am nhiet' },
+            { title: 'Bài 48: Chuyển hoá năng lượng', href: 'ly-bai-48-su-chuyen-hoa-nang-luong.html', trackKey: 'ly:b48', kind: 'lab', lessonId: 'ly-bai-48', keywords: 'bai 48 chuyen hoa bao toan nang luong qua bong nay may say toc' },
+            { title: 'Bài 49: Năng lượng hao phí', href: 'ly-bai-49-nang-luong-hao-phi.html', trackKey: 'ly:b49', kind: 'lab', lessonId: 'ly-bai-49', keywords: 'bai 49 nang luong hao phi den led 80j soi dot 5j compact 20j' },
+            { title: 'Bài 50: Năng lượng tái tạo', href: 'ly-bai-50-nang-luong-tai-tao.html', trackKey: 'ly:b50', kind: 'lab', lessonId: 'ly-bai-50', keywords: 'bai 50 nang luong tai tao mat troi gio nuoc dia nhiet sinh khoi urani' },
+            { title: 'Bài 51: Tiết kiệm năng lượng', href: 'ly-bai-51-tiet-kiem-nang-luong.html', trackKey: 'ly:b51', kind: 'lab', lessonId: 'ly-bai-51', keywords: 'bai 51 tiet kiem nang luong chi phi den tai che' }
           ]
         }
       ]
@@ -269,15 +289,15 @@ window.SUBJECT_ATLAS_CONFIG = {
    * CHỈ MỤC SÂU ĐỦ 55/55 BÀI HỌC SGK KHTN 6 (KẾT NỐI TRI THỨC)
    * ========================================================================= */
   lessonsIndex: [
-    /* Chương I — Mở đầu & Đo lường (Bài 1–8) */
-    { title: 'Bài 1: Giới thiệu về Khoa học tự nhiên', path: 'Chương I-A · Mở đầu (SGK tr. 7–10)', href: 'ly-bai-01-gioi-thieu-khtn.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 1 gioi thieu khoa hoc tu nhien vat song vat khong song' },
-    { title: 'Bài 2: An toàn trong phòng thực hành', path: 'Chương I-A · Mở đầu (SGK tr. 11–12)', href: 'ly-bai-02-an-toan-phong-thuc-hanh.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 2 an toan phong thuc hanh ky hieu canh bao' },
-    { title: 'Bài 3: Sử dụng kính lúp', path: 'Chương I-A · Mở đầu (SGK tr. 13–14)', href: 'ly-bai-03-su-dung-kinh-lup.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 3 kinh lup phong dai vat nho' },
-    { title: 'Bài 4: Sử dụng kính hiển vi quang học', path: 'Chương I-A · Mở đầu (SGK tr. 15–16)', href: 'ly-bai-04-su-dung-kinh-hien-vi.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 4 kinh hien vi quang hoc thi kinh vat kinh do phong dai' },
-    { title: 'Bài 5: Đo chiều dài', path: 'Chương I-B · Đo lường (SGK tr. 17–19)', href: 'ly-bai-05-do-chieu-dai.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn' },
-    { title: 'Bài 6: Đo khối lượng', path: 'Chương I-B · Đo lường (SGK tr. 20–21)', href: 'ly-bai-06-do-khoi-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 6 do khoi luong can kilogam kg' },
-    { title: 'Bài 7: Đo thời gian', path: 'Chương I-B · Đo lường (SGK tr. 22–23)', href: 'ly-bai-07-do-thoi-gian.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 7 do thoi gian dong ho bam giay' },
-    { title: 'Bài 8: Đo nhiệt độ', path: 'Chương I-B · Đo lường (SGK tr. 24–27)', href: 'ly-bai-08-do-nhiet-do.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 8 do nhiet do nhiet ke y te thuy ngan cho that 35 42 do c' },
+    /* Chương I — Mở đầu về KHTN (Bài 1–8) */
+    { title: 'Bài 1: Giới thiệu về Khoa học tự nhiên', path: 'Chương I · Mở đầu về KHTN (SGK tr. 7–10)', href: 'ly-bai-01-gioi-thieu-khtn.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 1 gioi thieu khoa hoc tu nhien vat song vat khong song' },
+    { title: 'Bài 2: An toàn trong phòng thực hành', path: 'Chương I · Mở đầu về KHTN (SGK tr. 11–12)', href: 'ly-bai-02-an-toan-phong-thuc-hanh.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 2 an toan phong thuc hanh ky hieu canh bao' },
+    { title: 'Bài 3: Sử dụng kính lúp', path: 'Chương I · Mở đầu về KHTN (SGK tr. 13–14)', href: 'ly-bai-03-su-dung-kinh-lup.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 3 kinh lup phong dai vat nho' },
+    { title: 'Bài 4: Sử dụng kính hiển vi quang học', path: 'Chương I · Mở đầu về KHTN (SGK tr. 15–16)', href: 'ly-bai-04-su-dung-kinh-hien-vi.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 4 kinh hien vi quang hoc thi kinh vat kinh do phong dai' },
+    { title: 'Bài 5: Đo chiều dài', path: 'Chương I · Mở đầu về KHTN (SGK tr. 17–19)', href: 'ly-bai-05-do-chieu-dai.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn' },
+    { title: 'Bài 6: Đo khối lượng', path: 'Chương I · Mở đầu về KHTN (SGK tr. 20–21)', href: 'ly-bai-06-do-khoi-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 6 do khoi luong can kilogam kg' },
+    { title: 'Bài 7: Đo thời gian', path: 'Chương I · Mở đầu về KHTN (SGK tr. 22–23)', href: 'ly-bai-07-do-thoi-gian.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 7 do thoi gian dong ho bam giay' },
+    { title: 'Bài 8: Đo nhiệt độ', path: 'Chương I · Mở đầu về KHTN (SGK tr. 24–27)', href: 'ly-bai-08-do-nhiet-do.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 8 do nhiet do nhiet ke y te thuy ngan cho that 35 42 do c' },
 
     /* Chương II–IV — Hoá học (Bài 9–17) */
     { title: 'Bài 9: Sự đa dạng của chất', path: 'Chương II · Hoá học (SGK tr. 28–29)', href: 'hoa-bai-09-su-da-dang-cua-chat.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 9 su da dang cua chat vat the tinh chat vat li hoa hoc' },
@@ -315,18 +335,18 @@ window.SUBJECT_ATLAS_CONFIG = {
     { title: 'Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên', path: 'Chương VII · Sinh học (SGK tr. 139–143)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C7', keywords: 'bai 39 tim hieu sinh vat ngoai thien nhien' },
 
     /* Chương VIII–IX — Vật lí (Bài 40–51) */
-    { title: 'Bài 40: Lực là gì?', path: 'Chương VIII · Vật lí (SGK tr. 144–146)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C8', keywords: 'bai 40 luc la gi day keo bien dang bien doi chuyen dong' },
-    { title: 'Bài 41: Biểu diễn lực', path: 'Chương VIII · Vật lí (SGK tr. 147–150)', href: 'on-tap-hk1.html#nguyen-ly', cat: 'ly', kind: 'lab', kindLabel: 'SGK C8', keywords: 'bai 41 bieu dien luc mui ten diem dat phuong chieu do lon newton' },
-    { title: 'Bài 42: Biến dạng của lò xo', path: 'Chương VIII · Vật lí (SGK tr. 151–153)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C8', keywords: 'bai 42 bien dang lo xo do dan luc ke' },
-    { title: 'Bài 43: Trọng lượng, lực hấp dẫn', path: 'Chương VIII · Vật lí (SGK tr. 154–156)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C8', keywords: 'bai 43 trong luong trong luc luc hap dan p 10m khoi luong' },
-    { title: 'Bài 44: Lực ma sát', path: 'Chương VIII · Vật lí (SGK tr. 157–159)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C8', keywords: 'bai 44 luc ma sat truot lan nghi co loi co hai' },
-    { title: 'Bài 45: Lực cản của nước', path: 'Chương VIII · Vật lí (SGK tr. 160–161)', href: 'ly-tong-quan-on-thi.html#tu-luan', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C8', keywords: 'bai 45 luc can cua nuoc hinh thoi tau ngam ca boi' },
-    { title: 'Bài 46: Năng lượng và sự truyền năng lượng', path: 'Chương IX · Vật lí (SGK tr. 162–164)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 46 nang luong truyen nang luong jun joule' },
-    { title: 'Bài 47: Một số dạng năng lượng', path: 'Chương IX · Vật lí (SGK tr. 165–167)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 47 dong nang the nang quang nang nhiet nang dien nang hoa nang' },
-    { title: 'Bài 48: Sự chuyển hoá năng lượng', path: 'Chương IX · Vật lí (SGK tr. 168–170)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C9', keywords: 'bai 48 chuyen hoa bao toan nang luong den led 100j' },
-    { title: 'Bài 49: Năng lượng hao phí', path: 'Chương IX · Vật lí (SGK tr. 171–172)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C9', keywords: 'bai 49 nang luong hao phi nhiet nang bong den soi dot' },
-    { title: 'Bài 50: Năng lượng tái tạo', path: 'Chương IX · Vật lí (SGK tr. 173–175)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 50 nang luong tai tao mat troi gio thuy trieu sinh khoi' },
-    { title: 'Bài 51: Tiết kiệm năng lượng', path: 'Chương IX · Vật lí (SGK tr. 176–178)', href: 'ly-tong-quan-on-thi.html#tu-luan', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C9', keywords: 'bai 51 tiet kiem nang luong dien xanh' },
+    { title: 'Bài 40: Lực là gì?', path: 'Chương VIII · Vật lí (SGK tr. 144–146)', href: 'ly-bai-40-luc-la-gi.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 40 luc la gi day keo bien dang bien doi chuyen dong' },
+    { title: 'Bài 41: Biểu diễn lực', path: 'Chương VIII · Vật lí (SGK tr. 147–150)', href: 'ly-bai-41-bieu-dien-luc.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 41 bieu dien luc mui ten diem dat phuong chieu do lon newton' },
+    { title: 'Bài 42: Biến dạng của lò xo', path: 'Chương VIII · Vật lí (SGK tr. 151–153)', href: 'ly-bai-42-bien-dang-lo-xo.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 42 bien dang lo xo do dan luc ke' },
+    { title: 'Bài 43: Trọng lượng, lực hấp dẫn', path: 'Chương VIII · Vật lí (SGK tr. 154–156)', href: 'ly-bai-43-trong-luong-luc-hap-dan.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 43 trong luong trong luc luc hap dan p 10m khoi luong' },
+    { title: 'Bài 44: Lực ma sát', path: 'Chương VIII · Vật lí (SGK tr. 157–159)', href: 'ly-bai-44-luc-ma-sat.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 44 luc ma sat truot lan nghi co loi co hai' },
+    { title: 'Bài 45: Lực cản của nước', path: 'Chương VIII · Vật lí (SGK tr. 160–161)', href: 'ly-bai-45-luc-can-cua-nuoc.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 45 luc can cua nuoc hinh thoi tau ngam ca boi' },
+    { title: 'Bài 46: Năng lượng và sự truyền năng lượng', path: 'Chương IX · Vật lí (SGK tr. 162–164)', href: 'ly-bai-46-nang-luong-va-truyen-nang-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 46 nang luong truyen nang luong jun joule' },
+    { title: 'Bài 47: Một số dạng năng lượng', path: 'Chương IX · Vật lí (SGK tr. 165–167)', href: 'ly-bai-47-mot-so-dang-nang-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 47 dong nang the nang quang nang nhiet nang dien nang hoa nang' },
+    { title: 'Bài 48: Sự chuyển hoá năng lượng', path: 'Chương IX · Vật lí (SGK tr. 168–170)', href: 'ly-bai-48-su-chuyen-hoa-nang-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 48 chuyen hoa bao toan nang luong den led 100j' },
+    { title: 'Bài 49: Năng lượng hao phí', path: 'Chương IX · Vật lí (SGK tr. 171–172)', href: 'ly-bai-49-nang-luong-hao-phi.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 49 nang luong hao phi nhiet nang bong den soi dot' },
+    { title: 'Bài 50: Năng lượng tái tạo', path: 'Chương IX · Vật lí (SGK tr. 173–175)', href: 'ly-bai-50-nang-luong-tai-tao.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 50 nang luong tai tao mat troi gio thuy trieu sinh khoi' },
+    { title: 'Bài 51: Tiết kiệm năng lượng', path: 'Chương IX · Vật lí (SGK tr. 176–178)', href: 'ly-bai-51-tiet-kiem-nang-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 51 tiet kiem nang luong dien xanh' },
 
     /* Chương X — Thiên văn (Bài 52–55) */
     { title: 'Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể', path: 'Chương X · Thiên văn (SGK tr. 179–182)', href: 'thien-van-bai-52-mat-troi-thien-the.html', cat: 'thien-van', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 52 mat troi moc dong lan tay trai dat tu quay tay sang dong thien the' },

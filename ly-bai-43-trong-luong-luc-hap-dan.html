@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 43: Trọng lượng, lực hấp dẫn — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 43: Trọng lượng, lực hấp dẫn</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương VIII · SGK tr. 154–156 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Bộ đồ phi hành gia nặng tới 50 kg trên Trái Đất — vì sao lên Mặt Trăng họ lại nhảy bật nhẹ tênh như lông hồng?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly43', 'Tóm tắt Bài 43: Trọng lượng và lực hấp dẫn', 'Mọi vật có khối lượng đều hút lẫn nhau, lực đó gọi là lực hấp dẫn do nhà bác học Niu-tơn phát hiện. Lực hút của Trái Đất lên vật có phương thẳng đứng, chiều từ trên xuống dưới; độ lớn của lực hút này gọi là trọng lượng P, đo bằng lực kế với đơn vị niutơn. Phân biệt rõ: khối lượng m đo bằng cân theo kilôgam là lượng chất không đổi ở mọi nơi; còn trọng lượng P thay đổi theo thiên thể. Trên Trái Đất, trọng lượng P gần bằng 10 lần khối lượng m tính theo kilôgam, còn trên Mặt Trăng chỉ bằng khoảng một phần sáu.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 43:</strong> <strong>Khối lượng m (kg, đo bằng cân) KHÔNG ĐỔI ở mọi nơi</strong>; còn <strong>Trọng lượng P (N, đo bằng lực kế) là độ lớn lực hút</strong> nên đổi theo từng hành tinh (trên Trái Đất <strong>P ≈ 10 × m</strong>)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: SO SÁNH A/B TRÁI ĐẤT - HOẢ TINH - MẶT TRĂNG (BẢNG 43.1) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Đem nhà du hành &amp; bộ đồ 50 kg đi du lịch 3 thiên thể (Bảng 43.1)</h2>
+        <span id="gravBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">🌍 Trái Đất · m = 50 kg · P = 490 N</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage is-space">
+          <svg viewBox="0 0 380 235" class="w-full h-auto" role="img" aria-label="So sánh khối lượng và trọng lượng của bộ đồ phi hành gia trên Trái Đất, Hoả tinh và Mặt Trăng">
+            <!-- Nền hành tinh phía dưới -->
+            <ellipse id="planetGround" cx="190" cy="212" rx="175" ry="38" fill="#15803d" />
+            <!-- Bộ đồ phi hành gia 50 kg -->
+            <g id="astroBox" transform="translate(150, 96)">
+              <rect x="0" y="0" width="80" height="68" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5" />
+              <rect x="18" y="12" width="44" height="22" rx="8" fill="#38bdf8" />
+              <text x="40" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">50 kg</text>
+            </g>
+            <!-- Mũi tên Trọng lực hướng thẳng đứng xuống dưới -->
+            <line id="pArrowLine" x1="190" y1="164" x2="190" y2="212" stroke="#f43f5e" stroke-width="5" />
+            <polygon id="pArrowHead" points="190,220 181,206 199,206" fill="#f43f5e" />
+            <text id="pSvgLabel" x="268" y="192" font-size="13" font-weight="800" fill="#fda4af">P = 490 N</text>
+            <text id="gTitleSvg" x="190" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">🌍 Trên Trái Đất (1 kg → 9,8 N)</text>
+            <text id="gSubSvg" x="190" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">Lực hút mạnh: bộ đồ 50 kg cực kì nặng nề!</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn thiên thể đặt vật">
+            <button type="button" class="khtn-seg-btn is-active" data-world="earth">🌍 Trái Đất</button>
+            <button type="button" class="khtn-seg-btn" data-world="mars">🔴 Hoả tinh</button>
+            <button type="button" class="khtn-seg-btn" data-world="moon">🌕 Mặt Trăng</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-center khtn-nums">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-sm khtn-muted">Khối lượng m (đo bằng cân)</div>
+              <div id="mRead" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">50 kg (KHÔNG ĐỔI!)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-sm khtn-muted">Trọng lượng P (đo bằng lực kế)</div>
+              <div id="pRead" class="text-lg font-extrabold text-rose-600 dark:text-rose-400">490 N</div>
+            </div>
+          </div>
+
+          <div id="gravExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Bảng 43.1 SGK:</strong> Trên Trái Đất mỗi 1 kg chịu lực hút <strong>9,8 N</strong> (tính nhanh ≈ 10 N) → bộ đồ 50 kg có trọng lượng lên tới <strong>490 N</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 154–156)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚖️ Phân biệt 3 khái niệm (SGK tr. 155)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Khối lượng (m):</strong> đơn vị <strong>kg</strong>, đo bằng <strong>cân</strong>, không có phương chiều.</li>
+            <li><strong>Trọng lượng (P):</strong> độ lớn lực hút của Trái Đất, đơn vị <strong>N</strong>, đo bằng <strong>lực kế</strong> (<strong>P ≈ 10 × m</strong>).</li>
+            <li><strong>Lực hút của Trái Đất (Trọng lực):</strong> có <strong>phương thẳng đứng, chiều từ trên xuống dưới</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🍎 Lực hấp dẫn của Niu-tơn</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Mọi vật có khối lượng đều hút lẫn nhau</strong> (lực hấp dẫn) — Trái Đất hút quả táo thì <strong>quả táo cũng hút Trái Đất</strong>!</li>
+            <li>Độ lớn lực hấp dẫn phụ thuộc vào khối lượng các vật: Mặt Trăng nhẹ hơn Trái Đất nên hút yếu hơn gần <strong>6 lần</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 43!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi mang quả cân 1 kg từ Trái Đất lên Mặt Trăng, điều gì xảy ra với KHỐI LƯỢNG và TRỌNG LƯỢNG của nó?',
+        choices: ['Cả khối lượng và trọng lượng đều giảm 6 lần', 'Khối lượng VẪN LÀ 1 kg, còn trọng lượng giảm từ 9,8 N xuống 1,7 N', 'Cả hai đều không đổi'],
+        correctIndex: 1,
+        revealText: 'Lượng chất bên trong quả cân không hề mất đi (m = 1 kg giữ nguyên), chỉ có lực hút của Mặt Trăng yếu hơn Trái Đất nên trọng lượng giảm mạnh từ 9,8 N xuống 1,7 N!'
+      });
+
+      var WORLDS = {
+        earth: { badge: '🌍 Trái Đất · m = 50 kg · P = 490 N', ground: '#15803d', yBox: 96, arrowEnd: 212, pStr: '490 N', title: '🌍 Trên Trái Đất (1 kg → 9,8 N)', sub: 'Lực hút mạnh: bộ đồ 50 kg rất nặng!', exp: '<strong>Trái Đất (Bảng 43.1):</strong> 1 kg chịu lực hút <strong>9,8 N</strong> (tính nhanh ≈ 10 N) → bộ đồ 50 kg nặng tới <strong>490 N</strong>.' },
+        mars: { badge: '🔴 Hoả tinh · m = 50 kg · P = 180 N', ground: '#b91c1c', yBox: 78, arrowEnd: 184, pStr: '180 N', title: '🔴 Trên Hoả tinh (1 kg → 3,6 N)', sub: 'Lực hút nhỏ hơn Trái Đất gần 3 lần!', exp: '<strong>Hoả tinh (Bảng 43.1):</strong> Khối lượng vẫn <strong>50 kg</strong>, nhưng 1 kg chỉ chịu <strong>3,6 N</strong> → trọng lượng giảm còn <strong>180 N</strong>.' },
+        moon: { badge: '🌕 Mặt Trăng · m = 50 kg · P = 85 N', ground: '#64748b', yBox: 62, arrowEnd: 158, pStr: '85 N', title: '🌕 Trên Mặt Trăng (1 kg → 1,7 N)', sub: 'Lực hút yếu gần 6 lần → phi hành gia bật nhảy cực nhẹ!', exp: '<strong>Mặt Trăng (Bảng 43.1):</strong> Bộ đồ vẫn có khối lượng <strong>50 kg</strong> nhưng trọng lượng chỉ còn <strong>85 N</strong> (bằng ~8,5 kg ở Trái Đất) nên phi hành gia di chuyển rất dễ dàng!' }
+      };
+
+      var btns = document.querySelectorAll('[data-world]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var w = WORLDS[b.getAttribute('data-world')];
+          document.getElementById('planetGround').setAttribute('fill', w.ground);
+          document.getElementById('astroBox').setAttribute('transform', 'translate(150, ' + w.yBox + ')');
+          var startY = w.yBox + 68;
+          document.getElementById('pArrowLine').setAttribute('y1', startY);
+          document.getElementById('pArrowLine').setAttribute('y2', w.arrowEnd);
+          document.getElementById('pArrowHead').setAttribute('points', '190,' + (w.arrowEnd + 8) + ' 181,' + (w.arrowEnd - 6) + ' 199,' + (w.arrowEnd - 6));
+          document.getElementById('pSvgLabel').textContent = 'P = ' + w.pStr;
+          document.getElementById('pSvgLabel').setAttribute('y', Math.round((startY + w.arrowEnd) / 2));
+          document.getElementById('gTitleSvg').textContent = w.title;
+          document.getElementById('gSubSvg').textContent = w.sub;
+          document.getElementById('pRead').textContent = w.pStr;
+          document.getElementById('gravBadge').textContent = w.badge;
+          document.getElementById('gravExplain').innerHTML = w.exp;
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-43',
+        lessonLabel: 'Bài 43',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Lực hút của Trái Đất tác dụng lên vật có phương và chiều như thế nào?', opts: ['Phương nằm ngang, chiều từ trái sang phải', 'Phương thẳng đứng, chiều từ trên xuống dưới', 'Phương thẳng đứng, chiều từ dưới lên trên'], ans: 1, why: 'Mọi vật thả rơi đều đi thẳng đứng từ trên xuống dưới hướng về tâm Trái Đất!' },
+          { type: 'core', q: 'Câu 2: Trọng lượng của một vật là gì và có đơn vị đo là gì?', opts: ['Lượng chất của vật, đơn vị kg', 'Độ lớn lực hút của Trái Đất lên vật, đơn vị N', 'Thể tích của vật, đơn vị L'], ans: 1, why: 'Trọng lượng P là độ lớn lực hút của Trái Đất lên vật, đo bằng lực kế với đơn vị N.' },
+          { type: 'trap', q: 'Câu 3: Khi quả táo rơi xuống mặt đất, Trái Đất hút quả táo — vậy quả táo có hút Trái Đất không?', opts: ['Không, vì quả táo quá nhỏ', 'Có! Mọi vật có khối lượng đều hút lẫn nhau (lực hấp dẫn)', 'Chỉ hút khi quả táo chín đỏ'], ans: 1, why: 'Bẫy SGK tr.155! Lực hấp dẫn luôn tác dụng hai chiều giữa mọi vật có khối lượng!' },
+          { type: 'trap', q: 'Câu 4: Một túi đường ghi 500 g có trọng lượng trên Trái Đất gần bằng bao nhiêu niutơn?', opts: ['5.000 N', '5 N', '50 N'], ans: 1, why: 'Đổi 500 g = 0,5 kg trước! Áp dụng P ≈ 10 × m = 10 × 0,5 = 5 N!' },
+          { type: 'transfer', q: 'Câu 5: Khải cân ở nhà nặng 38 kg. Trọng lượng của Khải trên Trái Đất gần bằng bao nhiêu niutơn?', opts: ['3,8 N', '38 N', '380 N'], ans: 2, why: 'Trên Trái Đất P ≈ 10 × m = 10 × 38 = 380 N!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

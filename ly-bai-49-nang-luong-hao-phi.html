@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 49: Năng lượng hao phí — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 49: Năng lượng hao phí</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương IX · SGK tr. 171–172 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Cùng nhận 100 J điện năng, vì sao bóng đèn sợi đốt toả nóng bỏng tay mà chỉ cho 5 J ánh sáng, còn đèn LED lại cho tới 80 J ánh sáng?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly49', 'Tóm tắt Bài 49: Năng lượng hao phí', 'Trong mọi quá trình chuyển hoá và truyền năng lượng, bên cạnh phần năng lượng hữu ích phục vụ đúng mục đích, luôn luôn xuất hiện phần năng lượng hao phí. Năng lượng hao phí thường xuất hiện dưới dạng nhiệt năng, đôi khi kèm âm thanh hoặc ánh sáng. Theo Hình 49.3 sách giáo khoa, với 100 jun điện năng đầu vào: đèn sợi đốt chỉ tạo 5 jun ánh sáng và hao phí tới 95 jun nhiệt; đèn compact tạo 20 jun ánh sáng và 80 jun nhiệt; còn đèn LED tạo tới 80 jun ánh sáng và chỉ hao phí 20 jun nhiệt nên siêu tiết kiệm điện!')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 49:</strong> Mọi quá trình chuyển hoá đều sinh ra <strong>năng lượng hao phí (thường là nhiệt năng)</strong>; công nghệ càng tốt (như <strong>đèn LED 80 J / 100 J</strong>, <strong>ấm điện</strong>) thì phần hữu ích càng lớn!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: SƠ ĐỒ SANKEY 100 J CHO 3 LOẠI ĐÈN (HÌNH 49.2 & 49.3 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Soi sơ đồ dòng năng lượng 100 J của 3 loại bóng đèn (Hình 49.2–49.3)</h2>
+        <span id="l49Badge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Đèn LED · 80% hữu ích!</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 410 220" class="w-full h-auto" role="img" aria-label="Sơ đồ dòng năng lượng Sankey so sánh 100 J điện vào đèn sợi đốt, compact và đèn LED">
+            <!-- Đầu vào Điện 100 J -->
+            <rect x="16" y="60" width="96" height="90" rx="10" fill="#2563eb" />
+            <text x="64" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">⚡ Điện vào</text>
+            <text x="64" y="122" text-anchor="middle" font-size="15" font-weight="800" fill="#fde047">100 J</text>
+
+            <!-- Nhánh Ánh sáng hữu ích (trên) -->
+            <path id="pathLight" d="M112 60 L276 30 L276 102 L112 132 Z" fill="#facc15" opacity="0.9" />
+            <text id="txtLight" x="342" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b45309">💡 Sáng: 80 J</text>
+            <text x="342" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">(Hữu ích)</text>
+
+            <!-- Nhánh Nhiệt hao phí (dưới) -->
+            <path id="pathHeat" d="M112 132 L276 164 L276 184 L112 150 Z" fill="#f43f5e" opacity="0.85" />
+            <text id="txtHeat" x="342" y="176" text-anchor="middle" font-size="13.5" font-weight="800" fill="#be123c">🔥 Nhiệt: 20 J</text>
+            <text x="342" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">(Hao phí)</text>
+
+            <text id="sankeyTitle" x="205" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Sơ đồ Sankey: Bóng đèn LED (Hình 49.2 SGK)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn loại bóng đèn để so sánh">
+            <button type="button" class="khtn-seg-btn" data-lamp="inc">💡 Sợi đốt (5 J)</button>
+            <button type="button" class="khtn-seg-btn" data-lamp="cfl">🌀 Compact (20 J)</button>
+            <button type="button" class="khtn-seg-btn is-active" data-lamp="led">✨ Đèn LED (80 J)</button>
+          </div>
+
+          <div id="lampExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>✨ Đèn LED (H.49.2 &amp; 49.3):</strong> Cấp 100 J điện → thu được tới <strong>80 J ánh sáng hữu ích</strong> và chỉ hao phí <strong>20 J nhiệt</strong> — hiệu quả gấp <strong>16 lần</strong> đèn sợi đốt!
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-base">
+            <strong>🫖 3 Cách đun nước (đầu bài):</strong> <strong>Ấm điện siêu tốc</strong> ít hao phí nhất vì dây đun nằm gọn bên trong truyền nhiệt trực tiếp vào nước (còn bếp củi lộ thiên thất thoát rất nhiều nhiệt ra không khí)!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 171–172)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🚲 Đi xe đạp &amp; Ô tô chạy (H.49.1)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Hữu ích:</strong> động năng làm xe chạy về phía trước.</li>
+            <li><strong>Hao phí:</strong> <strong>nhiệt năng</strong> (nóng trục xích xe đạp, nóng động cơ ô tô do ma sát) và <strong>âm thanh</strong> (tiếng ồn động cơ).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚠️ Chú ý: Hữu ích hay Hao phí tuỳ MỤC ĐÍCH!</h3>
+          <p class="text-base">Cũng là <strong>nhiệt năng</strong>: ở <strong>bóng đèn chiếu sáng</strong> thì nhiệt là <em>hao phí</em>, nhưng ở <strong>ấm đun nước hay bàn là</strong> thì nhiệt lại là <em>hữu ích</em>!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 49!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong 3 cách đun sôi 1 lít nước: nồi treo trên bếp củi ngoài trời, ấm trên bếp than và ấm đun siêu tốc bằng điện — cách nào ÍT HAO PHÍ năng lượng nhất?',
+        choices: ['Nồi treo trên bếp củi lộ thiên', 'Ấm đun điện siêu tốc (kín, truyền nhiệt trực tiếp vào nước)', 'Cả 3 cách hao phí y hệt nhau'],
+        correctIndex: 1,
+        revealText: 'Ấm điện kín truyền gần như trọn bộ nhiệt từ dây đốt thẳng vào nước nên ít thất thoát ra không khí nhất!'
+      });
+
+      var LAMPS = {
+        inc: { light: 5, heat: 95, title: 'Sơ đồ Sankey: Bóng đèn sợi đốt (Hình 49.3)', badge: 'Đèn sợi đốt · Hao phí tới 95%!', exp: '<strong>💡 Đèn sợi đốt:</strong> 100 J điện chỉ tạo được <strong>5 J ánh sáng</strong>, còn tới <strong>95 J toả thành nhiệt hao phí</strong> (sờ rất bỏng tay)!' },
+        cfl: { light: 20, heat: 80, title: 'Sơ đồ Sankey: Bóng đèn Compact (Hình 49.3)', badge: 'Đèn Compact · 20% hữu ích', exp: '<strong>🌀 Đèn Compact:</strong> Khá hơn đèn sợi đốt (<strong>20 J ánh sáng</strong>, 80 J nhiệt), hiệu quả gấp 4 lần sợi đốt nhưng vẫn kém LED.' },
+        led: { light: 80, heat: 20, title: 'Sơ đồ Sankey: Bóng đèn LED (Hình 49.2 & 49.3)', badge: 'Đèn LED · 80% hữu ích!', exp: '<strong>✨ Đèn LED:</strong> Vô địch tiết kiệm! 100 J điện cho tới <strong>80 J ánh sáng</strong> và chỉ <strong>20 J nhiệt</strong> — gấp 16 lần sợi đốt!' }
+      };
+
+      var btns = document.querySelectorAll('[data-lamp]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var l = LAMPS[b.getAttribute('data-lamp')];
+          var lh = Math.max(8, Math.round(l.light * 0.9));
+          var hh = Math.max(12, Math.round(l.heat * 0.9));
+          var splitY = 60 + lh;
+          document.getElementById('pathLight').setAttribute('d', 'M112 60 L276 34 L276 ' + (34 + lh) + ' L112 ' + splitY + ' Z');
+          document.getElementById('pathHeat').setAttribute('d', 'M112 ' + splitY + ' L276 ' + (192 - hh) + ' L276 192 L112 150 Z');
+          document.getElementById('txtLight').textContent = '💡 Sáng: ' + l.light + ' J';
+          document.getElementById('txtHeat').textContent = '🔥 Nhiệt: ' + l.heat + ' J';
+          document.getElementById('sankeyTitle').textContent = l.title;
+          document.getElementById('l49Badge').textContent = l.badge;
+          document.getElementById('lampExplain').innerHTML = l.exp;
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-49',
+        lessonLabel: 'Bài 49',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Năng lượng hao phí trong các quá trình chuyển hoá thường xuất hiện phổ biến nhất dưới dạng nào?', opts: ['Nhiệt năng', 'Thế năng hấp dẫn', 'Hoá năng'], ans: 0, why: 'Ma sát và điện trở luôn làm nóng máy móc, bóng đèn → năng lượng hao phí thường là nhiệt năng!' },
+          { type: 'core', q: 'Câu 2: Theo Hình 49.3 SGK, khi cùng cấp 100 J điện năng, bóng đèn nào cho lượng ánh sáng hữu ích LỚN NHẤT?', opts: ['Đèn sợi đốt (5 J)', 'Đèn compact (20 J)', 'Đèn LED (80 J)'], ans: 2, why: 'Đèn LED chuyển hoá tới 80 J thành ánh sáng, chỉ hao phí 20 J nhiệt!' },
+          { type: 'trap', q: 'Câu 3: Khi sử dụng quạt điện đang quay mát phòng học, dạng năng lượng nào là HỮU ÍCH và dạng nào là HAO PHÍ?', opts: ['Động năng (cánh quạt quay) là hữu ích; nhiệt năng (động cơ nóng lên) và tiếng ồn là hao phí', 'Nhiệt năng là hữu ích; động năng là hao phí', 'Không có năng lượng hao phí'], ans: 0, why: 'Mục đích bật quạt là quay tạo gió (động năng hữu ích), còn máy nóng lên và kêu ù ù là hao phí!' },
+          { type: 'trap', q: 'Câu 4: Khi dùng bàn là điện để là phẳng quần áo, nhiệt năng toả ra ở mặt đế bàn là được gọi là gì?', opts: ['Năng lượng hao phí', 'Năng lượng hữu ích (vì đúng mục đích cần làm nóng phẳng vải)', 'Năng lượng âm'], ans: 1, why: 'Cẩn thận bẫy! Hữu ích hay hao phí phụ thuộc MỤC ĐÍCH sử dụng: với bàn là hay ấm siêu tốc thì nhiệt năng là hữu ích!' },
+          { type: 'transfer', q: 'Câu 5: Khi đạp xe đạp lâu ngày mà quên tra dầu mỡ vào xích và ổ bi, bộ phận nào xảy ra hao phí năng lượng nhiều nhất và cách khắc phục là gì?', opts: ['Trục bánh xe, xích líp bị ma sát nóng lên → tra dầu mỡ bôi trơn và lắp ổ bi để giảm hao phí', 'Yên xe bị hao phí quang năng', 'Chuông xe hao phí thế năng'], ans: 0, why: 'Ma sát lớn ở xích và trục quay làm tốn sức đạp và sinh nhiệt hao phí → tra dầu mỡ giúp giảm ma sát ngay!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

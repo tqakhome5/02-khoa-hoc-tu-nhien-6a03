@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 44: Lực ma sát — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 44: Lực ma sát</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương VIII · SGK tr. 157–159 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Có phải lực ma sát lúc nào cũng xấu và cản trở? Vì sao trời mưa cao tốc bắt buộc giảm tốc độ từ 120 xuống 100 km/h?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly44', 'Tóm tắt Bài 44: Lực ma sát', 'Lực ma sát là lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật do sự gồ ghề lồi lõm siêu nhỏ của bề mặt. Có hai loại chính: lực ma sát nghỉ giữ cho vật đứng yên ngay cả khi bị kéo hoặc đẩy, và lực ma sát trượt xuất hiện khi vật trượt trên bề mặt vật khác. Lực ma sát vừa có thể cản trở chuyển động như khi đẩy thùng hàng hay phanh xe, vừa có thể thúc đẩy chuyển động như giúp bàn chân bám đất đẩy người tiến tới khi đi bộ. Trên lốp xe có khía rãnh sâu để tăng ma sát bám đường và thoát nước trời mưa; còn ổ bi giúp giảm ma sát có hại.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 44:</strong> <strong>Lực ma sát</strong> là lực tiếp xúc do độ gồ ghề hai bề mặt gây ra — gồm <strong>ma sát nghỉ</strong> (giữ đứng yên) và <strong>ma sát trượt</strong>; vừa <strong>cản trở</strong> (phanh xe) vừa <strong>thúc đẩy</strong> (giúp chân đi bộ, bánh xe bám đường)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KÉO KHỐI GỖ TRÊN 3 BỀ MẶT (HÌNH 44.4) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Kéo khối gỗ trên 3 bề mặt (Băng · Gỗ · Nhám — Hình 44.4)</h2>
+        <span id="msBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Ma sát nghỉ · Đứng yên</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 220" class="w-full h-auto" role="img" aria-label="Thí nghiệm kéo khối gỗ bằng lực kế trên 3 bề mặt băng, gỗ và giấy nhám">
+            <!-- Bề mặt sàn -->
+            <rect id="surfRect" x="24" y="152" width="352" height="24" rx="4" fill="#d97706" opacity="0.35" stroke="#b45309" stroke-width="2" />
+            <text id="surfLabel" x="200" y="169" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f">Mặt bàn gỗ (cần lực > 4 N để trượt)</text>
+            <!-- Khối gỗ chuyển động sang phải khi F > ngưỡng -->
+            <g id="blockGroup" transform="translate(110, 100)">
+              <rect x="0" y="0" width="90" height="52" rx="8" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
+              <text x="45" y="31" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">Khối gỗ</text>
+              <!-- Mũi tên Lực kéo (sang phải) -->
+              <line id="pullLine" x1="90" y1="26" x2="120" y2="26" stroke="#0284c7" stroke-width="4" />
+              <polygon id="pullHead" points="126,26 116,20 116,32" fill="#0284c7" />
+              <text id="pullTxt" x="112" y="14" font-size="11.5" font-weight="800" fill="#0369a1">F kéo = 2 N</text>
+              <!-- Mũi tên Lực ma sát (ngược chiều sang trái, tại mặt tiếp xúc y=50) -->
+              <line id="fricLine" x1="0" y1="48" x2="-30" y2="48" stroke="#e11d48" stroke-width="4" />
+              <polygon id="fricHead" points="-36,48 -26,42 -26,54" fill="#e11d48" />
+              <text id="fricTxt" x="-42" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">F ms = 2 N</text>
+            </g>
+            <text id="msHud" x="200" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Lực kéo (2 N) ≤ Ma sát nghỉ tối đa (4 N) → Vật ĐỨNG YÊN</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn bề mặt thí nghiệm">
+            <button type="button" class="khtn-seg-btn" data-surf="ice">🧊 Mặt băng (2 N)</button>
+            <button type="button" class="khtn-seg-btn is-active" data-surf="wood">🪵 Mặt gỗ (4 N)</button>
+            <button type="button" class="khtn-seg-btn" data-surf="sand">🪨 Giấy nhám (7 N)</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="pullSlider">Tăng lực kéo trên lực kế (0 → 10 N):</label>
+              <span id="pullVal" class="khtn-nums font-extrabold" style="color: var(--sub-ly);">2 N</span>
+            </div>
+            <input id="pullSlider" type="range" min="0" max="10" step="1" value="2" class="khtn-range" />
+          </div>
+
+          <div id="msExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Kéo <strong>2 N</strong> trên mặt gỗ: <strong>lực ma sát nghỉ (2 N)</strong> cân bằng ngược chiều giữ khối gỗ đứng yên. Hãy kéo vượt quá <strong>4 N</strong> xem chuyện gì xảy ra!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 157–159)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">👟 Ma sát có lợi vs có hại (H.44.6)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Thúc đẩy (có lợi):</strong> chân đạp ra sau → lực ma sát hướng về trước đẩy ta đi bộ; lốp xe bám đường.</li>
+            <li><strong>Cản trở có lợi:</strong> phanh gấp xe đạp dừng tránh nguy hiểm; cầm chắc bút viết.</li>
+            <li><strong>Cản trở có hại:</strong> làm mòn trục xe, khó đẩy thùng nặng → giảm bằng <strong>ổ bi (H.44.5)</strong> hoặc bôi dầu mỡ!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🚗 An toàn giao thông (H.44.7 &amp; H.44.8)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Khía rãnh trên lốp xe</strong> giúp tăng ma sát bám đường; lốp bị mòn dễ trượt ngã rất nguy hiểm.</li>
+            <li><strong>Biển cao tốc H.44.8:</strong> trời khô tối đa <strong>120 km/h</strong>, nhưng trời mưa đường trơn giảm ma sát → chỉ tối đa <strong>100 km/h</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 44!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi đi bộ tiến về phía TRƯỚC, bàn chân ta đạp mặt đường về phía SAU. Khi đó lực ma sát của mặt đường tác dụng vào bàn chân hướng về phía nào?',
+        choices: ['Hướng về phía TRƯỚC (thúc đẩy ta đi tới)', 'Hướng về phía SAU', 'Hướng thẳng lên trời'],
+        correctIndex: 0,
+        revealText: 'Chân đạp ra sau nên mặt đường tạo lực ma sát hướng về phía TRƯỚC (H.44.6e) — chính lực ma sát thúc đẩy ta bước đi không bị trượt ngã!'
+      });
+
+      var SURFS = {
+        ice: { maxStatic: 2, slide: 1.5, fill: '#bae6fd', stroke: '#0284c7', label: 'Mặt băng trơn (cần lực > 2 N để trượt)' },
+        wood: { maxStatic: 4, slide: 3.5, fill: '#fde68a', stroke: '#b45309', label: 'Mặt bàn gỗ (cần lực > 4 N để trượt)' },
+        sand: { maxStatic: 7, slide: 6, fill: '#cbd5e1', stroke: '#475569', label: 'Mặt giấy nhám gồ ghề (cần lực > 7 N để trượt)' }
+      };
+      var curSurf = 'wood', pull = 2;
+
+      function updateMS(fromUser) {
+        var s = SURFS[curSurf];
+        var sliding = pull > s.maxStatic;
+        var fms = sliding ? s.slide : pull;
+        var bx = sliding ? 156 : 110;
+        document.getElementById('surfRect').setAttribute('fill', s.fill);
+        document.getElementById('surfRect').setAttribute('stroke', s.stroke);
+        document.getElementById('surfLabel').textContent = s.label;
+        document.getElementById('blockGroup').setAttribute('transform', 'translate(' + bx + ', 100)');
+
+        var pLen = Math.max(0, pull * 10);
+        document.getElementById('pullLine').setAttribute('x2', 90 + pLen);
+        document.getElementById('pullHead').setAttribute('points', (90 + pLen + 8) + ',26 ' + (90 + pLen - 2) + ',20 ' + (90 + pLen - 2) + ',32');
+        document.getElementById('pullHead').style.display = pull > 0 ? '' : 'none';
+        document.getElementById('pullTxt').textContent = 'F kéo = ' + pull + ' N';
+
+        var fLen = Math.max(0, fms * 10);
+        document.getElementById('fricLine').setAttribute('x2', -fLen);
+        document.getElementById('fricHead').setAttribute('points', (-fLen - 8) + ',48 ' + (-fLen + 2) + ',42 ' + (-fLen + 2) + ',54');
+        document.getElementById('fricHead').style.display = fms > 0 ? '' : 'none';
+        document.getElementById('fricTxt').textContent = 'F ms = ' + String(fms).replace('.', ',') + ' N';
+
+        document.getElementById('pullVal').textContent = pull + ' N';
+        var badge = document.getElementById('msBadge');
+        if (pull === 0) {
+          badge.textContent = 'Chưa kéo · F ms = 0 N';
+          document.getElementById('msHud').textContent = 'Chưa có lực kéo → không xuất hiện lực ma sát';
+          document.getElementById('msExplain').innerHTML = 'Kéo thanh lực kế tăng dần từ 0 → 10 N để quan sát quá trình chuyển từ <strong>ma sát nghỉ</strong> sang <strong>ma sát trượt</strong>!';
+        } else if (!sliding) {
+          badge.textContent = '🛑 Ma sát nghỉ · Vật đứng yên';
+          document.getElementById('msHud').textContent = 'Lực kéo (' + pull + ' N) ≤ Ngưỡng nghỉ (' + s.maxStatic + ' N) → Vật ĐỨNG YÊN';
+          document.getElementById('msExplain').innerHTML = '<strong>Lực ma sát nghỉ (' + pull + ' N)</strong> cân bằng ngược chiều với lực kéo nên khối gỗ vẫn đứng yên. Kéo vượt quá <strong>' + s.maxStatic + ' N</strong> để thắng ma sát nghỉ!';
+        } else {
+          badge.textContent = '🚀 Ma sát trượt · Đang trượt sang phải!';
+          document.getElementById('msHud').textContent = 'Lực kéo (' + pull + ' N) > Ma sát trượt (' + String(s.slide).replace('.', ',') + ' N) → Vật TRƯỢT ĐI!';
+          document.getElementById('msExplain').innerHTML = '<strong>Khối gỗ đã trượt sang phải!</strong> Lúc này ở mặt tiếp xúc xuất hiện <strong>lực ma sát trượt (' + String(s.slide).replace('.', ',') + ' N)</strong> ngược chiều chuyển động.';
+        }
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      document.querySelectorAll('[data-surf]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          curSurf = b.getAttribute('data-surf');
+          document.querySelectorAll('[data-surf]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          updateMS(true);
+        });
+      });
+      document.getElementById('pullSlider').addEventListener('input', function (e) { pull = Number(e.target.value); updateMS(true); });
+      updateMS(false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-44',
+        lessonLabel: 'Bài 44',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Nguyên nhân chính gây ra lực ma sát giữa hai bề mặt tiếp xúc (H.44.3) là gì?', opts: ['Hai bề mặt thực chất đều lồi lõm, gồ ghề khi phóng đại lên', 'Do hai vật hút nhau bằng nam châm', 'Do không khí thổi qua'], ans: 0, why: 'Dù nhìn mắt thường rất nhẵn, khi phóng đại cả hai bề mặt đều gồ ghề và móc vào nhau tạo lực ma sát.' },
+          { type: 'core', q: 'Câu 2: Một người ra sức đẩy nhưng thùng hàng nặng vẫn đứng yên trên sàn (H.44.2a) là do lực nào giữ lại?', opts: ['Lực ma sát trượt', 'Lực ma sát nghỉ', 'Lực cản của nước'], ans: 1, why: 'Lực ma sát nghỉ giữ cho vật đứng yên ngay cả khi có lực kéo hoặc đẩy tác dụng vào nó!' },
+          { type: 'trap', q: 'Câu 3: Lắp Ổ BI (H.44.5) vào trục bánh xe đạp hoặc quạt máy có tác dụng gì?', opts: ['Tăng lực ma sát trượt cho xe nhanh dừng', 'Thay ma sát trượt bằng ma sát lăn để GIẢM lực ma sát có hại', 'Làm bánh xe nặng hơn'], ans: 1, why: 'Các viên bi lăn tròn làm giảm ma sát có hại đi rất nhiều, giúp trục quay nhẹ êm và ít mòn!' },
+          { type: 'trap', q: 'Câu 4: Trên đường cao tốc (H.44.8), tại sao khi trời mưa tốc độ tối đa cho phép phải giảm từ 120 km/h xuống 100 km/h?', opts: ['Vì nước mưa làm tăng lực ma sát quá mức', 'Vì nước mưa làm giảm lực ma sát giữa lốp xe và mặt đường, dễ bị trượt khi phanh', 'Vì động cơ chạy chậm lại khi trời mưa'], ans: 1, why: 'Nước mưa tạo lớp trơn làm giảm ma sát bám đường → giảm tốc độ để phanh kịp và an toàn!' },
+          { type: 'transfer', q: 'Câu 5: Khi ô tô bị sa lầy trong bùn, bánh quay tít nhưng xe không tiến lên được (H.44.6d). Cách xử lí khoa học nào giúp xe thoát lầy?', opts: ['Đổ thêm dầu nhớt xuống bùn', 'Lót cành cây, ván gỗ hoặc cát sỏi dưới bánh xe để TĂNG lực ma sát bám', 'Tháo hết khía rãnh lốp xe'], ans: 1, why: 'Bùn trơn khiến ma sát quá nhỏ → lót ván/cành cây giúp tăng ma sát giữa bánh xe và mặt đất đẩy xe đi lên!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 50: Năng lượng tái tạo — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 50: Năng lượng tái tạo</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương IX · SGK tr. 173–175 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Than đá, dầu mỏ và Mặt Trời, gió, địa nhiệt, sinh khối — nguồn nào mất hàng trăm triệu năm hình thành sẽ cạn kiệt, nguồn nào được thiên nhiên bổ sung liên tục?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly50', 'Tóm tắt Bài 50: Năng lượng tái tạo', 'Các nguồn năng lượng trong tự nhiên chia làm hai nhóm. Nguồn năng lượng tái tạo có sẵn và liên tục được thiên nhiên bổ sung nhanh chóng gồm 5 nguồn chính: Mặt Trời, gió, nước như thuỷ triều sóng biển, địa nhiệt từ sức nóng lõi Trái Đất và sinh khối từ thực vật rơm rạ chất thải. Nguồn không tái tạo mất hàng trăm triệu năm hình thành nên sẽ cạn kiệt gồm than đá, dầu mỏ, khí tự nhiên và urani. Năng lượng tái tạo có ưu điểm ít gây ô nhiễm môi trường hơn nhiên liệu hoá thạch.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 50:</strong> <strong>5 nguồn Tái tạo</strong> (<em>Mặt Trời · Gió · Nước · Địa nhiệt · Sinh khối</em>) được bổ sung liên tục và sạch; <strong>4 nguồn Không tái tạo</strong> (<em>Than · Dầu · Khí tự nhiên · Urani</em>) sẽ cạn kiệt và dễ gây ô nhiễm!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: PHÒNG PHÂN LOẠI 9 NGUỒN NĂNG LƯỢNG (HÌNH 50.1 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: So sánh nguồn điện Sạch vs Hoá thạch &amp; Đo khí thải CO₂ (H.50.1)</h2>
+        <span id="r50Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">♻️ Nguồn Tái tạo · Ít CO₂</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 225" class="w-full h-auto" role="img" aria-label="Bảng đồng hồ so sánh mức khí thải CO2 và khả năng bổ sung giữa nguồn năng lượng tái tạo và không tái tạo">
+            <!-- Nền thành phố & bầu trời -->
+            <rect id="sky50" x="16" y="16" width="368" height="118" rx="14" fill="#e0f2fe" />
+            <!-- Khói CO2 -->
+            <g id="smoke50" opacity="0">
+              <circle cx="135" cy="64" r="24" fill="#64748b" opacity="0.7" />
+              <circle cx="170" cy="48" r="28" fill="#475569" opacity="0.65" />
+              <circle cx="215" cy="44" r="22" fill="#64748b" opacity="0.6" />
+            </g>
+            <!-- Biểu tượng nguồn năng lượng -->
+            <text id="srcIcon50" x="200" y="92" text-anchor="middle" font-size="44">☀️💨🌊</text>
+            <!-- Thanh đo khí thải CO2 -->
+            <text x="24" y="158" font-size="12" font-weight="800" fill="currentColor">Khí thải CO₂:</text>
+            <rect x="120" y="146" width="256" height="16" rx="8" fill="#e2e8f0" />
+            <rect id="co2Bar" x="120" y="146" width="26" height="16" rx="8" fill="#16a34a" />
+            <!-- Thanh đo thời gian bổ sung -->
+            <text x="24" y="190" font-size="12" font-weight="800" fill="currentColor">Bổ sung:</text>
+            <text id="renewText" x="120" y="190" font-size="12.5" font-weight="800" fill="#047857">Liên tục từng ngày (Vô hạn trong tự nhiên)</text>
+            <text id="srcHud50" x="200" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">Bấm các nguồn bên phải để so sánh 5 Tái tạo &amp; 4 Không tái tạo!</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div id="srcBtns" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          <div id="srcExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>☀️ Năng lượng Mặt Trời (Tái tạo):</strong> Chuyển thẳng thành điện qua tấm pin mặt trời (H.50.2a) hoặc đun nóng nước đạt trên <strong>60°C</strong> (H.50.3b)!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 173–175)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">♻️ 5 Nguồn Tái tạo (Hình 50.1a)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Mặt Trời &amp; Gió:</strong> có sẵn, gần như vô hạn.</li>
+            <li><strong>Nước:</strong> sức chảy dòng sông, sóng biển, thuỷ triều.</li>
+            <li><strong>Địa nhiệt:</strong> sức nóng từ lõi Trái Đất (suối nước nóng, núi lửa).</li>
+            <li><strong>Sinh khối:</strong> từ thực vật, gỗ, rơm rạ, chất thải hữu cơ.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⛽ 4 Nguồn Không tái tạo (Hình 50.1b)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Than đá, Dầu mỏ, Khí tự nhiên</strong> (nhiên liệu hoá thạch) và <strong>Urani (U²³⁵)</strong>.</li>
+            <li>Mất hàng trăm triệu năm hình thành → sẽ <strong>cạn kiệt</strong> trong tương lai gần và đốt cháy gây ô nhiễm không khí.</li>
+            <li><strong>Lưu ý môi trường:</strong> Pin mặt trời hết hạn cũng cần thu gom tái chế đúng cách để tránh rác thải hoá chất độc hại!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 50!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong các nguồn năng lượng sau: Than đá, Khí tự nhiên, Địa nhiệt và Dầu mỏ — nguồn nào là năng lượng TÁI TẠO?',
+        choices: ['Địa nhiệt (lấy từ sức nóng bên trong Trái Đất)', 'Khí tự nhiên', 'Than đá'],
+        correctIndex: 0,
+        revealText: 'Than đá, dầu mỏ, khí tự nhiên đều là nhiên liệu hoá thạch KHÔNG tái tạo! Chỉ Địa nhiệt thuộc nhóm 5 nguồn năng lượng tái tạo!'
+      });
+
+      var SOURCES = [
+        { k: 'sun', name: '☀️ Mặt Trời', ren: true, icon: '☀️', co2: 20, renew: 'Vô hạn · Bổ sung mỗi ngày', exp: '<strong>☀️ Mặt Trời (Tái tạo):</strong> Sản xuất điện qua pin mặt trời (H.50.2a) và bình đun nước nóng đạt trên 60°C (H.50.3b).' },
+        { k: 'wind', name: '💨 Gió', ren: true, icon: '💨', co2: 18, renew: 'Vô hạn · Tự nhiên bổ sung', exp: '<strong>💨 Gió (Tái tạo):</strong> Quay tua-bin điện gió khổng lồ, không phát thải khói bụi gây ô nhiễm.' },
+        { k: 'water', name: '🌊 Nước', ren: true, icon: '🌊', co2: 24, renew: 'Liên tục qua vòng tuần hoàn nước', exp: '<strong>🌊 Nước (Tái tạo):</strong> Lấy từ đập thuỷ điện, sóng biển, thuỷ triều.' },
+        { k: 'geo', name: '🌋 Địa nhiệt', ren: true, icon: '🌋', co2: 30, renew: 'Liên tục từ sức nóng lõi Trái Đất', exp: '<strong>🌋 Địa nhiệt (Tái tạo):</strong> Thu từ sức nóng bên trong lõi Trái Đất (suối nước nóng, giếng phun).' },
+        { k: 'bio', name: '🌾 Sinh khối', ren: true, icon: '🌾', co2: 65, renew: 'Tái sinh nhanh từ cây trồng & rác hữu cơ', exp: '<strong>🌾 Sinh khối (Tái tạo):</strong> Từ thực vật, rơm rạ, thức ăn thừa ủ tạo khí gas sinh học (H.50.2b)!' },
+        { k: 'coal', name: '🪨 Than đá', ren: false, icon: '🏭', co2: 245, renew: 'KHÔNG tái tạo (mất hàng trăm triệu năm)', exp: '<strong>🪨 Than đá (Không tái tạo):</strong> Sẽ cạn kiệt và đốt phát thải cực nhiều khí CO₂, khói bụi ô nhiễm!' },
+        { k: 'oil', name: '🛢️ Dầu mỏ', ren: false, icon: '🛢️', co2: 220, renew: 'KHÔNG tái tạo (mất hàng trăm triệu năm)', exp: '<strong>🛢️ Dầu mỏ (Không tái tạo):</strong> Dùng chế biến xăng, dầu cho ô tô, máy bay — sẽ cạn dần trong thế kỉ này.' },
+        { k: 'gas', name: '🔥 Khí tự nhiên', ren: false, icon: '🔥', co2: 175, renew: 'KHÔNG tái tạo (nhiên liệu hoá thạch)', exp: '<strong>🔥 Khí tự nhiên (Không tái tạo):</strong> Sạch hơn than nhưng vẫn là nhiên liệu hoá thạch hữu hạn.' },
+        { k: 'uran', name: '☢️ Urani (U²³⁵)', ren: false, icon: '☢️', co2: 35, renew: 'KHÔNG tái tạo (quặng phóng xạ hữu hạn)', exp: '<strong>☢️ Urani (Không tái tạo · H.50.1b):</strong> Dùng trong điện hạt nhân, ít CO₂ nhưng quặng hữu hạn và cần xử lí chất thải phóng xạ nghiêm ngặt.' }
+      ];
+
+      var wrap = document.getElementById('srcBtns');
+      function pickSrc(k, fromUser) {
+        var s = SOURCES.find(function (x) { return x.k === k; }) || SOURCES[0];
+        document.getElementById('srcIcon50').textContent = s.icon;
+        document.getElementById('co2Bar').setAttribute('width', s.co2);
+        document.getElementById('co2Bar').setAttribute('fill', s.co2 > 120 ? '#dc2626' : (s.co2 > 50 ? '#d97706' : '#16a34a'));
+        document.getElementById('smoke50').setAttribute('opacity', s.co2 > 120 ? '0.9' : '0');
+        document.getElementById('sky50').setAttribute('fill', s.co2 > 120 ? '#cbd5e1' : '#e0f2fe');
+        document.getElementById('renewText').textContent = s.renew;
+        document.getElementById('renewText').setAttribute('fill', s.ren ? '#047857' : '#be123c');
+        document.getElementById('r50Badge').textContent = s.ren ? '♻️ Nguồn Tái tạo' : '⚠️ Nguồn Không tái tạo';
+        document.getElementById('r50Badge').className = s.ren
+          ? 'px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200'
+          : 'px-3 py-1 rounded-full text-sm font-extrabold bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200';
+        document.getElementById('srcExplain').innerHTML = s.exp;
+        wrap.querySelectorAll('button').forEach(function (b) {
+          var on = b.getAttribute('data-sk') === k;
+          b.className = on
+            ? 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-extrabold border-2 border-amber-600 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
+            : 'px-2.5 py-2 min-h-[44px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400';
+        });
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      SOURCES.forEach(function (s) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-sk', s.k);
+        b.textContent = s.name;
+        b.addEventListener('click', function () { pickSrc(s.k, true); });
+        wrap.appendChild(b);
+      });
+      pickSrc('sun', false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-50',
+        lessonLabel: 'Bài 50',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Nhóm nào sau đây gồm TOÀN BỘ các nguồn năng lượng TÁI TẠO (Hình 50.1a)?', opts: ['Mặt Trời, gió, nước, địa nhiệt, sinh khối', 'Than đá, dầu mỏ, gió, nước', 'Khí tự nhiên, urani, Mặt Trời'], ans: 0, why: '5 nguồn tái tạo chuẩn SGK: Mặt Trời, gió, nước, địa nhiệt và sinh khối!' },
+          { type: 'core', q: 'Câu 2: Năng lượng địa nhiệt có nguồn gốc từ đâu?', opts: ['Sức nóng bên trong lõi Trái Đất (suối nước nóng, vùng núi lửa)', 'Ánh sáng Mặt Trời chiếu xuống biển', 'Rơm rạ và rác thải hữu cơ'], ans: 0, why: '"Địa" là đất, "nhiệt" là nóng → địa nhiệt lấy từ sức nóng trong lòng Trái Đất!' },
+          { type: 'trap', q: 'Câu 3: Trong 4 nguồn: Than đá, Dầu mỏ, Khí tự nhiên và Urani (H.50.1b), chúng thuộc nhóm nào?', opts: ['Nguồn năng lượng không tái tạo', 'Nguồn năng lượng tái tạo', 'Chỉ than đá là không tái tạo'], ans: 0, why: 'Cả 4 nguồn này đều hữu hạn, không thể bổ sung nhanh trong tự nhiên nên là nguồn không tái tạo.' },
+          { type: 'trap', q: 'Câu 4: Năng lượng thu được từ thực vật, gỗ, rơm rạ, thức ăn thừa để làm khí sinh học (H.50.2b) gọi là gì?', opts: ['Năng lượng sinh khối', 'Năng lượng hạt nhân', 'Năng lượng thuỷ triều'], ans: 0, why: 'Sinh khối là năng lượng tái tạo thu từ vật chất hữu cơ của sinh vật!' },
+          { type: 'transfer', q: 'Câu 5: Gia đình Khải lắp bình nước nóng năng lượng mặt trời trên sân thượng (H.50.3b) mang lại lợi ích thiết thực gì?', opts: ['Tận dụng nguồn năng lượng tái tạo miễn phí, giảm tiền điện và giảm khí thải gây ô nhiễm', 'Làm tăng lượng than đá tiêu thụ', 'Làm nước đóng băng ở 0°C'], ans: 0, why: 'Bình thu nhiệt mặt trời đun nước nóng trên 60°C bằng nguồn năng lượng tái tạo sạch và tiết kiệm điện!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 42: Biến dạng của lò xo — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 42: Biến dạng của lò xo</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương VIII · SGK tr. 151–153 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Treo 1 quả nặng lò xo dãn thêm 2 cm — vậy nếu treo 3 quả nặng giống hệt nhau thì lò xo dài ra thêm bao nhiêu cm?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly42', 'Tóm tắt Bài 42: Biến dạng của lò xo', 'Khi chịu lực kéo hoặc nén, lò xo biến dạng; khi lực thôi tác dụng, lò xo tự trở về hình dạng ban đầu nhờ tính đàn hồi. Gọi l0 là chiều dài ban đầu và l là chiều dài khi treo vật nặng, thì độ dãn của lò xo bằng l trừ l0. Thí nghiệm chứng minh độ dãn của lò xo treo thẳng đứng tỉ lệ thuận với khối lượng vật treo: khối lượng tăng bao nhiêu lần thì độ dãn tăng bấy nhiêu lần. Đây chính là nguyên lí chế tạo lực kế lò xo và cân lò xo; lưu ý không treo vượt quá giới hạn đo để lò xo không bị mất tính đàn hồi.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 42:</strong> <strong>Độ dãn Δl = l − l₀ của lò xo treo thẳng đứng tỉ lệ thuận với khối lượng vật treo</strong> (trong giới hạn đàn hồi) — tăng khối lượng gấp mấy lần, độ dãn tăng gấp bấy nhiêu lần!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THÍ NGHIỆM TREO QUẢ NẶNG HÌNH 42.2 SGK -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thí nghiệm treo 0 → 4 quả nặng vào lò xo thẳng đứng (H.42.2)</h2>
+        <span id="spBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">0 quả · l = 10 cm · Δl = 0 cm</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 380 265" class="w-full h-auto" role="img" aria-label="Thí nghiệm treo quả nặng vào lò xo thẳng đứng cạnh thước thẳng đo độ dãn">
+            <!-- Giá đỡ thí nghiệm -->
+            <rect x="44" y="18" width="170" height="10" rx="3" fill="#475569" />
+            <rect x="52" y="28" width="12" height="222" fill="#64748b" />
+            <rect x="30" y="244" width="120" height="12" rx="4" fill="#334155" />
+            <!-- Thước đo bên phải (10..20 cm) -->
+            <rect x="234" y="28" width="46" height="216" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+            <g stroke="#713f12" stroke-width="1.5" font-size="10.5" font-weight="800" fill="#713f12">
+              <line x1="234" y1="98" x2="250" y2="98" /><text x="256" y="102">10 cm (l₀)</text>
+              <line x1="234" y1="122" x2="250" y2="122" /><text x="256" y="126">12 cm</text>
+              <line x1="234" y1="146" x2="250" y2="146" /><text x="256" y="150">14 cm</text>
+              <line x1="234" y1="170" x2="250" y2="170" /><text x="256" y="174">16 cm</text>
+              <line x1="234" y1="194" x2="250" y2="194" /><text x="256" y="198">18 cm</text>
+            </g>
+            <!-- Đường gióng l0 cố định -->
+            <line x1="130" y1="98" x2="234" y2="98" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+            <!-- Đường gióng l hiện tại -->
+            <line id="lenLine" x1="130" y1="98" x2="234" y2="98" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 2" />
+            <!-- Lò xo xoắn SVG -->
+            <path id="springPath" d="" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Quả nặng treo ở đáy -->
+            <g id="weightsGroup"></g>
+            <!-- Chú thích Δl -->
+            <text id="deltaText" x="328" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">Δl = 0 cm</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="wSlider">Số quả nặng treo vào (mỗi quả 100 g):</label>
+              <span id="wVal" class="khtn-nums font-extrabold" style="color: var(--sub-ly);">0 quả (0 g)</span>
+            </div>
+            <input id="wSlider" type="range" min="0" max="4" step="1" value="0" class="khtn-range" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center khtn-nums">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-sm khtn-muted">Ban đầu l₀</div>
+              <div class="text-base font-extrabold">10 cm</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-sm khtn-muted">Chiều dài l</div>
+              <div id="curL" class="text-base font-extrabold" style="color: var(--sub-ly);">10 cm</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-sm khtn-muted">Độ dãn Δl</div>
+              <div id="curDl" class="text-base font-extrabold text-rose-600 dark:text-rose-400">0 cm</div>
+            </div>
+          </div>
+
+          <div id="spExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Chưa treo vật: lò xo có chiều dài tự nhiên <strong>l₀ = 10 cm</strong>. Hãy kéo thanh trượt treo lần lượt 1, 2, 3, 4 quả nặng để kiểm chứng quy luật tỉ lệ thuận nhé!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 151–153)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">📐 Công thức vàng &amp; Bẫy tỉ lệ</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Độ dãn:</strong> <strong>Δl = l − l₀</strong> (chỉ có <strong>Δl</strong> tỉ lệ thuận với m, chứ KHÔNG phải tổng chiều dài l!).</li>
+            <li>VD (SGK tr.153): l₀ = 25 cm, treo 10 g thì l = 25,5 cm (Δl = 0,5 cm) → treo 20 g thì Δl = 1 cm → l = <strong>26 cm</strong>!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚙️ Lực đàn hồi &amp; Vật liệu làm lò xo</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Vật biến dạng đàn hồi giống lò xo: bóng cao su, dây cao su, lưỡi cưa, cây tre, cái tẩy.</li>
+            <li>Lò xo thường làm bằng <strong>thép, đồng thau</strong> (đàn hồi tốt); không dùng chì hay nhôm (đàn hồi kém).</li>
+            <li>Không kéo vượt GHĐ kẻo lò xo <strong>mất tính đàn hồi</strong>, không tự co về ban đầu được nữa!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 42!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Một lò xo dài tự nhiên l₀ = 10 cm. Khi treo 1 quả nặng 100 g lò xo dài 12 cm (dãn thêm 2 cm). Nếu treo 3 quả nặng (300 g) thì tổng chiều dài l của lò xo là bao nhiêu?',
+        choices: ['36 cm (12 × 3)', '16 cm (10 + 2 × 3)', '14 cm (10 + 4)'],
+        correctIndex: 1,
+        revealText: 'Bẫy cực hay! Chỉ ĐỘ DÃN Δl tỉ lệ thuận với khối lượng: 3 quả → Δl = 2 × 3 = 6 cm → tổng chiều dài l = 10 + 6 = 16 cm!'
+      });
+
+      var slider = document.getElementById('wSlider');
+      function updateSpring(n, fromUser) {
+        var count = Number(n);
+        var dl = count * 2;
+        var l = 10 + dl;
+        var bottomY = 98 + count * 24;
+        var topY = 28;
+        var coils = 8;
+        var stepY = (bottomY - topY - 12) / coils;
+        var d = 'M158 ' + topY + ' L158 ' + (topY + 6);
+        for (var i = 0; i < coils; i++) {
+          var yMid = topY + 6 + (i + 0.5) * stepY;
+          var yNext = topY + 6 + (i + 1) * stepY;
+          d += ' L' + (i % 2 === 0 ? 140 : 176) + ' ' + yMid.toFixed(1) + ' L158 ' + yNext.toFixed(1);
+        }
+        d += ' L158 ' + bottomY;
+        document.getElementById('springPath').setAttribute('d', d);
+        document.getElementById('lenLine').setAttribute('y1', bottomY);
+        document.getElementById('lenLine').setAttribute('y2', bottomY);
+        document.getElementById('deltaText').textContent = 'Δl = ' + dl + ' cm';
+        document.getElementById('deltaText').setAttribute('y', Math.max(106, (98 + bottomY) / 2 + 4).toFixed(1));
+
+        var wg = document.getElementById('weightsGroup');
+        var wh = '';
+        for (var k = 0; k < count; k++) {
+          var wy = bottomY + 4 + k * 14;
+          wh += '<rect x="142" y="' + wy + '" width="32" height="12" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.5" />';
+        }
+        wg.innerHTML = wh;
+
+        document.getElementById('wVal').textContent = count + ' quả (' + (count * 100) + ' g)';
+        document.getElementById('curL').textContent = l + ' cm';
+        document.getElementById('curDl').textContent = dl + ' cm';
+        document.getElementById('spBadge').textContent = count + ' quả · l = ' + l + ' cm · Δl = ' + dl + ' cm';
+        document.getElementById('spExplain').innerHTML = count === 0
+          ? 'Chưa treo vật: chiều dài ban đầu <strong>l₀ = 10 cm</strong>, độ dãn <strong>Δl = 0 cm</strong>.'
+          : 'Treo <strong>' + count + ' quả (' + (count * 100) + ' g)</strong>: độ dãn <strong>Δl = ' + dl + ' cm</strong> (gấp đúng ' + count + ' lần so với 1 quả!), chiều dài tổng <strong>l = 10 + ' + dl + ' = ' + l + ' cm</strong>!';
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      slider.addEventListener('input', function () { updateSpring(slider.value, true); });
+      updateSpring(0, false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-42',
+        lessonLabel: 'Bài 42',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Gọi l₀ là chiều dài ban đầu và l là chiều dài khi lò xo bị kéo dãn. Độ dãn Δl được tính bằng công thức nào?', opts: ['Δl = l + l₀', 'Δl = l − l₀', 'Δl = l : l₀'], ans: 1, why: 'Độ dãn là phần dài thêm ra so với chiều dài tự nhiên ban đầu: Δl = l − l₀!' },
+          { type: 'core', q: 'Câu 2: Trong giới hạn đàn hồi, độ dãn của lò xo treo thẳng đứng có mối liên hệ gì với khối lượng vật treo?', opts: ['Tỉ lệ thuận với khối lượng vật treo', 'Không đổi khi tăng khối lượng', 'Giảm đi khi tăng khối lượng'], ans: 0, why: 'Khối lượng tăng bao nhiêu lần thì độ dãn Δl của lò xo tăng bấy nhiêu lần.' },
+          { type: 'trap', q: 'Câu 3: Một lò xo có l₀ = 25 cm (SGK tr.153). Treo 10 g lò xo dài 25,5 cm. Khi treo 50 g lò xo dài bao nhiêu?', opts: ['27,5 cm', '127,5 cm', '26,0 cm'], ans: 0, why: '10 g dãn 0,5 cm → 50 g (gấp 5 lần) dãn 0,5 × 5 = 2,5 cm → chiều dài tổng l = 25 + 2,5 = 27,5 cm!' },
+          { type: 'trap', q: 'Câu 4: Vì sao người ta dùng THÉP hoặc ĐỒNG THAU làm lò xo mà không dùng chì hay nhôm?', opts: ['Vì thép và đồng thau có tính đàn hồi tốt hơn nhiều', 'Vì chì và nhôm quá đắt', 'Vì thép nhẹ hơn nhôm'], ans: 0, why: 'Thép và đồng thau đàn hồi rất tốt, tự trở về hình dạng ban đầu sau khi thôi tác dụng lực.' },
+          { type: 'transfer', q: 'Câu 5: Trong 3 đồ vật ở nhà: chiếc bình sứ, sợi dây chun buộc tóc và viên gạch — vật nào có biến dạng đàn hồi giống lò xo?', opts: ['Chiếc bình sứ', 'Sợi dây chun buộc tóc', 'Viên gạch'], ans: 1, why: 'Sợi dây chun cao su kéo dãn ra rồi thả tay lại tự co về hình dạng ban đầu — giống tính đàn hồi của lò xo!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

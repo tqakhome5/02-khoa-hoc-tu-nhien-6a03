@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 51: Tiết kiệm năng lượng — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 51: Tiết kiệm năng lượng</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương IX · SGK tr. 176–178 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Bóng đèn sợi đốt giá mua chỉ 5.000đ còn đèn compact giá 40.000đ — nhưng dùng cả 1 năm thì loại nào mới thực sự RẺ HƠN?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly51', 'Tóm tắt Bài 51: Tiết kiệm năng lượng', 'Tiết kiệm năng lượng mang lại ba lợi ích lớn: tiết kiệm chi phí gia đình, bảo tồn các nguồn năng lượng không tái tạo đang cạn kiệt và giảm chất thải ô nhiễm môi trường. Các biện pháp hằng ngày gồm tận dụng ánh sáng và nắng gió tự nhiên để phơi đồ; thay đèn sợi đốt bằng đèn LED; tắt hoặc rút phích thiết bị khi không dùng; đậy vung khi đun nấu; khoá vòi nước khi đánh răng và thu gom giấy nhựa để tái sử dụng, tái chế.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 51:</strong> <strong>Tiết kiệm năng lượng = Tiết kiệm tiền + Bảo tồn tài nguyên không tái tạo + Giảm ô nhiễm môi trường</strong> bằng thói quen thông minh &amp; thiết bị hiệu suất cao!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KIỂM TOÁN 5 ĐIỂM LÃNG PHÍ TRONG CĂN BẾP (HÌNH ĐẦU BÀI 51 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Kiểm toán 5 điểm lãng phí trong căn bếp (Hình mở đầu SGK tr. 176)</h2>
+        <span id="saveBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200">Đã khắc phục: 0 / 5 điểm</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 235" class="w-full h-auto" role="img" aria-label="Phòng bếp minh hoạ 5 điểm lãng phí năng lượng cần chạm để khắc phục">
+            <!-- Cửa sổ nắng ban ngày -->
+            <rect x="262" y="24" width="112" height="72" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5" />
+            <circle cx="348" cy="46" r="14" fill="#fde047" />
+            <text x="318" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">☀️ Ban ngày sáng rực</text>
+
+            <!-- Điểm 1: Đèn trần bật ban ngày -->
+            <g class="cursor-pointer" data-fix="lamp">
+              <circle id="svgLamp" cx="185" cy="42" r="20" fill="#fde047" stroke="#ca8a04" stroke-width="2.5" />
+              <text x="185" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">1. Đèn trần</text>
+            </g>
+            <!-- Điểm 2: Tivi bật không có người xem -->
+            <g class="cursor-pointer" data-fix="tv">
+              <rect id="svgTv" x="24" y="42" width="88" height="58" rx="8" fill="#38bdf8" stroke="#1e293b" stroke-width="3" />
+              <text x="68" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">📺 TV bật</text>
+              <text x="68" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">2. Tivi trống</text>
+            </g>
+            <!-- Điểm 3: Nồi đun mở vung bốc hơi -->
+            <g class="cursor-pointer" data-fix="pot">
+              <rect x="132" y="140" width="76" height="44" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+              <line id="svgLid" x1="128" y1="140" x2="212" y2="140" stroke="#0f172a" stroke-width="5" opacity="0" />
+              <text id="svgSteam" x="170" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">♨️ Mở vung!</text>
+              <text x="170" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">3. Nồi đun</text>
+            </g>
+            <!-- Điểm 4: Vòi nước chảy lãng phí -->
+            <g class="cursor-pointer" data-fix="tap">
+              <rect x="282" y="130" width="54" height="10" rx="4" fill="#64748b" />
+              <line id="svgWater" x1="286" y1="140" x2="286" y2="188" stroke="#0ea5e9" stroke-width="7" />
+              <text x="310" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">4. Vòi nước</text>
+            </g>
+            <!-- Điểm 5: Tủ lạnh mở hé -->
+            <g class="cursor-pointer" data-fix="fridge">
+              <rect id="svgFridge" x="28" y="132" width="66" height="68" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" />
+              <text x="61" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">❄️ Mở cửa</text>
+              <text x="61" y="216" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">5. Tủ lạnh</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div id="fixList" class="grid grid-cols-1 gap-2"></div>
+          <div id="saveExplain" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Bấm trực tiếp vào từng món trên hình hoặc danh sách để <strong>tắt / khắc phục cả 5 điểm lãng phí</strong> giống hình mở đầu SGK tr. 176 nhé!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Bài toán so sánh 1 năm dùng Đèn Sợi đốt vs Compact (Bảng 51.2 SGK)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2 khtn-nums">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">💰 Tính tiền 1 năm (12h/ngày × 365 = 4.380 giờ · 1.500đ/kWh)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Sợi đốt (75 W · 1.000h/bóng):</strong> cần mua 5 bóng (25.000đ) + tiền điện 328,5 kWh (492.750đ) = <strong>517.750 đồng</strong>!</li>
+            <li><strong>Compact (20 W · 5.000h/bóng):</strong> chỉ cần 1 bóng (40.000đ) + tiền điện 87,6 kWh (131.400đ) = <strong>171.400 đồng</strong> (tiết kiệm hơn 346.000đ/năm)!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">♻️ Tái sử dụng &amp; Tái chế (H.51.1)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Phơi quần áo bằng ánh nắng tự nhiên thay máy sấy; hạn chế túi nylon, ống hút nhựa.</li>
+            <li>Tận dụng hộp giấy các-tông làm thùng đựng sách vở, túi giấy, mô hình đồ chơi (H.51.1) giúp giảm rác thải &amp; năng lượng sản xuất mới!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 51!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Bóng đèn sợi đốt 75 W giá mua chỉ 5.000đ, còn bóng Compact 20 W giá tới 40.000đ (Bảng 51.2 SGK). Nếu thắp sáng 12 giờ/ngày suốt 1 năm thì tổng chi phí (mua bóng + tiền điện) của loại nào RẺ HƠN?',
+        choices: ['Đèn sợi đốt rẻ hơn vì giá bóng rẻ gấp 8 lần', 'Đèn Compact rẻ hơn rất nhiều (tiết kiệm trên 340.000đ/năm!)', 'Hai loại tốn tiền bằng nhau'],
+        correctIndex: 1,
+        revealText: 'Đèn sợi đốt nhanh cháy (phải mua 5 bóng/năm) và ngốn điện gấp gần 4 lần → tốn hơn 517.000đ/năm, trong khi Compact chỉ hết khoảng 171.000đ/năm (đèn LED còn tiết kiệm hơn nữa)!'
+      });
+
+      var ITEMS = [
+        { k: 'lamp', label: '1. Tắt đèn trần ban ngày (tận dụng nắng cửa sổ)', done: false },
+        { k: 'tv', label: '2. Tắt & rút phích tivi khi không ai xem', done: false },
+        { k: 'pot', label: '3. Đậy vung nồi khi đun nấu cho nhanh sôi', done: false },
+        { k: 'tap', label: '4. Khoá chặt vòi nước khi không dùng', done: false },
+        { k: 'fridge', label: '5. Đóng kín cửa tủ lạnh ngay sau khi lấy đồ', done: false }
+      ];
+
+      function renderAudit(fromUser) {
+        var fixed = 0;
+        var wrap = document.getElementById('fixList');
+        wrap.innerHTML = '';
+        ITEMS.forEach(function (it) {
+          if (it.done) fixed++;
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'khtn-choice-btn ' + (it.done ? 'is-correct' : '');
+          b.textContent = (it.done ? '✅ ' : '⚠️ ') + it.label;
+          b.addEventListener('click', function () { toggleFix(it.k); });
+          wrap.appendChild(b);
+        });
+        document.getElementById('svgLamp').setAttribute('fill', ITEMS[0].done ? '#cbd5e1' : '#fde047');
+        document.getElementById('svgTv').setAttribute('fill', ITEMS[1].done ? '#334155' : '#38bdf8');
+        document.getElementById('svgLid').setAttribute('opacity', ITEMS[2].done ? '1' : '0');
+        document.getElementById('svgSteam').textContent = ITEMS[2].done ? '✅ Đã đậy vung' : '♨️ Mở vung!';
+        document.getElementById('svgSteam').setAttribute('fill', ITEMS[2].done ? '#15803d' : '#e11d48');
+        document.getElementById('svgWater').setAttribute('opacity', ITEMS[3].done ? '0' : '1');
+        document.getElementById('svgFridge').setAttribute('fill', ITEMS[4].done ? '#dcfce7' : '#fef08a');
+
+        var badge = document.getElementById('saveBadge');
+        badge.textContent = 'Đã khắc phục: ' + fixed + ' / 5 điểm';
+        badge.className = fixed === 5
+          ? 'px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200'
+          : 'px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200';
+        document.getElementById('saveExplain').innerHTML = fixed === 5
+          ? '🏆 <strong>Xuất sắc! Đại sứ Môi trường lớp 6A03!</strong> Bạn đã khắc phục trọn 5/5 điểm lãng phí điện – nước – nhiệt trong căn bếp!'
+          : 'Bạn đã khắc phục <strong>' + fixed + '/5</strong> điểm lãng phí. Tiếp tục chạm vào các mục còn lại để tiết kiệm tối đa nhé!';
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      function toggleFix(k) {
+        var it = ITEMS.find(function (x) { return x.k === k; });
+        if (it) { it.done = !it.done; renderAudit(true); }
+      }
+      document.querySelectorAll('[data-fix]').forEach(function (g) {
+        g.addEventListener('click', function () { toggleFix(g.getAttribute('data-fix')); });
+      });
+      renderAudit(false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-51',
+        lessonLabel: 'Bài 51',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Tiết kiệm năng lượng mang lại 3 lợi ích lớn nào sau đây?', opts: ['Tiết kiệm chi phí, bảo tồn nguồn năng lượng không tái tạo và giảm ô nhiễm môi trường', 'Làm tăng lượng khí thải nhà kính', 'Làm nhanh cạn kiệt dầu mỏ'], ans: 0, why: 'Tiết kiệm năng lượng vừa giảm hoá đơn gia đình, vừa giữ tài nguyên và bảo vệ bầu khí quyển!' },
+          { type: 'core', q: 'Câu 2: Hành động nào sau đây KHÔNG giúp tiết kiệm năng lượng?', opts: ['Tận dụng ánh sáng tự nhiên ban ngày thay vì bật đèn', 'Bật ti vi chạy suốt cả ngày dù không ai xem', 'Phơi quần áo ngoài nắng thay vì dùng máy sấy điện'], ans: 1, why: 'Bật tivi cả ngày không có người xem gây lãng phí điện năng rất lớn!' },
+          { type: 'trap', q: 'Câu 3: Khi phơi quần áo ướt ngoài trời nắng thay vì cho vào máy sấy khô điện (SGK tr.177), ta đang thực hiện đồng thời những điều nào?', opts: ['Tiết kiệm điện, tiết kiệm nhiên liệu và tận dụng nguồn năng lượng tái tạo (Mặt Trời)', 'Chỉ tốn thêm nước', 'Tăng tiêu thụ than đá'], ans: 0, why: 'Ánh nắng Mặt Trời là năng lượng tái tạo miễn phí giúp tiết kiệm cả điện lẫn nhiên liệu sản xuất điện!' },
+          { type: 'trap', q: 'Câu 4: Tại sao thu gom giấy cũ, chai nhựa để tái chế (H.51.1) cũng được tính là biện pháp tiết kiệm năng lượng?', opts: ['Vì tái chế tốn ít năng lượng hơn rất nhiều so với khai thác nguyên liệu thô sản xuất đồ mới từ đầu', 'Vì giấy cũ tự phát ra điện năng', 'Vì chai nhựa làm tăng ma sát'], ans: 0, why: 'Sản xuất đồ mới từ nguyên liệu tái chế giúp tiết kiệm năng lượng sản xuất và giảm rác thải môi trường!' },
+          { type: 'transfer', q: 'Câu 5: Trước khi ra khỏi phòng học lớp 6A03 lúc tan trường, việc làm nào thể hiện rõ nhất tinh thần tiết kiệm năng lượng?', opts: ['Tắt hết đèn, quạt, máy chiếu và đóng cửa sổ khi không còn ai trong lớp', 'Để nguyên quạt bật sẵn cho ngày mai đỡ nóng', 'Mở toang cửa khi điều hoà đang chạy'], ans: 0, why: 'Tắt sạch thiết bị điện khi rời khỏi phòng là thói quen tiết kiệm năng lượng thiết thực nhất của học sinh!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

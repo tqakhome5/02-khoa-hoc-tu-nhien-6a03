@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 48: Sự chuyển hoá năng lượng — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 48: Sự chuyển hoá năng lượng</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương IX · SGK tr. 168–170 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Thả quả bóng tennis từ độ cao 1 m xuống sàn, bóng nảy lên thấp hơn 1 m — có phải năng lượng đã biến mất và Định luật bảo toàn bị sai không?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly48', 'Tóm tắt Bài 48: Sự chuyển hoá năng lượng', 'Năng lượng có thể chuyển hoá từ dạng này sang dạng khác. Ví dụ khi ném quả bóng lên cao, động năng chuyển thành thế năng; khi rơi xuống thế năng chuyển thành động năng; khi chạm đất một phần chuyển thành nhiệt năng và năng lượng âm. Ở máy sấy tóc, điện năng chuyển thành nhiệt năng, động năng và năng lượng âm. Định luật bảo toàn năng lượng khẳng định: năng lượng không tự sinh ra hoặc tự mất đi mà chỉ chuyển hoá từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác. Quả bóng nảy thấp hơn không phải năng lượng mất đi mà vì một phần đã chuyển thành nhiệt và âm thanh.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 48 (Định luật bảo toàn năng lượng):</strong> <strong>Năng lượng không tự sinh ra hay tự mất đi</strong> mà chỉ <strong>chuyển hoá</strong> từ dạng này sang dạng khác hoặc <strong>truyền</strong> từ vật này sang vật khác!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: BIỂU ĐỒ CỘT SỐNG ĐỘNG NĂNG <-> THẾ NĂNG <-> NHIỆT/ÂM (H.48.1 & 48.7) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Kéo chặng rơi của quả bóng 100 J để thấy Tổng năng lượng luôn = 100 J!</h2>
+        <span id="c48Badge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Tổng năng lượng = 100 J</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 235" class="w-full h-auto" role="img" aria-label="Mô phỏng quả bóng rơi từ 1 m kèm biểu đồ cột sống Thế năng, Động năng và Nhiệt Âm luôn tổng 100 J">
+            <!-- Bên trái: Quả bóng & mốc 1 m -->
+            <line x1="26" y1="42" x2="148" y2="42" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="30" y="34" font-size="11" font-weight="800" fill="#64748b">Mốc cao 1 m</text>
+            <rect x="24" y="192" width="130" height="10" rx="4" fill="#475569" />
+            <circle id="ball48" cx="88" cy="56" r="14" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5" />
+
+            <!-- Bên phải: 3 cột biểu đồ năng lượng (0..100 J -> max height 130px) -->
+            <text x="292" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Biểu đồ năng lượng (Tổng luôn = 100 J)</text>
+            <!-- Cột Thế năng -->
+            <rect id="barPot" x="196" y="56" width="44" height="130" rx="6" fill="#0284c7" />
+            <text id="valPot" x="218" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">100 J</text>
+            <text x="218" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">Thế năng</text>
+            <!-- Cột Động năng -->
+            <rect id="barKin" x="264" y="186" width="44" height="0" rx="6" fill="#16a34a" />
+            <text id="valKin" x="286" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">0 J</text>
+            <text x="286" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">Động năng</text>
+            <!-- Cột Nhiệt + Âm -->
+            <rect id="barLoss" x="332" y="186" width="44" height="0" rx="6" fill="#e11d48" />
+            <text id="valLoss" x="354" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">0 J</text>
+            <text x="354" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">Nhiệt + Âm</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn 4 thời điểm rơi của quả bóng">
+            <button type="button" class="khtn-seg-btn is-active" data-st="0">1. Trên cao 1 m</button>
+            <button type="button" class="khtn-seg-btn" data-st="1">2. Giữa chừng</button>
+            <button type="button" class="khtn-seg-btn" data-st="2">3. Sát sàn</button>
+            <button type="button" class="khtn-seg-btn" data-st="3">4. Nảy lên 0,75 m</button>
+          </div>
+
+          <div id="stExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>1. Giữ yên ở cao 1 m:</strong> Thế năng = <strong>100 J</strong>, Động năng = <strong>0 J</strong>, Nhiệt/Âm = <strong>0 J</strong> → Tổng = <strong>100 J</strong>. Bấm lần lượt chặng 2 → 3 → 4 để theo dõi dòng năng lượng nhé!
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-base">
+            <strong>💨 Sơ đồ Máy sấy tóc (H.48.3 SGK):</strong> Điện năng → <strong>Nhiệt năng</strong> (dây nung nóng) + <strong>Động năng</strong> (quạt quay) + <strong>Năng lượng âm</strong> (tiếng ồn)!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh 3 sơ đồ chuyển hoá hay ra thi (SGK tr. 168–170)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🔦 Đèn pin (H.48.2)</h3>
+          <p class="text-base">Hoá năng (pin) → <strong>Điện năng</strong> → <strong>Quang năng</strong> + <strong>Nhiệt năng</strong>.</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🚲 Ăn cơm &amp; Đạp xe</h3>
+          <p class="text-base">Hoá năng (thức ăn) → <strong>Động năng</strong> + <strong>Nhiệt năng</strong> (ấm cơ thể).</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🪁 Đẩy xích đu (H.48.6)</h3>
+          <p class="text-base">Cần thỉnh thoảng đẩy thêm để <strong>bù lại</strong> phần năng lượng đã chuyển thành nhiệt do ma sát &amp; cản không khí!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 48!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi thả rơi quả bóng tennis từ độ cao 1 m xuống sàn nhà (H.48.7), bóng nảy lên chỉ cao 0,75 m. Vậy 25% năng lượng đã đi đâu?',
+        choices: ['Đã biến mất hoàn toàn khỏi vũ trụ', 'Đã chuyển hoá thành nhiệt năng (làm ấm bóng, sàn, không khí) và năng lượng âm (tiếng đập)', 'Định luật bảo toàn năng lượng không đúng với bóng tennis'],
+        correctIndex: 1,
+        revealText: 'Định luật bảo toàn năng lượng LUÔN ĐÚNG! Tổng Thế năng (75 J) + Nhiệt & Âm (25 J) vẫn y nguyên 100 J ban đầu!'
+      });
+
+      var STAGES = [
+        { y: 56, pot: 100, kin: 0, loss: 0, exp: '<strong>1. Trên cao 1 m:</strong> Thế năng = <strong>100 J</strong> · Động năng = <strong>0 J</strong> · Nhiệt/Âm = <strong>0 J</strong> → Tổng = <strong>100 J</strong>.' },
+        { y: 118, pot: 50, kin: 48, loss: 2, exp: '<strong>2. Rơi giữa chừng:</strong> Thế năng giảm còn <strong>50 J</strong> chuyển hoá thành <strong>48 J Động năng</strong> + <strong>2 J Nhiệt</strong> do ma sát không khí → Tổng vẫn = <strong>100 J</strong>!' },
+        { y: 176, pot: 0, kin: 95, loss: 5, exp: '<strong>3. Ngay trước khi chạm sàn:</strong> Thế năng = <strong>0 J</strong> đã chuyển gần hết thành <strong>95 J Động năng</strong> (+ 5 J nhiệt không khí) → Tổng vẫn = <strong>100 J</strong>!' },
+        { y: 88, pot: 75, kin: 0, loss: 25, exp: '<strong>4. Đỉnh nảy lần 1 (0,75 m):</strong> Khi va chạm sàn phát tiếng "bộp" và làm ấm bóng nên <strong>25 J</strong> chuyển thành <strong>Nhiệt + Âm</strong>, còn <strong>75 J Thế năng</strong> → Tổng 75 + 25 = <strong>100 J</strong>!' }
+      ];
+
+      function setBar(rectId, txtId, val) {
+        var h = Math.round((val / 100) * 130);
+        var y = 186 - h;
+        document.getElementById(rectId).setAttribute('y', y);
+        document.getElementById(rectId).setAttribute('height', h);
+        document.getElementById(txtId).setAttribute('y', y - 6);
+        document.getElementById(txtId).textContent = val + ' J';
+      }
+
+      var btns = document.querySelectorAll('[data-st]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var s = STAGES[Number(b.getAttribute('data-st'))];
+          document.getElementById('ball48').setAttribute('cy', s.y);
+          setBar('barPot', 'valPot', s.pot);
+          setBar('barKin', 'valKin', s.kin);
+          setBar('barLoss', 'valLoss', s.loss);
+          document.getElementById('stExplain').innerHTML = s.exp;
+          document.getElementById('c48Badge').textContent = s.pot + ' + ' + s.kin + ' + ' + s.loss + ' = 100 J';
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-48',
+        lessonLabel: 'Bài 48',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Nội dung ĐÚNG của Định luật bảo toàn năng lượng là gì?', opts: ['Năng lượng có thể tự sinh ra nhưng không tự mất đi', 'Năng lượng không tự sinh ra hoặc tự mất đi mà chỉ chuyển hoá từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác', 'Năng lượng mất dần cho tới khi bằng 0'], ans: 1, why: 'Định luật bảo toàn năng lượng khẳng định tổng năng lượng luôn được bảo toàn!' },
+          { type: 'core', q: 'Câu 2: Khi trời lạnh ta xoa hai bàn tay vào nhau thấy tay ấm lên — đã có sự chuyển hoá năng lượng nào?', opts: ['Động năng chuyển hoá thành nhiệt năng', 'Quang năng chuyển thành điện năng', 'Thế năng chuyển thành hoá năng'], ans: 0, why: 'Cử động cọ xát (động năng) chuyển hoá thành nhiệt năng làm hai bàn tay nóng lên!' },
+          { type: 'trap', q: 'Câu 3: Khi máy sấy tóc hoạt động (H.48.3), điện năng đã chuyển hoá thành 3 dạng năng lượng nào?', opts: ['Nhiệt năng, động năng (quạt quay) và năng lượng âm', 'Hoá năng, thế năng và quang năng', 'Chỉ duy nhất quang năng'], ans: 0, why: 'Dây nung tạo nhiệt năng, cánh quạt quay tạo động năng, và tiếng máy chạy tạo năng lượng âm!' },
+          { type: 'trap', q: 'Câu 4: Trong thí nghiệm 2 quả cầu con lắc (H.48.5), thực tế quả cầu (1) bật lên hơi thấp hơn một chút so với điểm B ban đầu vì sao?', opts: ['Do một phần năng lượng đã chuyển hoá thành nhiệt năng (ma sát không khí, dây treo) và âm thanh khi va chạm', 'Do định luật bảo toàn năng lượng bị sai', 'Do quả cầu (1) nặng hơn'], ans: 0, why: 'Một phần nhỏ cơ năng chuyển sang nhiệt năng và năng lượng âm nên độ cao giảm nhẹ!' },
+          { type: 'transfer', q: 'Câu 5: Khi quẹt que diêm vào vỏ bao diêm làm đầu diêm bùng cháy sáng và nóng (SGK tr.169), hoá năng trong que diêm đã chuyển thành:', opts: ['Nhiệt năng và năng lượng ánh sáng (quang năng)', 'Điện năng và thế năng', 'Chỉ có năng lượng âm'], ans: 0, why: 'Phản ứng cháy giải phóng hoá năng dự trữ trong que diêm thành nhiệt năng và quang năng!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

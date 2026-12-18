@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 46: Năng lượng và sự truyền năng lượng — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 46: Năng lượng và sự truyền năng lượng</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương IX · SGK tr. 162–164 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Cùng là luồng gió — vì sao gió nhẹ chỉ quay được chong chóng giấy, còn gió mạnh lại xoay được cả tua-bin phát điện khổng lồ?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly46', 'Tóm tắt Bài 46: Năng lượng và sự truyền năng lượng', 'Mọi biến đổi và hoạt động trong tự nhiên đều cần năng lượng: con người lấy năng lượng từ thức ăn, đèn pin lấy từ pin, cây cối hấp thụ năng lượng ánh sáng Mặt Trời. Năng lượng đặc trưng cho khả năng tác dụng lực: năng lượng càng nhiều thì lực tác dụng càng mạnh và thời gian tác dụng càng dài. Đơn vị năng lượng là jun, kí hiệu J; 1 kilôjun bằng 1000 jun; 1 calo xấp xỉ 4,2 jun. Vật liệu giải phóng năng lượng tạo ra nhiệt và ánh sáng khi đốt cháy gọi là nhiên liệu. Năng lượng truyền từ vật này sang vật khác qua tác dụng lực hoặc truyền nhiệt.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 46:</strong> <strong>Năng lượng (đơn vị J) đặc trưng cho khả năng tác dụng lực</strong> — năng lượng càng lớn, lực tác dụng càng mạnh &amp; kéo dài càng lâu; năng lượng truyền đi qua <strong>tác dụng lực</strong> hoặc <strong>truyền nhiệt</strong>!
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Điều chỉnh năng lượng gió tác dụng lên chong chóng &amp; tua-bin (H.46.1)</h2>
+        <span id="windBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Mức 1 · Gió nhẹ (Quay chong chóng)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 220" class="w-full h-auto" role="img" aria-label="Mô phỏng liên hệ giữa năng lượng luồng gió và độ lớn lực tác dụng lên chong chóng, tua-bin và nhà cửa">
+            <!-- Luồng gió bên trái -->
+            <g id="windLines" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round">
+              <line x1="22" y1="80" x2="96" y2="80" />
+              <line x1="34" y1="110" x2="112" y2="110" />
+              <line x1="22" y1="140" x2="96" y2="140" />
+            </g>
+            <!-- Mức 1: Chong chóng giấy -->
+            <g id="wScene1">
+              <line x1="250" y1="110" x2="250" y2="194" stroke="#78350f" stroke-width="6" />
+              <polygon points="250,110 220,76 250,84" fill="#ef4444" />
+              <polygon points="250,110 284,80 276,110" fill="#f59e0b" />
+              <polygon points="250,110 280,144 250,136" fill="#22c55e" />
+              <polygon points="250,110 216,140 224,110" fill="#3b82f6" />
+              <circle cx="250" cy="110" r="6" fill="#0f172a" />
+              <text x="250" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">🍃 Gió nhẹ → Năng lượng nhỏ → Quay chong chóng</text>
+            </g>
+            <!-- Mức 2: Tua-bin điện gió khổng lồ -->
+            <g id="wScene2" style="display:none;">
+              <polygon points="244,196 256,196 252,92 248,92" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+              <polygon points="250,92 244,36 256,36" fill="#0284c7" />
+              <polygon points="250,92 296,122 290,132" fill="#0284c7" />
+              <polygon points="250,92 204,122 210,132" fill="#0284c7" />
+              <circle cx="250" cy="92" r="8" fill="#0f172a" />
+              <text x="250" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">💨 Gió mạnh → Năng lượng lớn → Quay tua-bin phát điện</text>
+            </g>
+            <!-- Mức 3: Lốc xoáy -->
+            <g id="wScene3" style="display:none;">
+              <path d="M180 54 Q250 76 310 54 Q260 100 284 124 Q236 144 260 170 Q242 182 250 194" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+              <rect x="292" y="132" width="44" height="32" fill="#f97316" transform="rotate(-18 314 148)" />
+              <polygon points="286,134 314,108 342,134" fill="#dc2626" transform="rotate(-24 314 126)" />
+              <text x="250" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">🌪️ Lốc xoáy → Năng lượng cực lớn → Phá huỷ nhà cửa!</text>
+            </g>
+            <text id="windHud" x="200" y="212" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">Năng lượng càng lớn → Lực tác dụng càng mạnh &amp; kéo dài càng lâu!</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn 3 mức năng lượng gió">
+            <button type="button" class="khtn-seg-btn is-active" data-wind="1">🍃 Gió nhẹ</button>
+            <button type="button" class="khtn-seg-btn" data-wind="2">💨 Gió mạnh</button>
+            <button type="button" class="khtn-seg-btn" data-wind="3">🌪️ Lốc xoáy</button>
+          </div>
+
+          <div id="windExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Gió nhẹ (H.46.1):</strong> Năng lượng của luồng gió nhỏ → truyền qua tác dụng lực chỉ đủ làm quay cánh chong chóng nhẹ.
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-base khtn-nums">
+            <strong>⚡ Đơn vị năng lượng (SGK tr. 163):</strong> <strong>1 J (jun)</strong> là năng lượng nâng vật nặng 1 N lên cao 1 m · <strong>1 kJ = 1.000 J</strong> · <strong>1 cal ≈ 4,2 J</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 162–164)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🔥 Nhiên liệu là gì?</h3>
+          <p class="text-base">Vật liệu giải phóng năng lượng, tạo ra <strong>nhiệt và ánh sáng</strong> khi bị đốt cháy gọi là <strong>nhiên liệu</strong> (xăng, dầu, than, gỗ, khí gas...).</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🔁 2 Cách truyền năng lượng chính</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Qua tác dụng lực:</strong> gió truyền năng lượng làm quay cánh quạt; hơi thổi qua ống hút làm xe đồ chơi chạy (H.46.2).</li>
+            <li><strong>Qua truyền nhiệt:</strong> bếp truyền nhiệt cho ấm nước làm nhiệt độ nước tăng lên.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 46!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong thí nghiệm dùng ống hút thổi xe đồ chơi trên mặt bàn (H.46.2), muốn xe chạy NHANH HƠN và XA HƠN ta phải làm gì?',
+        choices: ['Thổi thật nhẹ và ngắn', 'Thổi mạnh hơn và kéo dài lâu hơn để truyền nhiều năng lượng hơn', 'Không thổi gì cả'],
+        correctIndex: 1,
+        revealText: 'Truyền càng nhiều năng lượng thì lực đẩy càng mạnh và thời gian tác dụng lực càng dài → xe lao nhanh hơn và đi xa hơn!'
+      });
+
+      var INFO = {
+        1: { badge: 'Mức 1 · Gió nhẹ (Quay chong chóng)', w: 2.5, exp: '<strong>Gió nhẹ:</strong> Năng lượng nhỏ → truyền lực vừa đủ làm quay cánh chong chóng giấy.' },
+        2: { badge: 'Mức 2 · Gió mạnh (Tua-bin điện gió)', w: 4.5, exp: '<strong>Gió mạnh:</strong> Năng lượng lớn hơn nhiều → lực tác dụng đủ mạnh để xoay cánh tua-bin khổng lồ phát điện!' },
+        3: { badge: 'Mức 3 · Lốc xoáy (Năng lượng cực lớn)', w: 7, exp: '<strong>Lốc xoáy:</strong> Mang năng lượng khổng lồ → tạo lực tàn phá dữ dội cuốn bay mái nhà, cây cối!' }
+      };
+      var btns = document.querySelectorAll('[data-wind]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-wind');
+          ['1', '2', '3'].forEach(function (i) { document.getElementById('wScene' + i).style.display = (i === k) ? '' : 'none'; });
+          document.getElementById('windLines').setAttribute('stroke-width', INFO[k].w);
+          document.getElementById('windBadge').textContent = INFO[k].badge;
+          document.getElementById('windExplain').innerHTML = INFO[k].exp;
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-46',
+        lessonLabel: 'Bài 46',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Đơn vị đo năng lượng là gì và kí hiệu như thế nào?', opts: ['Niutơn (N)', 'Jun (J)', 'Kilôgam (kg)'], ans: 1, why: 'Đơn vị năng lượng là jun (J), lấy theo tên nhà bác học James Prescott Joule.' },
+          { type: 'core', q: 'Câu 2: Vật liệu giải phóng năng lượng, tạo ra nhiệt và ánh sáng khi bị đốt cháy được gọi là gì?', opts: ['Nhiên liệu', 'Vật liệu cách nhiệt', 'Thiên thể'], ans: 0, why: 'Xăng, dầu, than đá, gỗ, khí gas giải phóng nhiệt và ánh sáng khi đốt cháy gọi là nhiên liệu.' },
+          { type: 'trap', q: 'Câu 3: Khi đun ấm nước trên bếp lửa, năng lượng truyền từ bếp sang ấm nước bằng cách nào?', opts: ['Qua truyền nhiệt', 'Qua lực từ', 'Không có sự truyền năng lượng'], ans: 0, why: 'Năng lượng truyền từ vật nóng (bếp) sang vật lạnh hơn (ấm nước) qua sự truyền nhiệt.' },
+          { type: 'trap', q: 'Câu 4: Giá trị 2 kJ (kilôjun) bằng bao nhiêu jun (J)?', opts: ['200 J', '2.000 J', '20 J'], ans: 1, why: '1 kJ = 1.000 J → 2 kJ = 2.000 J!' },
+          { type: 'transfer', q: 'Câu 5: Khải nâng một chồng sách nặng 10 N từ mặt đất lên mặt bàn cao 1 m thì cần tối thiểu bao nhiêu jun năng lượng?', opts: ['1 J', '10 J', '100 J'], ans: 1, why: '1 J là năng lượng nâng vật 1 N lên cao 1 m → nâng vật 10 N lên cao 1 m cần 10 J!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

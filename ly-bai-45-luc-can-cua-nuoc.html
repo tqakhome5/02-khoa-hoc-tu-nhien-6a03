@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 45: Lực cản của nước — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 45: Lực cản của nước</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương VIII · SGK tr. 160–161 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Vì sao tàu ngầm chạy chậm hơn máy bay rất nhiều, còn cá mập, cá kiếm và vận động viên đua xe đạp đều có dáng thuôn nhọn?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly45', 'Tóm tắt Bài 45: Lực cản của nước', 'Mọi vật chuyển động trong nước đều chịu tác dụng của lực cản ngược chiều chuyển động; lực cản của nước lớn hơn nhiều so với lực cản của không khí. Độ lớn lực cản càng mạnh khi diện tích mặt cản càng lớn. Để giảm lực cản của nước và không khí, cá mập, cá kiếm, tàu ngầm đều có thân thuôn nhọn hình khí động học, và vận động viên đua xe đạp phải cúi gập người cùng mũ bảo hiểm thuôn nhọn khi tăng tốc.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 45:</strong> Vật chuyển động trong nước (hoặc không khí) chịu <strong>lực cản càng lớn khi diện tích mặt cản càng rộng</strong> → thiết kế <strong>hình khí động học thuôn nhọn</strong> để giảm lực cản!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THÍ NGHIỆM HÌNH 45.1 SGK (CHƯA NƯỚC vs ĐẦY NƯỚC + TẤM CẢN) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thí nghiệm kéo tấm cản qua bể nước (Hình 45.1 SGK)</h2>
+        <span id="dragBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Lực kế chỉ: 0,5 N</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 230" class="w-full h-auto" role="img" aria-label="Thí nghiệm kéo xe lăn gắn tấm cản trong hộp không nước và hộp chứa đầy nước Hình 45.1">
+            <!-- Bể thuỷ tinh (1) -->
+            <rect x="28" y="88" width="240" height="104" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2.5" />
+            <!-- Nước trong bể -->
+            <rect id="waterFill" x="30" y="108" width="236" height="82" rx="5" fill="#38bdf8" opacity="0" />
+            <!-- Đường ray & Xe lăn (2) -->
+            <line x1="28" y1="84" x2="268" y2="84" stroke="#64748b" stroke-width="4" />
+            <rect x="108" y="58" width="56" height="22" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+            <circle cx="120" cy="82" r="5" fill="#0f172a" /><circle cx="152" cy="82" r="5" fill="#0f172a" />
+            <!-- Tấm cản (3) thò xuống bể -->
+            <g id="plateShape">
+              <rect x="132" y="80" width="8" height="72" fill="#e11d48" />
+            </g>
+            <!-- Dây kéo qua ròng rọc (5) tới lực kế (8) -->
+            <line x1="164" y1="68" x2="314" y2="68" stroke="#334155" stroke-width="2" />
+            <circle cx="314" cy="76" r="10" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+            <line x1="324" y1="76" x2="324" y2="112" stroke="#334155" stroke-width="2" />
+            <!-- Lực kế thẳng đứng -->
+            <rect x="308" y="112" width="32" height="78" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+            <rect id="scaleBar45" x="314" y="120" width="20" height="12" rx="2" fill="#dc2626" />
+            <text id="scaleNum45" x="324" y="210" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">0,5 N</text>
+            <!-- Mũi tên lực cản ngược chiều -->
+            <g id="dragArrow" opacity="0.25">
+              <line x1="126" y1="142" x2="72" y2="142" stroke="#0369a1" stroke-width="3.5" />
+              <polygon points="66,142 78,136 78,148" fill="#0369a1" />
+              <text x="94" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Lực cản</text>
+            </g>
+            <text id="dragHud" x="148" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">Hộp chưa đổ nước (chỉ có lực cản không khí rất nhỏ)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="text-sm font-bold khtn-muted">Chọn môi trường trong hộp (H.45.1):</div>
+            <div class="khtn-seg-bar">
+              <button type="button" class="khtn-seg-btn is-active" data-env="air">💨 Chưa đổ nước (Khí)</button>
+              <button type="button" class="khtn-seg-btn" data-env="water">🌊 Đổ đầy nước</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-sm font-bold khtn-muted">Chọn hình dạng tấm cản:</div>
+            <div class="khtn-seg-bar">
+              <button type="button" class="khtn-seg-btn is-active" data-plate="small">▪ Tấm nhỏ</button>
+              <button type="button" class="khtn-seg-btn" data-plate="large">⬛ Tấm lớn (gấp đôi)</button>
+              <button type="button" class="khtn-seg-btn" data-plate="aero">🦈 Hình thoi thuôn</button>
+            </div>
+          </div>
+
+          <div id="dragExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Chưa đổ nước + Tấm nhỏ:</strong> Lực kế chỉ <strong>0,5 N</strong> vì lực cản của không khí rất nhỏ. Hãy thử bấm <strong>"🌊 Đổ đầy nước"</strong> rồi đổi sang <strong>"⬛ Tấm lớn"</strong> hoặc <strong>"🦈 Hình thoi thuôn"</strong> nhé!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 160–161)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🌊 Nước vs Không khí</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Cả nước và không khí đều tác dụng <strong>lực cản</strong> lên vật chuyển động bên trong nó.</li>
+            <li>Lực cản của nước lớn hơn rất nhiều so với không khí → tàu ngầm chạy chậm hơn máy bay nhiều lần!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🦈 Ứng dụng Hình khí động học (H.45.2–45.3)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Động vật dưới nước (<strong>cá mập, cá kiếm, cá ngừ</strong>) đều có thân thuôn nhọn để rẽ nước giảm lực cản.</li>
+            <li>Động vật trên cạn (người, voi, gấu) không cần dạng thuôn nhọn; nhưng <strong>tay đua xe đạp</strong> phải cúi gập người và đội mũ khí động học khi bứt tốc!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 45!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong thí nghiệm H.45.1, khi đổ đầy nước ngập tấm cản rồi kéo xe lăn chạy đều như cũ, số chỉ của lực kế sẽ thay đổi thế nào?',
+        choices: ['Nhỏ đi vì nước đẩy xe chạy nhanh hơn', 'Lớn hơn rõ rệt vì nước tác dụng lực cản mạnh hơn không khí', 'Giữ nguyên không đổi'],
+        correctIndex: 1,
+        revealText: 'Chính xác! Nước tác dụng lực cản ngược chiều lớn hơn rất nhiều so với không khí nên cần lực kéo lớn hơn (số chỉ lực kế tăng vọt)!'
+      });
+
+      var env = 'air', plate = 'small';
+      var FORCE_MAP = {
+        'air-small': { f: '0,5 N', h: 12, op: 0.25, hud: 'Chưa đổ nước + Tấm nhỏ → lực cản rất nhỏ', exp: 'Trong không khí, lực cản tác dụng lên tấm nhỏ rất bé → lực kế chỉ <strong>0,5 N</strong>.' },
+        'air-large': { f: '0,8 N', h: 18, op: 0.4, hud: 'Chưa đổ nước + Tấm lớn → lực cản tăng nhẹ', exp: 'Diện tích mặt cản lớn gấp đôi làm lực cản không khí tăng nhẹ lên <strong>0,8 N</strong>.' },
+        'air-aero': { f: '0,4 N', h: 10, op: 0.2, hud: 'Chưa đổ nước + Hình thoi thuôn → cực êm!', exp: 'Hình khí động học thuôn nhọn cắt gió cực tốt → lực kế chỉ còn <strong>0,4 N</strong>!' },
+        'water-small': { f: '2,2 N', h: 38, op: 0.85, hud: 'Đổ đầy nước + Tấm nhỏ → lực cản tăng vọt!', exp: 'Khi ngập nước (H.45.1b), nước cản mạnh làm số chỉ lực kế tăng vọt lên <strong>2,2 N</strong>!' },
+        'water-large': { f: '4,0 N', h: 64, op: 1.0, hud: 'Đổ đầy nước + Tấm lớn → lực cản CỰC MẠNH!', exp: 'Diện tích mặt cản lớn trong nước sinh lực cản mạnh nhất → lực kế tăng tới <strong>4,0 N</strong>!' },
+        'water-aero': { f: '1,1 N', h: 24, op: 0.55, hud: 'Đổ đầy nước + Hình thoi (giống cá mập/tàu ngầm)', exp: '<strong>Bí quyết của cá mập &amp; tàu ngầm!</strong> Dáng thuôn hình khí động học giảm lực cản nước xuống chỉ còn <strong>1,1 N</strong>!' }
+      };
+
+      function render45(fromUser) {
+        var d = FORCE_MAP[env + '-' + plate];
+        document.getElementById('waterFill').setAttribute('opacity', env === 'water' ? '0.55' : '0');
+        var pg = document.getElementById('plateShape');
+        if (plate === 'small') pg.innerHTML = '<rect x="132" y="80" width="8" height="58" fill="#e11d48" />';
+        else if (plate === 'large') pg.innerHTML = '<rect x="128" y="80" width="16" height="92" fill="#be123c" />';
+        else pg.innerHTML = '<line x1="136" y1="80" x2="136" y2="122" stroke="#475569" stroke-width="4" /><path d="M104 140 Q136 120 176 140 Q136 160 104 140 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" />';
+
+        document.getElementById('scaleBar45').setAttribute('height', d.h);
+        document.getElementById('scaleNum45').textContent = d.f;
+        document.getElementById('dragBadge').textContent = 'Lực kế chỉ: ' + d.f;
+        document.getElementById('dragArrow').setAttribute('opacity', d.op);
+        document.getElementById('dragHud').textContent = d.hud;
+        document.getElementById('dragExplain').innerHTML = d.exp;
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      document.querySelectorAll('[data-env]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          env = b.getAttribute('data-env');
+          document.querySelectorAll('[data-env]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          render45(true);
+        });
+      });
+      document.querySelectorAll('[data-plate]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          plate = b.getAttribute('data-plate');
+          document.querySelectorAll('[data-plate]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          render45(true);
+        });
+      });
+      render45(false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-45',
+        lessonLabel: 'Bài 45',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Độ lớn lực cản của nước phụ thuộc thế nào vào diện tích mặt cản của vật?', opts: ['Diện tích mặt cản càng lớn thì lực cản càng mạnh', 'Diện tích mặt cản càng lớn thì lực cản càng nhỏ', 'Không phụ thuộc diện tích mặt cản'], ans: 0, why: 'Mặt cản càng rộng thì lượng nước phải rẽ ra càng nhiều → lực cản càng lớn!' },
+          { type: 'core', q: 'Câu 2: Vì sao tàu ngầm di chuyển dưới nước có tốc độ nhỏ hơn máy bay bay trên trời rất nhiều?', opts: ['Vì tàu ngầm không có động cơ', 'Vì lực cản của nước lớn hơn rất nhiều so với lực cản của không khí', 'Vì nước biển quá lạnh'], ans: 1, why: 'Nước đặc hơn không khí rất nhiều nên gây lực cản lớn hơn hẳn!' },
+          { type: 'trap', q: 'Câu 3: Cá mập, cá kiếm, cá ngừ đều có thân thuôn dài, đầu nhọn (H.45.3a) để làm gì?', opts: ['Giảm lực cản của nước giúp bơi cực nhanh', 'Tăng lực cản của nước để đứng yên', 'Để dễ nổi trên mặt nước'], ans: 0, why: 'Hình khí động học giúp rẽ nước mượt mà, giảm tối đa lực cản của nước.' },
+          { type: 'trap', q: 'Câu 4: Khi vận động viên đua xe đạp muốn bứt tốc (H.45.2), tại sao họ phải cúi gập người sát ghi-đông?', opts: ['Để giảm diện tích mặt cản, qua đó giảm lực cản của không khí', 'Để tăng diện tích mặt cản đón gió', 'Để tăng khối lượng chiếc xe'], ans: 0, why: 'Cúi gập người làm giảm diện tích chắn gió → giảm lực cản không khí giúp tăng tốc!' },
+          { type: 'transfer', q: 'Câu 5: Khi nhảy dù từ máy bay xuống, vì sao người lính dù mở chiếc dù thật rộng lại rơi xuống đất chậm và an toàn?', opts: ['Vì dù rộng tạo diện tích mặt cản cực lớn, làm tăng lực cản không khí đỡ người rơi chậm lại', 'Vì dù làm giảm trọng lượng của người về 0', 'Vì dù hút lực hấp dẫn ngược lên trên'], ans: 0, why: 'Đây là ứng dụng TĂNG lực cản có lợi: dù mở rộng tối đa diện tích cản gió để hãm tốc độ rơi an toàn!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
