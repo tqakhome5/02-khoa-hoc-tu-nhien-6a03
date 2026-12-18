@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 21: Thực hành: Quan sát và phân biệt tế bào — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 21: Thực hành: Quan sát &amp; phân biệt tế bào</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Phòng Thực Hành Ảo · Chương V · SGK tr. 73–74 · 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Tự tay làm tiêu bản biểu bì vảy hành tây, đặt lamen nghiêng tránh bọt khí và đối chiếu tế bào thực vật (hành tây) với tế bào động vật (trứng cá)!</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh21', 'Tóm tắt Bài 21: Thực hành quan sát và phân biệt tế bào', 'Trong bài thực hành quan sát tế bào, ta chuẩn bị kính hiển vi, kính lúp, lam kính, lamen, ống nhỏ giọt, kim mũi mác, giấy thấm, dao mổ, đĩa petri cùng mẫu vật củ hành tây và trứng cá. Khi làm tiêu bản biểu bì hành tây: bóc lớp màng mỏng mặt trong vảy hành, đặt lên giọt nước cất trên lam kính, trượt nghiêng lamen từ một cạnh để tránh bọt khí, dùng giấy thấm hút nước thừa rồi soi ở vật kính 10x trước khi sang 40x. Kết quả: tế bào biểu bì hành tây hình đa giác dài xếp sát nhau có thành tế bào rõ nét, nhân và tế bào chất; còn tế bào trứng cá hình cầu lớn màu cam đỏ có thể nhìn bằng mắt thường hoặc kính lúp.')" class="khtn-cta shrink-0">🔊 Nghe hướng dẫn</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 21:</strong> Khi đậy lamen phải <strong>trượt nghiêng từ 1 cạnh để đuổi hết bọt khí</strong>; soi kính hiển vi luôn bắt đầu từ <strong>vật kính 10× rồi mới sang 40×</strong>; tế bào hành tây có <strong>thành tế bào hình đa giác</strong> còn trứng cá hình cầu!
+      </div>
+    </section>
+
+    <!-- PHÒNG THỰC HÀNH ẢO 3 BƯỚC -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🧪 Phòng Thực Hành Ảo: Làm tiêu bản vảy hành &amp; Soi trứng cá (H.21.2–21.4)</h2>
+        <span id="vlab21Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Bước 1 / 4 · Bóc vảy hành</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 235" class="w-full h-auto" role="img" aria-label="Quy trình 4 bước làm tiêu bản biểu bì vảy hành và so sánh với tế bào trứng cá">
+            <!-- Bước 1: Bóc biểu bì hành tây -->
+            <g id="vl21-1">
+              <ellipse cx="145" cy="120" rx="64" ry="52" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+              <ellipse cx="145" cy="120" rx="44" ry="34" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+              <rect x="236" y="96" width="94" height="44" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="4 2" />
+              <text x="283" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">Mảnh 7–8 mm</text>
+              <text x="200" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Bước 1: Cắt ô 7–8 mm ở mặt trong vảy hành &amp; bóc lớp mỏng</text>
+              <text x="200" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Lớp biểu bì càng mỏng thì ánh sáng xuyên qua càng rõ tế bào!</text>
+            </g>
+            <!-- Bước 2: Trượt nghiêng lamen tránh bọt khí -->
+            <g id="vl21-2" style="display:none;">
+              <rect x="64" y="148" width="272" height="16" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+              <ellipse cx="200" cy="144" rx="34" ry="8" fill="#38bdf8" opacity="0.7" />
+              <line x1="168" y1="146" x2="254" y2="82" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+              <text x="278" y="88" font-size="11.5" font-weight="800" fill="#be123c">Nghiêng 45°!</text>
+              <text x="200" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Bước 2: Nhỏ giọt nước cất → Trượt nghiêng lamen &amp; thấm nước thừa</text>
+              <text x="200" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Hạ nghiêng lamen nhẹ nhàng giúp đẩy sạch bọt khí ra ngoài!</text>
+            </g>
+            <!-- Bước 3: Soi tế bào biểu bì hành tây (H.21.3) -->
+            <g id="vl21-3" style="display:none;">
+              <circle cx="200" cy="116" r="82" fill="#f0fdf4" stroke="#334155" stroke-width="4" />
+              <g fill="#bbf7d0" stroke="#15803d" stroke-width="2">
+                <rect x="132" y="64" width="64" height="32" rx="4" /><rect x="196" y="64" width="68" height="32" rx="4" />
+                <rect x="122" y="96" width="68" height="34" rx="4" /><rect x="190" y="96" width="76" height="34" rx="4" />
+                <rect x="136" y="130" width="64" height="32" rx="4" /><rect x="200" y="130" width="62" height="32" rx="4" />
+              </g>
+              <g fill="#7c3aed">
+                <circle cx="158" cy="80" r="5" /><circle cx="228" cy="80" r="5" />
+                <circle cx="150" cy="112" r="5" /><circle cx="232" cy="112" r="5" />
+                <circle cx="164" cy="146" r="5" /><circle cx="224" cy="146" r="5" />
+              </g>
+              <text x="200" y="220" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">H.21.3: TB hành tây hình đa giác dài, có Thành TB &amp; Nhân rõ!</text>
+            </g>
+            <!-- Bước 4: Soi tế bào trứng cá (H.21.4) -->
+            <g id="vl21-4" style="display:none;">
+              <circle cx="200" cy="116" r="82" fill="#fff7ed" stroke="#9a3412" stroke-width="4" />
+              <g fill="#fb923c" stroke="#c2410c" stroke-width="2">
+                <circle cx="164" cy="96" r="24" /><circle cx="216" cy="92" r="24" />
+                <circle cx="188" cy="138" r="24" /><circle cx="238" cy="134" r="24" />
+              </g>
+              <g fill="#fef3c7" opacity="0.8">
+                <circle cx="158" cy="90" r="7" /><circle cx="210" cy="86" r="7" />
+                <circle cx="182" cy="132" r="7" /><circle cx="232" cy="128" r="7" />
+              </g>
+              <text x="200" y="220" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">H.21.4: TB trứng cá hình cầu to ~1 mm (thấy bằng mắt thường/kính lúp)!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="khtn-choice-btn is-selected" data-v21="1">1️⃣ Bóc vảy hành</button>
+            <button type="button" class="khtn-choice-btn" data-v21="2">2️⃣ Đậy lamen 45°</button>
+            <button type="button" class="khtn-choice-btn" data-v21="3">3️⃣ Soi TB hành tây</button>
+            <button type="button" class="khtn-choice-btn" data-v21="4">4️⃣ Soi TB trứng cá</button>
+          </div>
+
+          <div id="v21Explain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>Bước 1:</strong> Tách vảy hành tây, dùng dao mổ cắt ô nhỏ <strong>7–8 mm</strong> mặt trong rồi dùng kim mũi mác bóc thật nhẹ lớp biểu bì trong suốt trên cùng.
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-base">
+            <strong>🔍 Bẫy Thu hoạch SGK tr. 74:</strong> Ở tế bào vảy hành tây (nằm dưới đất không quang hợp) ta thấy <strong>Thành tế bào, Nhân, Tế bào chất</strong> — <strong>KHÔNG thấy lục lạp</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Bảng thu hoạch so sánh Tế bào hành tây vs Trứng cá</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🧅 Tế bào biểu bì hành tây (Thực vật)</h3>
+          <p class="text-base">Rất nhỏ (soi kính hiển vi 10× → 40×), hình <strong>đa giác dài xếp sát nhau như viên gạch</strong>, thấy rõ <strong>thành tế bào, tế bào chất, nhân</strong>.</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🟠 Tế bào trứng cá (Động vật)</h3>
+          <p class="text-base">Kích thước lớn (~1 mm, thấy bằng <strong>mắt thường / kính lúp</strong>), hình <strong>cầu tròn</strong> tách rời trong đĩa nước, <strong>không có thành tế bào</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu thực chiến (Kiếm 5 sao Bài 21!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi đậy lamen lên giọt nước chứa mảnh biểu bì hành tây trên lam kính, tại sao phải trượt nghiêng nhẹ từ một cạnh thay vì thả thẳng bẹp xuống?',
+        choices: ['Để tránh tạo ra bọt khí làm che khuất tế bào khi soi kính hiển vi', 'Để làm vỡ mảnh hành tây', 'Để nước chảy tràn hết ra bàn'],
+        correctIndex: 0,
+        revealText: 'Chuẩn kỹ thuật phòng lab! Thả thẳng dễ nhốt các bọt khí tròn đen xì trên tiêu bản — trượt nghiêng 45° sẽ đẩy sạch bọt khí ra ngoài!'
+      });
+
+      var INFO = {
+        1: { badge: 'Bước 1 / 4 · Bóc vảy hành', html: '<strong>Bước 1:</strong> Tách vảy hành, cắt ô 7–8 mm ở mặt trong rồi dùng kim mũi mác bóc thật mỏng lớp biểu bì.' },
+        2: { badge: 'Bước 2 / 4 · Đậy lamen 45°', html: '<strong>Bước 2:</strong> Đặt mảnh biểu bì vào giọt nước cất trên lam kính, <strong>trượt nghiêng lamen</strong> tránh bọt khí rồi dùng giấy thấm hút phần nước thừa.' },
+        3: { badge: 'Bước 3 / 4 · Soi TB hành tây', html: '<strong>Bước 3 (H.21.3):</strong> Soi ở vật kính <strong>10× trước rồi sang 40×</strong>: thấy các tế bào hình đa giác dài xếp khít có <strong>thành tế bào, tế bào chất và nhân</strong>!' },
+        4: { badge: 'Bước 4 / 4 · Soi TB trứng cá', html: '<strong>Bước 4 (H.21.4):</strong> Cho trứng cá vào đĩa petri thêm ít nước, khuấy nhẹ cho tách rời → nhìn rõ bằng <strong>mắt thường hoặc kính lúp</strong> thấy tế bào hình cầu tròn!' }
+      };
+      var btns = document.querySelectorAll('[data-v21]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-v21');
+          ['1', '2', '3', '4'].forEach(function (i) { document.getElementById('vl21-' + i).style.display = (i === k) ? '' : 'none'; });
+          document.getElementById('vlab21Badge').textContent = INFO[k].badge;
+          document.getElementById('v21Explain').innerHTML = INFO[k].html;
+          btns.forEach(function (x) { x.classList.toggle('is-selected', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-21',
+        lessonLabel: 'Bài 21',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Khi làm tiêu bản biểu bì hành tây, ta dùng GIẤY THẤM để làm gì?', opts: ['Hút bớt phần nước tràn ra ngoài mép lamen', 'Cắt củ hành tây', 'Lau mặt kính lúp'], ans: 0, why: 'Giấy thấm hút sạch nước thừa tràn ngoài mép lamen giúp tiêu bản khô ráo, không dính ướt bàn kính.' },
+          { type: 'core', q: 'Câu 2: Đặc điểm hình dạng nào giúp phân biệt ngay tế bào biểu bì hành tây với tế bào trứng cá?', opts: ['Tế bào hành tây hình đa giác dài xếp sát có thành tế bào; trứng cá hình cầu to không có thành tế bào', 'Cả hai đều có hình vuông giống hệt nhau', 'Trứng cá nhỏ hơn tế bào hành tây 100 lần'], ans: 0, why: 'Hành tây là tế bào thực vật hình đa giác có thành tế bào; trứng cá là tế bào động vật hình cầu lớn!' },
+          { type: 'trap', q: 'Câu 3: Khi soi tiêu bản tế bào biểu bì vảy hành tây dưới kính hiển vi, ta NÊN chọn vật kính theo thứ tự nào?', opts: ['Vật kính 10× trước để dễ tìm mẫu, sau đó mới chuyển sang vật kính 40× để nhìn rõ chi tiết', 'Dùng ngay vật kính 100× từ giây đầu tiên', 'Không cần dùng vật kính'], ans: 0, why: 'Luôn soi ở bội giác nhỏ (10×) để tìm trúng vùng tế bào trước rồi mới chuyển lên 40×!' },
+          { type: 'trap', q: 'Câu 4: Tại sao khi soi tế bào biểu bì VẢY CỦ HÀNH TÂY (nằm dưới lòng đất) lại KHÔNG thấy lục lạp màu xanh?', opts: ['Vì củ hành nằm dưới đất không nhận ánh sáng nên không có lục lạp quang hợp', 'Vì củ hành là tế bào động vật', 'Vì kính hiển vi không thấy được màu xanh'], ans: 0, why: 'Bẫy siêu hay! Dù là thực vật, các bộ phận dưới đất như củ hành không quang hợp nên không có lục lạp!' },
+          { type: 'transfer', q: 'Câu 5: Khi làm tiêu bản soi tế bào cà chua chín, bạn An thấy rất nhiều vòng tròn viền đen dày che lấp mẫu vật — nguyên nhân là lỗi thao tác nào?', opts: ['Thả lamen thẳng xuống gây bọt khí thay vì trượt nghiêng từ một cạnh', 'Dùng giấy thấm hút nước thừa', 'Soi ở vật kính 10×'], ans: 0, why: 'Các vòng tròn viền đen dày dưới kính hiển vi chính là bọt khí bị nhốt do đậy lamen không nghiêng cạnh!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

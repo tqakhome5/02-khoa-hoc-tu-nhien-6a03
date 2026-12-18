@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 23: Tổ chức cơ thể đa bào — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 23: Tổ chức cơ thể đa bào</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VI · SGK tr. 79–82 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Hàng nghìn tỉ tế bào trong cơ thể người hay cây xanh được sắp xếp theo đúng 5 bậc tổ chức nào để phối hợp nhịp nhàng như một đội bóng?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh23', 'Tóm tắt Bài 23: Tổ chức cơ thể đa bào', 'Cơ thể đa bào được tổ chức theo 5 cấp từ nhỏ đến lớn: Tế bào tạo thành Mô, nhiều mô cùng chức năng tạo thành Cơ quan, nhiều cơ quan phối hợp tạo thành Hệ cơ quan, các hệ cơ quan phối hợp tạo thành Cơ thể. Ở người có mô biểu bì, mô cơ, mô liên kết; các cơ quan tim, phổi, dạ dày, gan, thận; các hệ cơ quan như hệ tiêu hoá, hệ hô hấp gồm mũi khí quản phổi, hệ tuần hoàn, hệ thần kinh. Ở thực vật có mô biểu bì, mô mạch gỗ dẫn nước muối khoáng từ rễ lên lá, mô mạch rây dẫn chất hữu cơ từ lá xuống; các cơ quan rễ thân lá hoa và hai hệ cơ quan chính là hệ rễ và hệ chồi.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 23:</strong> <strong>5 bậc tổ chức đa bào từ nhỏ đến lớn:</strong> <strong>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</strong> (ở cây xanh chỉ có <strong>2 hệ cơ quan: Hệ rễ &amp; Hệ chồi</strong>)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THANG 5 BẬC TỔ CHỨC SONG SONG ĐỘNG VẬT vs THỰC VẬT (H.23.2) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạm bậc thang 5 cấp độ (Cá cóc Việt Nam ↔ Cây sâm Việt Nam — H.23.2)</h2>
+        <span id="l23Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Cấp 1 / 5 · Tế bào</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 225" class="w-full h-auto" role="img" aria-label="Bậc thang 5 cấp tổ chức cơ thể đa bào từ Tế bào đến Cơ thể ở động vật và thực vật">
+            <!-- 5 bậc thang click được -->
+            <g class="cursor-pointer" data-lv="1">
+              <rect id="lvBox1" x="14" y="150" width="70" height="44" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2.5" />
+              <text x="49" y="177" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">1. Tế bào</text>
+            </g>
+            <g class="cursor-pointer" data-lv="2">
+              <rect id="lvBox2" x="94" y="122" width="70" height="44" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <text x="129" y="149" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">2. Mô</text>
+            </g>
+            <g class="cursor-pointer" data-lv="3">
+              <rect id="lvBox3" x="174" y="94" width="74" height="44" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <text x="211" y="121" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">3. Cơ quan</text>
+            </g>
+            <g class="cursor-pointer" data-lv="4">
+              <rect id="lvBox4" x="258" y="66" width="76" height="44" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <text x="296" y="93" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">4. Hệ CQ</text>
+            </g>
+            <g class="cursor-pointer" data-lv="5">
+              <rect id="lvBox5" x="342" y="38" width="66" height="44" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <text x="375" y="65" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">5. Cơ thể</text>
+            </g>
+            <text id="lvHud23" x="210" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">👆 Bấm từng bậc thang (1 → 5) để đối chiếu Người / Cá cóc vs Cây xanh!</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn 5 cấp độ tổ chức">
+            <button type="button" class="khtn-seg-btn is-active" data-lvbtn="1">1. Tế bào</button>
+            <button type="button" class="khtn-seg-btn" data-lvbtn="2">2. Mô</button>
+            <button type="button" class="khtn-seg-btn" data-lvbtn="3">3. Cơ quan</button>
+            <button type="button" class="khtn-seg-btn" data-lvbtn="4">4. Hệ CQ</button>
+            <button type="button" class="khtn-seg-btn" data-lvbtn="5">5. Cơ thể</button>
+          </div>
+
+          <div id="lvDetail23" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed space-y-2">
+            <div class="font-extrabold" style="color: var(--sub-sinh);">1. Tế bào (Viên gạch cơ bản)</div>
+            <p><strong>🦎 Động vật (Cá cóc / Người):</strong> Tế bào cơ, tế bào biểu bì, tế bào thần kinh...</p>
+            <p><strong>🌿 Thực vật (Cây sâm / Cam):</strong> Tế bào lá, tế bào mạch gỗ, tế bào rễ...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh cặp Mô &amp; Hệ cơ quan Thực vật hay ra thi (H.23.4 &amp; H.23.8)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🪵 Mô mạch gỗ vs Mô mạch rây (H.23.4)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Mô mạch gỗ:</strong> dẫn <strong>nước và muối khoáng</strong> từ rễ đi <strong>lên lá</strong>.</li>
+            <li><strong>Mô mạch rây:</strong> dẫn <strong>chất hữu cơ</strong> quang hợp ở lá đi tới các phần khác của cây.</li>
+            <li><strong>Mô biểu bì:</strong> bao bọc và bảo vệ rễ, thân, lá.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🍓 2 Hệ cơ quan của Thực vật (H.23.8)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Hệ rễ (dưới mặt đất):</strong> giữ cây đứng vững, hút nước và muối khoáng.</li>
+            <li><strong>Hệ chồi (trên mặt đất):</strong> gồm thân, lá, hoa, quả (nâng đỡ, quang hợp, sinh sản tạo hạt).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 23!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong cơ thể người, DẠ DÀY thuộc cấp độ tổ chức nào dưới đây?',
+        choices: ['Tế bào', 'Mô', 'Cơ quan (nằm trong Hệ tiêu hoá)'],
+        correctIndex: 2,
+        revealText: 'Dạ dày được cấu tạo từ nhiều loại mô (mô cơ, mô biểu bì, mô liên kết...) cùng phối hợp tiêu hoá thức ăn → là một CƠ QUAN thuộc Hệ tiêu hoá!'
+      });
+
+      var DATA = {
+        1: { badge: 'Cấp 1 / 5 · Tế bào', html: '<div class="font-extrabold" style="color: var(--sub-sinh);">1. Tế bào (Đơn vị cấu trúc nhỏ nhất)</div><p><strong>🦎 Động vật:</strong> Tế bào cơ, tế bào da, tế bào thần kinh...</p><p><strong>🌿 Thực vật:</strong> Tế bào biểu bì, tế bào mạch gỗ, tế bào thịt lá...</p>' },
+        2: { badge: 'Cấp 2 / 5 · Mô', html: '<div class="font-extrabold" style="color: var(--sub-sinh);">2. Mô (Tập hợp các tế bào cùng chức năng)</div><p><strong>🦎 Người (H.23.3):</strong> Mô cơ (vận động), Mô biểu bì (bảo vệ), Mô liên kết (nâng đỡ).</p><p><strong>🌿 Cây (H.23.4):</strong> Mô biểu bì, Mô mạch gỗ (dẫn nước), Mô mạch rây (dẫn chất hữu cơ).</p>' },
+        3: { badge: 'Cấp 3 / 5 · Cơ quan', html: '<div class="font-extrabold" style="color: var(--sub-sinh);">3. Cơ quan (Nhiều mô cùng thực hiện 1 hoạt động sống)</div><p><strong>🦎 Động vật (H.23.5):</strong> Tim, phổi, não, dạ dày, ruột, gan, thận.</p><p><strong>🌿 Thực vật (H.23.6):</strong> Rễ, thân, lá (quang hợp), hoa (tạo quả và hạt).</p>' },
+        4: { badge: 'Cấp 4 / 5 · Hệ cơ quan', html: '<div class="font-extrabold" style="color: var(--sub-sinh);">4. Hệ cơ quan (Nhiều cơ quan phối hợp 1 quá trình sống)</div><p><strong>🦎 Người (H.23.7):</strong> Hệ hô hấp (mũi, khí quản, phổi), Hệ tiêu hoá, Hệ tuần hoàn, Hệ thần kinh...</p><p><strong>🌿 Thực vật (H.23.8):</strong> Chỉ có 2 hệ chính là <strong>Hệ rễ</strong> (dưới đất) và <strong>Hệ chồi</strong> (trên đất)!</p>' },
+        5: { badge: 'Cấp 5 / 5 · Cơ thể hoàn chỉnh', html: '<div class="font-extrabold" style="color: var(--sub-sinh);">5. Cơ thể đa bào (Các hệ cơ quan phối hợp thống nhất)</div><p><strong>🦎 Cá cóc Việt Nam · Con người</strong> và <strong>🌿 Cây sâm Việt Nam · Cây dâu tây</strong>. Khi 1 cơ quan bị bệnh, cả cơ thể đều bị ảnh hưởng!</p>' }
+      };
+
+      function pickLv(n, fromUser) {
+        for (var i = 1; i <= 5; i++) {
+          var box = document.getElementById('lvBox' + i);
+          box.setAttribute('fill', i === n ? '#10b981' : (i < n ? '#bbf7d0' : '#e2e8f0'));
+          box.setAttribute('stroke', i === n ? '#065f46' : '#64748b');
+        }
+        document.getElementById('l23Badge').textContent = DATA[n].badge;
+        document.getElementById('lvDetail23').innerHTML = DATA[n].html;
+        document.querySelectorAll('[data-lvbtn]').forEach(function (b) { b.classList.toggle('is-active', Number(b.getAttribute('data-lvbtn')) === n); });
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      document.querySelectorAll('[data-lv]').forEach(function (g) { g.addEventListener('click', function () { pickLv(Number(g.getAttribute('data-lv')), true); }); });
+      document.querySelectorAll('[data-lvbtn]').forEach(function (b) { b.addEventListener('click', function () { pickLv(Number(b.getAttribute('data-lvbtn')), true); }); });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-23',
+        lessonLabel: 'Bài 23',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Trình tự ĐÚNG của 5 cấp độ tổ chức cơ thể đa bào từ thấp đến cao là gì?', opts: ['Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể', 'Mô → Tế bào → Cơ quan → Cơ thể → Hệ cơ quan', 'Tế bào → Cơ quan → Mô → Hệ cơ quan → Cơ thể'], ans: 0, why: 'Luôn nhớ bậc thang 5 cấp: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể!' },
+          { type: 'core', q: 'Câu 2: Ở cơ thể thực vật có hai hệ cơ quan chính nào (Hình 23.8)?', opts: ['Hệ tiêu hoá và Hệ hô hấp', 'Hệ rễ và Hệ chồi', 'Hệ tuần hoàn và Hệ thần kinh'], ans: 1, why: 'Thực vật gồm Hệ rễ (dưới mặt đất) và Hệ chồi (thân, lá, hoa, quả trên mặt đất)!' },
+          { type: 'trap', q: 'Câu 3: Trong thân cây (H.23.4), loại mô nào làm nhiệm vụ dẫn NƯỚC và MUỐI KHOÁNG từ rễ lên lá?', opts: ['Mô mạch gỗ', 'Mô mạch rây', 'Mô biểu bì'], ans: 0, why: 'Mẹo nhớ cực nhanh: Gỗ hút nước lên (mạch gỗ dẫn nước + muối khoáng từ rễ lên lá); Rây rải thức ăn (mạch rây dẫn chất hữu cơ từ lá xuống)!' },
+          { type: 'trap', q: 'Câu 4: Hệ hô hấp ở cơ thể người (H.23.7) gồm các cơ quan chính nào sau đây?', opts: ['Mũi, khí quản và phổi', 'Tim, mạch máu và máu', 'Dạ dày, ruột và gan'], ans: 0, why: 'Mũi, khí quản và phổi phối hợp lấy khí O₂ và thải khí CO₂ cho cơ thể!' },
+          { type: 'transfer', q: 'Câu 5: Khi một người bị viêm phổi nặng làm giảm khả năng trao đổi khí oxygen, vì sao tim cũng phải đập nhanh hơn và cả cơ thể mệt mỏi?', opts: ['Vì các cơ quan và hệ cơ quan trong cơ thể đa bào phối hợp chặt chẽ thành một khối thống nhất', 'Vì phổi không liên quan đến các cơ quan khác', 'Vì phổi là sinh vật đơn bào'], ans: 0, why: 'Mọi hệ cơ quan liên kết mật thiết với nhau — một cơ quan tổn thương sẽ kéo theo toàn cơ thể bị ảnh hưởng!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

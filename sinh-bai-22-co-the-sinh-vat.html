@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 22: Cơ thể sinh vật — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 22: Cơ thể sinh vật</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương VI · SGK tr. 75–78 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Ô tô cũng hút oxygen đốt xăng và thải CO₂ giống cơ thể người — nhưng tại sao ô tô KHÔNG phải cơ thể sống? Và Đơn bào khác Đa bào ở điểm nào?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh22', 'Tóm tắt Bài 22: Cơ thể sinh vật', 'Cơ thể sinh vật là một cá thể có khả năng tự thực hiện đầy đủ 6 quá trình sống cơ bản: cảm ứng và vận động, sinh trưởng, sinh sản, dinh dưỡng, hô hấp và bài tiết. Căn cứ vào số lượng tế bào, sinh vật chia làm hai nhóm: cơ thể đơn bào chỉ gồm đúng 1 tế bào tự đảm nhiệm mọi quá trình sống như vi khuẩn, nấm men bánh mì, tảo lục đơn bào, trùng biến hình; và cơ thể đa bào gồm nhiều tế bào phối hợp chuyên hoá chức năng như cây nấm, cây quất, con thỏ, con người.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 22:</strong> Cơ thể sống thực hiện đủ <strong>6 quá trình sống cơ bản</strong>; <strong>Đơn bào</strong> = đúng 1 tế bào tự làm tất cả (vi khuẩn, nấm men, trùng biến hình, tảo lục), <strong>Đa bào</strong> = nhiều tế bào phân công chuyên hoá!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: PHÒNG PHÂN LOẠI 6 SINH VẬT ĐƠN BÀO vs ĐA BÀO (H.22.3–22.5) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Phân loại 6 sinh vật Đơn bào vs Đa bào (Hình 22.3–22.5 SGK)</h2>
+        <span id="s22Badge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Đã xếp đúng: 0 / 6</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 225" class="w-full h-auto" role="img" aria-label="Sơ đồ so sánh cơ thể đơn bào 1 tế bào với cơ thể đa bào nhiều tế bào chuyên hoá">
+            <!-- Bên trái: Đơn bào -->
+            <rect x="16" y="20" width="174" height="186" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+            <text x="103" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">🔬 CƠ THỂ ĐƠN BÀO</text>
+            <text x="103" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">(Đúng 1 tế bào duy nhất)</text>
+            <circle cx="103" cy="116" r="38" fill="#86efac" stroke="#059669" stroke-width="2.5" />
+            <circle cx="103" cy="116" r="11" fill="#7c3aed" />
+            <text id="uniCountSvg" x="103" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Đã xếp: 0 sinh vật</text>
+
+            <!-- Bên phải: Đa bào -->
+            <rect x="210" y="20" width="174" height="186" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="297" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">🌳 CƠ THỂ ĐA BÀO</text>
+            <text x="297" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">(Nhiều tế bào phối hợp)</text>
+            <g fill="#93c5fd" stroke="#2563eb" stroke-width="1.5">
+              <circle cx="272" cy="100" r="14" /><circle cx="300" cy="96" r="14" /><circle cx="324" cy="108" r="14" />
+              <circle cx="276" cy="126" r="14" /><circle cx="302" cy="126" r="14" /><circle cx="326" cy="134" r="14" />
+            </g>
+            <text id="multiCountSvg" x="297" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Đã xếp: 0 sinh vật</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div id="orgCard22" class="rounded-2xl p-4 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-1">
+            <div id="orgName22" class="text-lg font-extrabold">🍞 1. Nấm men bánh mì (H.22.3)</div>
+            <p id="orgHint22" class="text-base khtn-muted">Sinh vật siêu nhỏ giúp bột bánh mì nở xốp, chỉ quan sát được qua kính hiển vi.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="pickUni" class="khtn-choice-btn justify-center">🔬 Cơ thể ĐƠN BÀO</button>
+            <button type="button" id="pickMulti" class="khtn-choice-btn justify-center">🌳 Cơ thể ĐA BÀO</button>
+          </div>
+          <div id="sort22Fb" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Chọn nhóm đúng cho từng sinh vật (1 → 6) để luyện phản xạ không bao giờ nhầm Nấm men vs Cây nấm!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: 6 Quá trình sống cơ bản của cơ thể (H.22.1 SGK)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🐘 6 Dấu hiệu nhận diện Cơ thể sống</h3>
+          <p class="text-base"><strong>① Dinh dưỡng</strong> (lấy thức ăn, nước) · <strong>② Hô hấp</strong> (lấy O₂, thải CO₂) · <strong>③ Bài tiết</strong> (thải chất thừa) · <strong>④ Sinh trưởng</strong> (lớn lên) · <strong>⑤ Sinh sản</strong> (tạo con non) · <strong>⑥ Cảm ứng &amp; vận động</strong>.</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🚗 Giải mã câu hỏi SGK tr. 76: Tại sao ô tô không sống?</h3>
+          <p class="text-base">Ô tô tuy chạy và lấy O₂ đốt xăng thải CO₂, nhưng <strong>không được cấu tạo từ tế bào</strong>, không tự lớn lên và không thể sinh sản tạo ra "ô tô con"!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 22!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Giữa NẤM MEN bánh mì (H.22.3) và "CÂY" NẤM RƠM mọc ngoài vườn (H.22.4), nhận xét nào ĐÚNG?',
+        choices: ['Cả hai đều là cơ thể đơn bào', 'Nấm men là cơ thể ĐƠN BÀO (1 tế bào), còn "cây" nấm rơm là cơ thể ĐA BÀO', 'Cả hai đều là cơ thể đa bào'],
+        correctIndex: 1,
+        revealText: 'Bẫy siêu hay ra thi! Trong Giới Nấm có cả nấm ĐƠN BÀO (nấm men) và nấm ĐA BÀO (nấm rơm, nấm hương, nấm mốc)!'
+      });
+
+      var ITEMS = [
+        { name: '🍞 1. Nấm men bánh mì (H.22.3)', hint: 'Nấm siêu nhỏ hình bầu dục giúp bột nở xốp.', type: 'uni', why: 'Nấm men chỉ gồm 1 tế bào duy nhất → cơ thể ĐƠN BÀO!' },
+        { name: '🦠 2. Vi khuẩn uốn ván (H.22.5)', hint: 'Hình dùi trống nhỏ xíu soi bằng kính hiển vi.', type: 'uni', why: 'Tất cả vi khuẩn đều là cơ thể ĐƠN BÀO!' },
+        { name: '🍄 3. "Cây" nấm ăn (H.22.4)', hint: 'Có mũ nấm và cuống nấm lớn nhìn rõ bằng mắt thường.', type: 'multi', why: '"Cây" nấm cấu tạo từ hàng triệu tế bào → cơ thể ĐA BÀO!' },
+        { name: '🟢 4. Tảo lục đơn bào (H.22.5)', hint: 'Hạt cầu xanh lục sống trong nước ao.', type: 'uni', why: 'Tảo lục đơn bào chỉ có 1 tế bào có lục lạp → cơ thể ĐƠN BÀO!' },
+        { name: '🦋 5. Con bướm (H.22.5)', hint: 'Có cánh, râu, mắt kép và các cơ quan hoàn chỉnh.', type: 'multi', why: 'Động vật bậc cao gồm vô số tế bào chuyên hoá → cơ thể ĐA BÀO!' },
+        { name: '🌼 6. Cây hoa mai (H.22.5)', hint: 'Có rễ, thân, cành, lá và hoa vàng rực.', type: 'multi', why: 'Thực vật có rễ thân lá hoa là cơ thể ĐA BÀO!' }
+      ];
+      var idx = 0, ok = 0, uniN = 0, multiN = 0;
+
+      function showCurrent() {
+        var it = ITEMS[idx];
+        document.getElementById('orgName22').textContent = it.name;
+        document.getElementById('orgHint22').textContent = it.hint;
+      }
+
+      function answerSort(choice) {
+        if (idx >= ITEMS.length) { idx = 0; ok = 0; uniN = 0; multiN = 0; }
+        var it = ITEMS[idx];
+        var right = (choice === it.type);
+        if (right) { ok++; if (it.type === 'uni') uniN++; else multiN++; }
+        document.getElementById('uniCountSvg').textContent = 'Đã xếp: ' + uniN + ' sinh vật';
+        document.getElementById('multiCountSvg').textContent = 'Đã xếp: ' + multiN + ' sinh vật';
+        document.getElementById('s22Badge').textContent = 'Đã xếp đúng: ' + ok + ' / 6';
+        document.getElementById('sort22Fb').innerHTML = (right ? '🎯 <strong>Chuẩn luôn!</strong> ' : '💡 <strong>Chưa đúng!</strong> ') + it.why;
+        idx++;
+        if (idx < ITEMS.length) showCurrent();
+        else {
+          document.getElementById('orgName22').textContent = '🏆 Xong 6/6 sinh vật! (Đúng ' + ok + '/6)';
+          document.getElementById('orgHint22').textContent = 'Bấm nút bất kì bên dưới để chơi lại lượt mới nhé!';
+        }
+        if (predictor) predictor.reveal();
+      }
+      document.getElementById('pickUni').addEventListener('click', function () { answerSort('uni'); });
+      document.getElementById('pickMulti').addEventListener('click', function () { answerSort('multi'); });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-22',
+        lessonLabel: 'Bài 22',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Cơ thể đơn bào có đặc điểm nào sau đây?', opts: ['Toàn bộ cơ thể chỉ gồm 1 tế bào tự thực hiện mọi quá trình sống cơ bản', 'Gồm hàng tỉ tế bào xếp thành cơ quan', 'Không thể tự sinh sản'], ans: 0, why: 'Đơn bào = đúng 1 tế bào duy nhất nhưng vẫn tự đảm nhận trọn vẹn dinh dưỡng, hô hấp, bài tiết, sinh sản!' },
+          { type: 'core', q: 'Câu 2: Nhóm sinh vật nào sau đây ĐỀU là cơ thể ĐƠN BÀO (H.22.3 & H.22.5)?', opts: ['Vi khuẩn, nấm men, trùng biến hình, tảo lục đơn bào', 'Con ếch, cây quất, con thỏ', 'Cây hoa mai, con bướm, nấm rơm'], ans: 0, why: 'Vi khuẩn, nấm men, trùng biến hình và tảo lục đơn bào đều chỉ cấu tạo từ 1 tế bào!' },
+          { type: 'trap', q: 'Câu 3: Ở cơ thể đa bào (như con voi, con người), tại sao các tế bào phải phân công chuyên hoá thành nhiều loại khác nhau?', opts: ['Vì cơ thể lớn có tỉ lệ S/V nhỏ, không thể tự khuếch tán qua bề mặt nên cần tế bào chuyên hoá hấp thụ, vận chuyển và bảo vệ', 'Vì tế bào đa bào không có nhân', 'Vì cơ thể đa bào không cần oxygen'], ans: 0, why: 'Cơ thể lớn có rất nhiều tế bào nằm sâu bên trong nên cần hệ tế bào chuyên hoá vận chuyển dinh dưỡng và oxygen!' },
+          { type: 'trap', q: 'Câu 4: Quá trình cơ thể sinh vật cảm nhận và phản ứng trước sự thay đổi của môi trường (VD cây xấu hổ khép lá khi chạm tay) gọi là gì?', opts: ['Hô hấp', 'Cảm ứng và vận động', 'Bài tiết'], ans: 1, why: 'Cảm nhận và phản ứng lại kích thích môi trường gọi là Cảm ứng (H.22.1)!' },
+          { type: 'transfer', q: 'Câu 5: Chiếc xe máy cũng lấy oxygen đốt cháy xăng, chạy nhanh và thải khí CO₂. Vì sao xe máy KHÔNG được coi là cơ thể sống?', opts: ['Vì xe máy không cấu tạo từ tế bào, không tự sinh trưởng lớn lên và không biết sinh sản', 'Vì xe máy chạy nhanh hơn con người', 'Vì xe máy không uống nước'], ans: 0, why: 'Sinh vật sống phải cấu tạo từ tế bào và thực hiện đủ 6 quá trình sống (đặc biệt là tự lớn lên & sinh sản)!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

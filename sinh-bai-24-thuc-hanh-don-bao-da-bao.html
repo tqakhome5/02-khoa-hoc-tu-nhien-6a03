@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 24: Thực hành: Cơ thể đơn bào &amp; đa bào — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 24: Thực hành: Cơ thể đơn bào &amp; đa bào</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Phòng Thực Hành Ảo · Chương VI · SGK tr. 83–85 · 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Soi giọt nước ao hồ tìm các sinh vật đơn bào tí hon (H.24.2), rồi đối chiếu 3 hệ cơ quan lớn của cơ thể người (H.24.3) ngay trên bàn thực hành ảo!</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh24', 'Tóm tắt Bài 24: Thực hành quan sát cơ thể đơn bào và đa bào', 'Trong bài thực hành này ta thực hiện 3 nội dung. Một là khuấy đều nước ao hồ, nhỏ một giọt lên lam kính, đậy lamen, thấm nước thừa và soi ở vật kính 10x rồi 40x để nhận diện các sinh vật đơn bào phổ biến như trùng giày hình đế giày, trùng biến hình có chân giả, trùng roi xanh có lục lạp quang hợp, trùng loa kèn và các dạng vi khuẩn cầu, trực, xoắn khuẩn. Hai là quan sát mô hình 3 hệ cơ quan người: hệ tiêu hoá biến đổi hấp thụ thức ăn, hệ tuần hoàn vận chuyển oxygen và dinh dưỡng, hệ thần kinh truyền tín hiệu điều khiển. Ba là nhận biết rễ, thân, lá, hoa, quả của cây xanh.')" class="khtn-cta shrink-0">🔊 Nghe hướng dẫn</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 24:</strong> Soi nước ao thấy thế giới <strong>đơn bào cực phong phú</strong> (nhận biết <em>Trùng roi xanh quang hợp nhờ có màu xanh của diệp lục</em>); còn ở cơ thể đa bào người &amp; cây, mọi cơ quan phối hợp theo <strong>hệ cơ quan</strong>!
+      </div>
+    </section>
+
+    <!-- PHÒNG THỰC HÀNH ẢO 2 TRẠM: SOI NƯỚC AO H.24.2 & MÔ HÌNH 3 HỆ CƠ QUAN H.24.3 -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🧪 Phòng Thực Hành Ảo: Soi nước ao (H.24.2) &amp; 3 Hệ cơ quan người (H.24.3)</h2>
+        <span id="v24Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Trạm 1 · Soi giọt nước ao</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 235" class="w-full h-auto" role="img" aria-label="Thị trường kính hiển vi soi giọt nước ao hồ có trùng giày, trùng roi xanh, trùng biến hình và vi khuẩn">
+            <!-- Trạm 1: Giọt nước ao dưới kính hiển vi -->
+            <g id="pondLab">
+              <circle cx="200" cy="112" r="88" fill="#ecfeff" stroke="#0e7490" stroke-width="4" />
+              <!-- Trùng giày (hình đế giày) -->
+              <g class="cursor-pointer" data-p24="giay">
+                <ellipse cx="152" cy="86" rx="28" ry="13" fill="#fde68a" stroke="#b45309" stroke-width="2" transform="rotate(-18 152 86)" />
+                <text x="152" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Trùng giày</text>
+              </g>
+              <!-- Trùng roi xanh (có roi & màu xanh quang hợp) -->
+              <g class="cursor-pointer" data-p24="roi">
+                <ellipse cx="246" cy="84" rx="22" ry="10" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                <path d="M268 84 Q282 74 288 86" fill="none" stroke="#15803d" stroke-width="2.5" />
+                <text x="246" y="110" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">Trùng roi xanh</text>
+              </g>
+              <!-- Trùng biến hình (chân giả) -->
+              <g class="cursor-pointer" data-p24="bienhinh">
+                <path d="M168 152 Q154 134 174 136 Q186 122 198 138 Q214 142 200 158 Q186 172 174 160 Z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2" />
+                <text x="184" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">Trùng biến hình</text>
+              </g>
+              <!-- Vi khuẩn (hình que/cầu/xoắn) -->
+              <g class="cursor-pointer" data-p24="vk">
+                <rect x="236" y="142" width="18" height="7" rx="3.5" fill="#f97316" />
+                <circle cx="264" cy="146" r="4" fill="#ef4444" />
+                <text x="252" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Vi khuẩn</text>
+              </g>
+              <text x="200" y="222" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0e7490">👆 Bấm vào từng sinh vật trong giọt nước ao (H.24.2) để định danh!</text>
+            </g>
+
+            <!-- Trạm 2: 3 Hệ cơ quan người (H.24.3) -->
+            <g id="bodyLab" style="display:none;">
+              <g class="cursor-pointer" data-sys="tieuhoa">
+                <rect x="20" y="42" width="112" height="136" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                <text x="76" y="76" text-anchor="middle" font-size="26">🍽️</text>
+                <text x="76" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Hệ Tiêu hoá</text>
+                <text x="76" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Miệng · Dạ dày</text>
+                <text x="76" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Ruột · Gan · Tuỵ</text>
+              </g>
+              <g class="cursor-pointer" data-sys="tuanhoan">
+                <rect x="144" y="42" width="112" height="136" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" />
+                <text x="200" y="76" text-anchor="middle" font-size="26">❤️</text>
+                <text x="200" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">Hệ Tuần hoàn</text>
+                <text x="200" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#881337">Tim · Mạch máu</text>
+                <text x="200" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#881337">Vận chuyển O₂</text>
+              </g>
+              <g class="cursor-pointer" data-sys="thankinh">
+                <rect x="268" y="42" width="112" height="136" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="324" y="76" text-anchor="middle" font-size="26">🧠</text>
+                <text x="324" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Hệ Thần kinh</text>
+                <text x="324" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Não · Tuỷ sống</text>
+                <text x="324" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Dây thần kinh</text>
+              </g>
+              <text x="200" y="212" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">👆 Chạm từng Hệ cơ quan (H.24.3) để đọc chức năng &amp; cơ quan cấu tạo!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar">
+            <button type="button" class="khtn-seg-btn is-active" data-tab24="pond">🔬 Trạm 1: Soi nước ao</button>
+            <button type="button" class="khtn-seg-btn" data-tab24="body">🧍 Trạm 2: 3 Hệ cơ quan người</button>
+          </div>
+
+          <div id="v24Detail" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>💧 Cách lấy mẫu chuẩn (SGK tr. 83):</strong> Khuấy đều cốc nước ao → nhỏ 1 giọt lên lam kính → đậy lamen → thấm nước thừa → soi vật kính <strong>10× rồi 40×</strong>! Bấm vào từng sinh vật trong kính để định danh.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 2: Thử thách 5 câu Thu hoạch (Kiếm 5 sao Bài 24!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi soi giọt nước ao dưới kính hiển vi (H.24.2), dấu hiệu dễ nhận biết nhất giúp tìm ra sinh vật đơn bào có khả năng QUANG HỢP (như Trùng roi xanh) là gì?',
+        choices: ['Cơ thể có màu xanh lục vì chứa lục lạp (chất diệp lục)', 'Cơ thể có 4 chân đi bộ', 'Cơ thể có kích thước bằng quả cam'],
+        correctIndex: 0,
+        revealText: 'Chuẩn câu Thu hoạch tr. 85! Trùng roi xanh và tảo lục có màu xanh lục nhờ chứa hạt diệp lục (lục lạp) giúp tự quang hợp dưới ánh sáng!'
+      });
+
+      var POND = {
+        giay: '<strong>👟 Trùng giày (Đơn bào):</strong> Hình giống chiếc đế giày, bơi xoay rất nhanh nhờ hàng nghìn lông bơi xung quanh cơ thể.',
+        roi: '<strong>🟢 Trùng roi xanh (Đơn bào quang hợp!):</strong> Có màu xanh lục do chứa hạt diệp lục (tự quang hợp được!) và có 1 roi dài ở đầu để bơi.',
+        bienhinh: '<strong>🟣 Trùng biến hình / Amip (Đơn bào):</strong> Không có hình dạng cố định, di chuyển và bắt mồi bằng cách thò ra các <strong>chân giả</strong>.',
+        vk: '<strong>🦠 Vi khuẩn (Cầu, Trực, Xoắn khuẩn):</strong> Cơ thể đơn bào nhân sơ siêu nhỏ (hình cầu, hình que, hình xoắn) sống rất nhiều trong nước ao.'
+      };
+      var SYS = {
+        tieuhoa: '<strong>🍽️ Hệ Tiêu hoá (H.24.3):</strong> Gồm miệng, thực quản, dạ dày, ruột, gan, tuỵ, hậu môn → biến đổi thức ăn thành dinh dưỡng, hấp thụ và thải phân.',
+        tuanhoan: '<strong>❤️ Hệ Tuần hoàn (H.24.3):</strong> Gồm tim, các mạch máu và máu → vận chuyển oxygen &amp; chất dinh dưỡng đi khắp cơ thể, mang CO₂ &amp; chất thải đi.',
+        thankinh: '<strong>🧠 Hệ Thần kinh (H.24.3):</strong> Gồm não, tuỷ sống, hạch và dây thần kinh → truyền thông tin tín hiệu điều khiển mọi bộ phận cơ thể!'
+      };
+
+      var tabBtns = document.querySelectorAll('[data-tab24]');
+      tabBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = b.getAttribute('data-tab24');
+          document.getElementById('pondLab').style.display = (t === 'pond') ? '' : 'none';
+          document.getElementById('bodyLab').style.display = (t === 'body') ? '' : 'none';
+          document.getElementById('v24Badge').textContent = (t === 'pond') ? 'Trạm 1 · Soi giọt nước ao' : 'Trạm 2 · 3 Hệ cơ quan người';
+          tabBtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        });
+      });
+      document.querySelectorAll('[data-p24]').forEach(function (g) {
+        g.addEventListener('click', function () { document.getElementById('v24Detail').innerHTML = POND[g.getAttribute('data-p24')]; if (predictor) predictor.reveal(); });
+      });
+      document.querySelectorAll('[data-sys]').forEach(function (g) {
+        g.addEventListener('click', function () { document.getElementById('v24Detail').innerHTML = SYS[g.getAttribute('data-sys')]; if (predictor) predictor.reveal(); });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-24',
+        lessonLabel: 'Bài 24',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Trước khi dùng ống nhỏ giọt lấy 1 giọt nước ao nhỏ lên lam kính, tại sao cần dùng thìa khuấy đều cốc nước ao?', opts: ['Để các sinh vật đơn bào phân bố đều trong nước, dễ lấy trúng mẫu khi soi', 'Để giết hết sinh vật trong nước', 'Để làm nước sôi lên'], ans: 0, why: 'Sinh vật đơn bào thường lắng xuống đáy hoặc bám quanh rìa → khuấy nhẹ đều giúp giọt nước có nhiều mẫu vật!' },
+          { type: 'core', q: 'Câu 2: Hệ cơ quan nào của người gồm Tim, mạch máu và máu có chức năng vận chuyển oxygen và chất dinh dưỡng?', opts: ['Hệ tiêu hoá', 'Hệ tuần hoàn', 'Hệ thần kinh'], ans: 1, why: 'Hệ tuần hoàn (tim, mạch máu, máu) làm nhiệm vụ vận chuyển khắp cơ thể!' },
+          { type: 'trap', q: 'Câu 3: Trong số các sinh vật đơn bào nước ao ở Hình 24.2, sinh vật nào có hình dạng luôn thay đổi nhờ thò ra các chân giả?', opts: ['Trùng biến hình', 'Trùng giày', 'Cầu khuẩn'], ans: 0, why: 'Trùng biến hình (amip) luôn thay đổi hình dạng và di chuyển bằng chân giả!' },
+          { type: 'trap', q: 'Câu 4: Não, tuỷ sống, hạch và các dây thần kinh tạo thành hệ cơ quan nào (H.24.3)?', opts: ['Hệ tiêu hoá', 'Hệ thần kinh (truyền thông tin và điều khiển cơ thể)', 'Hệ tuần hoàn'], ans: 1, why: 'Não, tuỷ sống và dây thần kinh là các cơ quan của Hệ thần kinh!' },
+          { type: 'transfer', q: 'Câu 5: Khi soi một giọt nước hồ xanh biếc dưới kính hiển vi 40× thấy sinh vật 1 tế bào màu xanh lục đang bơi nhanh nhờ chiếc roi dài ở đầu — đó là sinh vật nào?', opts: ['Trùng roi xanh (có khả năng quang hợp)', 'Tế bào trứng cá', 'Cây hoa mai'], ans: 0, why: 'Màu xanh lục (quang hợp) + 1 tế bào + có roi bơi → chính xác là Trùng roi xanh!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

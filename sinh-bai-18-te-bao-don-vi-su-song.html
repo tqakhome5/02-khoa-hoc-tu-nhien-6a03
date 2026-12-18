@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 18: Tế bào – Đơn vị cơ bản của sự sống — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 18: Tế bào – Đơn vị cơ bản của sự sống</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương V · SGK tr. 64–66 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Ngôi nhà xây từ hàng nghìn viên gạch — vậy cơ thể người, cây xanh và vi khuẩn được xây từ đơn vị nhỏ bé nào, và tại sao tế bào không thể to bằng quả bóng?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh18', 'Tóm tắt Bài 18: Tế bào đơn vị cơ bản của sự sống', 'Mọi cơ thể sinh vật đều cấu tạo từ tế bào và tế bào thực hiện đầy đủ các quá trình sống cơ bản như sinh trưởng, trao đổi chất, hô hấp, cảm ứng, bài tiết và sinh sản nên được gọi là đơn vị cơ bản của sự sống. Các loại tế bào khác nhau có hình dạng và kích thước rất khác nhau phù hợp chức năng, ví dụ tế bào thần kinh hình sao nhiều nhánh, tế bào da hình dẹt, tế bào lá hình lục giác chứa lục lạp. Phần lớn tế bào rất nhỏ phải soi bằng kính hiển vi quang học hoặc điện tử; chỉ số ít như trứng cá hay trứng chim thấy được bằng mắt thường.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 18:</strong> <strong>Mọi cơ thể sống đều cấu tạo từ tế bào</strong>; mỗi loại tế bào có <strong>hình dạng &amp; kích thước phù hợp chức năng</strong>, và phải thật nhỏ để trao đổi chất thật nhanh qua bề mặt (tỉ lệ S/V lớn)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: THANG PHÓNG ĐẠI HÌNH 18.2 + 4 HÌNH DẠNG TẾ BÀO HÌNH 18.1 -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thang kích thước Thế giới sống (H.18.2) &amp; 4 Hình dạng tế bào (H.18.1)</h2>
+        <span id="s18Badge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">10 µm · Tế bào động &amp; thực vật</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 225" class="w-full h-auto" role="img" aria-label="Thang đo kích thước từ virus đến cá voi xanh và phạm vi quan sát của kính hiển vi điện tử, quang học và mắt thường">
+            <!-- 3 dải công cụ quan sát -->
+            <rect x="20" y="28" width="180" height="22" rx="6" fill="#7c3aed" opacity="0.85" />
+            <text x="110" y="43" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Kính HV điện tử (0,1 nm–100 µm)</text>
+            <rect x="122" y="56" width="144" height="22" rx="6" fill="#0284c7" opacity="0.85" />
+            <text x="194" y="71" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Kính HV quang học (200 nm–2 mm)</text>
+            <rect x="220" y="84" width="160" height="22" rx="6" fill="#16a34a" opacity="0.85" />
+            <text x="300" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Mắt thường (100 µm–1 km)</text>
+
+            <!-- Thước kẻ trục kích thước -->
+            <line x1="20" y1="132" x2="380" y2="132" stroke="#475569" stroke-width="3" />
+            <circle id="scaleDot18" cx="195" cy="132" r="9" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5" />
+            <text x="45" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">100 nm</text>
+            <text x="120" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">1 µm</text>
+            <text x="195" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">10–100 µm</text>
+            <text x="275" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">1 mm</text>
+            <text x="350" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">1–30 m</text>
+
+            <!-- Khung hiện vật mẫu & công cụ cần dùng -->
+            <rect x="24" y="166" width="352" height="46" rx="12" fill="#0f172a" />
+            <text id="objTitle18" x="200" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">🧬 Tế bào động vật &amp; thực vật (~10–100 µm)</text>
+            <text id="objTool18" x="200" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#86efac">Công cụ soi: Kính hiển vi quang học (hoặc điện tử)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="zoom18">Kéo thang kích thước từ siêu nhỏ → khổng lồ:</label>
+              <span id="z18Val" class="khtn-nums font-extrabold" style="color: var(--sub-sinh);">10–100 µm</span>
+            </div>
+            <input id="zoom18" type="range" min="0" max="4" step="1" value="2" class="khtn-range" />
+          </div>
+
+          <div class="khtn-seg-bar" role="tablist" aria-label="4 hình dạng tế bào Hình 18.1">
+            <button type="button" class="khtn-seg-btn is-active" data-sh="da">🛡️ TB Da</button>
+            <button type="button" class="khtn-seg-btn" data-sh="tk">⚡ TB Thần kinh</button>
+            <button type="button" class="khtn-seg-btn" data-sh="vk">🦠 TB Vi khuẩn</button>
+            <button type="button" class="khtn-seg-btn" data-sh="la">🍃 TB Lá cây</button>
+          </div>
+
+          <div id="shape18Card" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🛡️ Tế bào da người (H.18.1a):</strong> Hình <strong>dẹt</strong>, xếp khít thành lớp vững chắc để che chở bảo vệ cơ thể!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 64–66)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🔬 Khám phá lịch sử 1665</h3>
+          <p class="text-base">Năm <strong>1665</strong>, nhà khoa học người Anh <strong>Robert Hooke</strong> dùng kính hiển vi đơn giản soi vỏ cây phát hiện các ô giống chiếc hộp nhỏ và đặt tên là <strong>"tế bào"</strong> (H.18.3).</p>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">📏 Vì sao đa số tế bào rất nhỏ? (SGK tr. 66)</h3>
+          <p class="text-base">Tế bào nhỏ có tỉ lệ <strong>diện tích bề mặt / thể tích (S/V) lớn</strong> → trao đổi khí oxygen, dinh dưỡng và thải CO₂ qua màng tế bào diễn ra thật nhanh chóng, đáp ứng đủ nhu cầu sống!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 18!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong 4 ý kiến thảo luận ở SGK tr. 65, phát biểu nào ĐÚNG về hình dạng và kích thước của tế bào?',
+        choices: ['Tất cả mọi tế bào đều giống hệt nhau về hình dạng và kích thước', 'Các loại tế bào khác nhau thường có kích thước và hình dạng khác nhau phù hợp chức năng', 'Mọi tế bào đều nhìn rõ bằng mắt thường'],
+        correctIndex: 1,
+        revealText: 'Chuẩn phát biểu Bạn D! Tế bào da dẹt để che chở, tế bào thần kinh có nhánh dài để dẫn tín hiệu, trứng cá to 1 mm còn vi khuẩn nhỏ xíu ~1 µm!'
+      });
+
+      var LEVELS = [
+        { x: 45, val: '~100 nm', badge: '100 nm · Virus', title: '🦠 Virus (~100 nm — siêu nhỏ)', tool: 'Phải dùng Kính hiển vi ĐIỆN TỬ (kính quang học không thấy!)' },
+        { x: 120, val: '~1 µm', badge: '1 µm · Vi khuẩn', title: '🧫 Tế bào Vi khuẩn (~1–5 µm)', tool: 'Soi bằng Kính hiển vi quang học (hoặc điện tử)' },
+        { x: 195, val: '10–100 µm', badge: '10–100 µm · TB Động/Thực vật', title: '🧬 Tế bào động vật & thực vật (~10–100 µm)', tool: 'Soi rõ bằng Kính hiển vi quang học!' },
+        { x: 275, val: '~1 mm', badge: '1 mm · Trứng cá', title: '🟠 Tế bào trứng cá (~1 mm)', tool: 'Đủ lớn để thấy bằng MẮT THƯỜNG hoặc kính lúp!' },
+        { x: 350, val: '1–30 m', badge: '1–30 m · Người & Cá voi', title: '🐋 Cơ thể đa bào lớn (Người ~1,6 m · Cá voi ~30 m)', tool: 'Quan sát dễ dàng bằng MẮT THƯỜNG!' }
+      ];
+
+      var slider = document.getElementById('zoom18');
+      function updateZoom(i, fromUser) {
+        var l = LEVELS[Number(i)];
+        document.getElementById('scaleDot18').setAttribute('cx', l.x);
+        document.getElementById('z18Val').textContent = l.val;
+        document.getElementById('s18Badge').textContent = l.badge;
+        document.getElementById('objTitle18').textContent = l.title;
+        document.getElementById('objTool18').textContent = l.tool;
+        if (fromUser && predictor) predictor.reveal();
+      }
+      slider.addEventListener('input', function () { updateZoom(slider.value, true); });
+
+      var SHAPES = {
+        da: '<strong>🛡️ Tế bào da người (H.18.1a):</strong> Hình <strong>dẹt</strong>, xếp sát thành lớp vững chắc để bảo vệ cơ thể.',
+        tk: '<strong>⚡ Tế bào thần kinh người (H.18.1b):</strong> Hình <strong>sao có nhiều nhánh dài</strong> giúp truyền tín hiệu nhanh khắp cơ thể!',
+        vk: '<strong>🦠 Tế bào vi khuẩn (H.18.1c):</strong> Hình que / cầu / xoắn siêu nhỏ (~1 µm) giúp trao đổi chất cực nhanh.',
+        la: '<strong>🍃 Tế bào lá cây (H.18.1d):</strong> Hình <strong>lục giác / chữ nhật</strong> xếp đều, chứa nhiều hạt lục lạp xanh để quang hợp!'
+      };
+      var sBtns = document.querySelectorAll('[data-sh]');
+      sBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.getElementById('shape18Card').innerHTML = SHAPES[b.getAttribute('data-sh')];
+          sBtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-18',
+        lessonLabel: 'Bài 18',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Tại sao tế bào được coi là "đơn vị cơ bản của sự sống"?', opts: ['Vì mọi cơ thể sống đều cấu tạo từ tế bào và tế bào thực hiện đủ các quá trình sống cơ bản', 'Vì chỉ có động vật mới có tế bào', 'Vì tế bào là vật không sống'], ans: 0, why: 'Mọi sinh vật đều xây từ tế bào và mỗi tế bào tự thực hiện trao đổi chất, lớn lên, sinh sản, cảm ứng!' },
+          { type: 'core', q: 'Câu 2: Nhà khoa học nào đầu tiên phát hiện và đặt tên "tế bào" vào năm 1665 khi soi vỏ cây?', opts: ['Isaac Newton', 'Robert Hooke', 'Charles Darwin'], ans: 1, why: 'Robert Hooke (người Anh) quan sát thấy các ô nhỏ giống chiếc hộp ở vỏ cây và đặt tên là "tế bào" (cell).' },
+          { type: 'trap', q: 'Câu 3: Trong các loại tế bào sau, loại nào có thể quan sát trực tiếp bằng MẮT THƯỜNG (không cần kính hiển vi)?', opts: ['Tế bào vi khuẩn', 'Tế bào trứng cá hoặc trứng đà điểu', 'Tế bào biểu bì vảy hành'], ans: 1, why: 'Trứng cá (~1 mm) và trứng chim/đà điểu là số ít tế bào đủ lớn để mắt thường nhìn thấy!' },
+          { type: 'trap', q: 'Câu 4: Tế bào thần kinh ở người có hình sao với nhiều nhánh rất dài (H.18.1b) để thích nghi với chức năng gì?', opts: ['Truyền tín hiệu thần kinh đi khắp cơ thể', 'Quang hợp tạo tinh bột', 'Dự trữ nước cho cây'], ans: 0, why: 'Hình dạng tế bào luôn gắn chặt với chức năng — nhánh dài giúp dẫn truyền xung thần kinh nhanh chóng!' },
+          { type: 'transfer', q: 'Câu 5: Vì sao đa số các tế bào trong cơ thể con voi khổng lồ cũng nhỏ xíu gần bằng tế bào con chuột chứ không to như quả bóng?', opts: ['Vì tế bào nhỏ có tỉ lệ diện tích bề mặt/thể tích (S/V) lớn giúp trao đổi chất nhanh đủ nuôi sống tế bào', 'Vì voi ăn ít hơn chuột', 'Vì tế bào voi không có màng'], ans: 0, why: 'Voi to hơn chuột là nhờ CÓ NHIỀU TẾ BÀO HƠN, còn mỗi tế bào vẫn phải nhỏ để trao đổi oxygen & dinh dưỡng thật hiệu quả!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

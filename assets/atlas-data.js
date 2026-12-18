@@ -225,6 +225,29 @@ window.SUBJECT_ATLAS_CONFIG = {
           ]
         },
         {
+          key: 'sinh-c5',
+          title: 'Chương V: Tế bào',
+          href: 'sinh-bai-18-te-bao-don-vi-su-song.html',
+          keywords: 'chuong 5 te bao don vi su song cau tao nhan so nhan thuc lon len sinh san thuc hanh hanh tay trung ca',
+          children: [
+            { title: 'Bài 18: Tế bào – Đơn vị sự sống', href: 'sinh-bai-18-te-bao-don-vi-su-song.html', trackKey: 'sinh:b18', kind: 'lab', lessonId: 'sinh-bai-18', keywords: 'bai 18 te bao don vi co ban su song robert hooke hinh dang kich thuoc' },
+            { title: 'Bài 19: Cấu tạo & chức năng TB', href: 'sinh-bai-19-cau-tao-te-bao.html', trackKey: 'sinh:b19', kind: 'lab', lessonId: 'sinh-bai-19', keywords: 'bai 19 cau tao te bao mang nhan nhan so nhan thuc thanh te bao luc lap khong bao' },
+            { title: 'Bài 20: Lớn lên & sinh sản TB', href: 'sinh-bai-20-lon-len-va-sinh-san-te-bao.html', trackKey: 'sinh:b20', kind: 'lab', lessonId: 'sinh-bai-20', keywords: 'bai 20 lon len sinh san phan chia te bao 2 mu n khoi u' },
+            { title: 'Bài 21: TH Quan sát tế bào', href: 'sinh-bai-21-thuc-hanh-quan-sat-te-bao.html', trackKey: 'sinh:b21', kind: 'lab', lessonId: 'sinh-bai-21', keywords: 'bai 21 thuc hanh quan sat te bao bieu bi hanh tay trung ca lamen 45 do' }
+          ]
+        },
+        {
+          key: 'sinh-c6',
+          title: 'Chương VI: Từ tế bào đến cơ thể',
+          href: 'sinh-bai-22-co-the-sinh-vat.html',
+          keywords: 'chuong 6 tu te bao den co the don bao da bao 5 cap do to chuc mo co quan he co quan',
+          children: [
+            { title: 'Bài 22: Cơ thể sinh vật', href: 'sinh-bai-22-co-the-sinh-vat.html', trackKey: 'sinh:b22', kind: 'lab', lessonId: 'sinh-bai-22', keywords: 'bai 22 co the sinh vat don bao da bao 6 qua trinh song nam men' },
+            { title: 'Bài 23: Tổ chức cơ thể đa bào', href: 'sinh-bai-23-to-chuc-co-the-da-bao.html', trackKey: 'sinh:b23', kind: 'lab', lessonId: 'sinh-bai-23', keywords: 'bai 23 to chuc co the da bao te bao mo co quan he co quan mach go mach ray he re he choi' },
+            { title: 'Bài 24: TH Cơ thể đơn & đa bào', href: 'sinh-bai-24-thuc-hanh-don-bao-da-bao.html', trackKey: 'sinh:b24', kind: 'lab', lessonId: 'sinh-bai-24', keywords: 'bai 24 thuc hanh nuoc ao trung giay trung roi he tieu hoa tuan hoan than kinh' }
+          ]
+        },
+        {
           key: 'sinh-xray',
           title: '🔬 X-Ray: Khởi sinh vs Nguyên sinh',
           href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1',
@@ -310,14 +333,14 @@ window.SUBJECT_ATLAS_CONFIG = {
     { title: 'Bài 16: Hỗn hợp các chất', path: 'Chương IV · Hoá học (SGK tr. 56–59)', href: 'hoa-bai-16-hon-hop-cac-chat.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 16 hon hop chat tinh khiet dung dich huyen phu nhu tuong' },
     { title: 'Bài 17: Tách chất khỏi hỗn hợp', path: 'Chương IV · Hoá học (SGK tr. 60–63)', href: 'hoa-bai-17-tach-chat-khoi-hon-hop.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 17 tach chat loc co can chiet pheu chiet' },
 
-    /* Chương V–VII — Sinh học (Bài 18–39) */
-    { title: 'Bài 18: Tế bào – Đơn vị cơ bản của sự sống', path: 'Chương V · Sinh học (SGK tr. 64–66)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C5', keywords: 'bai 18 te bao don vi co ban su song' },
-    { title: 'Bài 19: Cấu tạo và chức năng thành phần tế bào', path: 'Chương V · Sinh học (SGK tr. 67–69)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C5', keywords: 'bai 19 cau tao te bao nhan so nhan thuc luc lap thanh te bao mang te bao' },
-    { title: 'Bài 20: Sự lớn lên và sinh sản của tế bào', path: 'Chương V · Sinh học (SGK tr. 70–72)', href: 'on-tap-hk1.html#nguyen-ly', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C5', keywords: 'bai 20 lon len sinh san phan chia te bao 2 mu n' },
-    { title: 'Bài 21: Thực hành: Quan sát & phân biệt tế bào', path: 'Chương V · Sinh học (SGK tr. 73–74)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C5', keywords: 'bai 21 thuc hanh quan sat te bao bieu bi hanh trung ca' },
-    { title: 'Bài 22: Cơ thể sinh vật', path: 'Chương VI · Sinh học (SGK tr. 75–78)', href: 'on-tap-hk1.html#de-cuong', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C6', keywords: 'bai 22 co the sinh vat don bao da bao vat song dac trung song' },
-    { title: 'Bài 23: Tổ chức cơ thể đa bào', path: 'Chương VI · Sinh học (SGK tr. 79–82)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C6', keywords: 'bai 23 to chuc co the da bao 5 cap do te bao mo co quan he co quan' },
-    { title: 'Bài 24: Thực hành: Cơ thể đơn bào & đa bào', path: 'Chương VI · Sinh học (SGK tr. 83–85)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C6', keywords: 'bai 24 thuc hanh don bao da bao' },
+    /* Chương V–VI — Sinh học (Bài 18–24) */
+    { title: 'Bài 18: Tế bào – Đơn vị cơ bản của sự sống', path: 'Chương V · Sinh học (SGK tr. 64–66)', href: 'sinh-bai-18-te-bao-don-vi-su-song.html', cat: 'sinh', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 18 te bao don vi co ban su song' },
+    { title: 'Bài 19: Cấu tạo và chức năng thành phần tế bào', path: 'Chương V · Sinh học (SGK tr. 67–69)', href: 'sinh-bai-19-cau-tao-te-bao.html', cat: 'sinh', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 19 cau tao te bao nhan so nhan thuc luc lap thanh te bao mang te bao' },
+    { title: 'Bài 20: Sự lớn lên và sinh sản của tế bào', path: 'Chương V · Sinh học (SGK tr. 70–72)', href: 'sinh-bai-20-lon-len-va-sinh-san-te-bao.html', cat: 'sinh', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 20 lon len sinh san phan chia te bao 2 mu n' },
+    { title: 'Bài 21: Thực hành: Quan sát & phân biệt tế bào', path: 'Chương V · Sinh học (SGK tr. 73–74)', href: 'sinh-bai-21-thuc-hanh-quan-sat-te-bao.html', cat: 'sinh', kind: 'lab', kindLabel: 'Thực hành 5p', keywords: 'bai 21 thuc hanh quan sat te bao bieu bi hanh trung ca' },
+    { title: 'Bài 22: Cơ thể sinh vật', path: 'Chương VI · Sinh học (SGK tr. 75–78)', href: 'sinh-bai-22-co-the-sinh-vat.html', cat: 'sinh', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 22 co the sinh vat don bao da bao vat song dac trung song' },
+    { title: 'Bài 23: Tổ chức cơ thể đa bào', path: 'Chương VI · Sinh học (SGK tr. 79–82)', href: 'sinh-bai-23-to-chuc-co-the-da-bao.html', cat: 'sinh', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 23 to chuc co the da bao 5 cap do te bao mo co quan he co quan' },
+    { title: 'Bài 24: Thực hành: Cơ thể đơn bào & đa bào', path: 'Chương VI · Sinh học (SGK tr. 83–85)', href: 'sinh-bai-24-thuc-hanh-don-bao-da-bao.html', cat: 'sinh', kind: 'lab', kindLabel: 'Thực hành 5p', keywords: 'bai 24 thuc hanh don bao da bao' },
     { title: 'Bài 25: Hệ thống phân loại sinh vật', path: 'Chương VII · Sinh học (SGK tr. 86–89)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-2', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 25 he thong phan loai 5 gioi khoi sinh nguyen sinh nam thuc vat dong vat' },
     { title: 'Bài 26: Khoá lưỡng phân', path: 'Chương VII · Sinh học (SGK tr. 90–91)', href: 'on-tap-hk1.html#de-cuong', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 26 khoa luong phan chia doi dac diem doi lap' },
     { title: 'Bài 27: Vi khuẩn', path: 'Chương VII · Sinh học (SGK tr. 92–95)', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1', cat: 'sinh', kind: 'lab', kindLabel: 'SGK C7', keywords: 'bai 27 vi khuan nhan so khang sinh sua chua 2n' },

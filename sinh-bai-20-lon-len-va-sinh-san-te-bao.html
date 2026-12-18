@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 20: Sự lớn lên và sinh sản của tế bào — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 20: Sự lớn lên và sinh sản của tế bào</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương V · SGK tr. 70–72 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Từ em bé dài 50 cm lớn lên thành người cao hơn 1,6 m nhờ cơ chế gì? Và 1 tế bào mẹ phân chia liên tiếp 5 lần sẽ sinh ra bao nhiêu tế bào con?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh20', 'Tóm tắt Bài 20: Sự lớn lên và sinh sản của tế bào', 'Tế bào con mới hình thành có kích thước nhỏ, nhờ trao đổi chất sẽ lớn dần lên thành tế bào trưởng thành. Khi đạt kích thước nhất định, một tế bào mẹ phân chia thành hai tế bào con gọi là sự sinh sản của tế bào; sau n lần phân chia liên tiếp tạo ra 2 mũ n tế bào con. Sự lớn lên và sinh sản của tế bào giúp sinh vật đa bào sinh trưởng lớn lên, đồng thời thay thế các tế bào già, tế bào chết và làm lành vết thương ngay cả khi người đã trưởng thành. Nếu tế bào phân chia mất kiểm soát sẽ tạo thành khối u.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 20:</strong> Tế bào <strong>lớn lên nhờ trao đổi chất</strong> → đạt kích thước nhất định sẽ <strong>chia đôi (1 → 2ⁿ sau n lần)</strong> giúp <strong>cơ thể lớn lên &amp; thay thế tế bào già, tổn thương</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: SLIDER PHÂN CHIA TẾ BÀO 2^n (HÌNH 20.2 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Kéo số lần phân chia n = 0 → 5 xem tế bào nhân đôi 2ⁿ (H.20.2)</h2>
+        <span id="divBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">n = 0 · 1 tế bào mẹ</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 225" class="w-full h-auto" role="img" aria-label="Mô phỏng 1 tế bào mẹ phân chia liên tiếp theo cấp số nhân 2 mũ n">
+            <rect x="14" y="14" width="372" height="168" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+            <g id="cellsGrid20"></g>
+            <text id="divHud20" x="200" y="208" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">Sau 0 lần phân chia: 2⁰ = 1 tế bào</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="divSlider">Số lần phân chia liên tiếp (n):</label>
+              <span id="divVal" class="khtn-nums font-extrabold" style="color: var(--sub-sinh);">n = 0 (1 tế bào)</span>
+            </div>
+            <input id="divSlider" type="range" min="0" max="5" step="1" value="0" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>n=0 (1)</span><span>n=1 (2)</span><span>n=2 (4)</span><span>n=3 (8)</span><span>n=4 (16)</span><span>n=5 (32)</span>
+            </div>
+          </div>
+
+          <div id="divExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Bắt đầu từ <strong>1 tế bào mẹ trưởng thành</strong>. Kéo thanh trượt tăng dần từ <strong>n = 1</strong> đến <strong>n = 5</strong> để thấy sức mạnh nhân đôi <strong>2ⁿ</strong> cực nhanh nhé!
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-base">
+            <strong>🩺 Khi nào cơ thể ngừng lớn mà tế bào vẫn chia (H.20.4)?</strong> Để <strong>thay thế</strong> hàng nghìn tế bào niêm mạc miệng khi đánh răng, tế bào dạ dày bị acid ăn mòn và làm lành vết xước da!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 70–72)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🌽 Đơn bào vs Đa bào lớn lên thế nào?</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Sinh vật đa bào</strong> (cây ngô, con người): lớn lên nhờ tăng cả <strong>kích thước</strong> lẫn <strong>số lượng</strong> tế bào.</li>
+            <li><strong>Sinh vật đơn bào</strong> (1 tế bào): lớn lên chỉ nhờ tăng <strong>kích thước</strong> của chính tế bào đó (nếu chia đôi sẽ thành 2 cá thể mới!).</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">⚠️ 2 Sự thật thú vị (SGK tr. 72)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Không phải mọi tế bào đều sinh sản mãi: <strong>tế bào thần kinh</strong> người sau khi biệt hoá mất khả năng phân chia; thực vật chỉ phân chia ở mô phân sinh (đầu rễ, chồi).</li>
+            <li>Nếu cơ chế kiểm soát bị hỏng, tế bào tổn thương phân chia không ngừng sẽ tạo thành <strong>khối u</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 20!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nếu 1 tế bào mẹ phân chia liên tiếp 4 lần (1 → 2 → 4 → ...), tổng số tế bào con tạo thành là bao nhiêu?',
+        choices: ['8 tế bào (4 × 2)', '16 tế bào (2⁴ = 2×2×2×2)', '4 tế bào'],
+        correctIndex: 1,
+        revealText: 'Mỗi lần phân chia số tế bào NHÂN ĐÔI lên! Sau 4 lần ta có 2⁴ = 16 tế bào con (chứ không phải lấy 4 × 2 = 8 nhé)!'
+      });
+
+      var slider = document.getElementById('divSlider');
+      function renderDiv(n, fromUser) {
+        var k = Number(n);
+        var total = Math.pow(2, k);
+        var grid = document.getElementById('cellsGrid20');
+        var cols = total <= 2 ? total : (total <= 4 ? 2 : (total <= 8 ? 4 : 8));
+        var rows = Math.ceil(total / cols);
+        var r = total === 1 ? 38 : (total <= 4 ? 26 : (total <= 8 ? 19 : (total <= 16 ? 15 : 12)));
+        var cellW = 340 / cols;
+        var cellH = 148 / rows;
+        var html = '';
+        for (var i = 0; i < total; i++) {
+          var cx = 30 + (i % cols + 0.5) * cellW;
+          var cy = 24 + (Math.floor(i / cols) + 0.5) * cellH;
+          html += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="#86efac" stroke="#059669" stroke-width="2" />';
+          html += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + Math.max(3, Math.round(r * 0.34)) + '" fill="#7c3aed" />';
+        }
+        grid.innerHTML = html;
+        document.getElementById('divVal').textContent = 'n = ' + k + ' (' + total + ' tế bào)';
+        document.getElementById('divBadge').textContent = 'n = ' + k + ' · ' + total + ' tế bào';
+        document.getElementById('divHud20').textContent = 'Sau ' + k + ' lần phân chia: 2^' + k + ' = ' + total + ' tế bào con!';
+        document.getElementById('divExplain').innerHTML = k === 0
+          ? 'Ban đầu có <strong>1 tế bào mẹ trưởng thành</strong>. Kéo thanh trượt sang phải để xem tế bào chia đôi liên tiếp!'
+          : 'Sau <strong>' + k + ' lần phân chia liên tiếp</strong>, 1 tế bào mẹ đã nhân lên thành <strong>' + total + ' tế bào con</strong> (mỗi tế bào con sẽ lớn lên rồi tiếp tục chia đôi)!';
+        if (fromUser && predictor) predictor.reveal();
+      }
+      slider.addEventListener('input', function () { renderDiv(slider.value, true); });
+      renderDiv(0, false);
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-20',
+        lessonLabel: 'Bài 20',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Tế bào con mới hình thành lớn lên trở thành tế bào trưởng thành nhờ quá trình nào?', opts: ['Nhờ quá trình trao đổi chất lấy dinh dưỡng tăng kích thước và khối lượng', 'Nhờ uống nhiều nước muối', 'Nhờ đứng yên không trao đổi chất'], ans: 0, why: 'Trao đổi chất giúp tế bào tổng hợp thêm tế bào chất, lớn lên thành tế bào trưởng thành.' },
+          { type: 'core', q: 'Câu 2: Cây ngô (cơ thể đa bào) lớn lên từ hạt nảy mầm đến lúc cao trổ cờ (H.20.3) là nhờ quá trình nào?', opts: ['Chỉ nhờ tế bào lớn lên không phân chia', 'Nhờ cả sự lớn lên và sự sinh sản (tăng số lượng) của tế bào', 'Nhờ đất đẩy cây lên'], ans: 1, why: 'Ở sinh vật đa bào, cơ thể lớn lên nhờ gia tăng đồng thời kích thước và số lượng tế bào!' },
+          { type: 'trap', q: 'Câu 3: Khi con người đã trưởng thành ngừng cao thêm, vì sao các tế bào vẫn tiếp tục sinh sản?', opts: ['Để thay thế các tế bào già, chết hoặc bị tổn thương (như niêm mạc miệng, dạ dày, vết thương da)', 'Để người cao lên mãi tới 10 m', 'Tế bào ngừng sinh sản hoàn toàn sau 18 tuổi'], ans: 0, why: 'Tế bào dạ dày bị acid ăn mòn cần thay mới sau vài ngày; da bị trầy xước lành lại cũng nhờ tế bào sinh sản!' },
+          { type: 'trap', q: 'Câu 4: Điều gì xảy ra nếu các tế bào tổn thương bị mất cơ chế kiểm soát và phân chia không ngừng nghỉ (SGK tr. 72)?', opts: ['Tạo thành các khối u ảnh hưởng xấu đến sức khoẻ cơ thể', 'Giúp cơ thể khoẻ mạnh hơn', 'Tế bào biến thành lục lạp'], ans: 0, why: 'Phân chia mất kiểm soát làm tế bào chồng chất tạo thành khối u!' },
+          { type: 'transfer', q: 'Câu 5: Một tế bào vi khuẩn cứ 20 phút lại phân chia 1 lần. Từ 1 tế bào ban đầu, sau 1 giờ (3 lần phân chia) sẽ tạo ra bao nhiêu tế bào?', opts: ['6 tế bào', '8 tế bào (2³)', '3 tế bào'], ans: 1, why: '1 giờ = 60 phút → chia 60 : 20 = 3 lần → 2³ = 8 tế bào!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 19: Cấu tạo và chức năng các thành phần của tế bào — Sinh học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="sinh">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#sinh-hoc" class="khtn-back-link">← Môn Sinh học 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 19: Cấu tạo và chức năng các thành phần của tế bào</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-sinh);">Sinh học 6 · Chương V · SGK tr. 67–69 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Không có bộ xương như con người hay động vật — cấu trúc bí mật nào bên trong tế bào giúp cây đứng vững và có màu xanh mướt nhìn từ vũ trụ?</p>
+        </div>
+        <button type="button" onclick="startTTS('sinh19', 'Tóm tắt Bài 19: Cấu tạo và chức năng các thành phần của tế bào', 'Mọi tế bào đều có 3 thành phần cơ bản: màng tế bào bao bọc và thực hiện trao đổi chất; tế bào chất là nơi diễn ra hầu hết hoạt động sống; nhân hoặc vùng nhân chứa vật chất di truyền điều khiển mọi hoạt động tế bào. Tế bào nhân sơ như vi khuẩn chưa có màng nhân và chưa có bào quan có màng, chỉ có ribosome; tế bào nhân thực đã có màng nhân hoàn chỉnh và các bào quan có màng. Trong nhóm nhân thực, tế bào thực vật có thêm 3 đặc điểm mà tế bào động vật không có là: thành tế bào giúp giữ hình dạng cứng cáp, lục lạp chứa diệp lục quang hợp và không bào kích thước lớn.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 19:</strong> Mọi tế bào đều có <strong>Màng · Tế bào chất · Nhân/Vùng nhân</strong>; <strong>Nhân sơ</strong> (vi khuẩn) chưa có màng nhân; <strong>Tế bào Thực vật</strong> hơn Động vật đúng <strong>3 món: Thành tế bào · Lục lạp · Không bào lớn</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: SO SÁNH A/B 3 LOẠI TẾ BÀO CHẠM TRỰC TIẾP TRÊN SVG (H.19.2 & H.19.3) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Soi &amp; chạm bộ phận 3 loại tế bào chuẩn SGK (Hình 19.2 &amp; 19.3)</h2>
+        <span id="c19Badge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200">Tế bào Thực vật (Nhân thực)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 240" class="w-full h-auto" role="img" aria-label="Mô hình cắt ngang tương tác của tế bào thực vật, tế bào động vật và tế bào nhân sơ vi khuẩn">
+            <!-- 1. Tế bào Thực vật (Hình hộp xanh, có Thành, Lục lạp, Không bào lớn) -->
+            <g id="cellPlant">
+              <rect x="64" y="24" width="272" height="176" rx="22" fill="#15803d" class="cursor-pointer" data-org="thanh" />
+              <rect x="76" y="36" width="248" height="152" rx="16" fill="#bbf7d0" stroke="#047857" stroke-width="3" class="cursor-pointer" data-org="mang" />
+              <!-- Không bào lớn -->
+              <ellipse cx="222" cy="122" rx="68" ry="44" fill="#bae6fd" stroke="#0284c7" stroke-width="2" class="cursor-pointer" data-org="khongbao" />
+              <text x="222" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" pointer-events="none">Không bào lớn</text>
+              <!-- Nhân có màng nhân -->
+              <circle cx="122" cy="82" r="24" fill="#7c3aed" stroke="#4c1d95" stroke-width="3" class="cursor-pointer" data-org="nhan" />
+              <text x="122" y="86" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" pointer-events="none">Nhân</text>
+              <!-- Lục lạp xanh -->
+              <ellipse cx="118" cy="148" rx="18" ry="10" fill="#16a34a" stroke="#14532d" stroke-width="1.5" class="cursor-pointer" data-org="luclap" />
+              <ellipse cx="182" cy="58" rx="18" ry="10" fill="#16a34a" stroke="#14532d" stroke-width="1.5" class="cursor-pointer" data-org="luclap" />
+              <text x="118" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d" pointer-events="none">Lục lạp</text>
+              <text x="200" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">👆 Chạm Thành TB · Màng · Nhân · Lục lạp · Không bào!</text>
+            </g>
+
+            <!-- 2. Tế bào Động vật (Hình tròn mềm, không thành, không lục lạp) -->
+            <g id="cellAnimal" style="display:none;">
+              <ellipse cx="200" cy="112" rx="122" ry="82" fill="#fecdd3" stroke="#e11d48" stroke-width="3.5" class="cursor-pointer" data-org="mang" />
+              <circle cx="200" cy="108" r="30" fill="#7c3aed" stroke="#4c1d95" stroke-width="3" class="cursor-pointer" data-org="nhan" />
+              <text x="200" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" pointer-events="none">Nhân thật</text>
+              <!-- Ti thể -->
+              <ellipse cx="126" cy="96" rx="18" ry="9" fill="#f97316" class="cursor-pointer" data-org="tbc" />
+              <ellipse cx="272" cy="134" rx="18" ry="9" fill="#f97316" class="cursor-pointer" data-org="tbc" />
+              <text x="126" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412" pointer-events="none">Ti thể</text>
+              <text x="200" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">Nhân thực · KHÔNG có Thành tế bào &amp; KHÔNG có Lục lạp!</text>
+            </g>
+
+            <!-- 3. Tế bào Nhân sơ (Vi khuẩn - chưa có màng nhân) -->
+            <g id="cellProk" style="display:none;">
+              <rect x="86" y="64" width="204" height="96" rx="48" fill="#fef3c7" stroke="#d97706" stroke-width="4" class="cursor-pointer" data-org="mang" />
+              <!-- Roi bơi -->
+              <path d="M290 112 Q324 88 346 112 T388 106" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" />
+              <!-- Vùng nhân không màng -->
+              <path d="M148 112 Q166 84 188 112 T228 104 Q212 134 176 126 Z" fill="none" stroke="#7c3aed" stroke-width="6" class="cursor-pointer" data-org="vungnhan" />
+              <text x="188" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6" pointer-events="none">Vùng nhân (KHÔNG màng nhân!)</text>
+              <text x="200" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">Nhân sơ (Vi khuẩn) · Chưa có màng nhân · Chỉ có Ribosome!</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn loại tế bào">
+            <button type="button" class="khtn-seg-btn is-active" data-ct="plant">🌿 TB Thực vật</button>
+            <button type="button" class="khtn-seg-btn" data-ct="animal">🐾 TB Động vật</button>
+            <button type="button" class="khtn-seg-btn" data-ct="prok">🦠 TB Nhân sơ</button>
+          </div>
+
+          <div id="orgInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>🌿 Tế bào Thực vật (H.19.3b):</strong> Là tế bào <strong>nhân thực</strong>, nổi bật nhờ có <strong>Thành tế bào</strong> (giúp cây cứng cáp), <strong>Lục lạp</strong> (quang hợp) và <strong>Không bào lớn</strong>! Bấm vào từng bộ phận trên hình để xem chức năng.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Bảng chốt 3 thành phần cơ bản &amp; So sánh nhanh (SGK tr. 67–69)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🧱 3 Thành phần mọi tế bào đều có</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Màng tế bào:</strong> bao bọc và thực hiện <strong>trao đổi chất</strong> qua các lỗ nhỏ li ti.</li>
+            <li><strong>Tế bào chất:</strong> nơi diễn ra hầu hết các hoạt động sống của tế bào.</li>
+            <li><strong>Nhân / Vùng nhân:</strong> chứa vật chất di truyền, <strong>điều khiển mọi hoạt động sống</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-sinh);">🔍 2 Cặp phân biệt thi chắc chắn hỏi</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Nhân sơ (Vi khuẩn) vs Nhân thực:</strong> khác nhau ở <strong>màng nhân</strong> và hệ thống bào quan có màng (nhân sơ chỉ có duy nhất <strong>ribosome</strong>).</li>
+            <li><strong>Thực vật vs Động vật:</strong> Thực vật tự quang hợp nhờ <strong>lục lạp</strong>, cứng cáp không cần xương nhờ <strong>thành tế bào</strong>, và có <strong>không bào lớn</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 19!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Cây cối không có bộ xương nâng đỡ như con người nhưng thân lá vẫn cứng cáp và xếp khít — đó là nhờ cấu trúc nào của tế bào thực vật?',
+        choices: ['Lục lạp', 'Thành tế bào bao bọc bên ngoài màng tế bào', 'Màng nhân'],
+        correctIndex: 1,
+        revealText: 'Thành tế bào cứng cáp bao ngoài màng tế bào vừa bảo vệ vừa quy định hình dạng ổn định, giúp thực vật đứng vững mà không cần xương!'
+      });
+
+      var CT_DESC = {
+        plant: { badge: 'Tế bào Thực vật (Nhân thực)', html: '<strong>🌿 Tế bào Thực vật (H.19.3b):</strong> Có đủ 3 thành phần cơ bản + <strong>Thành tế bào</strong> + <strong>Lục lạp</strong> + <strong>Không bào lớn</strong>!' },
+        animal: { badge: 'Tế bào Động vật (Nhân thực)', html: '<strong>🐾 Tế bào Động vật (H.19.3a):</strong> Đã có <strong>màng nhân</strong> và bào quan có màng (ti thể), nhưng <strong>KHÔNG có thành tế bào và lục lạp</strong> (phải ăn thức ăn, không tự quang hợp)!' },
+        prok: { badge: 'Tế bào Nhân sơ (Vi khuẩn)', html: '<strong>🦠 Tế bào Nhân sơ (H.19.2a):</strong> Chưa có <strong>màng nhân</strong> (chỉ có vùng nhân), chưa có bào quan có màng — chỉ có duy nhất <strong>ribosome</strong>!' }
+      };
+      var ORG_DESC = {
+        thanh: '<strong>🧱 Thành tế bào (chỉ có ở Thực vật):</strong> Bao bên ngoài màng tế bào, quy định hình dạng cố định và bảo vệ tế bào cứng cáp.',
+        mang: '<strong>🚪 Màng tế bào (mọi tế bào đều có):</strong> Bao bọc tế bào chất và kiểm soát sự trao đổi chất ra vào tế bào.',
+        nhan: '<strong>🧠 Nhân tế bào (Nhân thực):</strong> Có màng nhân bao bọc vật chất di truyền, điều khiển mọi hoạt động sống của tế bào.',
+        vungnhan: '<strong>🧬 Vùng nhân (Nhân sơ):</strong> Vật chất di truyền nằm tự do trong tế bào chất, CHƯA có màng nhân bao bọc!',
+        luclap: '<strong>🍃 Lục lạp (chỉ có ở Thực vật):</strong> Chứa chất diệp lục hấp thụ ánh sáng Mặt Trời để quang hợp tổng hợp chất hữu cơ!',
+        khongbao: '<strong>💧 Không bào lớn (đặc trưng Thực vật):</strong> Dự trữ nước, chất dinh dưỡng, sắc tố và chất thải.',
+        tbc: '<strong>⚡ Tế bào chất &amp; Ti thể:</strong> Nơi diễn ra hầu hết các phản ứng trao đổi chất và chuyển hoá năng lượng sống!'
+      };
+
+      var btns = document.querySelectorAll('[data-ct]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-ct');
+          document.getElementById('cellPlant').style.display = (k === 'plant') ? '' : 'none';
+          document.getElementById('cellAnimal').style.display = (k === 'animal') ? '' : 'none';
+          document.getElementById('cellProk').style.display = (k === 'prok') ? '' : 'none';
+          document.getElementById('c19Badge').textContent = CT_DESC[k].badge;
+          document.getElementById('orgInfo').innerHTML = CT_DESC[k].html;
+          btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      document.querySelectorAll('[data-org]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          document.getElementById('orgInfo').innerHTML = ORG_DESC[el.getAttribute('data-org')] || '';
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'sinh-bai-19',
+        lessonLabel: 'Bài 19',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Thành phần nào đóng vai trò trung tâm điều khiển mọi hoạt động sống của tế bào?', opts: ['Nhân (hoặc vùng nhân)', 'Không bào', 'Lục lạp'], ans: 0, why: 'Nhân (hoặc vùng nhân) chứa vật chất di truyền điều khiển toàn bộ hoạt động sống!' },
+          { type: 'core', q: 'Câu 2: Điểm khác biệt CỐT LÕI giữa tế bào nhân sơ (vi khuẩn) và tế bào nhân thực là gì?', opts: ['Tế bào nhân sơ chưa có màng nhân và chưa có các bào quan có màng bao bọc', 'Tế bào nhân sơ không có màng tế bào', 'Tế bào nhân sơ to gấp 100 lần nhân thực'], ans: 0, why: 'Nhân sơ chưa có màng nhân (chỉ có vùng nhân) và chỉ có duy nhất 1 loại bào quan không màng là ribosome!' },
+          { type: 'trap', q: 'Câu 3: Trong mô hình làm tế bào bằng túi nylon chứa thạch đặt trong hộp nhựa (SGK tr. 69), chiếc HỘP NHỰA cứng bên ngoài mô phỏng thành phần nào?', opts: ['Màng tế bào', 'Thành tế bào của tế bào thực vật', 'Nhân tế bào'], ans: 1, why: 'Túi nylon là màng tế bào, thạch là tế bào chất, còn chiếc hộp nhựa cứng xếp khít bên ngoài chính là Thành tế bào thực vật!' },
+          { type: 'trap', q: 'Câu 4: Thành phần nào có ở tế bào thực vật mà KHÔNG có ở tế bào động vật giúp cây tự tổng hợp thức ăn bằng ánh nắng?', opts: ['Lục lạp (chứa chất diệp lục)', 'Màng tế bào', 'Tế bào chất'], ans: 0, why: 'Chỉ tế bào thực vật mới có lục lạp hấp thụ ánh sáng Mặt Trời để quang hợp (cũng tạo màu xanh của Trái Đất nhìn từ vũ trụ)!' },
+          { type: 'transfer', q: 'Câu 5: Khi soi một tế bào lạ dưới kính hiển vi thấy có màng nhân rõ ràng, nhiều bào quan, KHÔNG có thành tế bào và KHÔNG có lục lạp — đó là loại tế bào nào?', opts: ['Tế bào vi khuẩn (nhân sơ)', 'Tế bào động vật (nhân thực)', 'Tế bào lá cây (thực vật)'], ans: 1, why: 'Có màng nhân → nhân thực; không có thành tế bào và lục lạp → chính xác là tế bào động vật!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
