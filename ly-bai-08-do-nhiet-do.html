@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 8: Đo nhiệt độ — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 8: Đo nhiệt độ</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương I · SGK tr. 24–27 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Vì sao nhiệt kế y tế chỉ chia từ 35°C đến 42°C, lại có một "chỗ thắt" nhỏ xíu ngay sát bầu thuỷ ngân — và dùng nó đo nước sôi sẽ ra sao?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly08', 'Tóm tắt Bài 8: Đo nhiệt độ', 'Nhiệt độ là số đo mức độ nóng lạnh của vật. Trong thang Xen-xi-út, nước đá đang tan là 0 độ C, hơi nước đang sôi là 100 độ C, nhiệt độ cơ thể người khoẻ mạnh khoảng 37 độ C. Nhiệt kế hoạt động dựa trên hiện tượng nở vì nhiệt của chất lỏng. Có các loại nhiệt kế thông dụng: nhiệt kế y tế thuỷ ngân từ 35 đến 42 độ C có chỗ thắt giữ cột thuỷ ngân không tụt khi lấy ra đọc, nhiệt kế dầu phòng thí nghiệm, nhiệt kế rượu đo phòng và nhiệt kế hồng ngoại điện tử. Quy đổi sang độ F theo công thức t độ F bằng t độ C nhân 1,8 cộng 32.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 8:</strong> <strong>Chất lỏng nở ra khi nóng lên</strong> là nguyên lí chế tạo nhiệt kế; nhiệt kế y tế (35–42°C) có <strong>chỗ thắt</strong> giữ cột thuỷ ngân không tụt xuống khi rút ra đọc (nên trước khi đo phải vẩy mạnh)!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + THỬ NGHIỆM NHÚNG 2 LOẠI NHIỆT KẾ & ĐỔI °C <-> °F -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: So sánh A/B Nhiệt kế Phòng thí nghiệm vs Nhiệt kế Y tế (H.8.5)</h2>
+        <span id="tempBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">37 °C · 98,6 °F</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 245" class="w-full h-auto" role="img" aria-label="So sánh cột chất lỏng trong nhiệt kế phòng thí nghiệm và nhiệt kế y tế có chỗ thắt">
+            <!-- Bên trái: Nhiệt kế phòng thí nghiệm (0..100°C) -->
+            <text x="105" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Nhiệt kế PTN (0–100°C)</text>
+            <rect x="92" y="34" width="26" height="154" rx="13" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+            <circle cx="105" cy="196" r="16" fill="#dc2626" />
+            <!-- Cột chất lỏng PTN (từ y=184 lên y=44 theo 0..100°C) -->
+            <rect id="labCol" x="100" y="132" width="10" height="54" fill="#dc2626" />
+            <text x="128" y="48" font-size="10.5" font-weight="700" fill="#64748b">100°C</text>
+            <text x="128" y="116" font-size="10.5" font-weight="700" fill="#64748b">50°C</text>
+            <text x="128" y="182" font-size="10.5" font-weight="700" fill="#64748b">0°C</text>
+            <text id="labStatus" x="105" y="232" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">Đo tốt: 37°C</text>
+
+            <!-- Bên phải: Nhiệt kế y tế (35..42°C) có chỗ thắt -->
+            <text x="290" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Nhiệt kế Y tế (35–42°C)</text>
+            <rect x="277" y="34" width="26" height="154" rx="13" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+            <circle cx="290" cy="196" r="16" fill="#0284c7" />
+            <!-- Chỗ thắt đặc trưng -->
+            <path d="M282 174 L288 178 L282 182 M298 174 L292 178 L298 182" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+            <text x="348" y="180" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">← Chỗ thắt</text>
+            <!-- Cột thuỷ ngân y tế -->
+            <rect id="medCol" x="285" y="138" width="10" height="44" fill="#0284c7" />
+            <text x="268" y="48" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">42°C</text>
+            <text x="268" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#0284c7">37°C</text>
+            <text x="268" y="170" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">35°C</text>
+            <text id="medStatus" x="290" y="232" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0284c7">Chuẩn thân nhiệt: 37,0°C</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="tempSlider">Kéo nhiệt độ môi trường đo (0°C → 100°C):</label>
+              <span id="tempVal" class="khtn-nums font-extrabold" style="color: var(--sub-ly);">37 °C</span>
+            </div>
+            <input id="tempSlider" type="range" min="0" max="100" step="1" value="37" class="khtn-range" />
+          </div>
+
+          <div class="khtn-seg-bar" role="group" aria-label="Chọn 4 môi trường đo nhanh">
+            <button type="button" class="khtn-seg-btn" data-temp="0">🧊 Đá tan 0°C</button>
+            <button type="button" class="khtn-seg-btn is-active" data-temp="37">🩺 Cơ thể 37°C</button>
+            <button type="button" class="khtn-seg-btn" data-temp="39">🤒 Sốt 39°C</button>
+            <button type="button" class="khtn-seg-btn" data-temp="100">♨️ Nước sôi 100°C</button>
+          </div>
+
+          <div id="tempExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Ở <strong>37°C (98,6°F)</strong>: Nhiệt kế y tế đo siêu chính xác (ĐCNN 0,1°C). Nhờ có <strong>chỗ thắt</strong>, khi lấy ra khỏi nách cột thuỷ ngân không tụt xuống ngay!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 24–27)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🌡️ Thang Xen-xi-út (°C) &amp; Fa-ren-hai (°F)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base khtn-nums">
+            <li>Nước đá đang tan: <strong>0 °C</strong> (32 °F) · Hơi nước đang sôi: <strong>100 °C</strong> (212 °F).</li>
+            <li>Thân nhiệt bình thường: <strong>37 °C</strong> · Đổi nhanh: <strong>t (°F) = t (°C) × 1,8 + 32</strong>.</li>
+            <li>Thí nghiệm 3 bình nước (ấm – nguội – lạnh) chứng tỏ <strong>cảm giác tay có thể sai lệch</strong> → phải đo bằng nhiệt kế!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚠️ Lưu ý an toàn với Nhiệt kế Y tế</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Trước khi đo bằng nhiệt kế thuỷ ngân phải <strong>vẩy mạnh</strong> cho thuỷ ngân tụt xuống dưới 35°C.</li>
+            <li>Khi đọc kết quả <strong>không cầm tay vào bầu nhiệt kế</strong> (làm nóng bầu sai số).</li>
+            <li><strong>Thuỷ ngân là chất độc dễ bay hơi</strong> — nếu vỡ tuyệt đối không sờ vào, báo ngay cho người lớn/giáo viên!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 8!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nhúng ngón tay trái vào nước LẠNH, ngón tay phải vào nước ẤM, rồi cùng nhúng cả hai vào bình nước NGUỘI (SGK tr. 24). Hai ngón tay cảm thấy thế nào?',
+        choices: ['Cả hai ngón đều thấy mát như nhau', 'Ngón trái thấy ẤM, còn ngón phải thấy LẠNH', 'Cả hai ngón đều thấy rất nóng'],
+        correctIndex: 1,
+        revealText: 'Cùng một bình nước nguội nhưng 2 ngón tay cảm nhận trái ngược nhau! Chứng tỏ giác quan có thể đánh lừa — phải dùng nhiệt kế mới đo chính xác!'
+      });
+
+      var slider = document.getElementById('tempSlider');
+      var tempVal = document.getElementById('tempVal');
+      var badge = document.getElementById('tempBadge');
+      var labCol = document.getElementById('labCol');
+      var medCol = document.getElementById('medCol');
+      var labSt = document.getElementById('labStatus');
+      var medSt = document.getElementById('medStatus');
+      var exp = document.getElementById('tempExplain');
+      var btns = document.querySelectorAll('[data-temp]');
+
+      function updateTemp(t, fromUser) {
+        var c = Number(t);
+        var f = (c * 1.8 + 32).toFixed(1).replace('.', ',');
+        slider.value = c;
+        tempVal.textContent = c + ' °C';
+        badge.textContent = c + ' °C · ' + f + ' °F';
+
+        var labH = Math.max(8, (c / 100) * 140);
+        labCol.setAttribute('y', (186 - labH).toFixed(1));
+        labCol.setAttribute('height', labH.toFixed(1));
+        labSt.textContent = 'Đo tốt: ' + c + '°C';
+
+        if (c < 35) {
+          medCol.setAttribute('y', '172');
+          medCol.setAttribute('height', '14');
+          medCol.setAttribute('fill', '#94a3b8');
+          medSt.setAttribute('fill', '#64748b');
+          medSt.textContent = 'Dưới 35°C (ngoài thang đo)';
+          exp.innerHTML = 'Ở <strong>' + c + '°C (' + f + '°F)</strong>: Nhiệt kế PTN đo tốt, còn <strong>nhiệt kế y tế không đo được</strong> vì thấp hơn 35°C!';
+        } else if (c <= 42) {
+          var medH = 22 + ((c - 35) / 7) * 114;
+          medCol.setAttribute('y', (184 - medH).toFixed(1));
+          medCol.setAttribute('height', medH.toFixed(1));
+          medCol.setAttribute('fill', c >= 38 ? '#e11d48' : '#0284c7');
+          medSt.setAttribute('fill', c >= 38 ? '#be123c' : '#0284c7');
+          medSt.textContent = (c >= 38 ? 'Sốt: ' : 'Thân nhiệt: ') + c + ',0°C';
+          exp.innerHTML = 'Ở <strong>' + c + '°C (' + f + '°F)</strong>: Nằm đúng vùng vàng của <strong>nhiệt kế y tế (35–42°C)</strong>, đo cực chuẩn tới 0,1°C và giữ nguyên số nhờ <strong>chỗ thắt</strong>!';
+        } else {
+          medCol.setAttribute('y', '36');
+          medCol.setAttribute('height', '148');
+          medCol.setAttribute('fill', '#dc2626');
+          medSt.setAttribute('fill', '#dc2626');
+          medSt.textContent = '⚠️ VỠ NHIỆT KẾ Y TẾ!';
+          exp.innerHTML = '<strong>Cảnh báo vỡ nhiệt kế!</strong> Ở <strong>' + c + '°C</strong> (vượt 42°C), thuỷ ngân nở mạnh làm <strong>nứt vỡ ống nhiệt kế y tế</strong>! Phải dùng nhiệt kế phòng thí nghiệm (0–100°C)!';
+        }
+
+        btns.forEach(function (b) { b.classList.toggle('is-active', Number(b.getAttribute('data-temp')) === c); });
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      slider.addEventListener('input', function () { updateTemp(slider.value, true); });
+      btns.forEach(function (b) { b.addEventListener('click', function () { updateTemp(b.getAttribute('data-temp'), true); }); });
+      updateTemp(37, false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-08',
+        lessonLabel: 'Bài 8',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Nhiệt kế chất lỏng (thuỷ ngân, rượu, dầu) hoạt động dựa trên hiện tượng vật lí nào?', opts: ['Sự nở vì nhiệt của chất lỏng', 'Sự đóng băng của nước', 'Lực hút của nam châm'], ans: 0, why: 'Chất lỏng nở ra khi nóng lên, nhiệt độ càng cao cột chất lỏng dâng càng cao.' },
+          { type: 'core', q: 'Câu 2: Trong thang nhiệt độ Xen-xi-út (°C), nhiệt độ của nước đá đang tan và hơi nước đang sôi lần lượt là:', opts: ['32 °C và 212 °C', '0 °C và 100 °C', '35 °C và 42 °C'], ans: 1, why: '0 °C là nước đá đang tan, 100 °C là hơi nước đang sôi (chia đúng 100 phần bằng nhau).' },
+          { type: 'trap', q: 'Câu 3: Chỗ thắt nhỏ phía trên bầu thuỷ ngân của nhiệt kế y tế (H.8.5b) có tác dụng gì?', opts: ['Ngăn không cho thuỷ ngân tụt ngay xuống bầu khi rút nhiệt kế ra khỏi cơ thể để đọc kết quả chính xác', 'Giúp nhiệt kế đo được nước sôi 100 °C', 'Trang trí cho đẹp mắt'], ans: 0, why: 'Chỗ thắt giúp cột thuỷ ngân giữ nguyên ở nhiệt độ cơ thể sau khi rút ra; cũng vì thế trước khi đo mới phải vẩy mạnh!' },
+          { type: 'trap', q: 'Câu 4: Khi đọc kết quả trên nhiệt kế y tế thuỷ ngân, thao tác nào sau đây là SAI?', opts: ['Cầm nhẹ ở phần đuôi thân nhiệt kế', 'Dùng tay nắm chặt vào bầu thuỷ ngân', 'Vẩy mạnh nhiệt kế trước khi kẹp vào nách'], ans: 1, why: 'Nắm chặt vào bầu thuỷ ngân sẽ truyền nhiệt từ bàn tay làm sai lệch kết quả đo!' },
+          { type: 'transfer', q: 'Câu 5: Bản tin thời tiết ở Mỹ báo hôm nay trời mát 25 °C. Đổi sang thang độ Fa-ren-hai (°F) bằng bao nhiêu?', opts: ['57 °F', '77 °F', '45 °F'], ans: 1, why: 'Áp dụng công thức t (°F) = 25 × 1,8 + 32 = 45 + 32 = 77 °F!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

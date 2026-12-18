@@ -155,6 +155,30 @@ window.SUBJECT_ATLAS_CONFIG = {
             { title: '5. 10 Tự luận (Danh sách / Flashcard)', href: 'ly-tong-quan-on-thi.html#tu-luan', trackKey: 'ly:tu-luan', kind: 'lesson', keywords: '10 cau tu luan tai sao vat li 6' },
             { title: '6. Đề thi thử 25 câu Vật lí 6', href: 'ly-tong-quan-on-thi.html#thi-thu', trackKey: 'ly:thi-thu', kind: 'quiz', keywords: 'de thi thu 25 cau vat li 6 lam lai cau sai', progType: 'exam-ly' }
           ]
+        },
+        {
+          key: 'ly-c1a',
+          title: 'Chương I-A: Mở đầu & Kính soi',
+          href: 'ly-bai-01-gioi-thieu-khtn.html',
+          keywords: 'chuong 1 mo dau khtn an toan phong thuc hanh kinh lup kinh hien vi',
+          children: [
+            { title: 'Bài 1: Giới thiệu về KHTN', href: 'ly-bai-01-gioi-thieu-khtn.html', trackKey: 'ly:b1', kind: 'lab', lessonId: 'ly-bai-01', keywords: 'bai 1 khoa hoc tu nhien vat song khong song 5 linh vuc' },
+            { title: 'Bài 2: An toàn phòng thực hành', href: 'ly-bai-02-an-toan-phong-thuc-hanh.html', trackKey: 'ly:b2', kind: 'lab', lessonId: 'ly-bai-02', keywords: 'bai 2 an toan bien bao cam canh bao nguy hiem phong thuc hanh' },
+            { title: 'Bài 3: Sử dụng kính lúp', href: 'ly-bai-03-su-dung-kinh-lup.html', trackKey: 'ly:b3', kind: 'lab', lessonId: 'ly-bai-03', keywords: 'bai 3 kinh lup 3 den 20 lan gan la' },
+            { title: 'Bài 4: Kính hiển vi quang học', href: 'ly-bai-04-su-dung-kinh-hien-vi.html', trackKey: 'ly:b4', kind: 'lab', lessonId: 'ly-bai-04', keywords: 'bai 4 kinh hien vi 40 den 3000 lan thi kinh vat kinh oc to oc nho' }
+          ]
+        },
+        {
+          key: 'ly-c1b',
+          title: 'Chương I-B: Đo lường (B5–8)',
+          href: 'ly-bai-05-do-chieu-dai.html',
+          keywords: 'chuong 1 do luong chieu dai khoi luong thoi gian nhiet do',
+          children: [
+            { title: 'Bài 5: Đo chiều dài', href: 'ly-bai-05-do-chieu-dai.html', trackKey: 'ly:b5', kind: 'lab', lessonId: 'ly-bai-05', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn the tich binh chia do' },
+            { title: 'Bài 6: Đo khối lượng', href: 'ly-bai-06-do-khoi-luong.html', trackKey: 'ly:b6', kind: 'lab', lessonId: 'ly-bai-06', keywords: 'bai 6 do khoi luong can dong ho can dien tu tare kg' },
+            { title: 'Bài 7: Đo thời gian', href: 'ly-bai-07-do-thoi-gian.html', trackKey: 'ly:b7', kind: 'lab', lessonId: 'ly-bai-07', keywords: 'bai 7 do thoi gian dong ho bam giay giay s' },
+            { title: 'Bài 8: Đo nhiệt độ', href: 'ly-bai-08-do-nhiet-do.html', trackKey: 'ly:b8', kind: 'lab', lessonId: 'ly-bai-08', keywords: 'bai 8 do nhiet do nhiet ke y te cho that 35 42 do c do f' }
+          ]
         }
       ]
     },
@@ -246,14 +270,14 @@ window.SUBJECT_ATLAS_CONFIG = {
    * ========================================================================= */
   lessonsIndex: [
     /* Chương I — Mở đầu & Đo lường (Bài 1–8) */
-    { title: 'Bài 1: Giới thiệu về Khoa học tự nhiên', path: 'Chương I · Mở đầu (SGK tr. 7–10)', href: 'ly-tong-quan-on-thi.html#ban-do', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 1 gioi thieu khoa hoc tu nhien vat song vat khong song' },
-    { title: 'Bài 2: An toàn trong phòng thực hành', path: 'Chương I · Mở đầu (SGK tr. 11–12)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 2 an toan phong thuc hanh ky hieu canh bao' },
-    { title: 'Bài 3: Sử dụng kính lúp', path: 'Chương I · Mở đầu (SGK tr. 13–14)', href: 'sinh-tong-quan-on-thi.html#ban-do', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 3 kinh lup phong dai vat nho' },
-    { title: 'Bài 4: Sử dụng kính hiển vi quang học', path: 'Chương I · Mở đầu (SGK tr. 15–16)', href: 'sinh-tong-quan-on-thi.html#hinh-sgk', cat: 'sinh', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 4 kinh hien vi quang hoc thi kinh vat kinh do phong dai' },
-    { title: 'Bài 5: Đo chiều dài', path: 'Chương I · Đo lường (SGK tr. 17–19)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn' },
-    { title: 'Bài 6: Đo khối lượng', path: 'Chương I · Đo lường (SGK tr. 20–21)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 6 do khoi luong can kilogam kg' },
-    { title: 'Bài 7: Đo thời gian', path: 'Chương I · Đo lường (SGK tr. 22–23)', href: 'ly-tong-quan-on-thi.html#on-nhanh', cat: 'ly', kind: 'lesson', kindLabel: 'SGK C1', keywords: 'bai 7 do thoi gian dong ho bam giay' },
-    { title: 'Bài 8: Đo nhiệt độ', path: 'Chương I · Đo lường (SGK tr. 24–27)', href: 'ly-tong-quan-on-thi.html#hinh-sgk', cat: 'ly', kind: 'lab', kindLabel: 'SGK C1', keywords: 'bai 8 do nhiet do nhiet ke y te thuy ngan cho that 35 42 do c' },
+    { title: 'Bài 1: Giới thiệu về Khoa học tự nhiên', path: 'Chương I-A · Mở đầu (SGK tr. 7–10)', href: 'ly-bai-01-gioi-thieu-khtn.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 1 gioi thieu khoa hoc tu nhien vat song vat khong song' },
+    { title: 'Bài 2: An toàn trong phòng thực hành', path: 'Chương I-A · Mở đầu (SGK tr. 11–12)', href: 'ly-bai-02-an-toan-phong-thuc-hanh.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 2 an toan phong thuc hanh ky hieu canh bao' },
+    { title: 'Bài 3: Sử dụng kính lúp', path: 'Chương I-A · Mở đầu (SGK tr. 13–14)', href: 'ly-bai-03-su-dung-kinh-lup.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 3 kinh lup phong dai vat nho' },
+    { title: 'Bài 4: Sử dụng kính hiển vi quang học', path: 'Chương I-A · Mở đầu (SGK tr. 15–16)', href: 'ly-bai-04-su-dung-kinh-hien-vi.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 4 kinh hien vi quang hoc thi kinh vat kinh do phong dai' },
+    { title: 'Bài 5: Đo chiều dài', path: 'Chương I-B · Đo lường (SGK tr. 17–19)', href: 'ly-bai-05-do-chieu-dai.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 5 do chieu dai thuoc met ghd dcnn' },
+    { title: 'Bài 6: Đo khối lượng', path: 'Chương I-B · Đo lường (SGK tr. 20–21)', href: 'ly-bai-06-do-khoi-luong.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 6 do khoi luong can kilogam kg' },
+    { title: 'Bài 7: Đo thời gian', path: 'Chương I-B · Đo lường (SGK tr. 22–23)', href: 'ly-bai-07-do-thoi-gian.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 7 do thoi gian dong ho bam giay' },
+    { title: 'Bài 8: Đo nhiệt độ', path: 'Chương I-B · Đo lường (SGK tr. 24–27)', href: 'ly-bai-08-do-nhiet-do.html', cat: 'ly', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 8 do nhiet do nhiet ke y te thuy ngan cho that 35 42 do c' },
 
     /* Chương II–IV — Hoá học (Bài 9–17) */
     { title: 'Bài 9: Sự đa dạng của chất', path: 'Chương II · Hoá học (SGK tr. 28–29)', href: 'hoa-bai-09-su-da-dang-cua-chat.html', cat: 'hoa', kind: 'lab', kindLabel: 'Bài 5p', keywords: 'bai 9 su da dang cua chat vat the tinh chat vat li hoa hoc' },
@@ -324,7 +348,10 @@ window.SUBJECT_ATLAS_CONFIG = {
     'thien-van-bai-53-mat-trang.html': { label: '🪐 Mở Mô phỏng 3D Mặt Trăng xoay 360°', href: 'thien-van-chuyen-de-mat-trang-3d.html' },
     'thien-van-bai-54-he-mat-troi.html': { label: '⭐ Mở Đấu Phản xạ 60s Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#phan-xa' },
     'thien-van-bai-55-ngan-ha.html': { label: '⭐ Tổng ôn 20 câu Chương X Thiên văn 6', href: 'thien-van-tong-quan-on-thi.html#thi-thu' },
-    'ly-tong-quan-on-thi.html': { label: '🔗 Liên kết HK1: Nhiệt kế & Lực đá bóng', href: 'on-tap-hk1.html#nguyen-ly' },
+    'ly-tong-quan-on-thi.html': { label: '⚡ Mở ngay Bài 1–8 Chương I (Mở đầu & Đo lường)', href: 'ly-bai-01-gioi-thieu-khtn.html' },
+    'ly-bai-03-su-dung-kinh-lup.html': { label: '🌿 Liên kết Sinh học: Kính soi & Thế giới Tế bào', href: 'sinh-tong-quan-on-thi.html#ban-do' },
+    'ly-bai-04-su-dung-kinh-hien-vi.html': { label: '🌿 Liên kết Sinh học: Soi Tế bào & Chuyên đề X-Ray', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1' },
+    'ly-bai-08-do-nhiet-do.html': { label: '🧪 Liên kết Hoá học: Chuyển thể của chất 0°C – 100°C', href: 'hoa-bai-10-cac-the-cua-chat.html' },
     'sinh-tong-quan-on-thi.html': { label: '🔬 Chuyên đề X-Ray: Khởi sinh vs Nguyên sinh', href: 'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html#stage-1' },
     'sinh-chuyen-de-khoi-sinh-vs-nguyen-sinh.html': { label: '🔗 Tổng quan Sinh 6 & Cây 5 Giới', href: 'sinh-tong-quan-on-thi.html#hinh-sgk' }
   }

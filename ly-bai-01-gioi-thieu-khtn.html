@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 1: Giới thiệu về Khoa học tự nhiên — Vật lí &amp; Mở đầu 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí &amp; Mở đầu</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 1: Giới thiệu về Khoa học tự nhiên</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Chương I · Mở đầu KHTN 6 · SGK tr. 7–10 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Nam châm hút nhau, đường cháy nâu, đũa gãy trong cốc nước và cây xanh úp bình kín thuộc những lĩnh vực khoa học nào?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly01', 'Tóm tắt Bài 1: Giới thiệu về Khoa học tự nhiên', 'Khoa học tự nhiên nghiên cứu các hiện tượng tự nhiên để tìm ra tính chất và quy luật của chúng. Vật sống có khả năng trao đổi chất, lớn lên và sinh sản như con người, cây lúa, con voi; vật không sống thì không như Trái Đất, cái bàn, cây cầu. Khoa học tự nhiên gồm các lĩnh vực chính: Vật lí học nghiên cứu chuyển động, lực, năng lượng và ánh sáng; Hoá học nghiên cứu chất và sự biến đổi chất; Sinh học nghiên cứu vật sống; Khoa học Trái Đất và Thiên văn học nghiên cứu Trái Đất và vũ trụ. Thành tựu khoa học ứng dụng vào công nghệ nâng cao đời sống nhưng nếu dùng sai cách có thể gây ô nhiễm môi trường.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 1:</strong> Muốn xếp đúng lĩnh vực KHTN hãy nhìn vào <strong>đối tượng biến đổi</strong>: lực/ánh sáng là <strong>Vật lí</strong>, tạo chất mới là <strong>Hoá học</strong>, sự sống là <strong>Sinh học</strong>, bầu trời/hành tinh là <strong>Thiên văn</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + 4 THÍ NGHIỆM HÌNH 1.1 SGK -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Phòng phân loại 4 thí nghiệm Hình 1.1 SGK</h2>
+        <span id="expStatus" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Thí nghiệm a / 4</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg id="expSvg" viewBox="0 0 380 220" class="w-full h-auto" role="img" aria-label="Minh hoạ 4 thí nghiệm phân loại lĩnh vực Khoa học tự nhiên Hình 1.1">
+            <!-- a) Nam châm -->
+            <g id="sceneA">
+              <rect x="44" y="88" width="60" height="36" rx="4" fill="#ef4444" />
+              <rect x="104" y="88" width="60" height="36" rx="4" fill="#2563eb" />
+              <text x="74" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">N</text>
+              <text x="134" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">S</text>
+              <rect x="216" y="88" width="60" height="36" rx="4" fill="#ef4444" />
+              <rect x="276" y="88" width="60" height="36" rx="4" fill="#2563eb" />
+              <text x="246" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">N</text>
+              <text x="306" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">S</text>
+              <path d="M170 106 L210 106" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
+              <polygon points="168,106 177,100 177,112" fill="#f59e0b" />
+              <polygon points="212,106 203,100 203,112" fill="#f59e0b" />
+              <text x="190" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">a) Hai thanh nam châm hút / đẩy nhau</text>
+              <text x="190" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Lực từ tương tác — không tạo chất mới, không phải vật sống</text>
+            </g>
+            <!-- b) Đun đường -->
+            <g id="sceneB" style="display:none;">
+              <path d="M130 98 Q190 140 250 98 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2.5" />
+              <ellipse cx="190" cy="98" rx="60" ry="13" fill="#78350f" stroke="#451a03" stroke-width="2" />
+              <path d="M190 144 Q178 164 190 178 Q202 164 190 144 Z" fill="#f97316" />
+              <path d="M174 74 Q166 56 178 40" stroke="#94a3b8" stroke-width="2.5" fill="none" />
+              <path d="M206 72 Q198 54 210 38" stroke="#94a3b8" stroke-width="2.5" fill="none" />
+              <text x="190" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">b) Đun nóng đường chuyển nâu đen</text>
+              <text x="190" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">Đường biến đổi tạo thành chất mới (nước hàng, hơi nước)</text>
+            </g>
+            <!-- c) Đũa trong nước -->
+            <g id="sceneC" style="display:none;">
+              <rect x="132" y="58" width="116" height="122" rx="10" fill="none" stroke="#64748b" stroke-width="3" />
+              <rect x="135" y="108" width="110" height="69" rx="6" fill="#bae6fd" opacity="0.7" />
+              <line x1="214" y1="42" x2="184" y2="108" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+              <line x1="176" y1="112" x2="152" y2="170" stroke="#92400e" stroke-width="7" stroke-linecap="round" />
+              <text x="190" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">c) Nhúng đũa vào cốc nước thấy như gãy</text>
+              <text x="190" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Hiện tượng khúc xạ ánh sáng — không đổi chất của đũa</text>
+            </g>
+            <!-- d) Cây xanh úp bình kín -->
+            <g id="sceneD" style="display:none;">
+              <path d="M126 172 L126 88 A64 64 0 0 1 254 88 L254 172 Z" fill="#e0f2fe" fill-opacity="0.45" stroke="#0284c7" stroke-width="2.5" />
+              <rect x="165" y="142" width="50" height="28" rx="4" fill="#b45309" />
+              <line x1="190" y1="142" x2="190" y2="96" stroke="#15803d" stroke-width="4" />
+              <ellipse cx="174" cy="108" rx="16" ry="9" fill="#22c55e" transform="rotate(-24 174 108)" />
+              <ellipse cx="206" cy="108" rx="16" ry="9" fill="#22c55e" transform="rotate(24 206 108)" />
+              <text x="190" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">d) Chụp bình kín lên chậu cây xanh</text>
+              <text x="190" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Nghiên cứu sự trao đổi khí và phát triển của vật sống</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="khtn-seg-bar" role="tablist" aria-label="Chọn 4 thí nghiệm Hình 1.1">
+            <button type="button" class="khtn-seg-btn is-active" data-scene="a">a) Nam châm</button>
+            <button type="button" class="khtn-seg-btn" data-scene="b">b) Đun đường</button>
+            <button type="button" class="khtn-seg-btn" data-scene="c">c) Đũa &amp; nước</button>
+            <button type="button" class="khtn-seg-btn" data-scene="d">d) Úp cây xanh</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-base font-bold">Xếp thí nghiệm này vào đúng lĩnh vực KHTN:</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-pick-field="ly" class="khtn-choice-btn justify-center">⚡ Vật lí</button>
+              <button type="button" data-pick-field="hoa" class="khtn-choice-btn justify-center">🧪 Hoá học</button>
+              <button type="button" data-pick-field="sinh" class="khtn-choice-btn justify-center">🌿 Sinh học</button>
+            </div>
+          </div>
+
+          <div id="sortFeedback" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Chọn một trong 3 lĩnh vực phía trên để phân loại thí nghiệm <strong>a) Hai thanh nam châm</strong> nhé!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 7–10)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🌱 Vật sống vs Vật không sống</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Vật sống:</strong> biết trao đổi chất với môi trường, lớn lên và sinh sản (con người, cây lúa, con voi).</li>
+            <li><strong>Vật không sống:</strong> không có các đặc trưng trên (Trái Đất, cái bàn, cây cầu, robot).</li>
+            <li><strong>Bẫy hay nhầm:</strong> Trái Đất tuy chuyển động và có sự sống trên bề mặt nhưng bản thân Trái Đất là <strong>vật không sống</strong>!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🚀 5 Lĩnh vực &amp; Hai mặt Công nghệ</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>5 lĩnh vực: <strong>Vật lí</strong> (lực, năng lượng, ánh sáng) · <strong>Hoá học</strong> (chất &amp; biến đổi chất) · <strong>Sinh học</strong> (vật sống) · <strong>Khoa học Trái Đất</strong> · <strong>Thiên văn học</strong>.</li>
+            <li>Ứng dụng công nghệ giúp cải thiện đời sống (điện thoại, tàu cao tốc, điện mặt trời) nhưng dùng sai cách gây <strong>ô nhiễm môi trường</strong> (H.1.3).</li>
+            <li>Năm <strong>1980</strong>, phi công <strong>Phạm Tuân</strong> là người châu Á đầu tiên bay vào vũ trụ!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 1!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trong 3 vật sau: Cây lúa, Robot chạy bằng pin, và Trái Đất — có bao nhiêu vật là VẬT SỐNG?',
+        choices: ['Chỉ 1 vật (Cây lúa)', '2 vật (Cây lúa và Trái Đất)', 'Cả 3 vật vì đều chuyển động'],
+        correctIndex: 0,
+        revealText: 'Chỉ Cây lúa biết trao đổi chất, lớn lên và sinh sản! Robot và Trái Đất tuy chuyển động nhưng không sinh sản hay lớn lên nên là vật không sống.'
+      });
+
+      var SCENES = {
+        a: { id: 'sceneA', title: 'Thí nghiệm a / 4', ans: 'ly', explain: '<strong>⚡ Vật lí học:</strong> Hai thanh nam châm hút hoặc đẩy nhau là tương tác về lực từ, không tạo ra chất mới.' },
+        b: { id: 'sceneB', title: 'Thí nghiệm b / 4', ans: 'hoa', explain: '<strong>🧪 Hoá học:</strong> Đun nóng làm đường biến đổi thành chất mới màu nâu đen (tính chất hoá học).' },
+        c: { id: 'sceneC', title: 'Thí nghiệm c / 4', ans: 'ly', explain: '<strong>⚡ Vật lí học:</strong> Chiếc đũa nhìn như bị gãy ở mặt nước là hiện tượng khúc xạ ánh sáng (quang học).' },
+        d: { id: 'sceneD', title: 'Thí nghiệm d / 4', ans: 'sinh', explain: '<strong>🌿 Sinh học:</strong> Nghiên cứu xem cây xanh (vật sống) có phát triển bình thường khi bị úp kín bình hay không.' }
+      };
+      var cur = 'a';
+      var sceneBtns = document.querySelectorAll('[data-scene]');
+      var fieldBtns = document.querySelectorAll('[data-pick-field]');
+      var fb = document.getElementById('sortFeedback');
+
+      function showScene(k) {
+        cur = k;
+        Object.keys(SCENES).forEach(function (key) {
+          document.getElementById(SCENES[key].id).style.display = (key === k) ? '' : 'none';
+        });
+        document.getElementById('expStatus').textContent = SCENES[k].title;
+        sceneBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-scene') === k); });
+        fieldBtns.forEach(function (b) { b.classList.remove('is-correct', 'is-wrong'); });
+        fb.textContent = 'Hãy bấm chọn lĩnh vực KHTN phù hợp với thí nghiệm ' + k + ') ở trên nhé!';
+      }
+
+      sceneBtns.forEach(function (b) {
+        b.addEventListener('click', function () { showScene(b.getAttribute('data-scene')); });
+      });
+
+      fieldBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var pick = b.getAttribute('data-pick-field');
+          var s = SCENES[cur];
+          fieldBtns.forEach(function (x) { x.classList.remove('is-correct', 'is-wrong'); });
+          if (pick === s.ans) {
+            b.classList.add('is-correct');
+            fb.innerHTML = '🎯 <strong>Chính xác!</strong> ' + s.explain;
+          } else {
+            b.classList.add('is-wrong');
+            fb.innerHTML = '💡 Chưa khớp rồi! Gợi ý: ' + s.explain;
+          }
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-01',
+        lessonLabel: 'Bài 1',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Khoa học tự nhiên nghiên cứu đối tượng nào sau đây?', opts: ['Các hiện tượng tự nhiên, tìm ra tính chất và quy luật của chúng', 'Lịch sử các triều đại phong kiến', 'Ngữ pháp và văn học dân gian'], ans: 0, why: 'KHTN nghiên cứu các hiện tượng tự nhiên để khám phá tính chất và quy luật vận động của thế giới tự nhiên.' },
+          { type: 'core', q: 'Câu 2: Dấu hiệu nào giúp phân biệt VẬT SỐNG với VẬT KHÔNG SỐNG?', opts: ['Có màu sắc đẹp và chuyển động được', 'Có khả năng trao đổi chất với môi trường, lớn lên và sinh sản', 'Có khối lượng lớn và ở ngoài thiên nhiên'], ans: 1, why: 'Trao đổi chất, lớn lên và sinh sản là các đặc trưng cốt lõi của vật sống.' },
+          { type: 'trap', q: 'Câu 3: Thí nghiệm nhúng chiếc đũa vào cốc nước thấy đũa như bị gãy (Hình 1.1c) thuộc lĩnh vực nào?', opts: ['Hoá học', 'Sinh học', 'Vật lí học'], ans: 2, why: 'Chiếc đũa không bị biến thành chất mới — ta thấy gãy là do hiện tượng ánh sáng (Vật lí học)!' },
+          { type: 'trap', q: 'Câu 4: Trong các vật sau: con voi, cây lúa, Trái Đất, cái bàn — đâu là cặp VẬT KHÔNG SỐNG?', opts: ['Trái Đất và cái bàn', 'Cây lúa và Trái Đất', 'Con voi và cái bàn'], ans: 0, why: 'Cây lúa và con voi là vật sống; còn Trái Đất và cái bàn không sinh sản, không lớn lên nên là vật không sống!' },
+          { type: 'transfer', q: 'Câu 5: Kỹ sư thiết kế tấm pin năng lượng mặt trời đặt trên mái nhà trường Ngôi Sao Hoàng Mai đang ứng dụng lĩnh vực nào của KHTN?', opts: ['Ứng dụng thành tựu Vật lí & Công nghệ tạo điện sạch thân thiện môi trường', 'Nghiên cứu lịch sử cổ đại', 'Chỉ liên quan đến Sinh học động vật'], ans: 0, why: 'Chuyển hoá quang năng thành điện năng sạch là ứng dụng tiêu biểu của KHTN (Vật lí) vào công nghệ phục vụ đời sống!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

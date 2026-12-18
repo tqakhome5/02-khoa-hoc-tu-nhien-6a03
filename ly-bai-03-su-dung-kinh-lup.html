@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 3: Sử dụng kính lúp — Vật lí &amp; Mở đầu 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí &amp; Mở đầu</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 3: Sử dụng kính lúp</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Chương I · Mở đầu KHTN 6 · SGK tr. 13–14 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Nếu cầm kính lúp kéo ngày càng ra xa chiếc lá mãi thì hình ảnh chiếc lá sẽ càng to rõ mãi hay đột ngột mờ nhoè đi?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly03', 'Tóm tắt Bài 3: Sử dụng kính lúp', 'Kính lúp là tấm kính có phần rìa mỏng hơn phần giữa, giúp phóng to ảnh của vật nhỏ khoảng từ 3 đến 20 lần. Có ba loại kính lúp thông dụng là kính lúp cầm tay, kính lúp để bàn có đèn và kính lúp đeo mắt. Cách sử dụng đúng: đặt kính lúp gần sát vật mẫu, mắt nhìn vào mặt kính rồi từ từ dịch kính ra xa vật cho đến khi thấy vật rõ nét nhất. Lưu ý tuyệt đối không nhìn Mặt Trời qua kính lúp vì dễ gây tổn thương mắt.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 3:</strong> Kính lúp (rìa mỏng hơn giữa) phóng to vật nhỏ từ <strong>3 đến 20 lần</strong> — đặt <strong>gần sát vật</strong> rồi từ từ dịch ra xa tới đúng khoảng cách rõ nét!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + SLIDER DỊCH KÍNH LÚP SOI GÂN LÁ -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Kéo kính lúp dịch dần ra xa chiếc lá để tìm điểm nét nhất</h2>
+        <span id="lensBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Cách lá: 2 cm</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 220" class="w-full h-auto" role="img" aria-label="Mô phỏng điều chỉnh khoảng cách kính lúp để quan sát gân lá">
+            <defs>
+              <clipPath id="lensClip3"><circle cx="290" cy="110" r="68" /></clipPath>
+              <filter id="lensBlur3"><feGaussianBlur id="blurAmt" stdDeviation="0" /></filter>
+            </defs>
+            <!-- Bên trái: Mặt cắt kính lúp di chuyển trên chiếc lá -->
+            <text x="95" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Mặt cắt ngang</text>
+            <!-- Chiếc lá ở đáy -->
+            <ellipse cx="95" cy="186" rx="52" ry="10" fill="#16a34a" />
+            <line x1="50" y1="186" x2="140" y2="186" stroke="#bbf7d0" stroke-width="2" />
+            <text x="95" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">🍃 Chiếc lá mẫu</text>
+            <!-- Kính lúp (rìa mỏng hơn giữa) di chuyển theo Y -->
+            <g id="lensProfile" transform="translate(0, 0)">
+              <path d="M52 152 Q95 138 138 152 Q95 166 52 152 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5" />
+              <line x1="138" y1="152" x2="168" y2="152" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+            </g>
+            <!-- Mắt nhìn từ trên xuống -->
+            <text x="95" y="48" text-anchor="middle" font-size="16">👁️</text>
+
+            <!-- Bên phải: Ảnh nhìn thấy qua mặt kính lúp -->
+            <text x="290" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Ảnh nhìn qua mặt kính</text>
+            <circle cx="290" cy="110" r="70" fill="#f0fdf4" stroke="#475569" stroke-width="5" />
+            <g clip-path="url(#lensClip3)" filter="url(#lensBlur3)">
+              <g id="leafZoom" transform="translate(290, 110) scale(1.1)">
+                <ellipse cx="0" cy="0" rx="48" ry="26" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                <line x1="-46" y1="0" x2="46" y2="0" stroke="#dcfce7" stroke-width="2.5" />
+                <line x1="-22" y1="0" x2="-8" y2="-16" stroke="#dcfce7" stroke-width="1.5" />
+                <line x1="0" y1="0" x2="16" y2="-18" stroke="#dcfce7" stroke-width="1.5" />
+                <line x1="-22" y1="0" x2="-8" y2="16" stroke="#dcfce7" stroke-width="1.5" />
+                <line x1="0" y1="0" x2="16" y2="18" stroke="#dcfce7" stroke-width="1.5" />
+                <line x1="20" y1="0" x2="32" y2="-12" stroke="#dcfce7" stroke-width="1.2" />
+                <line x1="20" y1="0" x2="32" y2="12" stroke="#dcfce7" stroke-width="1.2" />
+              </g>
+            </g>
+            <text id="lensHud" x="290" y="204" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">Gần sát lá: ảnh còn nhỏ</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="distSlider">Khoảng cách từ kính tới chiếc lá:</label>
+              <span id="distVal" class="khtn-nums font-extrabold" style="color: var(--sub-ly);">2 cm</span>
+            </div>
+            <input id="distSlider" type="range" min="1" max="16" step="1" value="2" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>1 cm (Sát lá)</span><span>8 cm (Vùng nét)</span><span>16 cm (Quá xa)</span>
+            </div>
+          </div>
+
+          <div id="lensExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Đặt kính <strong>gần sát lá (2 cm)</strong>: hình gân lá rõ nhưng mới phóng to rất ít. Kéo từ từ ra xa xem chuyện gì xảy ra nhé!
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-base">
+            <strong>⚠️ Lưu ý an toàn (SGK tr. 14):</strong> Tuyệt đối <strong>không nhìn Mặt Trời qua kính lúp</strong> vì kính hội tụ ánh sáng mạnh làm hỏng mắt!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 13–14)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🔎 3 Loại kính lúp thông dụng (H.3.1)</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Kính lúp cầm tay:</strong> gọn nhẹ, dùng đọc chữ nhỏ trong sách, soi gân lá, côn trùng nhỏ.</li>
+            <li><strong>Kính lúp để bàn có đèn:</strong> rảnh hai tay, có đèn sáng → phù hợp soi mẫu vải, sửa mạch điện tử.</li>
+            <li><strong>Kính lúp đeo mắt:</strong> phóng đại chính xác, rảnh tay → phù hợp thợ <strong>sửa đồng hồ</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🧼 Cấu tạo &amp; Bảo quản kính lúp</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Mặt kính có <strong>phần rìa mỏng hơn phần giữa</strong> (thấu kính hội tụ), phóng to khoảng <strong>3 đến 20 lần</strong>.</li>
+            <li>Lau chùi mặt kính thường xuyên bằng <strong>khăn mềm</strong> và nước sạch / dung dịch rửa kính chuyên dụng.</li>
+            <li>Không để mặt kính tiếp xúc với vật nhám, bẩn làm trầy xước kính.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 3!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi đặt kính lúp sát chiếc lá rồi kéo kính ra XA mãi, ảnh gân lá qua kính sẽ thay đổi thế nào?',
+        choices: ['Càng kéo xa càng to và rõ nét mãi mãi', 'To và rõ dần tới một vị trí tối ưu, kéo xa hơn nữa sẽ bị MỜ đi', 'Luôn giữ nguyên kích thước không đổi'],
+        correctIndex: 1,
+        revealText: 'Đúng bản chất quang học! Kéo từ từ ra xa giúp ảnh phóng to rõ nét dần, nhưng vượt qua giới hạn tiêu cự thì ảnh sẽ mờ nhoè (hoặc lộn ngược).'
+      });
+
+      var slider = document.getElementById('distSlider');
+      var distVal = document.getElementById('distVal');
+      var badge = document.getElementById('lensBadge');
+      var profile = document.getElementById('lensProfile');
+      var leafZoom = document.getElementById('leafZoom');
+      var blurAmt = document.getElementById('blurAmt');
+      var hud = document.getElementById('lensHud');
+      var explain = document.getElementById('lensExplain');
+
+      function updateLens(d, fromUser) {
+        var cm = Number(d);
+        distVal.textContent = cm + ' cm';
+        badge.textContent = 'Cách lá: ' + cm + ' cm';
+        profile.setAttribute('transform', 'translate(0, ' + (-(cm - 2) * 5.2).toFixed(1) + ')');
+
+        if (cm <= 5) {
+          var s1 = 1.0 + cm * 0.14;
+          leafZoom.setAttribute('transform', 'translate(290, 110) scale(' + s1.toFixed(2) + ')');
+          blurAmt.setAttribute('stdDeviation', '0');
+          hud.textContent = 'Gần sát lá: rõ nhưng phóng đại nhỏ (' + (cm + 1) + '×)';
+          explain.innerHTML = 'Ở <strong>' + cm + ' cm</strong> (sát lá): hình rõ nét nhưng mới phóng to nhẹ. Hãy từ từ dịch kính lên khoảng <strong>7–10 cm</strong>!';
+        } else if (cm <= 10) {
+          var s2 = 1.7 + (cm - 5) * 0.24;
+          leafZoom.setAttribute('transform', 'translate(290, 110) scale(' + s2.toFixed(2) + ')');
+          blurAmt.setAttribute('stdDeviation', '0');
+          hud.textContent = '✅ Điểm nét tối ưu! Gân lá phóng to sắc nét';
+          explain.innerHTML = '<strong>Tuyệt vời (' + cm + ' cm)!</strong> Đây là khoảng cách tối ưu — thấy rõ từng mạch gân lá nhỏ xíu phóng đại sắc nét!';
+        } else {
+          var blur = (cm - 10) * 1.1;
+          var s3 = Math.max(0.85, 2.2 - (cm - 10) * 0.22);
+          leafZoom.setAttribute('transform', 'translate(290, 110) scale(' + s3.toFixed(2) + ', ' + (-s3).toFixed(2) + ')');
+          blurAmt.setAttribute('stdDeviation', blur.toFixed(1));
+          hud.textContent = '⚠️ Quá xa! Ảnh bị mờ nhoè & đảo ngược';
+          explain.innerHTML = 'Ở <strong>' + cm + ' cm</strong> (vượt quá tiêu cự kính): ảnh chiếc lá <strong>mờ nhoè và bị lộn ngược</strong> — hãy đưa kính lại gần hơn!';
+        }
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      slider.addEventListener('input', function () { updateLens(slider.value, true); });
+      updateLens(2, false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-03',
+        lessonLabel: 'Bài 3',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Kính lúp thông thường có khả năng phóng to ảnh của vật trong khoảng bao nhiêu lần?', opts: ['Từ 3 đến 20 lần', 'Từ 40 đến 3.000 lần', 'Từ 100 đến 10.000 lần'], ans: 0, why: 'Kính lúp phóng đại khoảng 3–20 lần; còn 40–3.000 lần là kính hiển vi quang học!' },
+          { type: 'core', q: 'Câu 2: Hình dạng mặt kính của kính lúp cầm tay có đặc điểm gì?', opts: ['Phần rìa dày hơn phần giữa', 'Phần rìa mỏng hơn phần giữa', 'Phẳng hoàn toàn như gương'], ans: 1, why: 'Kính lúp có phần rìa mỏng hơn phần giữa (thấu kính hội tụ).' },
+          { type: 'trap', q: 'Câu 3: Thao tác sử dụng kính lúp ĐÚNG trình tự là gì?', opts: ['Đặt kính thật xa vật rồi kéo nhanh lại gần', 'Đặt kính gần sát vật mẫu, mắt nhìn vào mặt kính rồi từ từ dịch kính ra xa tới khi thấy rõ nét', 'Đặt kính sát mắt và dí sát vào ánh nắng Mặt Trời'], ans: 1, why: 'Luôn bắt đầu gần sát vật rồi từ từ dịch ra xa tới đúng điểm nét nhất.' },
+          { type: 'trap', q: 'Câu 4: Vật mẫu nào sau đây KHÔNG THỂ quan sát rõ bằng kính lúp mà phải dùng kính hiển vi?', opts: ['Đường gân lá bàng', 'Dấu vân tay hoặc con kiến nhỏ', 'Các tế bào biểu bì vảy hành và vi khuẩn'], ans: 2, why: 'Tế bào và vi khuẩn quá nhỏ bé — kính lúp (3–20×) không thể nhìn rõ, phải dùng kính hiển vi quang học (40–3.000×)!' },
+          { type: 'transfer', q: 'Câu 5: Bác thợ sửa đồng hồ đeo tay cần nhìn rõ bánh răng siêu nhỏ trong khi cả hai tay vẫn phải cầm nhíp — nên chọn loại kính lúp nào (H.3.1)?', opts: ['Kính lúp đeo mắt (rảnh cả 2 tay)', 'Kính lúp cầm tay', 'Không dùng kính lúp'], ans: 0, why: 'Kính lúp đeo mắt (hoặc để bàn có đèn) giúp rảnh cả hai tay để thao tác chính xác các chi tiết nhỏ của đồng hồ!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

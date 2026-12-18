@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 2: An toàn trong phòng thực hành — Vật lí &amp; Mở đầu 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí &amp; Mở đầu</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 2: An toàn trong phòng thực hành</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Chương I · Mở đầu KHTN 6 · SGK tr. 11–12 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Nhìn thấy biển hình tròn viền đỏ gạch chéo khác gì biển tam giác nền vàng viền đen trong phòng thí nghiệm?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly02', 'Tóm tắt Bài 2: An toàn trong phòng thực hành', 'Trong phòng thực hành có nguồn điện, nhiệt, hoá chất dễ cháy, ăn mòn và thuỷ tinh dễ vỡ nên bắt buộc tuân thủ quy định an toàn. Phân biệt hình dạng biển báo: biển hình tròn viền đỏ gạch chéo là biển cấm như cấm lửa, cấm ăn uống, cấm uống nước; biển hình tam giác đều nền vàng viền đen là cảnh báo nguy hiểm như điện, chất ăn mòn, chất độc, chất độc sinh học. Khi thực hành phải mặc gọn gàng, buộc tóc cao, đeo kính bảo hộ, chỉ làm khi có giáo viên, tuyệt đối không nếm hay ngửi hoá chất, báo ngay khi có sự cố và rửa tay xà phòng sau khi dọn gọn.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 2:</strong> <strong>Tròn đỏ gạch chéo = CẤM</strong> · <strong>Tam giác vàng viền đen = CẢNH BÁO NGUY HIỂM</strong> · Mọi sự cố (vỡ thuỷ tinh, đổ hoá chất) đều <strong>báo ngay cho giáo viên</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + BẢNG BIỂN BÁO SVG CLICK ĐƯỢC (H.2.1 & H.2.2) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạm trực tiếp vào 6 biển báo phòng thực hành (Hình 2.1 &amp; 2.2 SGK)</h2>
+        <span id="signBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Đang soi: Nguy hiểm về điện</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 245" class="w-full h-auto" role="img" aria-label="6 biển báo cảnh báo và biển cấm trong phòng thực hành">
+            <!-- Hàng 1: 4 biển tam giác vàng (Hình 2.2) -->
+            <g class="cursor-pointer" data-sign="dien" transform="translate(15, 16)">
+              <polygon points="42,4 80,72 4,72" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="46,24 32,48 43,48 37,66 56,42 44,42" fill="#0f172a" />
+              <text x="42" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">1. Điện</text>
+            </g>
+            <g class="cursor-pointer" data-sign="anmon" transform="translate(110, 16)">
+              <polygon points="42,4 80,72 4,72" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+              <rect x="24" y="54" width="36" height="8" rx="2" fill="#0f172a" />
+              <circle cx="42" cy="40" r="5" fill="#0f172a" />
+              <line x1="34" y1="24" x2="42" y2="35" stroke="#0f172a" stroke-width="3" />
+              <text x="42" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">2. Ăn mòn</text>
+            </g>
+            <g class="cursor-pointer" data-sign="doc" transform="translate(205, 16)">
+              <polygon points="42,4 80,72 4,72" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="42" cy="40" r="11" fill="#0f172a" />
+              <circle cx="38" cy="39" r="2.5" fill="#facc15" />
+              <circle cx="46" cy="39" r="2.5" fill="#facc15" />
+              <line x1="30" y1="58" x2="54" y2="66" stroke="#0f172a" stroke-width="3" />
+              <line x1="54" y1="58" x2="30" y2="66" stroke="#0f172a" stroke-width="3" />
+              <text x="42" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">3. Chất độc</text>
+            </g>
+            <g class="cursor-pointer" data-sign="sinhhoc" transform="translate(300, 16)">
+              <polygon points="42,4 80,72 4,72" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="42" cy="40" r="9" fill="none" stroke="#0f172a" stroke-width="3" />
+              <circle cx="35" cy="52" r="9" fill="none" stroke="#0f172a" stroke-width="3" />
+              <circle cx="49" cy="52" r="9" fill="none" stroke="#0f172a" stroke-width="3" />
+              <text x="42" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">4. Sinh học</text>
+            </g>
+
+            <!-- Hàng 2: 2 biển tròn cấm viền đỏ (SGK tr.11) -->
+            <g class="cursor-pointer" data-sign="camlua" transform="translate(65, 130)">
+              <circle cx="42" cy="42" r="34" fill="#ffffff" stroke="#dc2626" stroke-width="6" />
+              <path d="M42 22 Q32 38 42 54 Q52 38 42 22 Z" fill="#f97316" />
+              <line x1="18" y1="18" x2="66" y2="66" stroke="#dc2626" stroke-width="6" />
+              <text x="42" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">5. Cấm lửa</text>
+            </g>
+            <g class="cursor-pointer" data-sign="caman" transform="translate(230, 130)">
+              <circle cx="42" cy="42" r="34" fill="#ffffff" stroke="#dc2626" stroke-width="6" />
+              <rect x="26" y="34" width="32" height="16" rx="6" fill="#0f172a" />
+              <line x1="18" y1="18" x2="66" y2="66" stroke="#dc2626" stroke-width="6" />
+              <text x="42" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">6. Cấm ăn uống</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div id="signDetail" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed space-y-1.5">
+            <div class="font-extrabold" style="color: var(--sub-ly);">⚡ Biển 1: Nguy hiểm về điện (Tam giác vàng · H.2.2a)</div>
+            <p>Cảnh báo nguồn điện cao áp / dễ giật. Không chạm tay ướt vào ổ cắm, chỉ bật nguồn điện khi giáo viên cho phép!</p>
+          </div>
+
+          <!-- Kiểm toán nhanh 1 tình huống -->
+          <div class="rounded-2xl p-4 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div class="font-extrabold text-base">🔍 Kiểm toán nhanh: An toàn hay Không an toàn?</div>
+            <p id="auditCase" class="text-base">Tình huống: <em>"Dùng tay trực tiếp sờ vào cốc thuỷ tinh đang đun trên đèn cồn để xem đã nóng chưa."</em></p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnSafe" class="khtn-choice-btn justify-center">✅ An toàn</button>
+              <button type="button" id="btnUnsafe" class="khtn-choice-btn justify-center">🚫 Không an toàn</button>
+            </div>
+            <div id="auditFb" class="text-base font-semibold"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh 5 Quy định Vàng phòng thực hành (SGK tr. 11–12)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🥼 Trước &amp; Trong khi làm thí nghiệm</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Mặc gọn gàng, buộc tóc cao, đeo kính bảo hộ và găng tay khi dùng hoá chất.</li>
+            <li>Chỉ làm thí nghiệm khi có <strong>giáo viên hướng dẫn</strong>; đọc kĩ nhãn lọ hoá chất trước khi lấy.</li>
+            <li>Tuyệt đối <strong>không ăn uống, đùa nghịch, nếm hoặc ngửi trực tiếp hoá chất</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🧼 Khi có sự cố &amp; Sau khi thí nghiệm</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Làm vỡ thuỷ tinh hoặc đổ tràn hoá chất → <strong>báo ngay cho giáo viên</strong>, không tự dùng tay trần nhặt.</li>
+            <li>Thu gom chất thải đúng nơi quy định, lau dọn sạch sẽ và cất dụng cụ gọn gàng.</li>
+            <li><strong>Rửa tay sạch bằng xà phòng</strong> sau khi xử lí hoá chất hoặc chạm vào động thực vật.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 2!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Điểm chung của 3 biển báo hình TRÒN viền đỏ, nền trắng có gạch chéo đỏ (tr. 11 SGK) là gì?',
+        choices: ['Đều là biển CẤM (không được làm)', 'Đều là biển cho phép tự do dùng', 'Đều chỉ dẫn lối thoát hiểm'],
+        correctIndex: 0,
+        revealText: 'Chuẩn luôn! Hình tròn viền đỏ gạch chéo là BIỂN CẤM (cấm lửa, cấm ăn uống, nước không uống được), còn hình tam giác vàng viền đen là CẢNH BÁO NGUY HIỂM!'
+      });
+
+      var SIGNS = {
+        dien: { badge: 'Nguy hiểm về điện', title: '⚡ Biển 1: Nguy hiểm về điện (H.2.2a)', text: 'Cảnh báo nguồn điện nguy hiểm. Không để tay ướt chạm vào ổ cắm, chỉ đóng điện khi có giáo viên cho phép.' },
+        anmon: { badge: 'Chất ăn mòn', title: '🧪 Biển 2: Chất ăn mòn (H.2.2b)', text: 'Hoá chất (như acid mạnh) có thể ăn mòn da tay và kim loại. Bắt buộc đeo kính bảo hộ và găng tay khi thao tác!' },
+        doc: { badge: 'Chất độc', title: '☠️ Biển 3: Chất độc (H.2.2c)', text: 'Hoá chất gây ngộ độc nếu nuốt, hít hoặc dính da. Tuyệt đối không nếm, không ngửi trực tiếp.' },
+        sinhhoc: { badge: 'Chất độc sinh học', title: '☣️ Biển 4: Chất độc sinh học (H.2.2d)', text: 'Cảnh báo vi sinh vật hoặc mẫu vật sinh học có thể gây bệnh. Cần găng tay và rửa tay xà phòng thật kĩ.' },
+        camlua: { badge: 'Cấm lửa', title: '🚫🔥 Biển 5: Cấm lửa (Biển cấm)', text: 'Khu vực chứa chất dễ cháy nổ (cồn, xăng, khí gas) — tuyệt đối không bật diêm hay dùng ngọn lửa trần!' },
+        caman: { badge: 'Cấm ăn uống', title: '🚫🍔 Biển 6: Cấm ăn uống (Biển cấm)', text: 'Không mang đồ ăn, nước uống vào phòng thí nghiệm để tránh nhiễm hoá chất độc vào thức ăn.' }
+      };
+
+      document.querySelectorAll('[data-sign]').forEach(function (g) {
+        g.addEventListener('click', function () {
+          var s = SIGNS[g.getAttribute('data-sign')];
+          if (!s) return;
+          document.getElementById('signBadge').textContent = 'Đang soi: ' + s.badge;
+          document.getElementById('signDetail').innerHTML = '<div class="font-extrabold" style="color: var(--sub-ly);">' + s.title + '</div><p>' + s.text + '</p>';
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      var CASES = [
+        { txt: 'Dùng tay trực tiếp sờ vào cốc thuỷ tinh đang đun trên đèn cồn để kiểm tra xem nóng chưa.', safe: false, why: 'Không an toàn! Rất dễ bị bỏng nặng — phải dùng nhiệt kế đo nhiệt độ.' },
+        { txt: 'Đọc kĩ nhãn trên lọ hoá chất trước khi lấy và rửa tay bằng xà phòng sau khi thực hành.', safe: true, why: 'An toàn chuẩn mực! Đọc kĩ nhãn tránh lấy nhầm chất độc/ăn mòn.' },
+        { txt: 'Tự ý cúi sát mũi ngửi và nếm thử một chất lỏng không màu xem có phải nước không.', safe: false, why: 'Không an toàn! Tuyệt đối không nếm hay ngửi trực tiếp hoá chất trong phòng lab.' }
+      ];
+      var cIdx = 0;
+      function checkCase(userSafe) {
+        var c = CASES[cIdx];
+        var ok = (userSafe === c.safe);
+        var afb = document.getElementById('auditFb');
+        afb.className = ok ? 'text-base font-semibold text-emerald-700 dark:text-emerald-400' : 'text-base font-semibold text-rose-600 dark:text-rose-400';
+        afb.textContent = (ok ? '🌟 Đúng rồi! ' : '💡 Chưa chuẩn! ') + c.why;
+        cIdx = (cIdx + 1) % CASES.length;
+        setTimeout(function () {
+          document.getElementById('auditCase').innerHTML = 'Tình huống tiếp theo: <em>"' + CASES[cIdx].txt + '"</em>';
+        }, 2000);
+        if (predictor) predictor.reveal();
+      }
+      document.getElementById('btnSafe').addEventListener('click', function () { checkCase(true); });
+      document.getElementById('btnUnsafe').addEventListener('click', function () { checkCase(false); });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-02',
+        lessonLabel: 'Bài 2',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Biển báo hình tam giác đều, nền vàng, viền đen có hình đầu lâu xương chéo (H.2.2c) cảnh báo điều gì?', opts: ['Chất độc', 'Nguy hiểm về điện', 'Cấm ăn uống'], ans: 0, why: 'Hình đầu lâu xương chéo trên nền vàng tam giác là biển cảnh báo Chất độc!' },
+          { type: 'core', q: 'Câu 2: Hành động nào sau đây là ĐÚNG quy định an toàn trong phòng thực hành?', opts: ['Mang bánh mì vào vừa ăn vừa làm thí nghiệm', 'Đeo kính bảo hộ, đọc kĩ nhãn hoá chất và rửa tay xà phòng sau khi làm xong', 'Tự ý trộn các lọ hoá chất thừa lại xem có nổ không'], ans: 1, why: 'Đeo bảo hộ, đọc kĩ nhãn và vệ sinh sạch sẽ sau thí nghiệm là quy định bắt buộc.' },
+          { type: 'trap', q: 'Câu 3: Biển báo tam giác vàng có hình hai ống nghiệm nhỏ giọt ăn khuyết thanh vật liệu và bàn tay (H.2.2b) là biển gì?', opts: ['Thuỷ tinh dễ vỡ', 'Chất độc sinh học', 'Chất ăn mòn'], ans: 2, why: 'Chất lỏng nhỏ xuống làm ăn khuyết bề mặt vật liệu và bàn tay chính là kí hiệu Chất ăn mòn!' },
+          { type: 'trap', q: 'Câu 4: Khi chẳng may làm vỡ ống nghiệm thuỷ tinh hoặc đổ hoá chất ra bàn thí nghiệm, việc ĐẦU TIÊN cần làm là gì?', opts: ['Lặng lẽ lấy tay trần nhặt mảnh vỡ giấu đi kẻo bị mắng', 'Báo ngay cho giáo viên hướng dẫn để xử lí an toàn', 'Lấy khăn mặt của mình lau rồi dùng tiếp'], ans: 1, why: 'Luôn báo ngay cho giáo viên khi có bất kỳ sự cố vỡ thuỷ tinh hay tràn hoá chất nào!' },
+          { type: 'transfer', q: 'Câu 5: Trước cửa một kho chứa cồn sát khuẩn ở trường học, nên dán biển báo nào sau đây?', opts: ['Biển tròn viền đỏ gạch chéo hình ngọn lửa (Cấm lửa)', 'Biển cảnh báo chất độc sinh học', 'Biển cảnh báo dụng cụ sắc nhọn'], ans: 0, why: 'Cồn là chất rất dễ cháy nổ nên trước kho chứa cồn phải dán biển Cấm lửa!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

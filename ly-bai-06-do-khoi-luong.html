@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 6: Đo khối lượng — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 6: Đo khối lượng</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương I · SGK tr. 20–21 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Nếu quên vặn kim cân đồng hồ về đúng vạch số 0 hoặc quên bấm nút TARE khi cân đường trong cốc, kết quả sẽ sai đi đâu?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly06', 'Tóm tắt Bài 6: Đo khối lượng', 'Khối lượng là số đo lượng chất của vật. Đơn vị cơ bản đo khối lượng hợp pháp ở nước ta là kilôgam, kí hiệu kg; ngoài ra có gam, miligam, lạng 100 gam, tạ 100 kilôgam và tấn 1000 kilôgam. Dụng cụ đo là các loại cân: cân Rô-béc-van, cân đòn, cân đồng hồ, cân y tế và cân điện tử. Khi dùng cân đồng hồ phải ước lượng chọn cân phù hợp, vặn ốc chỉnh kim về đúng vạch số 0, đặt vật ngay giữa đĩa cân trên mặt phẳng và nhìn vuông góc với đầu kim. Với cân điện tử, đặt vật chứa lên rồi nhấn nút TARE để trừ bì tự động.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 6:</strong> <strong>Khối lượng (kg) là số đo lượng chất của vật</strong>; trước khi cân luôn phải <strong>chỉnh cân về 0</strong> (vặn ốc ở cân đồng hồ / bấm <strong>TARE</strong> trừ bì ở cân điện tử) và đặt vật ngay giữa đĩa cân!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + PHÒNG CÂN ĐỒNG HỒ & CÂN ĐIỆN TỬ TARE -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thực hành cân đồng hồ (chỉnh vạch 0) &amp; Trừ bì TARE</h2>
+        <span id="scaleBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200">Kim lệch sẵn +0,2 kg!</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 380 245" class="w-full h-auto" role="img" aria-label="Mô phỏng cân đồng hồ 5 kg có thể chỉnh kim về 0 và đặt các vật mẫu lên đĩa cân">
+            <!-- Đĩa cân & Vật trên đĩa -->
+            <path d="M98 64 L282 64 L268 78 L112 78 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+            <rect x="180" y="78" width="20" height="18" fill="#64748b" />
+            <!-- Vật đang đặt trên đĩa -->
+            <g id="itemOnPan">
+              <text x="190" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b">(Đĩa cân đang trống)</text>
+            </g>
+            <!-- Thân cân đồng hồ xanh lá (Hình 6.2) -->
+            <rect x="112" y="96" width="156" height="128" rx="18" fill="#16a34a" stroke="#15803d" stroke-width="3" />
+            <circle cx="190" cy="158" r="50" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+            <!-- Số 0, 1, 2, 3, 4 kg trên mặt đồng hồ 5 kg -->
+            <text x="190" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">0 / 5</text>
+            <text x="225" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">1</text>
+            <text x="214" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">2</text>
+            <text x="166" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3</text>
+            <text x="155" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">4</text>
+            <!-- Kim cân xoay quanh (190, 158) -->
+            <g id="scaleNeedle" transform="rotate(14.4 190 158)">
+              <line x1="190" y1="158" x2="190" y2="118" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="190" cy="158" r="5" fill="#0f172a" />
+            </g>
+            <!-- Màn hình đọc kết quả -->
+            <rect x="92" y="218" width="196" height="22" rx="6" fill="#0f172a" />
+            <text id="scaleReadout" x="190" y="233" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">Số chỉ trên mặt cân: 0,2 kg</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="zeroBtn" class="px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-extrabold bg-emerald-600 text-white hover:bg-emerald-700">🔧 Vặn ốc chỉnh kim về vạch 0</button>
+            <button type="button" id="unzeroBtn" class="px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">⚠️ Giả lập quên chỉnh 0</button>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-sm font-bold khtn-muted">Chọn vật đặt lên đĩa cân (GHĐ cân = 5 kg):</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-mass="0" data-name="" class="khtn-choice-btn is-selected">🧺 Bỏ trống</button>
+              <button type="button" data-mass="1.2" data-name="🍊 Đĩa cam (1,2 kg)" class="khtn-choice-btn">🍊 Đĩa cam (1,2 kg)</button>
+              <button type="button" data-mass="2.5" data-name="🍉 Quả dưa hấu (2,5 kg)" class="khtn-choice-btn">🍉 Dưa hấu (2,5 kg)</button>
+              <button type="button" data-mass="12" data-name="🎒 Bao gạo (12 kg)" class="khtn-choice-btn">⚠️ Bao gạo (12 kg)</button>
+            </div>
+          </div>
+
+          <div id="scaleExplain" class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Cân chưa được chỉnh về 0 (kim đang lệch sẵn <strong>+0,2 kg</strong>). Hãy thử đặt đĩa cam lên trước, rồi bấm <strong>"Vặn ốc chỉnh kim về vạch 0"</strong> để thấy sự khác biệt nhé!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 20–21)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚖️ Bảng đổi đơn vị khối lượng</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base khtn-nums">
+            <li>Đơn vị cơ bản: <strong>kilôgam (kg)</strong>.</li>
+            <li><strong>1 tấn = 1.000 kg</strong> · <strong>1 tạ = 100 kg</strong>.</li>
+            <li><strong>1 kg = 1.000 g</strong> · <strong>1 lạng (hg) = 100 g</strong> · <strong>1 g = 1.000 mg</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⚠️ 4 Lỗi sai khi cân (SGK tr. 21)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li>Đặt cân trên mặt bàn nghiêng / không bằng phẳng.</li>
+            <li>Quên chỉnh kim về 0 hoặc đặt vật lệch sang một bên đĩa cân.</li>
+            <li>Cân vật nặng vượt quá GHĐ làm <strong>hỏng lò xo cân</strong>.</li>
+            <li>Trên cân điện tử, khi đựng bột/lỏng trong cốc phải bấm nút <strong>TARE</strong> để trừ khối lượng chiếc cốc!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 6!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Khi dùng cân điện tử để cân đúng 50 g đường đựng trong một chiếc cốc nhựa, sau khi đặt chiếc cốc rỗng lên đĩa cân ta nên nhấn nút nào?',
+        choices: ['Nút TARE (tự động trừ khối lượng chiếc cốc về 0)', 'Nút tắt nguồn', 'Không cần bấm gì, đổ đường vào ngay'],
+        correctIndex: 0,
+        revealText: 'Nhấn nút TARE giúp cân tự trừ bì (khấu trừ khối lượng chiếc cốc) về 0,0 g để số hiện sau khi đổ đường là khối lượng ĐÚNG của đường!'
+      });
+
+      var offset = 0.2;
+      var curMass = 0;
+      var curName = '';
+      var massBtns = document.querySelectorAll('[data-mass]');
+
+      function renderScale(fromUser) {
+        var pan = document.getElementById('itemOnPan');
+        var needle = document.getElementById('scaleNeedle');
+        var badge = document.getElementById('scaleBadge');
+        var readout = document.getElementById('scaleReadout');
+        var explain = document.getElementById('scaleExplain');
+
+        if (curMass === 0) {
+          pan.innerHTML = '<text x="190" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b">(Đĩa cân đang trống)</text>';
+        } else {
+          pan.innerHTML = '<rect x="116" y="24" width="148" height="36" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" /><text x="190" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">' + curName + '</text>';
+        }
+
+        if (curMass > 5) {
+          needle.setAttribute('transform', 'rotate(355 190 158)');
+          badge.textContent = '⚠️ QUÁ TẢI GHĐ 5 kg!';
+          badge.className = 'px-3 py-1 rounded-full text-sm font-extrabold bg-rose-600 text-white';
+          readout.textContent = 'CẢNH BÁO: Quá giới hạn đo 5 kg!';
+          explain.innerHTML = '<strong>Nguy hiểm hỏng cân!</strong> Bao gạo 12 kg vượt xa GHĐ 5 kg của cân đồng hồ — sẽ làm <strong>giãn hỏng lò xo</strong>! Đây là lí do phải ước lượng khối lượng trước khi chọn cân.';
+        } else {
+          var shown = Math.round((curMass + offset) * 10) / 10;
+          var deg = (shown / 5) * 360;
+          needle.setAttribute('transform', 'rotate(' + deg.toFixed(1) + ' 190 158)');
+          var shownStr = shown.toFixed(1).replace('.', ',');
+          readout.textContent = 'Số chỉ trên mặt cân: ' + shownStr + ' kg';
+          if (offset > 0) {
+            badge.textContent = '⚠️ Chưa chỉnh về 0 (+0,2 kg)';
+            badge.className = 'px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200';
+            explain.innerHTML = curMass === 0
+              ? 'Đĩa cân đang trống nhưng kim đã chỉ sẵn <strong>0,2 kg</strong>. Hãy bấm <strong>"Vặn ốc chỉnh kim về vạch 0"</strong>!'
+              : 'Do quên chỉnh về 0, cân chỉ sai thành <strong>' + shownStr + ' kg</strong> (thừa 0,2 kg so với thật là ' + curMass.toFixed(1).replace('.', ',') + ' kg)!';
+          } else {
+            badge.textContent = '✅ Đã chỉnh vạch 0 · Chuẩn xác!';
+            badge.className = 'px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200';
+            explain.innerHTML = curMass === 0
+              ? 'Kim cân đã đứng đúng <strong>vạch số 0</strong>! Giờ chọn đặt Đĩa cam hoặc Dưa hấu lên đĩa cân nhé.'
+              : '<strong>Chuẩn xác 100%!</strong> Kim chỉ đúng <strong>' + shownStr + ' kg</strong> — đặt mắt nhìn vuông góc với đầu kim để đọc kết quả.';
+          }
+        }
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      document.getElementById('zeroBtn').addEventListener('click', function () { offset = 0; renderScale(true); });
+      document.getElementById('unzeroBtn').addEventListener('click', function () { offset = 0.2; renderScale(true); });
+      massBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          curMass = Number(b.getAttribute('data-mass'));
+          curName = b.getAttribute('data-name') || '';
+          massBtns.forEach(function (x) { x.classList.toggle('is-selected', x === b); });
+          renderScale(true);
+        });
+      });
+      renderScale(false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-06',
+        lessonLabel: 'Bài 6',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Đơn vị cơ bản đo khối lượng trong Hệ đơn vị đo lường hợp pháp của nước ta là gì?', opts: ['Gam (g)', 'Kilôgam (kg)', 'Tấn (t)'], ans: 1, why: 'Đơn vị cơ bản đo khối lượng là kilôgam (kg).' },
+          { type: 'core', q: 'Câu 2: Trên vỏ hộp bánh ghi "Khối lượng tịnh: 250 g". Con số đó cho biết điều gì?', opts: ['Lượng bánh chứa trong hộp là 250 gam (0,25 kg)', 'Thể tích chiếc hộp bánh', 'Chiều dài hộp bánh'], ans: 0, why: 'Khối lượng là số đo lượng chất của vật — 250 g = 0,25 kg bánh không tính vỏ hộp.' },
+          { type: 'trap', q: 'Câu 3: Thao tác nào sau đây là SAI khi sử dụng cân đồng hồ?', opts: ['Vặn ốc chỉnh kim về đúng vạch số 0 trước khi cân', 'Đặt cân trên mặt phẳng và nhìn vuông góc với đầu kim', 'Đặt vật lệch hẳn sang một mép đĩa cân trên mặt bàn nghiêng'], ans: 2, why: 'Đặt cân trên mặt nghiêng và để vật lệch mép đĩa cân làm kết quả bị sai lệch!' },
+          { type: 'trap', q: 'Câu 4: Điều gì có thể xảy ra nếu không ước lượng trước mà đặt bao gạo 25 kg lên chiếc cân đồng hồ có GHĐ 5 kg?', opts: ['Cân đo chính xác hơn', 'Làm giãn hoặc hỏng lò xo cân', 'Cân tự động đổi sang đơn vị tấn'], ans: 1, why: 'Vượt quá GHĐ sẽ làm hư hỏng lò xo và cơ cấu bên trong cân đồng hồ!' },
+          { type: 'transfer', q: 'Câu 5: Mẹ mua 3 lạng thịt bò và 1,2 kg khoai tây. Tổng khối lượng mẹ xách về bằng bao nhiêu kilôgam?', opts: ['1,5 kg', '4,2 kg', '1,23 kg'], ans: 0, why: '1 lạng = 100 g → 3 lạng = 300 g = 0,3 kg. Tổng = 0,3 + 1,2 = 1,5 kg!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

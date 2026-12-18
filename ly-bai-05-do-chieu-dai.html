@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 5: Đo chiều dài — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 5: Đo chiều dài</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương I · SGK tr. 17–19 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Cùng một chiếc lá dài 5,5 cm nhưng đặt mắt lệch sang phải sẽ đọc sai thành số nào? Và thả hòn đá vào nước sao lại tính được thể tích?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly05', 'Tóm tắt Bài 5: Đo chiều dài', 'Đơn vị cơ bản đo chiều dài hợp pháp ở nước ta là mét, kí hiệu m. Trước khi đo phải ước lượng để chọn thước có Giới hạn đo là độ dài lớn nhất ghi trên thước và Độ chia nhỏ nhất là độ dài giữa hai vạch chia liên tiếp phù hợp. Năm bước đo chuẩn: ước lượng chọn thước; đặt thước dọc theo vật, vạch số 0 ngang một đầu vật; đặt mắt nhìn vuông góc cạnh thước ở đầu kia; đọc theo vạch chia gần nhất và ghi đúng độ chia nhỏ nhất. Ngoài ra ta còn đo thể tích vật rắn không thấm nước bằng bình chia độ hoặc bình tràn theo công thức V vật bằng V2 trừ V1.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 5:</strong> Cảm nhận bằng mắt có thể bị đánh lừa → muốn đo chính xác phải <strong>ước lượng chọn đúng GHĐ &amp; ĐCNN</strong>, đặt vạch 0 trùng đầu vật và <strong>nhìn vuông góc</strong> với cạnh thước!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + SLIDER GÓC ĐẶT MẮT HÌNH 5.3 SGK -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Thử chỉnh góc đặt mắt đo chiếc lá (Hình 5.3 SGK)</h2>
+        <span id="eyeBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200">Nhìn lệch phải (+25°) · Sai số!</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Mô phỏng đặt mắt nhìn vuông góc và nhìn xiên khi đo chiều dài chiếc lá bằng thước thẳng">
+            <!-- Thước kẻ 0..7 cm (mỗi cm = 44px, vạch 0 ở x=48) -->
+            <rect x="34" y="136" width="352" height="46" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+            <!-- Các vạch chia cm -->
+            <g stroke="#713f12" stroke-width="2">
+              <line x1="48" y1="136" x2="48" y2="156" /><text x="48" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">0</text>
+              <line x1="92" y1="136" x2="92" y2="156" /><text x="92" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">1</text>
+              <line x1="136" y1="136" x2="136" y2="156" /><text x="136" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">2</text>
+              <line x1="180" y1="136" x2="180" y2="156" /><text x="180" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">3</text>
+              <line x1="224" y1="136" x2="224" y2="156" /><text x="224" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">4</text>
+              <line x1="268" y1="136" x2="268" y2="156" /><text x="268" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">5</text>
+              <line x1="312" y1="136" x2="312" y2="156" /><text x="312" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">6</text>
+              <line x1="356" y1="136" x2="356" y2="156" /><text x="356" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#713f12">7 cm</text>
+            </g>
+            <!-- Vạch 0.5 cm -->
+            <g stroke="#a16207" stroke-width="1.4">
+              <line x1="70" y1="136" x2="70" y2="148" /><line x1="114" y1="136" x2="114" y2="148" /><line x1="158" y1="136" x2="158" y2="148" />
+              <line x1="202" y1="136" x2="202" y2="148" /><line x1="246" y1="136" x2="246" y2="148" /><line x1="290" y1="136" x2="290" y2="148" /><line x1="334" y1="136" x2="334" y2="148" />
+            </g>
+
+            <!-- Chiếc lá dài đúng 5.5 cm (từ x=48 đến x=290) -->
+            <path d="M48 118 Q168 88 290 118 Q168 134 48 118 Z" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+            <line x1="48" y1="118" x2="290" y2="118" stroke="#dcfce7" stroke-width="1.8" />
+            <!-- Đường gióng chuẩn đầu 0 -->
+            <line x1="48" y1="118" x2="48" y2="136" stroke="#16a34a" stroke-width="2" stroke-dasharray="3 2" />
+
+            <!-- Tia nhìn từ mắt qua đỉnh lá (290, 118) xuống mặt thước (y=136) -->
+            <line id="sightLine" x1="340" y1="42" x2="278" y2="136" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5 3" />
+            <circle id="readDot" cx="278" cy="136" r="5" fill="#e11d48" />
+            <g id="eyeIcon" transform="translate(340, 34)">
+              <circle cx="0" cy="0" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+              <circle cx="0" cy="0" r="6" fill="#0284c7" />
+              <circle cx="0" cy="0" r="2.5" fill="#0f172a" />
+            </g>
+            <text id="readHud" x="210" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">Mắt đọc nhầm: 5,2 cm (lệch so với 5,5 cm thật!)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-base font-bold">
+              <label for="angleSlider">Dịch chuyển vị trí mắt nhìn:</label>
+              <span id="angleVal" class="khtn-nums font-extrabold" style="color: var(--sub-ly);">Lệch phải +25°</span>
+            </div>
+            <input id="angleSlider" type="range" min="-30" max="30" step="5" value="25" class="khtn-range" />
+            <div class="flex justify-between text-sm khtn-muted khtn-nums">
+              <span>← Lệch trái (−30°)</span><span>🎯 Vuông góc (0°)</span><span>Lệch phải (+30°) →</span>
+            </div>
+          </div>
+
+          <div id="angleExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Giống lỗi trong <strong>Hình 5.3 SGK</strong>: mắt đặt lệch sang phải nên tia nhìn xiên qua ngọn lá chiếu xuống vạch <strong>5,2 cm</strong> — thấp hơn chiều dài thật <strong>5,5 cm</strong>! Hãy kéo về <strong>0° (vuông góc)</strong>!
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-base">
+            <strong>🪨 Đo thể tích vật rắn (Hình 5.4):</strong> Bình đang chứa <strong>60 mL</strong> nước, thả hòn đá vào dâng lên <strong>80 mL</strong> → thể tích hòn đá = <strong>80 − 60 = 20 mL (20 cm³)</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 17–19)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">📏 Đơn vị, GHĐ &amp; ĐCNN</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Đơn vị cơ bản: <strong>mét (m)</strong>. Đổi nhanh: <strong>1 km = 1.000 m</strong> · <strong>1 m = 10 dm = 100 cm = 1.000 mm</strong>.</li>
+            <li><strong>GHĐ (Giới hạn đo):</strong> độ dài lớn nhất ghi trên thước.</li>
+            <li><strong>ĐCNN (Độ chia nhỏ nhất):</strong> độ dài giữa <strong>2 vạch chia liên tiếp</strong>. Chọn thước có GHĐ lớn hơn vật một chút để chỉ đo 1 lần!</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🧰 Chọn đúng loại thước (H.5.1)</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li><strong>Thước thẳng:</strong> đo độ dài sách vở, bàn học.</li>
+            <li><strong>Thước dây mềm:</strong> đo vật cong (chu vi miệng cốc, vòng eo).</li>
+            <li><strong>Thước cuộn:</strong> đo độ cao cửa, chiều dài phòng học.</li>
+            <li><strong>Thước kẹp:</strong> đo đường kính trong/ngoài ống nhựa, miệng cốc.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 5!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trên một thước thẳng ghi từ 0 đến 10 cm, mỗi khoảng 1 cm được chia thành 2 phần bằng nhau (H.5.2b). GHĐ và ĐCNN của thước là bao nhiêu?',
+        choices: ['GHĐ: 10 cm · ĐCNN: 1 cm', 'GHĐ: 10 cm · ĐCNN: 0,5 cm', 'GHĐ: 10 cm · ĐCNN: 0,1 cm'],
+        correctIndex: 1,
+        revealText: 'Số lớn nhất là 10 cm (GHĐ = 10 cm). Mỗi 1 cm chia 2 khoảng bằng nhau nên 1 khoảng liên tiếp là 1 : 2 = 0,5 cm (ĐCNN = 0,5 cm)!'
+      });
+
+      var slider = document.getElementById('angleSlider');
+      var angleVal = document.getElementById('angleVal');
+      var badge = document.getElementById('eyeBadge');
+      var eyeIcon = document.getElementById('eyeIcon');
+      var sight = document.getElementById('sightLine');
+      var dot = document.getElementById('readDot');
+      var hud = document.getElementById('readHud');
+      var explain = document.getElementById('angleExplain');
+
+      function updateAngle(deg, fromUser) {
+        var d = Number(deg);
+        var eyeX = 290 + d * 2.2;
+        var readX = 290 - d * 0.48;
+        var cm = (readX - 48) / 44;
+        var cmStr = cm.toFixed(1).replace('.', ',');
+
+        eyeIcon.setAttribute('transform', 'translate(' + eyeX.toFixed(1) + ', 34)');
+        sight.setAttribute('x1', eyeX.toFixed(1));
+        sight.setAttribute('x2', readX.toFixed(1));
+        dot.setAttribute('cx', readX.toFixed(1));
+
+        if (d === 0) {
+          angleVal.textContent = '0° (Vuông góc)';
+          badge.textContent = '🎯 Đặt mắt vuông góc · Chính xác 5,5 cm!';
+          badge.className = 'px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200';
+          sight.setAttribute('stroke', '#16a34a');
+          dot.setAttribute('fill', '#16a34a');
+          hud.setAttribute('fill', '#047857');
+          hud.textContent = '✅ Chính xác! Chiều dài chiếc lá = 5,5 cm';
+          explain.innerHTML = '<strong>Chuẩn xác 100%!</strong> Khi đặt mắt nhìn <strong>vuông góc</strong> với cạnh thước tại đầu ngọn lá, tia nhìn chiếu thẳng xuống đúng vạch <strong>5,5 cm</strong>!';
+        } else {
+          var side = d > 0 ? ('Lệch phải +' + d + '°') : ('Lệch trái ' + d + '°');
+          angleVal.textContent = side;
+          badge.textContent = '⚠️ ' + side + ' · Sai số!';
+          badge.className = 'px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200';
+          sight.setAttribute('stroke', '#e11d48');
+          dot.setAttribute('fill', '#e11d48');
+          hud.setAttribute('fill', '#be123c');
+          hud.textContent = 'Mắt đọc nhầm: ' + cmStr + ' cm (chiều dài thật là 5,5 cm!)';
+          explain.innerHTML = 'Bạn đang đặt mắt <strong>' + side + '</strong> nên đọc sai thành <strong>' + cmStr + ' cm</strong> thay vì 5,5 cm. Hãy kéo thanh trượt về <strong>0°</strong>!';
+        }
+        if (fromUser && predictor) predictor.reveal();
+      }
+
+      slider.addEventListener('input', function () { updateAngle(slider.value, true); });
+      updateAngle(25, false);
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-05',
+        lessonLabel: 'Bài 5',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Đơn vị cơ bản đo chiều dài trong Hệ đơn vị đo lường hợp pháp của Việt Nam là gì?', opts: ['Xentimét (cm)', 'Mét (m)', 'Kilômét (km)'], ans: 1, why: 'Đơn vị cơ bản đo độ dài là mét (m); cm, mm, km là các ước số và bội số của mét.' },
+          { type: 'core', q: 'Câu 2: Độ chia nhỏ nhất (ĐCNN) của thước là gì?', opts: ['Độ dài lớn nhất ghi trên thước', 'Độ dài giữa hai vạch chia liên tiếp trên thước', 'Chiều dài của vật cần đo'], ans: 1, why: 'ĐCNN là khoảng cách giữa 2 vạch chia kề sát nhau; còn độ dài lớn nhất ghi trên thước là GHĐ.' },
+          { type: 'trap', q: 'Câu 3: Để đo CHU VI NGOÀI của một chiếc cốc uống nước, chọn loại thước nào trong Hình 5.1 là hợp lí nhất?', opts: ['Thước dây mềm', 'Thước thẳng bằng gỗ cứng', 'Thước kẹp kim loại'], ans: 0, why: 'Miệng cốc hình tròn uốn cong nên dùng thước dây mềm quấn quanh 1 vòng sẽ đo chính xác ngay!' },
+          { type: 'trap', q: 'Câu 4: Một bình chia độ đang chứa 60 mL nước. Thả chìm hoàn toàn hòn sỏi không thấm nước vào thì mực nước dâng lên 80 mL. Thể tích hòn sỏi là bao nhiêu?', opts: ['80 cm³', '140 cm³', '20 cm³'], ans: 2, why: 'V sỏi = 80 mL − 60 mL = 20 mL, mà 1 mL = 1 cm³ nên thể tích hòn sỏi bằng 20 cm³!' },
+          { type: 'transfer', q: 'Câu 5: Khải muốn đo chiều cao cửa ra vào lớp 6A03 (ước lượng khoảng 2,2 m) chỉ trong ĐÚNG 1 LẦN đo — nên chọn chiếc thước nào?', opts: ['Thước học sinh GHĐ 30 cm', 'Thước cuộn GHĐ 5 m, ĐCNN 1 mm', 'Thước thẳng GHĐ 1 m, ĐCNN 1 cm'], ans: 1, why: 'Nên chọn thước có GHĐ lớn hơn vật cần đo một chút (5 m > 2,2 m) để đo gọn trong 1 lần không phải nối nhiều đoạn!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

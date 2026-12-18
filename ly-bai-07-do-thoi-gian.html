@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 7: Đo thời gian — Vật lí 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí 6</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 7: Đo thời gian</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Vật lí 6 · Chương I · SGK tr. 22–23 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Bạn có tự đếm nhẩm chuẩn xác đúng 5,00 giây không? Hãy thử thách giác quan của mình với Đồng hồ bấm giây điện tử ngay nào!</p>
+        </div>
+        <button type="button" onclick="startTTS('ly07', 'Tóm tắt Bài 7: Đo thời gian', 'Trong Hệ đơn vị đo lường hợp pháp ở nước ta, đơn vị cơ bản đo thời gian là giây, kí hiệu s. Ngoài ra còn có phút, giờ, ngày, tháng, năm, thế kỉ và đơn vị cổ là 1 canh bằng 2 giờ. Dụng cụ đo thời gian là các loại đồng hồ như đồng hồ đeo tay, đồng hồ quả lắc, đồng hồ điện tử và đồng hồ bấm giây. Trong thể thao và phòng thí nghiệm ta dùng đồng hồ bấm giây theo đúng 3 bước: nhấn Reset đưa về 0 trước khi đo, nhấn Start khi bắt đầu sự kiện và nhấn Stop đúng lúc kết thúc.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 7:</strong> Đơn vị cơ bản đo thời gian là <strong>giây (s)</strong>; dùng <strong>đồng hồ bấm giây</strong> trong thí nghiệm &amp; thể thao theo đúng trình tự <strong>Reset về 0 → Start → Stop</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + ĐỒNG HỒ BẤM GIÂY SỐNG (H.7.2 SGK) -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Đồng hồ bấm giây ảo (Hình 7.2) &amp; Thử thách ước lượng 5 giây</h2>
+        <span id="swBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Sẵn sàng (0,00 s)</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 360 230" class="w-full h-auto" role="img" aria-label="Đồng hồ bấm giây điện tử Hình 7.2 tương tác">
+            <!-- Nút bấm phía trên -->
+            <rect x="155" y="14" width="50" height="18" rx="6" fill="#475569" />
+            <rect x="92" y="28" width="28" height="16" rx="5" fill="#d97706" transform="rotate(-24 106 36)" />
+            <rect x="240" y="28" width="28" height="16" rx="5" fill="#16a34a" transform="rotate(24 254 36)" />
+            <!-- Vỏ đồng hồ bấm giây -->
+            <rect x="74" y="34" width="212" height="178" rx="46" fill="#1e293b" stroke="#475569" stroke-width="4" />
+            <!-- Màn hình LCD -->
+            <rect x="102" y="72" width="156" height="72" rx="12" fill="#d9f99d" stroke="#334155" stroke-width="3" />
+            <text id="swDisplay" x="180" y="120" text-anchor="middle" font-size="30" font-weight="800" fill="#14532d">00:00.00</text>
+            <text id="swModeText" x="180" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3f6212">CHẾ ĐỘ BẤM GIÂY (1/100 s)</text>
+            <!-- Nhãn 3 nút chuẩn SGK H.7.2 -->
+            <text x="128" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#fbbf24">RESET</text>
+            <text x="232" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#4ade80">START / STOP</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="swStartStop" class="px-4 py-2.5 min-h-[46px] rounded-xl text-base font-extrabold bg-emerald-600 text-white hover:bg-emerald-700">▶ START</button>
+            <button type="button" id="swReset" class="px-4 py-2.5 min-h-[46px] rounded-xl text-base font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">↺ RESET về 0</button>
+            <button type="button" id="blindToggle" class="px-4 py-2.5 min-h-[46px] rounded-xl text-sm font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">🙈 Thử đếm nhẩm 5s</button>
+          </div>
+
+          <div id="swExplain" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            Bấm <strong>"🙈 Thử đếm nhẩm 5s"</strong> (màn hình sẽ che lại khi chạy), tự đếm thầm 1–2–3–4–5 rồi bấm <strong>STOP</strong> để xem giác quan của bạn lệch bao nhiêu so với đồng hồ bấm giây nhé!
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-base khtn-nums">
+            <strong>⚡ Nhịp thời gian thú vị (SGK tr. 23):</strong> 1 chớp mắt ≈ <strong>0,1 s</strong> · 1 tia chớp ≈ <strong>0,32 s</strong> · 2 nhịp tim ≈ <strong>0,8 s</strong> · 1 canh (cổ) = <strong>2 giờ</strong>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh trong 2 phút (Sát SGK tr. 22–23)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">⏱️ Đơn vị &amp; Quy đổi chuẩn</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base khtn-nums">
+            <li>Đơn vị cơ bản: <strong>giây (s)</strong>.</li>
+            <li><strong>1 phút (min) = 60 s</strong> · <strong>1 giờ (h) = 60 phút = 3.600 s</strong>.</li>
+            <li><strong>1 ngày = 24 giờ</strong> · <strong>1 thế kỉ = 100 năm</strong>.</li>
+          </ul>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🕰️ So sánh các loại đồng hồ</h3>
+          <ul class="list-disc pl-5 space-y-1 text-base">
+            <li><strong>Đồng hồ mặt trời:</strong> chỉ xem được ban ngày khi có nắng.</li>
+            <li><strong>Đồng hồ cát:</strong> đo được khoảng ngắn cố định, phải lật lại.</li>
+            <li><strong>Đồng hồ bấm giây:</strong> độ chính xác cao (đến 0,01 s), chuyên dùng trong <strong>thí nghiệm &amp; thi đấu thể thao</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 7!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Trước khi bấm nút START để đo thành tích chạy 100 m của bạn bằng đồng hồ bấm giây, thao tác đầu tiên bắt buộc phải làm là gì?',
+        choices: ['Nhấn RESET để đưa đồng hồ về đúng số 0', 'Lắc mạnh đồng hồ', 'Nhấn STOP trước'],
+        correctIndex: 0,
+        revealText: 'Luôn nhấn RESET về 0 trước khi đo để không bị cộng dồn thời gian của lần đo cũ!'
+      });
+
+      var running = false, blind = false, startTs = 0, elapsed = 0, timerId = null;
+      var disp = document.getElementById('swDisplay');
+      var badge = document.getElementById('swBadge');
+      var btnSS = document.getElementById('swStartStop');
+      var exp = document.getElementById('swExplain');
+
+      function fmt(ms) {
+        var totalSec = ms / 1000;
+        var min = Math.floor(totalSec / 60);
+        var sec = Math.floor(totalSec % 60);
+        var cs = Math.floor((ms % 1000) / 10);
+        return (min < 10 ? '0' : '') + min + ':' + (sec < 10 ? '0' : '') + sec + '.' + (cs < 10 ? '0' : '') + cs;
+      }
+
+      function tick() {
+        var now = elapsed + (Date.now() - startTs);
+        disp.textContent = blind ? '??:??.??' : fmt(now);
+        badge.textContent = blind ? '🙈 Đang đếm nhẩm...' : ('Đang chạy: ' + (now / 1000).toFixed(2).replace('.', ',') + ' s');
+      }
+
+      function toggleStartStop() {
+        if (!running) {
+          running = true;
+          startTs = Date.now();
+          btnSS.textContent = '⏹ STOP';
+          btnSS.className = 'px-4 py-2.5 min-h-[46px] rounded-xl text-base font-extrabold bg-rose-600 text-white hover:bg-rose-700';
+          timerId = setInterval(tick, 35);
+          if (predictor) predictor.reveal();
+        } else {
+          running = false;
+          clearInterval(timerId);
+          elapsed += Date.now() - startTs;
+          var sec = elapsed / 1000;
+          disp.textContent = fmt(elapsed);
+          badge.textContent = 'Đã dừng: ' + sec.toFixed(2).replace('.', ',') + ' s';
+          btnSS.textContent = '▶ START';
+          btnSS.className = 'px-4 py-2.5 min-h-[46px] rounded-xl text-base font-extrabold bg-emerald-600 text-white hover:bg-emerald-700';
+          if (blind) {
+            var diff = Math.abs(sec - 5);
+            exp.innerHTML = '<strong>Kết quả đếm nhẩm 5s:</strong> Đồng hồ đo được <strong>' + sec.toFixed(2).replace('.', ',') + ' s</strong> (lệch ' + diff.toFixed(2).replace('.', ',') + ' s so với 5,00 s)! Giác quan chỉ ước lượng gần đúng — cần <strong>đồng hồ bấm giây</strong> mới đo chuẩn xác!';
+            blind = false;
+          } else {
+            exp.innerHTML = 'Bạn vừa đo được <strong>' + sec.toFixed(2).replace('.', ',') + ' giây</strong>! Nhớ bấm <strong>RESET về 0</strong> trước khi đo lượt mới nhé.';
+          }
+        }
+      }
+
+      function resetSW() {
+        running = false;
+        blind = false;
+        clearInterval(timerId);
+        elapsed = 0;
+        disp.textContent = '00:00.00';
+        badge.textContent = 'Sẵn sàng (0,00 s)';
+        btnSS.textContent = '▶ START';
+        btnSS.className = 'px-4 py-2.5 min-h-[46px] rounded-xl text-base font-extrabold bg-emerald-600 text-white hover:bg-emerald-700';
+      }
+
+      btnSS.addEventListener('click', toggleStartStop);
+      document.getElementById('swReset').addEventListener('click', resetSW);
+      document.getElementById('blindToggle').addEventListener('click', function () {
+        resetSW();
+        blind = true;
+        exp.innerHTML = '<strong>🙈 Màn hình đã che!</strong> Hãy tự đếm thầm đủ <strong>5 giây</strong> trong đầu rồi bấm nút <strong>STOP</strong> màu đỏ nhé!';
+        toggleStartStop();
+      });
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-07',
+        lessonLabel: 'Bài 7',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Đơn vị cơ bản đo thời gian trong Hệ đơn vị đo lường hợp pháp của Việt Nam là gì?', opts: ['Giờ (h)', 'Phút (min)', 'Giây (s)'], ans: 2, why: 'Đơn vị cơ bản đo thời gian là giây (s).' },
+          { type: 'core', q: 'Câu 2: Để đo thành tích chạy 100 m trong giải điền kinh hoặc đo thời gian phản ứng trong phòng thí nghiệm, nên dùng loại đồng hồ nào?', opts: ['Đồng hồ bấm giây', 'Đồng hồ quả lắc treo tường', 'Đồng hồ mặt trời'], ans: 0, why: 'Đồng hồ bấm giây dễ bấm Start/Stop tức thời và có độ chia nhỏ nhất tới 0,01 giây!' },
+          { type: 'trap', q: 'Câu 3: Hạn chế lớn nhất của đồng hồ mặt trời (SGK tr. 22) là gì?', opts: ['Không đo được khi trời râm mát hoặc ban đêm vì không có bóng nắng', 'Phải thay pin mỗi ngày', 'Chỉ đo được 10 giây'], ans: 0, why: 'Đồng hồ mặt trời dựa vào bóng của vật dưới ánh nắng nên không dùng được ban đêm hoặc lúc trời âm u.' },
+          { type: 'trap', q: 'Câu 4: Thứ tự 3 thao tác ĐÚNG khi dùng đồng hồ bấm giây đo 1 sự kiện là gì?', opts: ['Start → Reset → Stop', 'Reset về 0 → Start khi bắt đầu → Stop khi kết thúc', 'Stop → Start → Reset'], ans: 1, why: 'Luôn Reset về 0 trước → Start khi bắt đầu → Stop đúng thời điểm kết thúc.' },
+          { type: 'transfer', q: 'Câu 5: Khải chạy 1 vòng sân trường hết 1 phút 15 giây. Đổi sang đơn vị cơ bản giây (s) là bao nhiêu?', opts: ['115 giây', '75 giây', '65 giây'], ans: 1, why: '1 phút = 60 giây → 1 phút 15 giây = 60 + 15 = 75 giây!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

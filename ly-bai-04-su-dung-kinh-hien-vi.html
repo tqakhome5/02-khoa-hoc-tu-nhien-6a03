@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="khtn6_theme" />
+  <title>Bài 4: Sử dụng kính hiển vi quang học — Vật lí &amp; Mở đầu 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page font-sans antialiased" data-subject="ly">
+  <header class="khtn-header">
+    <div class="max-w-4xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html#vat-li" class="khtn-back-link">← Môn Vật lí &amp; Mở đầu</a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Chia sẻ đường dẫn">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-28">
+    <section class="khtn-masthead space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl md:text-3xl font-extrabold">Bài 4: Sử dụng kính hiển vi quang học</h1>
+          <p class="text-base font-semibold khtn-nums" style="color: var(--sub-ly);">Chương I · Mở đầu KHTN 6 · SGK tr. 15–16 · Học nhanh 5 phút</p>
+          <p class="khtn-prose text-base khtn-muted">Nếu thị kính ghi 10× và vật kính ghi 40×, chiếc kính hiển vi đang phóng to tế bào lá cây lên bao nhiêu lần?</p>
+        </div>
+        <button type="button" onclick="startTTS('ly04', 'Tóm tắt Bài 4: Sử dụng kính hiển vi quang học', 'Kính hiển vi quang học phóng to vật từ 40 đến 3000 lần giúp quan sát các tế bào thực vật, động vật và vi sinh vật. Các bộ phận chính gồm ống kính có thị kính, đĩa quay và vật kính; ốc to và ốc nhỏ để chỉnh nét; bàn kính có kẹp giữ tiêu bản; đèn chiếu sáng; thân kính và chân kính. Khi dùng: chọn vật kính, bật đèn, đặt tiêu bản, hạ vật kính sát tiêu bản rồi nhìn vào thị kính vặn ốc to nâng lên từ từ đến khi thấy mẫu, cuối cùng vặn ốc nhỏ thật chậm cho thật rõ nét. Khi bê kính phải một tay cầm thân kính, một tay đỡ chân đế.')" class="khtn-cta shrink-0">🔊 Nghe tóm tắt</button>
+      </div>
+      <div class="p-3.5 rounded-xl border-l-4 border-amber-600 bg-amber-50/70 dark:bg-amber-950/40 text-base">
+        <strong>🔑 Nguyên lý gốc Bài 4:</strong> Kính hiển vi quang học phóng to <strong>40 đến 3.000 lần</strong> (độ phóng đại = <strong>Thị kính × Vật kính</strong>); luôn vặn <strong>ốc to nâng lên</strong> khi nhìn vào thị kính rồi mới tinh chỉnh bằng <strong>ốc nhỏ</strong>!
+      </div>
+    </section>
+
+    <!-- BƯỚC 1: KHÁM PHÁ POE + CHẠM CẤU TẠO KÍNH HIỂN VI & BỘ TÍNH PHÓNG ĐẠI -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">🎮 Bước 1: Chạm từng bộ phận kính hiển vi (H.4.1) &amp; Xoay đĩa vật kính</h2>
+        <span id="magBadge" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Phóng đại: 10× × 40× = 400×</span>
+      </div>
+
+      <div id="predictBox"></div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-svg-stage">
+          <svg viewBox="0 0 400 260" class="w-full h-auto" role="img" aria-label="Sơ đồ cấu tạo kính hiển vi quang học Hình 4.1 tương tác">
+            <!-- Chân kính & Thân kính -->
+            <rect x="44" y="220" width="160" height="20" rx="8" fill="#475569" class="cursor-pointer" data-part="chan" />
+            <path d="M172 220 L172 95 Q172 60 132 60" fill="none" stroke="#64748b" stroke-width="18" stroke-linecap="round" class="cursor-pointer" data-part="than" />
+            <!-- Thị kính -->
+            <g class="cursor-pointer" data-part="thikinh">
+              <rect x="94" y="20" width="26" height="44" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+              <text x="58" y="42" font-size="11.5" font-weight="800" fill="currentColor">Thị kính</text>
+            </g>
+            <!-- Đĩa quay & Vật kính -->
+            <g class="cursor-pointer" data-part="vatkinh">
+              <ellipse cx="107" cy="84" rx="28" ry="8" fill="#334155" />
+              <rect x="97" y="88" width="20" height="34" rx="4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5" />
+              <text x="48" y="108" font-size="11.5" font-weight="800" fill="#0284c7">Vật kính</text>
+            </g>
+            <!-- Bàn kính & Tiêu bản -->
+            <g class="cursor-pointer" data-part="bankinh">
+              <rect x="64" y="142" width="102" height="10" rx="3" fill="#1e293b" />
+              <rect x="86" y="136" width="44" height="6" rx="2" fill="#86efac" stroke="#15803d" stroke-width="1.5" />
+              <text x="26" y="152" font-size="11" font-weight="800" fill="currentColor">Bàn kính</text>
+            </g>
+            <!-- Đèn chiếu sáng -->
+            <g class="cursor-pointer" data-part="den">
+              <circle cx="107" cy="202" r="14" fill="#fde047" stroke="#d97706" stroke-width="2" />
+              <line x1="107" y1="186" x2="107" y2="152" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4 3" />
+              <text x="44" y="206" font-size="11" font-weight="800" fill="#b45309">Đèn</text>
+            </g>
+            <!-- Ốc to & Ốc nhỏ -->
+            <g class="cursor-pointer" data-part="oc">
+              <circle cx="172" cy="148" r="16" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5" />
+              <circle cx="172" cy="148" r="7" fill="#f59e0b" />
+              <text x="174" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Ốc to / nhỏ</text>
+            </g>
+
+            <!-- Thị trường soi tế bào lá bên phải -->
+            <text x="305" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Thị trường soi tế bào lá</text>
+            <circle cx="305" cy="128" r="76" fill="#ecfdf5" stroke="#334155" stroke-width="4" />
+            <g id="cellField"></g>
+            <text id="magLabelSvg" x="305" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Độ phóng đại: 400× (Thấy rõ từng tế bào &amp; lục lạp)</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="text-sm font-bold khtn-muted">Chọn Thị kính:</div>
+            <div class="khtn-seg-bar">
+              <button type="button" class="khtn-seg-btn" data-eye="5">Thị kính 5×</button>
+              <button type="button" class="khtn-seg-btn is-active" data-eye="10">Thị kính 10×</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-sm font-bold khtn-muted">Xoay đĩa chọn Vật kính:</div>
+            <div class="khtn-seg-bar">
+              <button type="button" class="khtn-seg-btn" data-obj="10">Vật kính 10×</button>
+              <button type="button" class="khtn-seg-btn is-active" data-obj="40">Vật kính 40×</button>
+              <button type="button" class="khtn-seg-btn" data-obj="100">Vật kính 100×</button>
+            </div>
+          </div>
+
+          <div id="partInfo" class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 text-base leading-relaxed">
+            <strong>👆 Chạm vào bất kỳ bộ phận nào trên kính hiển vi bên trái</strong> (Thị kính, Vật kính, Bàn kính, Đèn, Ốc to/nhỏ, Thân &amp; Chân kính) để xem đúng công dụng!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: CHỐT KIẾN THỨC 2 PHÚT -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold">💡 Bước 2: Chốt nhanh 5 Bước sử dụng &amp; Bảo quản (SGK tr. 15–16)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">📋 5 Bước soi mẫu chuẩn phòng lab</h3>
+          <ol class="list-decimal pl-5 space-y-1 text-base">
+            <li>Chọn vật kính thích hợp (10×, 40× hoặc 100×).</li>
+            <li>Bật công tắc đèn và chỉnh độ sáng phù hợp.</li>
+            <li>Kẹp tiêu bản lên bàn kính, vặn <strong>ốc to hạ vật kính gần sát</strong> (không để chạm vỡ lam kính!).</li>
+            <li>Nhìn vào thị kính, vặn <strong>ốc to nâng từ từ lên</strong> tới khi thấy mẫu vật.</li>
+            <li>Vặn <strong>ốc nhỏ thật chậm</strong> để ảnh thật rõ nét!</li>
+          </ol>
+        </div>
+        <div class="khtn-surface p-4 space-y-2">
+          <h3 class="font-extrabold text-base" style="color: var(--sub-ly);">🛡️ Bảo quản kính hiển vi</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-base">
+            <li>Khi di chuyển: <strong>1 tay cầm thân kính, 1 tay đỡ chân đế</strong> (tuyệt đối không xách bằng 1 tay!).</li>
+            <li>Đặt kính trên mặt bàn phẳng; không để tay ướt hay bẩn chạm vào kính.</li>
+            <li>Lau thị kính và vật kính bằng <strong>giấy lau kính chuyên dụng</strong> trước và sau khi dùng.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: QUIZ 5 SAO -->
+    <section class="khtn-surface p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao Bài 4!)</h2>
+        <div class="flex items-center gap-2">
+          <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold khtn-nums bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+      <div id="quizFinish" class="hidden rounded-2xl p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
+  <script>
+    (function () {
+      var predictor = window.initLessonPredict({
+        containerId: 'predictBox',
+        prompt: 'Nếu kính hiển vi có Thị kính ghi 10× và Vật kính ghi 40×, tổng độ phóng đại của kính là bao nhiêu lần?',
+        choices: ['50 lần (10 + 40)', '400 lần (10 × 40)', '4 lần (40 : 10)'],
+        correctIndex: 1,
+        revealText: 'Độ phóng đại của kính hiển vi = Thị kính × Vật kính! Vậy 10× × 40× = 400 lần — đủ nhìn rõ từng tế bào thực vật và hạt lục lạp xanh!'
+      });
+
+      var eye = 10, obj = 40;
+      function renderCells() {
+        var total = eye * obj;
+        document.getElementById('magBadge').textContent = 'Phóng đại: ' + eye + '× × ' + obj + '× = ' + total + '×';
+        var field = document.getElementById('cellField');
+        var lbl = document.getElementById('magLabelSvg');
+        var html = '';
+        if (total <= 100) {
+          for (var r = 0; r < 5; r++) {
+            for (var c = 0; c < 5; c++) {
+              html += '<rect x="' + (250 + c * 22) + '" y="' + (74 + r * 22) + '" width="20" height="20" rx="3" fill="#bbf7d0" stroke="#15803d" stroke-width="1" />';
+            }
+          }
+          lbl.textContent = 'Độ phóng đại: ' + total + '× (Nhìn thấy cả mảng nhiều tế bào nhỏ)';
+        } else if (total <= 400) {
+          for (var r2 = 0; r2 < 3; r2++) {
+            for (var c2 = 0; c2 < 3; c2++) {
+              var x = 252 + c2 * 36, y = 76 + r2 * 36;
+              html += '<rect x="' + x + '" y="' + y + '" width="34" height="34" rx="6" fill="#86efac" stroke="#15803d" stroke-width="1.8" />';
+              html += '<circle cx="' + (x + 12) + '" cy="' + (y + 12) + '" r="3.5" fill="#166534" />';
+              html += '<circle cx="' + (x + 23) + '" cy="' + (y + 22) + '" r="3.5" fill="#166534" />';
+            }
+          }
+          lbl.textContent = 'Độ phóng đại: ' + total + '× (Thấy rõ từng tế bào & hạt lục lạp)';
+        } else {
+          html += '<rect x="256" y="80" width="98" height="96" rx="16" fill="#86efac" stroke="#15803d" stroke-width="3" />';
+          html += '<circle cx="295" cy="126" r="16" fill="#166534" opacity="0.85" />';
+          html += '<text x="295" y="130" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Nhân</text>';
+          html += '<ellipse cx="328" cy="104" rx="10" ry="6" fill="#15803d" />';
+          html += '<ellipse cx="326" cy="150" rx="10" ry="6" fill="#15803d" />';
+          lbl.textContent = 'Độ phóng đại: ' + total + '× (Phóng to siêu cận cảnh 1 tế bào!)';
+        }
+        field.innerHTML = html;
+      }
+
+      document.querySelectorAll('[data-eye]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          eye = Number(b.getAttribute('data-eye'));
+          document.querySelectorAll('[data-eye]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          renderCells();
+          if (predictor) predictor.reveal();
+        });
+      });
+      document.querySelectorAll('[data-obj]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          obj = Number(b.getAttribute('data-obj'));
+          document.querySelectorAll('[data-obj]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+          renderCells();
+          if (predictor) predictor.reveal();
+        });
+      });
+
+      var PARTS = {
+        thikinh: '<strong>👁️ Thị kính:</strong> Bộ phận đặt mắt vào quan sát, thường ghi 5× hoặc 10×.',
+        vatkinh: '<strong>🔬 Đĩa quay &amp; Vật kính:</strong> Bộ phận ở sát tiêu bản mẫu vật, có các mức 10×, 40×, 100×.',
+        bankinh: '<strong>🧫 Bàn kính:</strong> Nơi đặt lam kính chứa tiêu bản, có kẹp giữ cố định mẫu vật.',
+        den: '<strong>💡 Đèn chiếu sáng:</strong> Chiếu sáng xuyên qua mẫu vật mỏng để mắt thấy rõ tế bào.',
+        oc: '<strong>⚙️ Ốc to &amp; Ốc nhỏ:</strong> Vặn ốc to để tìm ảnh sơ bộ, sau đó vặn ốc nhỏ thật chậm để tinh chỉnh cho rõ nét.',
+        than: '<strong>🦾 Thân kính:</strong> Giá đỡ chắc chắn — khi di chuyển 1 tay phải cầm chặt vào thân kính.',
+        chan: '<strong>🧱 Chân đế kính:</strong> Giữ kính thăng bằng trên mặt phẳng — khi bê tay còn lại luôn đỡ dưới chân đế!'
+      };
+      document.querySelectorAll('[data-part]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          document.getElementById('partInfo').innerHTML = PARTS[el.getAttribute('data-part')] || '';
+        });
+      });
+      renderCells();
+
+      window.initLessonQuiz({
+        lessonId: 'ly-bai-04',
+        lessonLabel: 'Bài 4',
+        progressApi: window.SubjectProgress,
+        questions: [
+          { type: 'core', q: 'Câu 1: Kính hiển vi quang học có khả năng phóng to ảnh của vật trong khoảng bao nhiêu lần?', opts: ['3 đến 20 lần', '40 đến 3.000 lần', '10 đến 15 lần'], ans: 1, why: 'Kính hiển vi quang học phóng to 40–3.000 lần, vượt trội hơn hẳn kính lúp (3–20 lần).' },
+          { type: 'core', q: 'Câu 2: Bộ phận nào trên kính hiển vi dùng để tinh chỉnh chậm cho ảnh mẫu vật THẬT RÕ NÉT ở bước cuối?', opts: ['Ốc nhỏ', 'Công tắc đèn', 'Chân kính'], ans: 0, why: 'Bước 5: sau khi đã tìm thấy mẫu bằng ốc to, ta vặn Ốc nhỏ thật chậm cho ảnh thật sắc nét!' },
+          { type: 'trap', q: 'Câu 3: Khi mắt đang nhìn vào thị kính để tìm mẫu vật (Bước 4), ta phải vặn ốc to theo chiều nào?', opts: ['Vặn hạ vật kính xuống sát mạnh vào tiêu bản', 'Vặn nâng vật kính TỪ TỪ ĐI LÊN để không làm vỡ tiêu bản và xước vật kính', 'Tháo vật kính ra ngoài'], ans: 1, why: 'Bẫy thực hành rất hay gặp! Luôn hạ vật kính khi mắt nhìn bên ngoài, rồi lúc đặt mắt vào thị kính chỉ vặn NÂNG LÊN từ từ!' },
+          { type: 'trap', q: 'Câu 4: Khi di chuyển kính hiển vi từ tủ sang bàn thí nghiệm, cách cầm nào ĐÚNG?', opts: ['Một tay nắm ống thị kính xách lên', 'Một tay cầm thân kính, tay kia đỡ chắc dưới chân đế kính', 'Cầm vào bàn kính kéo trượt trên bàn'], ans: 1, why: 'Kính hiển vi rất nặng và tinh xảo: luôn 1 tay cầm thân kính, 1 tay đỡ chân đế!' },
+          { type: 'transfer', q: 'Câu 5: Khi soi tế bào vảy hành bằng Thị kính 10× và Vật kính 10× thì tổng độ phóng đại là bao nhiêu lần?', opts: ['20 lần', '100 lần', '1.000 lần'], ans: 1, why: 'Độ phóng đại = Thị kính × Vật kính = 10 × 10 = 100 lần!' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
