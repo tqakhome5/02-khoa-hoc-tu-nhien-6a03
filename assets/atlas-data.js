@@ -17,16 +17,16 @@ window.SUBJECT_ATLAS_CONFIG = {
   searchFilters: [
     { key: 'all', label: 'Tất cả' },
     { key: 'hk1', label: '🔑 Ôn thi HK1' },
-    { key: 'hoa', label: '🧪 Hoá học' },
     { key: 'ly', label: '⚡ Vật lí' },
+    { key: 'hoa', label: '🧪 Hoá học' },
     { key: 'sinh', label: '🌿 Sinh học' },
     { key: 'thien-van', label: '🌌 Thiên văn' },
     { key: 'interactive', label: '🔬 Mô phỏng & Quiz' }
   ],
   branchShortTitles: {
     hk1: 'Ôn thi HK1',
-    hoa: 'Hoá học',
     ly: 'Vật lí',
+    hoa: 'Hoá học',
     sinh: 'Sinh học',
     'thien-van': 'Thiên văn'
   },
@@ -74,62 +74,6 @@ window.SUBJECT_ATLAS_CONFIG = {
             { title: '3. 12 Bài gọn, Ma trận & Thẻ lật', href: 'on-tap-hk1.html#kien-thuc', trackKey: 'hk1:kien-thuc', kind: 'lesson', keywords: '12 bai tom tat ma tran so sanh che o flashcard the lat' },
             { title: '4. 9 Bài đề cương (3 dạng + Tự luận)', href: 'on-tap-hk1.html#de-cuong', trackKey: 'hk1:de-cuong', kind: 'lab', keywords: '9 bai de cuong gas 2110 khoa luong phan 7h15 11h35 da bong dung sai dien khuyet', progType: 'hk1-t' },
             { title: '5. Phòng Thi thử 45p & Checklist', href: 'on-tap-hk1.html#thi-thu', trackKey: 'hk1:thi-thu', kind: 'quiz', keywords: 'de thi thu 45 phut 16 cau tu luan checklist lam lai cau sai', progType: 'exam-hk1' }
-          ]
-        }
-      ]
-    },
-    {
-      key: 'hoa',
-      section: 'subjects',
-      title: 'Hoá học (Chương II–IV)',
-      icon: '🧪',
-      accent: 'var(--sub-hoa)',
-      items: [
-        {
-          key: 'hoa-hub',
-          title: '⭐ Trung tâm Ôn thi Hoá 6',
-          href: 'hoa-tong-quan-on-thi.html#ban-do',
-          keywords: 'tong quan hoa hoc 6 mindmap 3 nguyen ly bay thi flashcard tu luan 20 cau',
-          progType: 'exam-hoa',
-          children: [
-            { title: '1. Bản đồ SVG & 3 Nguyên lý Hoá', href: 'hoa-tong-quan-on-thi.html#ban-do', trackKey: 'hoa:ban-do', kind: 'lab', keywords: 'ban do tu duy hoa 6 3 nguyen ly goc hat nhiet do chat moi' },
-            { title: '2. Đấu Phản xạ 60s Hoá 6', href: 'hoa-tong-quan-on-thi.html#phan-xa', trackKey: 'hoa:phan-xa', kind: 'quiz', keywords: 'phan xa 60 giay hoa hoc combo streak' },
-            { title: '3. 5 Bẫy thi (Che ô) & 12 Flashcard', href: 'hoa-tong-quan-on-thi.html#on-nhanh', trackKey: 'hoa:on-nhanh', kind: 'lesson', keywords: 'bay thi hoa 6 che o so sanh flashcard' },
-            { title: '4. 8 Tự luận (Danh sách / Flashcard)', href: 'hoa-tong-quan-on-thi.html#tu-luan', trackKey: 'hoa:tu-luan', kind: 'lesson', keywords: '8 cau tu luan tai sao hoa 6 barem' },
-            { title: '5. Đề thi thử 20 câu Hoá 6', href: 'hoa-tong-quan-on-thi.html#thi-thu', trackKey: 'hoa:thi-thu', kind: 'quiz', keywords: 'de thi thu 20 cau hoa 6 lam lai cau sai', progType: 'exam-hoa' }
-          ]
-        },
-        {
-          key: 'hoa-c2',
-          title: 'Chương II: Chất quanh ta',
-          href: 'hoa-bai-09-su-da-dang-cua-chat.html',
-          keywords: 'chuong 2 chat quanh ta the ran long khi oxygen khong khi',
-          children: [
-            { title: 'Bài 9: Sự đa dạng của chất', href: 'hoa-bai-09-su-da-dang-cua-chat.html', trackKey: 'hoa:b9', kind: 'lab', lessonId: 'hoa-bai-09', keywords: 'bai 9 vat the chat dun muoi duong vat li hoa hoc' },
-            { title: 'Bài 10: Các thể của chất', href: 'hoa-bai-10-cac-the-cua-chat.html', trackKey: 'hoa:b10', kind: 'lab', lessonId: 'hoa-bai-10', keywords: 'bai 10 ran long khi nong chay dong dac bay hoi ngung tu soi 0 100' },
-            { title: 'Bài 11: Oxygen & Không khí', href: 'hoa-bai-11-oxygen-khong-khi.html', trackKey: 'hoa:b11', kind: 'lab', lessonId: 'hoa-bai-11', keywords: 'bai 11 oxygen oxi khong khi 78 21 up coc nen' }
-          ]
-        },
-        {
-          key: 'hoa-c3',
-          title: 'Chương III: Vật · Nguyên · Nhiên · TP',
-          href: 'hoa-bai-12-mot-so-vat-lieu.html',
-          keywords: 'chuong 3 vat lieu nguyen lieu nhien lieu luong thuc thuc pham',
-          children: [
-            { title: 'Bài 12: Một số vật liệu', href: 'hoa-bai-12-mot-so-vat-lieu.html', trackKey: 'hoa:b12', kind: 'lab', lessonId: 'hoa-bai-12', keywords: 'bai 12 vat lieu kim loai nhua cao su thuy tinh 3r mach dien' },
-            { title: 'Bài 13: Một số nguyên liệu', href: 'hoa-bai-13-mot-so-nguyen-lieu.html', trackKey: 'hoa:b13', kind: 'lab', lessonId: 'hoa-bai-13', keywords: 'bai 13 nguyen lieu da voi quang sat bauxite nhom acid' },
-            { title: 'Bài 14: Một số nhiên liệu', href: 'hoa-bai-14-mot-so-nhien-lieu.html', trackKey: 'hoa:b14', kind: 'lab', lessonId: 'hoa-bai-14', keywords: 'bai 14 nhien lieu hoa thach than da dau mo khi gas mo dau' },
-            { title: 'Bài 15: Lương thực, thực phẩm', href: 'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html', trackKey: 'hoa:b15', kind: 'lab', lessonId: 'hoa-bai-15', keywords: 'bai 15 luong thuc thuc pham dinh duong khay com carbohydrate protein lipid vitamin' }
-          ]
-        },
-        {
-          key: 'hoa-c4',
-          title: 'Chương IV: Hỗn hợp & Tách chất',
-          href: 'hoa-bai-16-hon-hop-cac-chat.html',
-          keywords: 'chuong 4 hon hop tach chat dung dich huyen phu nhu tuong loc co can chiet',
-          children: [
-            { title: 'Bài 16: Hỗn hợp các chất', href: 'hoa-bai-16-hon-hop-cac-chat.html', trackKey: 'hoa:b16', kind: 'lab', lessonId: 'hoa-bai-16', keywords: 'bai 16 hon hop dung dich huyen phu nhu tuong' },
-            { title: 'Bài 17: Tách chất khỏi hỗn hợp', href: 'hoa-bai-17-tach-chat-khoi-hon-hop.html', trackKey: 'hoa:b17', kind: 'lab', lessonId: 'hoa-bai-17', keywords: 'bai 17 tach chat loc co can chiet pheu' }
           ]
         }
       ]
@@ -198,6 +142,62 @@ window.SUBJECT_ATLAS_CONFIG = {
             { title: 'Bài 49: Năng lượng hao phí', href: 'ly-bai-49-nang-luong-hao-phi.html', trackKey: 'ly:b49', kind: 'lab', lessonId: 'ly-bai-49', keywords: 'bai 49 nang luong hao phi den led 80j soi dot 5j compact 20j' },
             { title: 'Bài 50: Năng lượng tái tạo', href: 'ly-bai-50-nang-luong-tai-tao.html', trackKey: 'ly:b50', kind: 'lab', lessonId: 'ly-bai-50', keywords: 'bai 50 nang luong tai tao mat troi gio nuoc dia nhiet sinh khoi urani' },
             { title: 'Bài 51: Tiết kiệm năng lượng', href: 'ly-bai-51-tiet-kiem-nang-luong.html', trackKey: 'ly:b51', kind: 'lab', lessonId: 'ly-bai-51', keywords: 'bai 51 tiet kiem nang luong chi phi den tai che' }
+          ]
+        }
+      ]
+    },
+    {
+      key: 'hoa',
+      section: 'subjects',
+      title: 'Hoá học (Chương II–IV)',
+      icon: '🧪',
+      accent: 'var(--sub-hoa)',
+      items: [
+        {
+          key: 'hoa-hub',
+          title: '⭐ Trung tâm Ôn thi Hoá 6',
+          href: 'hoa-tong-quan-on-thi.html#ban-do',
+          keywords: 'tong quan hoa hoc 6 mindmap 3 nguyen ly bay thi flashcard tu luan 20 cau',
+          progType: 'exam-hoa',
+          children: [
+            { title: '1. Bản đồ SVG & 3 Nguyên lý Hoá', href: 'hoa-tong-quan-on-thi.html#ban-do', trackKey: 'hoa:ban-do', kind: 'lab', keywords: 'ban do tu duy hoa 6 3 nguyen ly goc hat nhiet do chat moi' },
+            { title: '2. Đấu Phản xạ 60s Hoá 6', href: 'hoa-tong-quan-on-thi.html#phan-xa', trackKey: 'hoa:phan-xa', kind: 'quiz', keywords: 'phan xa 60 giay hoa hoc combo streak' },
+            { title: '3. 5 Bẫy thi (Che ô) & 12 Flashcard', href: 'hoa-tong-quan-on-thi.html#on-nhanh', trackKey: 'hoa:on-nhanh', kind: 'lesson', keywords: 'bay thi hoa 6 che o so sanh flashcard' },
+            { title: '4. 8 Tự luận (Danh sách / Flashcard)', href: 'hoa-tong-quan-on-thi.html#tu-luan', trackKey: 'hoa:tu-luan', kind: 'lesson', keywords: '8 cau tu luan tai sao hoa 6 barem' },
+            { title: '5. Đề thi thử 20 câu Hoá 6', href: 'hoa-tong-quan-on-thi.html#thi-thu', trackKey: 'hoa:thi-thu', kind: 'quiz', keywords: 'de thi thu 20 cau hoa 6 lam lai cau sai', progType: 'exam-hoa' }
+          ]
+        },
+        {
+          key: 'hoa-c2',
+          title: 'Chương II: Chất quanh ta',
+          href: 'hoa-bai-09-su-da-dang-cua-chat.html',
+          keywords: 'chuong 2 chat quanh ta the ran long khi oxygen khong khi',
+          children: [
+            { title: 'Bài 9: Sự đa dạng của chất', href: 'hoa-bai-09-su-da-dang-cua-chat.html', trackKey: 'hoa:b9', kind: 'lab', lessonId: 'hoa-bai-09', keywords: 'bai 9 vat the chat dun muoi duong vat li hoa hoc' },
+            { title: 'Bài 10: Các thể của chất', href: 'hoa-bai-10-cac-the-cua-chat.html', trackKey: 'hoa:b10', kind: 'lab', lessonId: 'hoa-bai-10', keywords: 'bai 10 ran long khi nong chay dong dac bay hoi ngung tu soi 0 100' },
+            { title: 'Bài 11: Oxygen & Không khí', href: 'hoa-bai-11-oxygen-khong-khi.html', trackKey: 'hoa:b11', kind: 'lab', lessonId: 'hoa-bai-11', keywords: 'bai 11 oxygen oxi khong khi 78 21 up coc nen' }
+          ]
+        },
+        {
+          key: 'hoa-c3',
+          title: 'Chương III: Vật · Nguyên · Nhiên · TP',
+          href: 'hoa-bai-12-mot-so-vat-lieu.html',
+          keywords: 'chuong 3 vat lieu nguyen lieu nhien lieu luong thuc thuc pham',
+          children: [
+            { title: 'Bài 12: Một số vật liệu', href: 'hoa-bai-12-mot-so-vat-lieu.html', trackKey: 'hoa:b12', kind: 'lab', lessonId: 'hoa-bai-12', keywords: 'bai 12 vat lieu kim loai nhua cao su thuy tinh 3r mach dien' },
+            { title: 'Bài 13: Một số nguyên liệu', href: 'hoa-bai-13-mot-so-nguyen-lieu.html', trackKey: 'hoa:b13', kind: 'lab', lessonId: 'hoa-bai-13', keywords: 'bai 13 nguyen lieu da voi quang sat bauxite nhom acid' },
+            { title: 'Bài 14: Một số nhiên liệu', href: 'hoa-bai-14-mot-so-nhien-lieu.html', trackKey: 'hoa:b14', kind: 'lab', lessonId: 'hoa-bai-14', keywords: 'bai 14 nhien lieu hoa thach than da dau mo khi gas mo dau' },
+            { title: 'Bài 15: Lương thực, thực phẩm', href: 'hoa-bai-15-mot-so-luong-thuc-thuc-pham.html', trackKey: 'hoa:b15', kind: 'lab', lessonId: 'hoa-bai-15', keywords: 'bai 15 luong thuc thuc pham dinh duong khay com carbohydrate protein lipid vitamin' }
+          ]
+        },
+        {
+          key: 'hoa-c4',
+          title: 'Chương IV: Hỗn hợp & Tách chất',
+          href: 'hoa-bai-16-hon-hop-cac-chat.html',
+          keywords: 'chuong 4 hon hop tach chat dung dich huyen phu nhu tuong loc co can chiet',
+          children: [
+            { title: 'Bài 16: Hỗn hợp các chất', href: 'hoa-bai-16-hon-hop-cac-chat.html', trackKey: 'hoa:b16', kind: 'lab', lessonId: 'hoa-bai-16', keywords: 'bai 16 hon hop dung dich huyen phu nhu tuong' },
+            { title: 'Bài 17: Tách chất khỏi hỗn hợp', href: 'hoa-bai-17-tach-chat-khoi-hon-hop.html', trackKey: 'hoa:b17', kind: 'lab', lessonId: 'hoa-bai-17', keywords: 'bai 17 tach chat loc co can chiet pheu' }
           ]
         }
       ]
