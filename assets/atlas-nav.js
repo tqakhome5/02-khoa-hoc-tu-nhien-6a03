@@ -1,6 +1,6 @@
 /**
- * assets/atlas-nav.js — Động Cơ Bản Đồ Cây Tri Thức Atlas v3.3.1 (Dùng Chung 100% Hệ 5 Môn 6A03)
- * Chuẩn Global Skill sgk-to-web v3.3 (Monolithic Continuous Rail 100vh + Resizable Bounded Sidebar #atlasResizeHandle 256-390px + Crisp Single-Line Architectural Tree + Docusaurus Data-Driven + Khan Academy Mastery):
+ * assets/atlas-nav.js — Động Cơ Bản Đồ Cây Tri Thức Atlas v4.2 (Dùng Chung 100% Hệ 5 Môn 6A03)
+ * Chuẩn Global Skill sgk-to-web v4.2 (Monolithic Continuous Rail 100vh + Resizable Bounded Sidebar #atlasResizeHandle 256-390px + Crisp Single-Line Architectural Tree + Quick Lesson Picker đa năng 2 mô hình + Docusaurus Data-Driven + Khan Academy Mastery):
  * - Đọc toàn bộ cấu hình môn học từ assets/atlas-data.js (window.SUBJECT_ATLAS_CONFIG).
  * - Single-Tree Vertical Navigation (100vh), Accordion autoCollapseCategories, Breadcrumb 4 tầng sống,
  *   Bottom Pager chống Pogo-Sticking, Mobile Node Bar, Trí nhớ lá ✓ & Học tiếp bền vững qua F5,
@@ -391,12 +391,84 @@
     return html;
   }
 
+  function getPickerLessons() {
+    return (SEARCH_LESSONS_INDEX || []).filter(function (ls) {
+      return ls && ls.href && ls.cat !== 'nang-cao' && ls.cat !== 'on-thi';
+    });
+  }
+
+  function buildLessonPickerGroups() {
+    var list = getPickerLessons();
+    var groups = [];
+    var byGroup = {};
+    var api = getProgressAPI();
+    var allProg = (api && api.getAll) ? api.getAll() : {};
+    var tasks = allProg.hk1Tasks || {};
+    var lessonsMap = allProg.lessons || {};
+    var visited = getVisitedMap();
+    var doneTotal = 0;
+
+    list.forEach(function (ls) {
+      var rawHref = String(ls.href || '');
+      var hasBaiQuery = rawHref.indexOf('?bai=') !== -1;
+      var baseFile = rawHref.split('#')[0].split('?')[0];
+      var groupKey = '';
+      var groupTitle = '';
+      var chId = '';
+
+      if (hasBaiQuery) {
+        groupKey = 'file:' + baseFile;
+        var chMatch = baseFile.match(/chuong-(\d+)/i);
+        chId = chMatch ? ('ch' + (chMatch[1].length === 1 ? '0' + chMatch[1] : chMatch[1])) : baseFile.replace(/\.html$/i, '');
+        var pParts = String(ls.path || '').split('·');
+        if (pParts.length >= 2) groupTitle = pParts[0].trim() + ' · ' + pParts[1].trim();
+        else groupTitle = ls.path || baseFile;
+      } else {
+        var cleanPath = String(ls.path || '').replace(/\s*\((?:SGK|tr\.)[^)]*\)/gi, '').trim();
+        groupTitle = cleanPath || baseFile;
+        groupKey = 'path:' + groupTitle;
+        chId = baseFile.replace(/\.html$/i, '');
+      }
+
+      if (!byGroup[groupKey]) {
+        byGroup[groupKey] = {
+          file: hasBaiQuery ? baseFile : '',
+          chId: chId,
+          cat: ls.cat || 'all',
+          title: groupTitle,
+          items: []
+        };
+        groups.push(byGroup[groupKey]);
+      }
+      var grp = byGroup[groupKey];
+      var idxInChapter = grp.items.length;
+      var taskDone = !!tasks['lesson-' + grp.chId + '-' + idxInChapter] || !!(ls.lessonId && tasks['lesson-' + ls.lessonId]);
+      var starRec = (ls.lessonId && lessonsMap[ls.lessonId]) ? lessonsMap[ls.lessonId] : null;
+      var stars = (starRec && Number(starRec.stars) > 0) ? Number(starRec.stars) : 0;
+      var visitedDone = !!(ls.trackKey && visited[ls.trackKey]);
+      var isDone = taskDone || stars > 0 || visitedDone;
+      if (isDone) doneTotal++;
+      grp.items.push({
+        title: ls.title,
+        href: ls.href,
+        file: baseFile,
+        cat: ls.cat || 'all',
+        idx: idxInChapter,
+        stars: stars,
+        done: isDone
+      });
+    });
+
+    return { groups: groups, total: list.length, done: doneTotal };
+  }
+
   function renderSidebarHTML(openKeys, openSubKeys, projectsOpen) {
     var file = getCurrentFile();
     var hash = getCanonicalHash(file, window.location.hash || '');
     var isHome = (file === 'index.html');
     var api = getProgressAPI();
     var summary = api && api.getSummary ? api.getSummary() : null;
+    var pickerInfo = buildLessonPickerGroups();
 
     var coreBranches = SUBJECT_ATLAS.filter(function (b) { return b.section === 'core'; });
     var subjectBranches = SUBJECT_ATLAS.filter(function (b) { return b.section !== 'core'; });
@@ -420,7 +492,13 @@
         '<a href="index.html" title="' + escapeHtml(HOME_LABEL) + '" class="khtn-tree-home ' + (isHome ? 'is-active' : '') + '"' + (isHome ? ' aria-current="page"' : '') + '>' +
           '<span class="truncate">' + HOME_LABEL + '</span>' +
           (summary && summary.totalStars > 0 ? '<span class="khtn-tree-badge">⭐' + summary.totalStars + '</span>' : '') +
-        '</a>';
+        '</a>' +
+        (pickerInfo.total > 0
+          ? '<button type="button" id="atlasLessonPickerBtn" class="khtn-tree-home khtn-tree-picker-btn" title="Chọn nhanh 1 trong ' + pickerInfo.total + ' Bài học để Ôn nhanh 5 phút">' +
+              '<span class="truncate">⚡ Chọn nhanh ' + pickerInfo.total + ' Bài</span>' +
+              (pickerInfo.done > 0 ? '<span class="khtn-tree-done khtn-nums">' + pickerInfo.done + '/' + pickerInfo.total + '✓</span>' : '') +
+            '</button>'
+          : '');
 
     coreBranches.forEach(function (branch) { html += renderBranchHTML(branch, openKeys, openSubKeys, file, hash); });
 
@@ -535,10 +613,10 @@
         href: ls.href,
         cat: ls.cat || 'all',
         kind: ls.kind || 'lesson',
-        kindLabel: '📖 Bài SGK',
+        kindLabel: ls.kindLabel || '📖 Bài SGK',
         priority: 22,
         searchTitle: normalizeVi(ls.title),
-        searchAll: normalizeVi(ls.title + ' ' + ls.path + ' ' + (ls.kw || ''))
+        searchAll: normalizeVi(ls.title + ' ' + ls.path + ' ' + (ls.kw || ls.keywords || ''))
       });
     });
 
@@ -1085,6 +1163,135 @@
       if (modal) modal.classList.remove('is-open');
     }
 
+    /* Bảng Chọn Nhanh Bài học (Quick Lesson Picker v4.2 — dùng chung cho cả 5 môn 6A03) */
+    var pickerCat = 'all';
+
+    function closeLessonPicker() {
+      var modal = document.getElementById('khtnLessonPickerModal');
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    function renderLessonPickerBody() {
+      var body = document.getElementById('khtnLessonPickerBody');
+      var meta = document.getElementById('khtnLessonPickerMeta');
+      var filtersEl = document.getElementById('khtnLessonPickerFilters');
+      if (!body) return;
+
+      var info = buildLessonPickerGroups();
+      if (meta) {
+        meta.innerHTML = 'Đã ôn <strong class="khtn-nums" style="color: var(--ok);">' + info.done + ' / ' + info.total + '</strong> bài · Bấm bài bất kỳ để vào thẳng Không gian Ôn 5 Phút!';
+      }
+
+      if (filtersEl) {
+        var existingCats = {};
+        info.groups.forEach(function (g) {
+          if (g.cat) existingCats[g.cat] = true;
+        });
+        var seenCat = {};
+        var cats = [{ key: 'all', label: 'Tất cả (' + info.total + ' bài)' }];
+        SUBJECT_ATLAS.forEach(function (b) {
+          if (b && b.key && existingCats[b.key] && !seenCat[b.key]) {
+            seenCat[b.key] = true;
+            cats.push({ key: b.key, label: BRANCH_SHORT_TITLES[b.key] || b.title || b.key });
+          }
+        });
+        info.groups.forEach(function (g) {
+          if (g.cat && !seenCat[g.cat]) {
+            seenCat[g.cat] = true;
+            cats.push({ key: g.cat, label: BRANCH_SHORT_TITLES[g.cat] || g.cat });
+          }
+        });
+        if (cats.length > 2) {
+          filtersEl.innerHTML = cats.map(function (c) {
+            return '<button type="button" data-picker-cat="' + escapeHtml(c.key) + '" class="khtn-picker-filter-btn' + (pickerCat === c.key ? ' is-active' : '') + '">' + escapeHtml(c.label) + '</button>';
+          }).join('');
+          filtersEl.querySelectorAll('[data-picker-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              pickerCat = btn.getAttribute('data-picker-cat');
+              renderLessonPickerBody();
+            });
+          });
+        } else {
+          filtersEl.innerHTML = '';
+        }
+      }
+
+      var visibleGroups = info.groups.filter(function (g) {
+        return pickerCat === 'all' || g.cat === pickerCat;
+      });
+
+      body.innerHTML = visibleGroups.map(function (grp) {
+        var itemsHtml = grp.items.map(function (it) {
+          var statusHtml = it.stars > 0
+            ? '<span class="khtn-picker-check khtn-nums" aria-label="Đạt ' + it.stars + ' sao">⭐' + it.stars + ' ✓</span>'
+            : (it.done
+                ? '<span class="khtn-picker-check" aria-label="Đã ôn xong">✓</span>'
+                : '<span class="khtn-picker-arrow" aria-hidden="true">→</span>');
+          return (
+            '<a href="' + escapeHtml(it.href) + '" data-picker-file="' + escapeHtml(it.file || grp.file) + '" data-picker-idx="' + it.idx + '" class="khtn-picker-item' + (it.done ? ' is-done' : '') + '">' +
+              '<span class="khtn-picker-item-title">' + escapeHtml(it.title) + '</span>' +
+              statusHtml +
+            '</a>'
+          );
+        }).join('');
+        return (
+          '<section class="khtn-picker-group">' +
+            '<h3 class="khtn-picker-group-title">' + escapeHtml(grp.title) + '</h3>' +
+            '<div class="khtn-picker-grid">' + itemsHtml + '</div>' +
+          '</section>'
+        );
+      }).join('');
+
+      body.querySelectorAll('.khtn-picker-item').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var targetFile = a.getAttribute('data-picker-file');
+          var idx = parseInt(a.getAttribute('data-picker-idx'), 10);
+          if (targetFile === getCurrentFile() && window.ChapterEngine && typeof window.ChapterEngine.openLesson === 'function') {
+            e.preventDefault();
+            closeLessonPicker();
+            window.ChapterEngine.showPanel('ly-thuyet');
+            window.ChapterEngine.openLesson(idx, true);
+            return;
+          }
+          closeLessonPicker();
+        });
+      });
+    }
+
+    function openLessonPicker() {
+      var modal = document.getElementById('khtnLessonPickerModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'khtnLessonPickerModal';
+        modal.className = 'khtn-search-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-label', 'Bảng Chọn Nhanh Bài học Ôn 5 phút');
+        modal.innerHTML =
+          '<div class="khtn-search-backdrop" data-close-picker="1"></div>' +
+          '<div class="khtn-picker-dialog" style="position:relative;z-index:1;">' +
+            '<div class="khtn-picker-head">' +
+              '<div>' +
+                '<div class="khtn-picker-title">⚡ Chọn nhanh Bài học — Ôn nhanh 5 phút (' + escapeHtml(SUBJECT_SHORT) + ')</div>' +
+                '<div id="khtnLessonPickerMeta" class="khtn-picker-meta"></div>' +
+              '</div>' +
+              '<button type="button" id="khtnLessonPickerClose" class="khtn-sidebar-icon-btn" aria-label="Đóng bảng chọn bài">' + SVG_CLOSE + '</button>' +
+            '</div>' +
+            '<div id="khtnLessonPickerFilters" class="khtn-picker-filters"></div>' +
+            '<div id="khtnLessonPickerBody" class="khtn-picker-body"></div>' +
+          '</div>';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal || (e.target && e.target.closest('[data-close-picker]'))) closeLessonPicker();
+        });
+        var closeBtn = document.getElementById('khtnLessonPickerClose');
+        if (closeBtn) closeBtn.addEventListener('click', closeLessonPicker);
+      }
+      pickerCat = 'all';
+      renderLessonPickerBody();
+      modal.classList.add('is-open');
+    }
+
     setCollapsed(startCollapsed, false);
 
     function bindSidebarEvents() {
@@ -1094,6 +1301,8 @@
       if (mobClose) mobClose.addEventListener('click', function () { toggleMobileDrawer(false); });
       var sbSearch = document.getElementById('atlasSidebarSearchBtn');
       if (sbSearch) sbSearch.addEventListener('click', function () { toggleMobileDrawer(false); openSearchModal(); });
+      var sbPicker = document.getElementById('atlasLessonPickerBtn');
+      if (sbPicker) sbPicker.addEventListener('click', function () { toggleMobileDrawer(false); openLessonPicker(); });
 
       var projBtn = document.getElementById('atlasProjectsToggle');
       var projList = document.getElementById('atlasProjectsList');
@@ -1167,13 +1376,14 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
-      else if (e.key === 'Escape') { closeSearchModal(); toggleMobileDrawer(false); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); closeLessonPicker(); openSearchModal(); }
+      else if (e.key === 'Escape') { closeSearchModal(); closeLessonPicker(); toggleMobileDrawer(false); }
     });
 
     window.SubjectAtlas = window.KHTNAtlas = {
       refresh: refreshAtlasActive,
       openSearch: openSearchModal,
+      openLessonPicker: openLessonPicker,
       toggleSidebar: function () { setCollapsed(!shell.classList.contains('is-collapsed'), true); },
       setRoute: function (hash, opts) {
         var curFile = getCurrentFile();

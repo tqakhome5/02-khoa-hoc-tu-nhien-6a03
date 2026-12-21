@@ -74,6 +74,8 @@
         <span id="mixBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Chọn 1 chất để pha vào nước!</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
           <svg viewBox="0 0 300 200" class="w-full max-w-[300px] h-auto" role="img" aria-label="Cốc thí nghiệm pha dung dịch, huyền phù và nhũ tương">
@@ -115,7 +117,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
@@ -123,7 +125,23 @@
     </section>
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Khi khuấy đều đường, bột sắn dây và dầu ăn vào 3 cốc nước riêng biệt (Hình 16.3), cốc nào tạo ra DUNG DỊCH đồng nhất trong suốt?',
+      choices: [
+        'Chỉ cốc nước đường',
+        'Cốc nước bột sắn dây',
+        'Cốc nước lắc với dầu ăn'
+      ],
+      correctIndex: 0,
+      revealText: 'Chỉ cốc nước đường tan hoàn toàn thành dung dịch trong suốt! Bột sắn dây là huyền phù (hạt rắn lơ lửng đục), còn dầu ăn lắc nước là nhũ tương (giọt lỏng không tan).'
+    });
+
     function mixCup(type) {
       var liq = document.getElementById('cupLiquid'), sol = document.getElementById('solidBits'), oil = document.getElementById('oilDrops');
       var title = document.getElementById('cupTitle'), badge = document.getElementById('mixBadge'), exp = document.getElementById('mixExplain');
@@ -145,51 +163,21 @@
         badge.textContent = '🧴 Nhũ tương (Lỏng + Lỏng)';
         exp.innerHTML = '<strong>Nhũ tương:</strong> Các giọt dầu lỏng lơ lửng trong nước (không đồng nhất). Hộp sữa cũng là nhũ tương nên mới có dòng <em>"Lắc đều trước khi uống"</em>!';
       }
+      if (predictor) predictor.reveal();
     }
 
-    var QUESTIONS = [
-      { q: 'Câu 1: Chất nào sau đây là CHẤT TINH KHIẾT?', opts: ['Nước cam vắt', 'Nước cất pha thuốc tiêm', 'Nước biển'], ans: 1, why: 'Nước cất chỉ chứa duy nhất 1 chất là nước; nước cam và nước biển đều là hỗn hợp nhiều chất.' },
-      { q: 'Câu 2: Khi hoà tan đường vào nước tạo thành nước đường, chất nào là DUNG MÔI và chất nào là CHẤT TAN?', opts: ['Nước là dung môi, đường là chất tan', 'Đường là dung môi, nước là chất tan', 'Cả hai đều là chất tan'], ans: 0, why: 'Nước hoà tan đường nên nước là dung môi, đường là chất tan, nước đường là dung dịch!' },
-      { q: 'Câu 3: Cốc nước bột sắn dây trắng đục (hạt rắn lơ lửng trong nước) thuộc loại hỗn hợp nào?', opts: ['Dung dịch', 'Huyền phù', 'Nhũ tương'], ans: 1, why: 'Hạt chất rắn lơ lửng trong chất lỏng gọi là huyền phù!' },
-      { q: 'Câu 4: Để pha đường tan NHANH và được NHIỀU hơn vào nước, ta nên làm gì?', opts: ['Dùng nước đá lạnh và để yên', 'Dùng nước nóng, khuấy đều và dùng đường hạt nhỏ', 'Cho thêm dầu ăn vào'], ans: 1, why: 'Đa số chất rắn tan nhanh và nhiều hơn trong nước nóng, khi khuấy đều và nghiền nhỏ!' },
-      { q: 'Câu 5: Khi mở nắp chai nước ngọt có gas thấy bọt khí sủi lên. Bọt khí đó chứng tỏ điều gì?', opts: ['Chất khí (CO₂) cũng có thể hoà tan được trong nước', 'Nước ngọt đang sôi ở 100°C', 'Chất khí không bao giờ tan trong nước'], ans: 0, why: 'Khí carbon dioxide (CO₂) được nén tan trong nước ngọt, khi mở nắp áp suất giảm nên bọt khí thoát ra!' }
-    ];
-    var answered = {}, stars = 0;
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer'); box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div'); card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html; box.appendChild(card);
-      });
-    }
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return; answered[qIdx] = true;
-      var item = QUESTIONS[qIdx], isRight = (oIdx === item.ans), fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i); b.disabled = true;
-        if (i === item.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        else if (i === oIdx && !isRight) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
-      });
-      if (isRight) { stars++; fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400'; fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why; }
-      else { fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400'; fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why; }
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-16', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish'); fin.classList.remove('hidden');
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + (stars === 5 ? '🏆 Quá đỉnh! Trọn 5/5 sao Bài 16!' : '👏 Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!') + '</div>';
-      }
-    }
-    function resetQuiz() { answered = {}; stars = 0; document.getElementById('starScore').textContent = '⭐ 0 / 5'; document.getElementById('quizFinish').classList.add('hidden'); renderQuiz(); }
-    renderQuiz();
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-16',
+      lessonLabel: 'Bài 16',
+      progressApi: window.SubjectProgress,
+      questions: [
+        { type: 'core', q: 'Câu 1: Chất nào sau đây là CHẤT TINH KHIẾT?', opts: ['Nước cam vắt', 'Nước cất pha thuốc tiêm', 'Nước biển'], ans: 1, why: 'Nước cất chỉ chứa duy nhất 1 chất là nước; nước cam và nước biển đều là hỗn hợp nhiều chất.' },
+        { type: 'core', q: 'Câu 2: Khi hoà tan đường vào nước tạo thành nước đường, chất nào là DUNG MÔI và chất nào là CHẤT TAN?', opts: ['Nước là dung môi, đường là chất tan', 'Đường là dung môi, nước là chất tan', 'Cả hai đều là chất tan'], ans: 0, why: 'Nước hoà tan đường nên nước là dung môi, đường là chất tan, nước đường là dung dịch!' },
+        { type: 'trap', q: 'Câu 3: Cốc nước bột sắn dây trắng đục (hạt rắn lơ lửng trong nước) thuộc loại hỗn hợp nào?', opts: ['Dung dịch', 'Huyền phù', 'Nhũ tương'], ans: 1, why: 'Hạt chất rắn lơ lửng trong chất lỏng gọi là huyền phù!' },
+        { type: 'core', q: 'Câu 4: Để pha đường tan NHANH và được NHIỀU hơn vào nước, ta nên làm gì?', opts: ['Dùng nước đá lạnh và để yên', 'Dùng nước nóng, khuấy đều và dùng đường hạt nhỏ', 'Cho thêm dầu ăn vào'], ans: 1, why: 'Đa số chất rắn tan nhanh và nhiều hơn trong nước nóng, khi khuấy đều và nghiền nhỏ!' },
+        { type: 'transfer', q: 'Câu 5: Khi mở nắp chai nước ngọt có gas thấy bọt khí sủi lên. Bọt khí đó chứng tỏ điều gì?', opts: ['Chất khí (CO₂) cũng có thể hoà tan được trong nước', 'Nước ngọt đang sôi ở 100°C', 'Chất khí không bao giờ tan trong nước'], ans: 0, why: 'Khí carbon dioxide (CO₂) được nén tan trong nước ngọt, khi mở nắp áp suất giảm nên bọt khí thoát ra!' }
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

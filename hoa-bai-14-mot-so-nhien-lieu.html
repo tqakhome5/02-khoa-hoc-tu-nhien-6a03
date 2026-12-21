@@ -73,6 +73,8 @@
         <span id="oilBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">Bấm vào từng lớp mỏ dầu!</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
           <svg viewBox="0 0 320 200" class="w-full max-w-[320px] h-auto" role="img" aria-label="Sơ đồ cấu trúc 3 lớp của mỏ dầu: Khí, Dầu, Nước">
@@ -115,7 +117,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
@@ -123,7 +125,23 @@
     </section>
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Trong mỏ dầu dưới lòng đất (Hình 14.2), vì sao lớp Dầu mỏ luôn nằm ở GIỮA lớp Khí và lớp Nước?',
+      choices: [
+        'Vì dầu mỏ nặng hơn khí nhưng nhẹ hơn nước và không tan trong nước',
+        'Vì dầu mỏ nặng nhất trong cả 3 lớp',
+        'Vì người ta bơm dầu vào giữa lòng đất'
+      ],
+      correctIndex: 0,
+      revealText: 'Chuẩn luôn! 3 lớp tự tách theo độ nặng nhẹ: Khí nhẹ nhất nổi trên cùng → Dầu mỏ nhẹ hơn nước, không tan nên nằm giữa → Nước nặng nhất nằm dưới cùng!'
+    });
+
     function pickLayer(k) {
       var badge = document.getElementById('oilBadge'), exp = document.getElementById('oilExplain');
       if (k === 'gas') {
@@ -136,51 +154,21 @@
         badge.textContent = '💧 Lớp Nước (nặng nhất)';
         exp.innerHTML = '<strong>Lớp Nước</strong> nặng nhất nên nằm dưới cùng. Khi áp suất giảm, người ta <strong>bơm thêm nước hoặc khí</strong> xuống dưới để đẩy dầu mỏ trồi lên!';
       }
+      if (predictor) predictor.reveal();
     }
 
-    var QUESTIONS = [
-      { q: 'Câu 1: Nhóm chất nào sau đây đều là NHIÊN LIỆU?', opts: ['Cát, đá vôi, thuỷ tinh', 'Than đá, xăng, khí gas', 'Muối ăn, nước cất, sắt'], ans: 1, why: 'Than đá (rắn), xăng (lỏng), khí gas (khí) đều cháy được và toả nhiều nhiệt!' },
-      { q: 'Câu 2: Trong cấu trúc mỏ dầu (Hình 14.2 SGK), thứ tự 3 lớp từ TRÊN xuống DƯỚI là gì?', opts: ['Nước → Dầu → Khí', 'Khí → Dầu → Nước', 'Dầu → Nước → Khí'], ans: 1, why: 'Khí nhẹ nhất nằm trên, dầu nhẹ hơn nước nằm giữa, nước nặng nhất nằm dưới cùng!' },
-      { q: 'Câu 3: Trong các nhiên liệu hoá thạch, loại nào gây ô nhiễm môi trường NHIỀU NHẤT do chứa nhiều tạp chất?', opts: ['Than đá', 'Khí thiên nhiên', 'Năng lượng gió'], ans: 0, why: 'Than đá chứa nhiều tạp chất nên khi đốt sinh ra nhiều khói bụi và khí độc hại nhất.' },
-      { q: 'Câu 4: Nguồn năng lượng nào sau đây là NĂNG LƯỢNG TÁI TẠO (dùng thay thế nhiên liệu hoá thạch)?', opts: ['Than đá và dầu mỏ', 'Năng lượng Mặt Trời, gió, thuỷ điện', 'Xăng và dầu hoả'], ans: 1, why: 'Mặt Trời, gió, nước là nguồn năng lượng tái tạo sạch và vô tận!' },
-      { q: 'Câu 5: Khi mở nắp bình xăng ta ngửi thấy mùi xăng rất rõ. Điều đó chứng tỏ xăng có tính chất gì?', opts: ['Dễ bay hơi (và rất dễ bắt lửa, cần để xa nguồn lửa!)', 'Không bao giờ bay hơi', 'Rất nặng và ở thể rắn'], ans: 0, why: 'Xăng rất dễ bay hơi và cực kỳ dễ bắt lửa — tuyệt đối không mang lửa lại gần cây xăng!' }
-    ];
-    var answered = {}, stars = 0;
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer'); box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div'); card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html; box.appendChild(card);
-      });
-    }
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return; answered[qIdx] = true;
-      var item = QUESTIONS[qIdx], isRight = (oIdx === item.ans), fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i); b.disabled = true;
-        if (i === item.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        else if (i === oIdx && !isRight) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
-      });
-      if (isRight) { stars++; fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400'; fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why; }
-      else { fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400'; fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why; }
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-14', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish'); fin.classList.remove('hidden');
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + (stars === 5 ? '🏆 Quá đỉnh! Trọn 5/5 sao Bài 14!' : '👏 Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!') + '</div>';
-      }
-    }
-    function resetQuiz() { answered = {}; stars = 0; document.getElementById('starScore').textContent = '⭐ 0 / 5'; document.getElementById('quizFinish').classList.add('hidden'); renderQuiz(); }
-    renderQuiz();
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-14',
+      lessonLabel: 'Bài 14',
+      progressApi: window.SubjectProgress,
+      questions: [
+        { type: 'core', q: 'Câu 1: Nhóm chất nào sau đây đều là NHIÊN LIỆU?', opts: ['Cát, đá vôi, thuỷ tinh', 'Than đá, xăng, khí gas', 'Muối ăn, nước cất, sắt'], ans: 1, why: 'Than đá (rắn), xăng (lỏng), khí gas (khí) đều cháy được và toả nhiều nhiệt!' },
+        { type: 'core', q: 'Câu 2: Trong cấu trúc mỏ dầu (Hình 14.2 SGK), thứ tự 3 lớp từ TRÊN xuống DƯỚI là gì?', opts: ['Nước → Dầu → Khí', 'Khí → Dầu → Nước', 'Dầu → Nước → Khí'], ans: 1, why: 'Khí nhẹ nhất nằm trên, dầu nhẹ hơn nước nằm giữa, nước nặng nhất nằm dưới cùng!' },
+        { type: 'trap', q: 'Câu 3: Trong các nhiên liệu hoá thạch, loại nào gây ô nhiễm môi trường NHIỀU NHẤT do chứa nhiều tạp chất?', opts: ['Than đá', 'Khí thiên nhiên', 'Năng lượng gió'], ans: 0, why: 'Than đá chứa nhiều tạp chất nên khi đốt sinh ra nhiều khói bụi và khí độc hại nhất.' },
+        { type: 'core', q: 'Câu 4: Nguồn năng lượng nào sau đây là NĂNG LƯỢNG TÁI TẠO (dùng thay thế nhiên liệu hoá thạch)?', opts: ['Than đá và dầu mỏ', 'Năng lượng Mặt Trời, gió, thuỷ điện', 'Xăng và dầu hoả'], ans: 1, why: 'Mặt Trời, gió, nước là nguồn năng lượng tái tạo sạch và vô tận!' },
+        { type: 'transfer', q: 'Câu 5: Khi mở nắp bình xăng ta ngửi thấy mùi xăng rất rõ. Điều đó chứng tỏ xăng có tính chất gì?', opts: ['Dễ bay hơi (và rất dễ bắt lửa, cần để xa nguồn lửa!)', 'Không bao giờ bay hơi', 'Rất nặng và ở thể rắn'], ans: 0, why: 'Xăng rất dễ bay hơi và cực kỳ dễ bắt lửa — tuyệt đối không mang lửa lại gần cây xăng!' }
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

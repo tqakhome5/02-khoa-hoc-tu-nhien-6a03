@@ -71,6 +71,8 @@
         <span id="sepBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">🔽 Bộ dụng cụ Lọc</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
           <svg viewBox="0 0 300 210" class="w-full max-w-[300px] h-auto" role="img" aria-label="Mô phỏng 3 phương pháp tách chất: Lọc, Cô cạn, Chiết">
@@ -147,7 +149,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
@@ -155,7 +157,23 @@
     </section>
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Nếu muốn tách riêng DẦU ĂN nổi trên mặt NƯỚC, dùng giấy lọc có tách được hai chất lỏng này không?',
+      choices: [
+        'Được, dầu ăn bị giữ hết lại trên giấy lọc',
+        'Không! Phải dùng PHỄU CHIẾT vì cả hai đều là chất lỏng chui qua giấy lọc',
+        'Chỉ cần đun sôi là dầu ăn tự biến mất'
+      ],
+      correctIndex: 1,
+      revealText: 'Chính xác! Giấy lọc chỉ giữ được chất rắn không tan (như cát). Để tách 2 chất lỏng không tan tách lớp như dầu ăn và nước, ta phải dùng PHỄU CHIẾT!'
+    });
+
     function showRig(k) {
       document.getElementById('rigFilter').setAttribute('opacity', k === 'filter' ? '1' : '0');
       document.getElementById('rigEvap').setAttribute('opacity', k === 'evap' ? '1' : '0');
@@ -171,51 +189,21 @@
         badge.textContent = '🧪 Phễu Chiết dầu ăn & nước';
         exp.innerHTML = '<strong>Phương pháp CHIẾT (Hình 17.6 SGK):</strong> Dầu ăn nhẹ hơn và không tan trong nước nên nổi lên trên. Mở khoá từ từ cho nước chảy xuống trước, đến lớp dầu thì đóng khoá lại!';
       }
+      if (predictor) predictor.reveal();
     }
 
-    var QUESTIONS = [
-      { q: 'Câu 1: Để tách CÁT không tan ra khỏi nước, ta dùng phương pháp nào nhanh và chuẩn nhất?', opts: ['Lọc qua giấy lọc', 'Cô cạn', 'Chiết bằng phễu chiết'], ans: 0, why: 'Lọc dùng để tách chất rắn không tan (cát) ra khỏi chất lỏng (nước)!' },
-      { q: 'Câu 2: Diêm dân phơi nước biển dưới nắng gió để thu được muối ăn là áp dụng phương pháp nào?', opts: ['Lọc', 'Cô cạn (bay hơi nước)', 'Chiết'], ans: 1, why: 'Nước biển bay hơi hết, muối không bay hơi ở lại — đó chính là phương pháp cô cạn!' },
-      { q: 'Câu 3: Để tách hỗn hợp DẦU ĂN và NƯỚC (hai chất lỏng không tan vào nhau), ta dùng dụng cụ nào?', opts: ['Giấy lọc', 'Phễu chiết', 'Đèn cồn'], ans: 1, why: 'Phễu chiết tách riêng lớp nước ở dưới và lớp dầu ăn nổi ở trên!' },
-      { q: 'Câu 4: Đeo khẩu trang chống bụi mịn khi ra đường là ứng dụng của phương pháp tách chất nào?', opts: ['Lọc (tách hạt bụi rắn khỏi không khí)', 'Cô cạn', 'Chiết'], ans: 0, why: 'Khẩu trang giống như màng lọc giữ lại hạt bụi bẩn và cho không khí sạch đi qua!' },
-      { q: 'Câu 5: Nếu muối ăn bị lẫn với cát, ta tách muối riêng ra khỏi cát bằng cách nào?', opts: ['Hoà vào nước → Lọc bỏ cát → Cô cạn nước muối thu lại muối', 'Chỉ cần dùng phễu chiết', 'Chỉ cần đun nóng ngay lập tức'], ans: 0, why: 'Đỉnh cao! Hoà tan vào nước (muối tan, cát không tan) → Lọc bỏ cát → Cô cạn dung dịch thu lại muối sạch!' }
-    ];
-    var answered = {}, stars = 0;
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer'); box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div'); card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html; box.appendChild(card);
-      });
-    }
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return; answered[qIdx] = true;
-      var item = QUESTIONS[qIdx], isRight = (oIdx === item.ans), fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i); b.disabled = true;
-        if (i === item.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        else if (i === oIdx && !isRight) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
-      });
-      if (isRight) { stars++; fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400'; fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why; }
-      else { fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400'; fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why; }
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-17', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish'); fin.classList.remove('hidden');
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + (stars === 5 ? '🏆 Quá đỉnh! Trọn 5/5 sao Bài 17 — Chúc mừng bạn hoàn thành trọn bộ Hoá học 6!' : '👏 Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!') + '</div>';
-      }
-    }
-    function resetQuiz() { answered = {}; stars = 0; document.getElementById('starScore').textContent = '⭐ 0 / 5'; document.getElementById('quizFinish').classList.add('hidden'); renderQuiz(); }
-    renderQuiz();
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-17',
+      lessonLabel: 'Bài 17',
+      progressApi: window.SubjectProgress,
+      questions: [
+        { type: 'core', q: 'Câu 1: Để tách CÁT không tan ra khỏi nước, ta dùng phương pháp nào nhanh và chuẩn nhất?', opts: ['Lọc qua giấy lọc', 'Cô cạn', 'Chiết bằng phễu chiết'], ans: 0, why: 'Lọc dùng để tách chất rắn không tan (cát) ra khỏi chất lỏng (nước)!' },
+        { type: 'core', q: 'Câu 2: Diêm dân phơi nước biển dưới nắng gió để thu được muối ăn là áp dụng phương pháp nào?', opts: ['Lọc', 'Cô cạn (bay hơi nước)', 'Chiết'], ans: 1, why: 'Nước biển bay hơi hết, muối không bay hơi ở lại — đó chính là phương pháp cô cạn!' },
+        { type: 'core', q: 'Câu 3: Để tách hỗn hợp DẦU ĂN và NƯỚC (hai chất lỏng không tan vào nhau), ta dùng dụng cụ nào?', opts: ['Giấy lọc', 'Phễu chiết', 'Đèn cồn'], ans: 1, why: 'Phễu chiết tách riêng lớp nước ở dưới và lớp dầu ăn nổi ở trên!' },
+        { type: 'transfer', q: 'Câu 4: Đeo khẩu trang chống bụi mịn khi ra đường là ứng dụng của phương pháp tách chất nào?', opts: ['Lọc (tách hạt bụi rắn khỏi không khí)', 'Cô cạn', 'Chiết'], ans: 0, why: 'Khẩu trang giống như màng lọc giữ lại hạt bụi bẩn và cho không khí sạch đi qua!' },
+        { type: 'trap', q: 'Câu 5: Nếu muối ăn bị lẫn với cát, ta tách muối riêng ra khỏi cát bằng cách nào?', opts: ['Hoà vào nước → Lọc bỏ cát → Cô cạn nước muối thu lại muối', 'Chỉ cần dùng phễu chiết', 'Chỉ cần đun nóng ngay lập tức'], ans: 0, why: 'Đỉnh cao! Hoà tan vào nước (muối tan, cát không tan) → Lọc bỏ cát → Cô cạn dung dịch thu lại muối sạch!' }
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

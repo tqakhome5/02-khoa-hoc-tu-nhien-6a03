@@ -73,6 +73,8 @@
         <span id="expBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Chưa đun nóng</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
           <svg viewBox="0 0 340 200" class="w-full max-w-[340px] h-auto" role="img" aria-label="Thí nghiệm đun muối ăn và đường trong bát sứ">
@@ -127,7 +129,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
@@ -135,7 +137,23 @@
     </section>
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Khi đun nóng mạnh 2 bát sứ đựng muối ăn và đường trắng (Hình 9.3), chuyện gì sẽ xảy ra?',
+      choices: [
+        'Cả muối và đường đều cháy thành màu đen',
+        'Muối vẫn trắng, còn đường chảy lỏng rồi cháy nâu sẫm (tạo chất mới)',
+        'Cả hai đều bay hơi biến mất sạch'
+      ],
+      correctIndex: 1,
+      revealText: 'Muối ăn chỉ kêu lách tách nhưng vẫn là muối trắng; còn đường biến đổi thành chất mới màu nâu sẫm, vị đắng, bốc khói — đó là tính chất hoá học!'
+    });
+
     function setHeatStage(stage) {
       var flames = document.getElementById('flames');
       var sugar = document.getElementById('sugarMass');
@@ -170,52 +188,21 @@
         badge.textContent = '✅ Đường đã biến thành chất mới!';
         txt.innerHTML = '<strong>Kết luận:</strong> Muối ăn không biến đổi thành chất khác. Còn <strong>đường đã biến thành chất mới</strong> màu nâu sẫm, vị đắng và có khói — đó là <strong>tính chất hoá học</strong>!';
       }
+      if (stage >= 1 && predictor) predictor.reveal();
     }
 
-    var QUESTIONS = [
-      { q: 'Câu 1: Trong các vật sau (Hình 9.1 SGK), đâu là vật thể TỰ NHIÊN và là VẬT SỐNG?', opts: ['Cầu Long Biên', 'Con sư tử', 'Bánh mì'], ans: 1, why: 'Con sư tử có sẵn trong tự nhiên, biết ăn uống, lớn lên và sinh sản nên là vật thể tự nhiên & vật sống!' },
-      { q: 'Câu 2: Đặc điểm nào sau đây là TÍNH CHẤT VẬT LÍ của nước?', opts: ['Nước không màu, không mùi, sôi ở 100°C', 'Sắt để lâu bị gỉ nâu', 'Than cháy tạo khí carbon dioxide'], ans: 0, why: 'Màu sắc, mùi vị, nhiệt độ sôi không tạo ra chất mới nên là tính chất vật lí.' },
-      { q: 'Câu 3: Nhận xét nào nói về TÍNH CHẤT HOÁ HỌC của sắt?', opts: ['Đinh sắt cứng, màu trắng xám', 'Đinh sắt bị nam châm hút', 'Để lâu ngoài không khí, đinh sắt biến thành gỉ sắt màu nâu, giòn và xốp'], ans: 2, why: 'Sắt biến thành gỉ sắt (chất mới có màu nâu, giòn xốp) chính là tính chất hoá học!' },
-      { q: 'Câu 4: Khi đun nóng đường trong bát sứ đến khi chuyển màu nâu sẫm (làm nước hàng), đường thể hiện tính chất gì?', opts: ['Tính chất vật lí', 'Tính chất hoá học', 'Cả hai đều sai'], ans: 1, why: 'Đường đã biến đổi tạo ra chất mới màu nâu sẫm nên đây là tính chất hoá học.' },
-      { q: 'Câu 5: Chọn câu ĐÚNG về mối liên hệ giữa vật thể và chất:', opts: ['Chất tạo nên vật thể, ở đâu có vật thể là ở đó có chất', 'Mỗi vật thể chỉ được làm từ đúng 1 chất', 'Nước ngọt là vật thể tự nhiên'], ans: 0, why: 'Chuẩn luôn! Một vật thể có thể làm từ 1 chất hoặc nhiều chất (như cây kem gồm nước, đường, sữa...).' }
-    ];
-    var answered = {}, stars = 0;
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer'); box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div');
-        card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html; box.appendChild(card);
-      });
-    }
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return; answered[qIdx] = true;
-      var item = QUESTIONS[qIdx], isRight = (oIdx === item.ans), fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i); b.disabled = true;
-        if (i === item.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        else if (i === oIdx && !isRight) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
-      });
-      if (isRight) { stars++; fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400'; fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why; }
-      else { fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400'; fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why; }
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-09', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish'); fin.classList.remove('hidden');
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + (stars === 5 ? '🏆 Quá đỉnh! Trọn 5/5 sao Bài 9!' : '👏 Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!') + '</div>';
-      }
-    }
-    function resetQuiz() { answered = {}; stars = 0; document.getElementById('starScore').textContent = '⭐ 0 / 5'; document.getElementById('quizFinish').classList.add('hidden'); renderQuiz(); }
-    renderQuiz();
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-09',
+      lessonLabel: 'Bài 9',
+      progressApi: window.SubjectProgress,
+      questions: [
+        { type: 'core', q: 'Câu 1: Trong các vật sau (Hình 9.1 SGK), đâu là vật thể TỰ NHIÊN và là VẬT SỐNG?', opts: ['Cầu Long Biên', 'Con sư tử', 'Bánh mì'], ans: 1, why: 'Con sư tử có sẵn trong tự nhiên, biết ăn uống, lớn lên và sinh sản nên là vật thể tự nhiên & vật sống!' },
+        { type: 'core', q: 'Câu 2: Đặc điểm nào sau đây là TÍNH CHẤT VẬT LÍ của nước?', opts: ['Nước không màu, không mùi, sôi ở 100°C', 'Sắt để lâu bị gỉ nâu', 'Than cháy tạo khí carbon dioxide'], ans: 0, why: 'Màu sắc, mùi vị, nhiệt độ sôi không tạo ra chất mới nên là tính chất vật lí.' },
+        { type: 'trap', q: 'Câu 3: Nhận xét nào nói về TÍNH CHẤT HOÁ HỌC của sắt?', opts: ['Đinh sắt cứng, màu trắng xám', 'Đinh sắt bị nam châm hút', 'Để lâu ngoài không khí, đinh sắt biến thành gỉ sắt màu nâu, giòn và xốp'], ans: 2, why: 'Sắt biến thành gỉ sắt (chất mới có màu nâu, giòn xốp) chính là tính chất hoá học!' },
+        { type: 'transfer', q: 'Câu 4: Khi đun nóng đường trong bát sứ đến khi chuyển màu nâu sẫm (làm nước hàng), đường thể hiện tính chất gì?', opts: ['Tính chất vật lí', 'Tính chất hoá học', 'Cả hai đều sai'], ans: 1, why: 'Đường đã biến đổi tạo ra chất mới màu nâu sẫm nên đây là tính chất hoá học.' },
+        { type: 'trap', q: 'Câu 5: Chọn câu ĐÚNG về mối liên hệ giữa vật thể và chất:', opts: ['Chất tạo nên vật thể, ở đâu có vật thể là ở đó có chất', 'Mỗi vật thể chỉ được làm từ đúng 1 chất', 'Nước ngọt là vật thể tự nhiên'], ans: 0, why: 'Chuẩn luôn! Một vật thể có thể làm từ 1 chất hoặc nhiều chất (như cây kem gồm nước, đường, sữa...).' }
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

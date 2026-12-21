@@ -77,6 +77,8 @@
         <span id="candleBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Bước 1: Nến đang cháy</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
           <svg viewBox="0 0 340 210" class="w-full max-w-[340px] h-auto" role="img" aria-label="Thí nghiệm úp cốc lên cây nến và biểu đồ không khí">
@@ -139,7 +141,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
@@ -147,7 +149,23 @@
     </section>
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Khi úp cốc thuỷ tinh lên cây nến đang cháy trong chậu nước vôi trong (Hình 11.5), mực nước trong cốc sẽ dâng lên khoảng bao nhiêu?',
+      choices: [
+        'Dâng đầy kín cả chiếc cốc (100%)',
+        'Dâng lên khoảng 1/5 chiều cao cốc (~21%) rồi nến tắt',
+        'Nước không hề dâng lên chút nào'
+      ],
+      correctIndex: 1,
+      revealText: 'Vì nến chỉ dùng hết khí oxygen (chiếm khoảng 1/5 ≈ 21% thể tích không khí) rồi tắt, còn 78% khí nitrogen không duy trì sự cháy nên nước dâng đúng vạch 1/5!'
+    });
+
     function setCandleStep(step) {
       var cup = document.getElementById('glassCup');
       var flame = document.getElementById('candleFlame');
@@ -172,52 +190,21 @@
         badge.textContent = '✅ Nến tắt · Nước dâng 1/5 cốc!';
         exp.innerHTML = '<strong>Kết quả:</strong> Khi hết oxygen trong cốc, nến tắt hẳn! Mực nước dâng lên đúng <strong>vạch 1/5 (~21%)</strong> — chứng tỏ <strong>oxygen chiếm khoảng 1/5 thể tích không khí</strong>!';
       }
+      if (step >= 2 && predictor) predictor.reveal();
     }
 
-    var QUESTIONS = [
-      { q: 'Câu 1: Trong không khí, khí nào chiếm phần trăm thể tích LỚN NHẤT (78%)?', opts: ['Oxygen', 'Nitrogen', 'Carbon dioxide'], ans: 1, why: 'Không khí gồm 78% nitrogen, 21% oxygen và 1% các khí khác!' },
-      { q: 'Câu 2: Trong thí nghiệm úp cốc lên nến (Hình 11.5 SGK), nước dâng lên khoảng 1/5 chiều cao cốc chứng tỏ điều gì?', opts: ['Oxygen chiếm khoảng 1/5 (~21%) thể tích không khí', 'Không khí chỉ toàn là oxygen', 'Nến không cần oxygen để cháy'], ans: 0, why: 'Chuẩn luôn! 1/5 tương đương 20–21% thể tích không khí là khí oxygen.' },
-      { q: 'Câu 3: Vì sao cá vẫn sống được dưới nước?', opts: ['Vì cá không cần oxygen', 'Vì trong nước có một ít khí oxygen hoà tan', 'Vì cá tự tạo ra oxygen'], ans: 1, why: 'Tuy oxygen ít tan trong nước nhưng lượng tan đó đủ giúp cá và sinh vật dưới nước hô hấp!' },
-      { q: 'Câu 4: Tính chất vật lí nào sau đây ĐÚNG với khí oxygen ở điều kiện thường?', opts: ['Màu xanh đậm, mùi thơm', 'Không màu, không mùi, không vị, ít tan trong nước', 'Nhẹ hơn không khí và tan rất nhiều trong nước'], ans: 1, why: 'Ở điều kiện thường, oxygen là chất khí không màu, không mùi, không vị, ít tan trong nước và nặng hơn không khí.' },
-      { q: 'Câu 5: Việc làm nào giúp GIẢM ô nhiễm không khí?', opts: ['Đốt rác nhựa ngoài sân', 'Trồng nhiều cây xanh và đi xe buýt/xe đạp', 'Xả khói nhà máy trực tiếp ra trời'], ans: 1, why: 'Cây xanh quang hợp hấp thụ CO₂, thải ra O₂ và giúp bầu không khí trong lành hơn!' }
-    ];
-    var answered = {}, stars = 0;
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer'); box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div');
-        card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html; box.appendChild(card);
-      });
-    }
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return; answered[qIdx] = true;
-      var item = QUESTIONS[qIdx], isRight = (oIdx === item.ans), fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i); b.disabled = true;
-        if (i === item.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        else if (i === oIdx && !isRight) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
-      });
-      if (isRight) { stars++; fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400'; fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why; }
-      else { fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400'; fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why; }
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-11', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish'); fin.classList.remove('hidden');
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + (stars === 5 ? '🏆 Quá đỉnh! Trọn 5/5 sao Bài 11!' : '👏 Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!') + '</div>';
-      }
-    }
-    function resetQuiz() { answered = {}; stars = 0; document.getElementById('starScore').textContent = '⭐ 0 / 5'; document.getElementById('quizFinish').classList.add('hidden'); renderQuiz(); }
-    renderQuiz();
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-11',
+      lessonLabel: 'Bài 11',
+      progressApi: window.SubjectProgress,
+      questions: [
+        { type: 'core', q: 'Câu 1: Trong không khí, khí nào chiếm phần trăm thể tích LỚN NHẤT (78%)?', opts: ['Oxygen', 'Nitrogen', 'Carbon dioxide'], ans: 1, why: 'Không khí gồm 78% nitrogen, 21% oxygen và 1% các khí khác!' },
+        { type: 'core', q: 'Câu 2: Trong thí nghiệm úp cốc lên nến (Hình 11.5 SGK), nước dâng lên khoảng 1/5 chiều cao cốc chứng tỏ điều gì?', opts: ['Oxygen chiếm khoảng 1/5 (~21%) thể tích không khí', 'Không khí chỉ toàn là oxygen', 'Nến không cần oxygen để cháy'], ans: 0, why: 'Chuẩn luôn! 1/5 tương đương 20–21% thể tích không khí là khí oxygen.' },
+        { type: 'trap', q: 'Câu 3: Vì sao cá vẫn sống được dưới nước?', opts: ['Vì cá không cần oxygen', 'Vì trong nước có một ít khí oxygen hoà tan', 'Vì cá tự tạo ra oxygen'], ans: 1, why: 'Tuy oxygen ít tan trong nước nhưng lượng tan đó đủ giúp cá và sinh vật dưới nước hô hấp!' },
+        { type: 'core', q: 'Câu 4: Tính chất vật lí nào sau đây ĐÚNG với khí oxygen ở điều kiện thường?', opts: ['Màu xanh đậm, mùi thơm', 'Không màu, không mùi, không vị, ít tan trong nước', 'Nhẹ hơn không khí và tan rất nhiều trong nước'], ans: 1, why: 'Ở điều kiện thường, oxygen là chất khí không màu, không mùi, không vị, ít tan trong nước và nặng hơn không khí.' },
+        { type: 'transfer', q: 'Câu 5: Việc làm nào giúp GIẢM ô nhiễm không khí?', opts: ['Đốt rác nhựa ngoài sân', 'Trồng nhiều cây xanh và đi xe buýt/xe đạp', 'Xả khói nhà máy trực tiếp ra trời'], ans: 1, why: 'Cây xanh quang hợp hấp thụ CO₂, thải ra O₂ và giúp bầu không khí trong lành hơn!' }
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

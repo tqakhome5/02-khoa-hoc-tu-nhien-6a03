@@ -108,6 +108,8 @@
         <span id="stateBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300">💧 Thể Lỏng · 25°C</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <!-- SVG Cốc thí nghiệm & các hạt nước -->
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
@@ -186,7 +188,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
 
@@ -196,7 +198,23 @@
 
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Ở 25°C (nhiệt độ phòng, chưa hề đun tới 100°C), nước trong cốc có xảy ra sự bay hơi không?',
+      choices: [
+        'Không, nước phải sôi 100°C mới bay hơi được',
+        'Có! Bay hơi xảy ra ở mọi nhiệt độ, còn sôi chỉ xảy ra ở 100°C',
+        'Chỉ khi đông thành đá nước mới bay hơi'
+      ],
+      correctIndex: 1,
+      revealText: 'Quá chuẩn! Bay hơi (như phơi quần áo khô) xảy ra ở mọi nhiệt độ trên bề mặt chất lỏng, còn sự sôi chỉ xảy ra đúng ở nhiệt độ sôi (100°C với nước)!'
+    });
+
     /* ===== 1. MÔ PHỎNG NHIỆT ĐỘ & CÁC HẠT NƯỚC ===== */
     var slider = document.getElementById('tempSlider');
     var particlesGroup = document.getElementById('particlesGroup');
@@ -218,6 +236,7 @@
     function setTemp(val) {
       slider.value = val;
       updateTempUI(val);
+      if (predictor) predictor.reveal();
     }
 
     function updateTempUI(t) {
@@ -225,7 +244,6 @@
       document.getElementById('tempVal').textContent = currentTemp + '°C';
       document.getElementById('thermText').textContent = currentTemp + '°C';
 
-      // Chiều cao cột thuỷ ngân nhiệt kế
       var ratio = (currentTemp + 10) / 130;
       var h = Math.round(16 + ratio * 112);
       var merc = document.getElementById('thermMercury');
@@ -272,13 +290,11 @@
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         if (currentTemp <= 0) {
-          // Rắn: rung nhẹ quanh hàng cột cố định
           var gx = 132 + (i % 4) * 22;
           var gy = 140 + Math.floor(i / 4) * 18;
           p.x = gx + (Math.random() - 0.5) * 1.6;
           p.y = gy + (Math.random() - 0.5) * 1.6;
         } else if (currentTemp < 100) {
-          // Lỏng: trượt chậm trong vùng nước
           var spd = 0.7 + (currentTemp / 100) * 1.2;
           p.x += p.vx * spd;
           p.y += p.vy * spd;
@@ -287,7 +303,6 @@
           p.x = Math.max(106, Math.min(224, p.x));
           p.y = Math.max(122, Math.min(182, p.y));
         } else {
-          // Khí: bay nhanh khắp cốc và bay lên
           p.x += p.vx * 3.0;
           p.y += p.vy * 3.0;
           if (p.x < 106 || p.x > 224) p.vx *= -1;
@@ -301,115 +316,56 @@
       requestAnimationFrame(animateParticles);
     }
 
-    slider.addEventListener('input', function () { updateTempUI(this.value); });
+    slider.addEventListener('input', function () {
+      updateTempUI(this.value);
+      if (predictor) predictor.reveal();
+    });
     updateTempUI(25);
     animateParticles();
 
     /* ===== 2. THỬ THÁCH 5 CÂU KIẾM 5 SAO ===== */
-    var QUESTIONS = [
-      {
-        q: 'Câu 1: Mở lọ nước hoa ở góc phòng, một lát sau cả phòng đều ngửi thấy mùi thơm. Điều này cho thấy chất khí có tính chất gì?',
-        opts: ['Có hình dạng cố định', 'Dễ dàng lan toả ra mọi hướng', 'Rất khó bị nén'],
-        ans: 1,
-        why: 'Chất ở thể khí chuyển động tự do nên mùi thơm lan toả rất nhanh khắp phòng!'
-      },
-      {
-        q: 'Câu 2: Để cốc trà đá trên bàn một lúc, ta thấy có nhiều giọt nước đọng bên ngoài thành cốc. Đó là hiện tượng gì?',
-        opts: ['Sự ngưng tụ', 'Sự nóng chảy', 'Sự đông đặc'],
-        ans: 0,
-        why: 'Hơi nước trong không khí gặp thành cốc lạnh đã chuyển từ thể khí sang thể lỏng — gọi là sự ngưng tụ!'
-      },
-      {
-        q: 'Câu 3: Nước đá bắt đầu nóng chảy và nước lỏng bắt đầu đông đặc ở cùng nhiệt độ nào?',
-        opts: ['100°C', '25°C', '0°C'],
-        ans: 2,
-        why: 'Chuẩn luôn! Nước nóng chảy và đông đặc cùng ở mốc 0°C.'
-      },
-      {
-        q: 'Câu 4: Khi phơi quần áo ướt ngoài nắng gió, nước trong áo biến mất nhờ quá trình nào?',
-        opts: ['Sự sôi', 'Sự bay hơi', 'Sự đông đặc'],
-        ans: 1,
-        why: 'Nước tự hoá hơi trên bề mặt quần áo ở nhiệt độ thường gọi là sự bay hơi (không cần đun đến 100°C).'
-      },
-      {
-        q: 'Câu 5: Chọn câu ĐÚNG về sự bay hơi và sự sôi:',
-        opts: ['Cả hai chỉ xảy ra ở 100°C', 'Bay hơi xảy ra ở mọi nhiệt độ, còn sôi chỉ xảy ra ở nhiệt độ sôi', 'Sôi xảy ra ở mọi nhiệt độ'],
-        ans: 1,
-        why: 'Chính xác! Bay hơi và ngưng tụ xảy ra ở mọi nhiệt độ, còn sự sôi chỉ xảy ra ở nhiệt độ sôi (100°C với nước).'
-      }
-    ];
-
-    var answered = {};
-    var stars = 0;
-
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer');
-      box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div');
-        card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html;
-        box.appendChild(card);
-      });
-    }
-
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return;
-      answered[qIdx] = true;
-      var item = QUESTIONS[qIdx];
-      var isRight = (oIdx === item.ans);
-      var fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i);
-        b.disabled = true;
-        if (i === item.ans) {
-          b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        } else if (i === oIdx && !isRight) {
-          b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-10',
+      lessonLabel: 'Bài 10',
+      progressApi: window.SubjectProgress,
+      questions: [
+        {
+          type: 'core',
+          q: 'Câu 1: Mở lọ nước hoa ở góc phòng, một lát sau cả phòng đều ngửi thấy mùi thơm. Điều này cho thấy chất khí có tính chất gì?',
+          opts: ['Có hình dạng cố định', 'Dễ dàng lan toả ra mọi hướng', 'Rất khó bị nén'],
+          ans: 1,
+          why: 'Chất ở thể khí chuyển động tự do nên mùi thơm lan toả rất nhanh khắp phòng!'
+        },
+        {
+          type: 'transfer',
+          q: 'Câu 2: Để cốc trà đá trên bàn một lúc, ta thấy có nhiều giọt nước đọng bên ngoài thành cốc. Đó là hiện tượng gì?',
+          opts: ['Sự ngưng tụ', 'Sự nóng chảy', 'Sự đông đặc'],
+          ans: 0,
+          why: 'Hơi nước trong không khí gặp thành cốc lạnh đã chuyển từ thể khí sang thể lỏng — gọi là sự ngưng tụ!'
+        },
+        {
+          type: 'core',
+          q: 'Câu 3: Nước đá bắt đầu nóng chảy và nước lỏng bắt đầu đông đặc ở cùng nhiệt độ nào?',
+          opts: ['100°C', '25°C', '0°C'],
+          ans: 2,
+          why: 'Chuẩn luôn! Nước nóng chảy và đông đặc cùng ở mốc 0°C.'
+        },
+        {
+          type: 'transfer',
+          q: 'Câu 4: Khi phơi quần áo ướt ngoài nắng gió, nước trong áo biến mất nhờ quá trình nào?',
+          opts: ['Sự sôi', 'Sự bay hơi', 'Sự đông đặc'],
+          ans: 1,
+          why: 'Nước tự hoá hơi trên bề mặt quần áo ở nhiệt độ thường gọi là sự bay hơi (không cần đun đến 100°C).'
+        },
+        {
+          type: 'trap',
+          q: 'Câu 5: Chọn câu ĐÚNG về sự bay hơi và sự sôi:',
+          opts: ['Cả hai chỉ xảy ra ở 100°C', 'Bay hơi xảy ra ở mọi nhiệt độ, còn sôi chỉ xảy ra ở nhiệt độ sôi', 'Sôi xảy ra ở mọi nhiệt độ'],
+          ans: 1,
+          why: 'Chính xác! Bay hơi và ngưng tụ xảy ra ở mọi nhiệt độ, còn sự sôi chỉ xảy ra ở nhiệt độ sôi (100°C với nước).'
         }
-      });
-
-      if (isRight) {
-        stars += 1;
-        fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400';
-        fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why;
-      } else {
-        fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400';
-        fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why;
-      }
-
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-10', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish');
-        fin.classList.remove('hidden');
-        var msg = stars === 5 ? '🏆 Xuất sắc! Bạn giành trọn 5/5 sao — hiểu bài 10 chắc như đinh đóng cột rồi!'
-          : stars >= 3 ? '👏 Khá lắm! Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!'
-          : '💪 Cố lên nhé! Đọc lại Bước 1 rồi bấm "Làm lại" là lấy đủ 5 sao ngay!';
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + msg + '</div>';
-      }
-    }
-
-    function resetQuiz() {
-      answered = {};
-      stars = 0;
-      document.getElementById('starScore').textContent = '⭐ 0 / 5';
-      document.getElementById('quizFinish').classList.add('hidden');
-      renderQuiz();
-    }
-
-    renderQuiz();
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

@@ -72,6 +72,8 @@
         <span id="trayBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Đủ 0/4 nhóm chất</span>
       </div>
 
+      <div id="predictBox"></div>
+
       <div class="khtn-lab-split">
         <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 p-3 flex justify-center">
           <svg viewBox="0 0 320 200" class="w-full max-w-[320px] h-auto" role="img" aria-label="Khay cơm dinh dưỡng 4 ngăn">
@@ -111,7 +113,7 @@
         <h2 class="text-lg font-extrabold">⭐ Bước 3: Thử thách 5 câu (Kiếm 5 sao!)</h2>
         <div class="flex items-center gap-2">
           <span id="starScore" class="px-3 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⭐ 0 / 5</span>
-          <button type="button" onclick="resetQuiz()" class="px-2.5 py-1 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 Làm lại</button>
+          <button id="quizResetBtn" type="button" class="px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">🔄 Làm lại</button>
         </div>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
@@ -119,7 +121,23 @@
     </section>
   </main>
 
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/lesson-quiz.js"></script>
   <script>
+    var predictor = window.initLessonPredict({
+      containerId: 'predictBox',
+      prompt: 'Để cơ thể hấp thụ tốt nhất Vitamin A từ cà rốt hay cà chua, bữa cơm cần có thêm nhóm chất nào đi kèm?',
+      choices: [
+        'Chỉ cần uống thêm thật nhiều nước lọc',
+        'Một lượng vừa đủ Lipid (chất béo như dầu ăn) vì Vitamin A tan trong dầu mỡ',
+        'Chỉ cần ăn thật nhiều muối ăn'
+      ],
+      correctIndex: 1,
+      revealText: 'Mẹo dinh dưỡng cực hay (SGK tr. 53): Vitamin A tan trong dầu mỡ nên cà rốt hoặc cà chua nấu cùng chút dầu ăn giúp cơ thể hấp thụ tốt nhất!'
+    });
+
     var tray = { carb: false, prot: false, lipid: false, vit: false };
     var COLORS = { carb: ['#fef3c7', '#b45309', 'slotCarb', 'txtCarb'], prot: ['#ffe4e6', '#be123c', 'slotProt', 'txtProt'], lipid: ['#fef9c3', '#a16207', 'slotLipid', 'txtLipid'], vit: ['#d1fae5', '#047857', 'slotVit', 'txtVit'] };
     function addFood(k, label) {
@@ -136,51 +154,21 @@
       } else {
         exp.innerHTML = 'Đã thêm <strong>' + label + '</strong>! Bạn chọn thêm các nhóm còn thiếu để bữa cơm đủ 4 chất nhé.';
       }
+      if (predictor) predictor.reveal();
     }
 
-    var QUESTIONS = [
-      { q: 'Câu 1: Nhóm chất nào là nguồn cung cấp NĂNG LƯỢNG CHÍNH cho cơ thể (có nhiều trong gạo, ngô, khoai, sắn)?', opts: ['Carbohydrate (tinh bột, đường)', 'Vitamin', 'Chất khoáng'], ans: 0, why: 'Carbohydrate (tinh bột và đường) là nguồn năng lượng chính của cơ thể!' },
-      { q: 'Câu 2: Thịt, cá, trứng, sữa, đậu đỗ cung cấp nhiều chất dinh dưỡng nào nhất?', opts: ['Protein (chất đạm)', 'Tinh bột', 'Chất xơ'], ans: 0, why: 'Thịt, cá, trứng, sữa, đậu đỗ rất giàu Protein (chất đạm) giúp xây dựng và phát triển cơ thể.' },
-      { q: 'Câu 3: Thiếu VITAMIN A thường gây ảnh hưởng trực tiếp tới bộ phận nào?', opts: ['Làm mắt kém (bệnh quáng gà)', 'Làm tóc bạc sớm', 'Làm đau răng'], ans: 0, why: 'Vitamin A cực kỳ tốt cho mắt! Nhớ ăn cà rốt, cà chua nấu cùng chút dầu mỡ để hấp thụ Vitamin A nhé.' },
-      { q: 'Câu 4: Để xương phát triển chắc khoẻ, cơ thể rất cần bổ sung chất khoáng nào cùng với Vitamin D?', opts: ['Calcium', 'Sắt', 'Iodine'], ans: 0, why: 'Calcium và Vitamin D là bộ đôi giúp xương chắc khoẻ, còn thiếu Iodine mới gây bướu cổ.' },
-      { q: 'Câu 5: Vì sao KHÔNG ĐƯỢC ăn gạo, lạc đã bị mốc hoặc thịt cá đã ôi thiu?', opts: ['Vì không ngon thôi chứ không sao', 'Vì chúng sinh ra chất độc gây ngộ độc, thậm chí ung thư', 'Vì ăn vào sẽ bị lạnh bụng nhẹ'], ans: 1, why: 'Đúng rồi! Thức ăn ôi thiu bị nhiễm khuẩn gây ngộ độc; gạo, lạc mốc sinh chất cực độc gây ung thư.' }
-    ];
-    var answered = {}, stars = 0;
-    function renderQuiz() {
-      var box = document.getElementById('quizContainer'); box.innerHTML = '';
-      QUESTIONS.forEach(function (item, idx) {
-        var card = document.createElement('div'); card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2.5';
-        var html = '<div class="font-bold text-base">' + item.q + '</div><div class="grid grid-cols-1 gap-2">';
-        item.opts.forEach(function (opt, oIdx) {
-          html += '<button type="button" id="q-' + idx + '-o-' + oIdx + '" onclick="pickAnswer(' + idx + ',' + oIdx + ')" class="text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 transition">' + opt + '</button>';
-        });
-        html += '</div><div id="fb-' + idx + '" class="hidden text-base font-semibold pt-1"></div>';
-        card.innerHTML = html; box.appendChild(card);
-      });
-    }
-    function pickAnswer(qIdx, oIdx) {
-      if (answered[qIdx]) return; answered[qIdx] = true;
-      var item = QUESTIONS[qIdx], isRight = (oIdx === item.ans), fb = document.getElementById('fb-' + qIdx);
-      fb.classList.remove('hidden');
-      item.opts.forEach(function (_, i) {
-        var b = document.getElementById('q-' + qIdx + '-o-' + i); b.disabled = true;
-        if (i === item.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
-        else if (i === oIdx && !isRight) b.className = 'text-left px-3.5 py-2.5 rounded-xl min-h-[48px] text-base border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
-      });
-      if (isRight) { stars++; fb.className = 'text-base font-semibold pt-1 text-emerald-700 dark:text-emerald-400'; fb.textContent = '🌟 Đúng rồi (+1 sao)! ' + item.why; }
-      else { fb.className = 'text-base font-semibold pt-1 text-rose-600 dark:text-rose-400'; fb.textContent = '💡 Chưa đúng mất rồi! ' + item.why; }
-      document.getElementById('starScore').textContent = '⭐ ' + stars + ' / ' + QUESTIONS.length;
-      if (window.KHTNProgress) { window.KHTNProgress.saveLessonStars('hoa-bai-15', stars, QUESTIONS.length); if (window.KHTNAtlas) window.KHTNAtlas.refresh(); }
-      if (Object.keys(answered).length === QUESTIONS.length) {
-        var fin = document.getElementById('quizFinish'); fin.classList.remove('hidden');
-        fin.innerHTML = '<div class="font-extrabold text-base text-emerald-800 dark:text-emerald-200">' + (stars === 5 ? '🏆 Quá đỉnh! Trọn 5/5 sao Bài 15!' : '👏 Bạn đạt ' + stars + '/5 sao — bấm "Làm lại" để săn đủ 5 sao nhé!') + '</div>';
-      }
-    }
-    function resetQuiz() { answered = {}; stars = 0; document.getElementById('starScore').textContent = '⭐ 0 / 5'; document.getElementById('quizFinish').classList.add('hidden'); renderQuiz(); }
-    renderQuiz();
+    window.initLessonQuiz({
+      lessonId: 'hoa-bai-15',
+      lessonLabel: 'Bài 15',
+      progressApi: window.SubjectProgress,
+      questions: [
+        { type: 'core', q: 'Câu 1: Nhóm chất nào là nguồn cung cấp NĂNG LƯỢNG CHÍNH cho cơ thể (có nhiều trong gạo, ngô, khoai, sắn)?', opts: ['Carbohydrate (tinh bột, đường)', 'Vitamin', 'Chất khoáng'], ans: 0, why: 'Carbohydrate (tinh bột và đường) là nguồn năng lượng chính của cơ thể!' },
+        { type: 'core', q: 'Câu 2: Thịt, cá, trứng, sữa, đậu đỗ cung cấp nhiều chất dinh dưỡng nào nhất?', opts: ['Protein (chất đạm)', 'Tinh bột', 'Chất xơ'], ans: 0, why: 'Thịt, cá, trứng, sữa, đậu đỗ rất giàu Protein (chất đạm) giúp xây dựng và phát triển cơ thể.' },
+        { type: 'core', q: 'Câu 3: Thiếu VITAMIN A thường gây ảnh hưởng trực tiếp tới bộ phận nào?', opts: ['Làm mắt kém (bệnh quáng gà)', 'Làm tóc bạc sớm', 'Làm đau răng'], ans: 0, why: 'Vitamin A cực kỳ tốt cho mắt! Nhớ ăn cà rốt, cà chua nấu cùng chút dầu mỡ để hấp thụ Vitamin A nhé.' },
+        { type: 'trap', q: 'Câu 4: Để xương phát triển chắc khoẻ, cơ thể rất cần bổ sung chất khoáng nào cùng với Vitamin D?', opts: ['Calcium', 'Sắt', 'Iodine'], ans: 0, why: 'Calcium và Vitamin D là bộ đôi giúp xương chắc khoẻ, còn thiếu Iodine mới gây bướu cổ.' },
+        { type: 'transfer', q: 'Câu 5: Vì sao KHÔNG ĐƯỢC ăn gạo, lạc đã bị mốc hoặc thịt cá đã ôi thiu?', opts: ['Vì không ngon thôi chứ không sao', 'Vì chúng sinh ra chất độc gây ngộ độc, thậm chí ung thư', 'Vì ăn vào sẽ bị lạnh bụng nhẹ'], ans: 1, why: 'Đúng rồi! Thức ăn ôi thiu bị nhiễm khuẩn gây ngộ độc; gạo, lạc mốc sinh chất cực độc gây ung thư.' }
+      ]
+    });
   </script>
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>
